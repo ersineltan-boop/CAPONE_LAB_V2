@@ -1,25 +1,10 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-11-28T16:22:03.187Z",
-  "totalFamilies": 20404,
+  "generatedAt": "2026-10-11T10:05:39.182Z",
+  "totalFamilies": 20405,
   "shardCount": 69,
   "shards": [
-    {
-      "file": "part-000.json",
-      "familyCount": 2851,
-      "bytes": 16765534
-    },
-    {
-      "file": "part-001.json",
-      "familyCount": 2180,
-      "bytes": 16772785
-    },
-    {
-      "file": "part-002.json",
-      "familyCount": 1088,
-      "bytes": 7116682
-    },
     {
       "file": "brands/4ccccees.json",
       "familyCount": 151,
@@ -312,8 +297,8 @@
     },
     {
       "file": "brands/steve-madden.json",
-      "familyCount": 924,
-      "bytes": 7139328
+      "familyCount": 925,
+      "bytes": 7142607
     },
     {
       "file": "brands/studio-amelia.json",
@@ -349,6 +334,21 @@
       "file": "brands/yuul-yie.json",
       "familyCount": 38,
       "bytes": 191410
+    },
+    {
+      "file": "part-000.json",
+      "familyCount": 2851,
+      "bytes": 16765534
+    },
+    {
+      "file": "part-001.json",
+      "familyCount": 2180,
+      "bytes": 16772785
+    },
+    {
+      "file": "part-002.json",
+      "familyCount": 1088,
+      "bytes": 7116682
     }
   ]
 }
