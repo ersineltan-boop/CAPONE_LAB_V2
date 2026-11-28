@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T15:47:13.877Z",
+  "generatedAt": "2026-11-28T16:11:11.712Z",
   "dryRun": false,
   "summary": {
-    "activeBrandsBefore": 83,
-    "activeBrandsAfter": 84,
+    "activeBrandsBefore": 84,
+    "activeBrandsAfter": 85,
     "attempted": 1,
     "activated": 1,
     "partial": 0,
@@ -15,27 +15,43 @@
   },
   "attempts": [
     {
-      "brand": "PEDRO MIRALLES",
-      "slug": "pedro-miralles",
-      "attemptedAt": "2026-11-28T15:47:13.877Z",
-      "detectedPlatform": "SHOPIFY",
-      "sourceStrategy": "shopify-public",
+      "brand": "BOBBIES",
+      "slug": "bobbies",
+      "attemptedAt": "2026-11-28T16:11:11.712Z",
       "status": "ACTIVE",
-      "productsFound": 770,
-      "families": 291,
-      "realMultiColorFamilies": 181,
-      "verifiedNewArrivals": 555,
-      "galleryImageCoverage": 0.8649350649350649,
+      "detectedPlatform": "STRUCTURED-DATA CATALOG",
+      "sourceStrategy": "html-listing",
+      "productsFound": 435,
+      "families": 183,
+      "realMultiColorFamilies": 129,
+      "verifiedNewArrivals": 0,
+      "galleryImageCoverage": 1,
       "categoriesFound": [
-        "Women's Shoes"
+        "Loafers",
+        "Knee-High Boots",
+        "Pumps",
+        "Heeled Slingbacks",
+        "Heeled Ankle Boots",
+        "Mary Janes",
+        "Slingback Mary Janes",
+        "Ballet Flats",
+        "Heeled Ballerinas",
+        "Flat Slingbacks",
+        "Boat Shoes",
+        "Derbies",
+        "Heeled Sandals",
+        "Flat Ankle Boots",
+        "Sneakers",
+        "Flat Sandals",
+        "Wedge Espadrilles"
       ],
       "blocker": null,
       "marketplaceCoverage": {
-        "farfetch": 3,
+        "farfetch": 0,
         "levelShoes": 0
       },
       "activationDecision": "activate",
-      "notes": "ACCEPTED FULL: 291 families, 770 products, gallery 86%"
+      "notes": "ACCEPTED FULL: 183 families, 435 products, gallery 100%; verified public capture, hosted refresh blocked by HTTP 403"
     }
   ]
 }

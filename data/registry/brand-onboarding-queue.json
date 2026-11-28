@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T15:47:13.877Z",
+  "updatedAt": "2026-11-28T16:11:11.712Z",
   "policy": {
     "maxAttemptsPerRun": 25,
     "maxActivationsPerRun": 3,
@@ -219,17 +219,17 @@
       "brand": "BOBBIES",
       "slug": "bobbies",
       "priority": 12,
-      "status": "PRIORITY_BLOCKED",
-      "attempts": 1,
-      "lastAttemptAt": "2026-09-27T18:32:23.861Z",
-      "nextRetryAt": "2026-10-04T18:32:23.861Z",
+      "status": "ACTIVE",
+      "attempts": 2,
+      "lastAttemptAt": "2026-11-28T16:11:11.712Z",
+      "nextRetryAt": null,
       "sourceUrl": "https://www.bobbies.com",
-      "detectedPlatform": "UNKNOWN",
-      "collectorStrategy": "none",
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible",
-      "productsFound": 0,
-      "activatedAt": null,
-      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible"
+      "detectedPlatform": "STRUCTURED-DATA CATALOG",
+      "collectorStrategy": "html-listing",
+      "blocker": null,
+      "productsFound": 435,
+      "activatedAt": "2026-11-28T16:11:11.712Z",
+      "notes": "ACCEPTED FULL: 183 families, 435 products, gallery 100%; verified public capture, hosted refresh blocked by HTTP 403"
     },
     {
       "brand": "JONAK",

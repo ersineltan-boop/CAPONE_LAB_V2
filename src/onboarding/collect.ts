@@ -5,6 +5,7 @@ import { collectHtmlListingProducts } from "../collector/htmlListing";
 import { resolveCollectionPaths } from "../collector/discoverPaths";
 import type { CollectionAttemptResult } from "../collector/collectWithFallback";
 import type { BrandRegistryEntry } from "../registry/types/brand";
+import { brandToPilotSourceConfig } from "../registry/collection/brandToCollector";
 import type { PilotSourceConfig } from "../collector/types";
 import { collectInditexLikeBrand } from "./inditexLike";
 import { collectFromProductUrls, discoverSitemapProductUrls } from "./sitemap";
@@ -62,6 +63,12 @@ export async function collectCandidateToStaging(input: {
 }): Promise<CollectionAttemptResult> {
   const http = input.http ?? defaultOnboardingHttp;
   const entry = syntheticEntry(input.slug, input.brand, input.sourceUrl, input.probe);
+
+  if (input.slug === "bobbies" && input.probe.strategy === "html-listing") {
+    const { collectBobbies } = await import("../collector/bobbies");
+    const config = brandToPilotSourceConfig(entry);
+    if (config) return collectBobbies(config, http);
+  }
 
   if ((input.slug === "casadei" || input.slug === "jil-sander") && input.probe.strategy === "salesforce-public") {
     const { collectOfficialSalesforce } = await import("../collector/salesforceCommerce/integration");
