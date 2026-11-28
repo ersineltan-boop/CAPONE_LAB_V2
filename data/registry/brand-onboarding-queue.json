@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T16:11:11.712Z",
+  "updatedAt": "2026-11-28T17:21:53.108Z",
   "policy": {
     "maxAttemptsPerRun": 25,
     "maxActivationsPerRun": 3,
@@ -540,16 +540,16 @@
       "slug": "bottega-veneta",
       "priority": 33,
       "status": "PRIORITY_BLOCKED",
-      "attempts": 1,
-      "lastAttemptAt": "2026-09-27T17:17:27.329Z",
-      "nextRetryAt": "2026-10-04T17:17:27.329Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-11-28T17:21:53.108Z",
+      "nextRetryAt": "2026-12-05T17:21:53.108Z",
       "sourceUrl": "https://www.bottegaveneta.com",
       "detectedPlatform": "UNKNOWN",
       "collectorStrategy": "none",
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "productsFound": 0,
       "activatedAt": null,
-      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible; marketplace coverage exists (Farfetch 0, Level Shoes 20) but is not an official brand source"
+      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; marketplace coverage exists (Farfetch 0, Level Shoes 20) but is not an official brand source"
     },
     {
       "brand": "BOTTERO",
@@ -684,16 +684,16 @@
       "slug": "christian-louboutin",
       "priority": 42,
       "status": "PRIORITY_BLOCKED",
-      "attempts": 1,
-      "lastAttemptAt": "2026-09-27T17:17:27.329Z",
-      "nextRetryAt": "2026-10-04T17:17:27.329Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-11-28T17:21:53.108Z",
+      "nextRetryAt": "2026-12-05T17:21:53.108Z",
       "sourceUrl": "https://www.christianlouboutin.com",
       "detectedPlatform": "UNKNOWN",
       "collectorStrategy": "none",
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "productsFound": 0,
       "activatedAt": null,
-      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible; marketplace coverage exists (Farfetch 12, Level Shoes 34) but is not an official brand source"
+      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; marketplace coverage exists (Farfetch 12, Level Shoes 34) but is not an official brand source"
     },
     {
       "brand": "COACH",
@@ -828,16 +828,16 @@
       "slug": "gucci",
       "priority": 51,
       "status": "PRIORITY_BLOCKED",
-      "attempts": 1,
-      "lastAttemptAt": "2026-09-27T18:32:23.861Z",
-      "nextRetryAt": "2026-10-04T18:32:23.861Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-11-28T17:21:53.108Z",
+      "nextRetryAt": "2026-12-05T17:21:53.108Z",
       "sourceUrl": "https://www.gucci.com",
       "detectedPlatform": "UNKNOWN",
       "collectorStrategy": "none",
-      "blocker": "No Inditex-like public categories?ajax=true catalog was accessible",
+      "blocker": "Official-source probe exceeded its time budget; retry later",
       "productsFound": 0,
       "activatedAt": null,
-      "notes": "No Inditex-like public categories?ajax=true catalog was accessible; marketplace coverage exists (Farfetch 2, Level Shoes 29) but is not an official brand source"
+      "notes": "Official-source probe exceeded its time budget; retry later; marketplace coverage exists (Farfetch 2, Level Shoes 29) but is not an official brand source"
     },
     {
       "brand": "HISPANITAS",
@@ -908,16 +908,16 @@
       "slug": "jimmy-choo",
       "priority": 56,
       "status": "PRIORITY_BLOCKED",
-      "attempts": 1,
-      "lastAttemptAt": "2026-09-27T17:17:27.329Z",
-      "nextRetryAt": "2026-10-04T17:17:27.329Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-11-28T17:21:53.108Z",
+      "nextRetryAt": "2026-12-05T17:21:53.108Z",
       "sourceUrl": "https://www.jimmychoo.com",
       "detectedPlatform": "UNKNOWN",
       "collectorStrategy": "none",
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "productsFound": 0,
       "activatedAt": null,
-      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; No Inditex-like public categories?ajax=true catalog was accessible; marketplace coverage exists (Farfetch 28, Level Shoes 35) but is not an official brand source"
+      "notes": "homepage HTTP 403; Shopify /collections/footwear HTTP 403; marketplace coverage exists (Farfetch 28, Level Shoes 35) but is not an official brand source"
     },
     {
       "brand": "JORGE BISCHOFF",
@@ -1660,16 +1660,16 @@
       "slug": "vince-camuto",
       "priority": 103,
       "status": "PARTIAL",
-      "attempts": 1,
-      "lastAttemptAt": "2026-10-01T00:38:38.220Z",
-      "nextRetryAt": "2026-10-08T00:38:38.220Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-11-28T17:21:53.108Z",
+      "nextRetryAt": "2026-12-05T17:21:53.108Z",
       "sourceUrl": "https://www.vincecamuto.com",
       "detectedPlatform": "SHOPIFY",
       "collectorStrategy": "shopify-public",
-      "blocker": "Tarama sınırına ulaşılmadığı doğrulanamadı; Kaynak URL kapsamı eksik: 848/2161; Kabul edilen ayakkabı kapsamı eksik: 430/2161",
-      "productsFound": 430,
+      "blocker": "Kaynak URL kapsamı eksik: 808/2180; Kabul edilen ayakkabı kapsamı eksik: 179/2180",
+      "productsFound": 179,
       "activatedAt": null,
-      "notes": "ACCEPTED FULL: 150 families, 430 products, gallery 100%; coverage not FULL: Tarama sınırına ulaşılmadığı doğrulanamadı; Kaynak URL kapsamı eksik: 848/2161; Kabul edilen ayakkabı kapsamı eksik: 430/2161"
+      "notes": "ACCEPTED FULL: 82 families, 179 products, gallery 100%; coverage not FULL: Kaynak URL kapsamı eksik: 808/2180; Kabul edilen ayakkabı kapsamı eksik: 179/2180"
     },
     {
       "brand": "VIZZANO",
