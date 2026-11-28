@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-01T15:32:17.551Z",
+  "updatedAt": "2026-11-28T15:47:13.877Z",
   "adapters": {
     "alexandre-birman": {
       "platform": "SHOPIFY",
@@ -153,6 +153,17 @@
       ],
       "footwearPaths": [
         "/en-eu/collections/woman-fall-winter-2026"
+      ]
+    },
+    "pedro-miralles": {
+      "platform": "SHOPIFY",
+      "strategy": "shopify-public",
+      "sourceUrl": "https://www.pedromiralles.com",
+      "collectionPaths": [
+        "/collections/ver-todo-calzado"
+      ],
+      "footwearPaths": [
+        "/collections/ver-todo-calzado"
       ]
     }
   }
