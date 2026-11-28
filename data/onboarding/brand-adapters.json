@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T15:47:13.877Z",
+  "updatedAt": "2026-11-28T16:11:11.712Z",
   "adapters": {
     "alexandre-birman": {
       "platform": "SHOPIFY",
@@ -164,6 +164,17 @@
       ],
       "footwearPaths": [
         "/collections/ver-todo-calzado"
+      ]
+    },
+    "bobbies": {
+      "platform": "STRUCTURED-DATA CATALOG",
+      "strategy": "html-listing",
+      "sourceUrl": "https://www.bobbies.com",
+      "collectionPaths": [
+        "/en/30011797-view-all"
+      ],
+      "footwearPaths": [
+        "/en/30011797-view-all"
       ]
     }
   }
