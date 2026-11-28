@@ -79,6 +79,12 @@ export async function probeBrandSource(input: {
     return (await probeOfficialSalesforce(input.slug, input.http))!;
   }
 
+  if (input.slug === "bobbies") {
+    const { BOBBIES_ORIGIN, probeBobbies } = await import("../collector/bobbies");
+    if (new URL(baseUrl).origin !== BOBBIES_ORIGIN) throw new Error("Unregistered BOBBIES source");
+    return probeBobbies(input.http);
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");
