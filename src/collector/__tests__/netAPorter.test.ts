@@ -112,3 +112,12 @@ describe("NET-A-PORTER UK espadrilles", () => {
     expect(report.errors[0]).toMatch(/first-page identity changed/);
   });
 });
+
+it.each(["123", "le-c%C5%93ur/123"])("accepts an exact ballet flat identity with path %s", (path) => {
+  const item = { ...product, url: `${origin}/en-gb/shop/product/example/shoes/ballet-flats/${path}` };
+  const categoryUrl = `${origin}/en-gb/shop/shoes/flat-shoes/ballet-flats`;
+  const html = listing([item]).replace("Espadrilles", "Ballet Flats").replace(scope, categoryUrl);
+  expect(parseNetAPorterListing(html, 1, "ballet-flats").products).toEqual([item]);
+  const row = parseNetAPorterProduct(pdp(item, { name: "Leather ballet flats" }), item, checkedAt, "ballet-flats");
+  expect(row).toMatchObject({ category: "BALLERINA", sourceCategoryUrl: categoryUrl });
+});
