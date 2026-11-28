@@ -12,6 +12,9 @@ const SCOPES = {
 } as const;
 export type NetAPorterScope = keyof typeof SCOPES;
 export const NET_A_PORTER_ESPADRILLES_URL = `${ORIGIN}${SCOPES.espadrilles.path}`;
+export const NET_A_PORTER_VERIFIED_CATEGORY_URLS = new Set(
+  Object.values(SCOPES).map(scope => ORIGIN + scope.path),
+);
 const SOURCE = "net-a-porter";
 const MAX_PAGES = 4;
 const REQUEST_TIMEOUT_MS = 15_000;

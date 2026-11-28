@@ -1,5 +1,5 @@
 import {farfetchCategoryKey} from '../collector/farfetch';
-import {NET_A_PORTER_ESPADRILLES_URL} from '../collector/netAPorter';
+import {NET_A_PORTER_VERIFIED_CATEGORY_URLS} from '../collector/netAPorter';
 import {normalizeProductUrl} from '../collector/mergeProducts';
 import type {PilotProduct} from '../collector/types';
 
@@ -31,7 +31,7 @@ export function validateVerifiedCategoryScopes(input: {
   const now = input.now ?? Date.now();
   for (const scope of input.scopes) {
     const farfetchKey = netAPorter ? null : farfetchCategoryKey(scope.url);
-    const validScope = netAPorter ? scope.url === NET_A_PORTER_ESPADRILLES_URL : farfetchKey && farfetchKey !== 'shoes';
+    const validScope = netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url) : farfetchKey && farfetchKey !== 'shoes';
     if (!validScope || categories.has(scope.url)) errors.push('invalid or duplicate verified category');
     categories.add(scope.url);
     const age = now - Date.parse(scope.checkedAt);
