@@ -1,0 +1,70 @@
+name: Prepare NET-A-PORTER category expansion
+on:
+  push:
+    branches: [codex/prepare-net-a-porter-both-flats]
+    paths: [".github/workflows/prepare-net-a-porter-flats.yml"]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx scripts/refresh-archive-handoff.ts hydrate
+      - name: Validate the capture and preserve the full published archive
+        run: |
+          node --import tsx --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto';
+          import { readFile } from 'node:fs/promises';
+          import { gunzipSync } from 'node:zlib';
+          import { buildNetAPorterCandidate } from './src/marketplaces/netAPorterCandidate.ts';
+          import { cycleCatalogSnapshot } from './src/refresh/cycleCatalogSnapshot.ts';
+          import { loadMarketplaceDeliveries, publishMarketplaceDelivery } from './src/collector/marketplaceDelivery.ts';
+          const root = process.cwd();
+          const captures = JSON.parse(process.env.NET_CAPTURES);
+          const reports = [];
+          for(const [file, hash] of Object.entries(captures)) {
+            const packed = await readFile(file);
+            if (createHash('sha256').update(packed).digest('hex') !== hash) throw Error('Snapshot checksum mismatch');
+            const report = JSON.parse(gunzipSync(packed).toString());
+            if (report.sourceId !== 'net-a-porter' || report.status !== 'FULL') throw Error('Incomplete category');
+            reports.push(report);
+          }
+          const candidate = buildNetAPorterCandidate(reports);
+          if (candidate.verifiedScopes?.length !== reports.length || candidate.errors.length) throw Error('Unverified capture');
+          const before = await cycleCatalogSnapshot(root);
+          const old = (await loadMarketplaceDeliveries(root)).find(d => d.sourceId === candidate.sourceId);
+          if (!old?.products.length) throw Error('Missing published Espadrilles archive');
+          const gate = await publishMarketplaceDelivery(root, candidate, 'https://www.net-a-porter.com');
+          if (!gate.report.accepted || gate.quarantined.some(row => !row.product.productUrl.includes('/shoes/pointed-toe-flats/') || row.reasons.join() !== 'unresolved category')) throw Error(JSON.stringify(gate.report));
+          const delivered = (await loadMarketplaceDeliveries(root)).find(d => d.sourceId === candidate.sourceId);
+          const productUrls = new Set(delivered.products.map(p => p.productUrl));
+          if ([...old.products, ...gate.eligibleProducts].some(p => !productUrls.has(p.productUrl))) throw Error('Product URL loss');
+          const after = await cycleCatalogSnapshot(root);
+          const ids = new Set(after.modelIds);
+          if (before.modelIds.some(id => !ids.has(id))) throw Error('Prior model loss');
+          if ((after.sourceNew[candidate.sourceId] ?? 0) > (before.sourceNew[candidate.sourceId] ?? 0)) throw Error('Unexpected NEW flags');
+          console.log(JSON.stringify({ products: delivered.products.length, models: delivered.families.length, added: gate.eligibleProducts.length, pending: gate.quarantined.length, categories: gate.report.refreshedCategories }));
+          NODE
+        env:
+          NET_CAPTURES: '{"evidence/net-loafers.json.gz":"0bd886822cf7da4075474c1f614c8af964228efdc21db2b8eaaeb414c1ce1bf1","evidence/net-ballet.json.gz":"93e34e9e6be54c7ed14630e58638c141685467df0baba888cdfd7147631f2d9b"}'
+      - name: Stage the verified delivery
+        run: |
+          set -euo pipefail
+          git add -- data/multibrand/model-families/marketplaces/net-a-porter.json
+          if test -d data/multibrand/model-families/marketplaces/net-a-porter; then
+            git add -- data/multibrand/model-families/marketplaces/net-a-porter
+          fi
+          git rm .github/workflows/prepare-net-a-porter-flats.yml evidence/*.json.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deliver verified NET-A-PORTER flat footwear categories"
+          git push origin HEAD:refs/heads/codex/net-a-porter-both-flats-release
