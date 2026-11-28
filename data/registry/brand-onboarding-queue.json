@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-03T09:25:09.505Z",
+  "updatedAt": "2026-11-28T15:46:34.452Z",
   "policy": {
     "maxAttemptsPerRun": 25,
     "maxActivationsPerRun": 3,
@@ -1307,17 +1307,17 @@
       "brand": "PEDRO MIRALLES",
       "slug": "pedro-miralles",
       "priority": 81,
-      "status": "PARTIAL",
-      "attempts": 4,
-      "lastAttemptAt": "2026-10-03T09:25:09.505Z",
-      "nextRetryAt": "2026-10-10T09:25:09.505Z",
+      "status": "ACTIVE",
+      "attempts": 5,
+      "lastAttemptAt": "2026-11-28T15:46:34.452Z",
+      "nextRetryAt": null,
       "sourceUrl": "https://www.pedromiralles.com",
       "detectedPlatform": "SHOPIFY",
       "collectorStrategy": "shopify-public",
-      "blocker": "Toplayıcı hataları var; Kabul edilen ayakkabı kapsamı eksik: 688/689",
-      "productsFound": 688,
-      "activatedAt": null,
-      "notes": "ACCEPTED FULL: 256 families, 688 products, gallery 82%; coverage not FULL: Toplayıcı hataları var; Kabul edilen ayakkabı kapsamı eksik: 688/689"
+      "blocker": null,
+      "productsFound": 770,
+      "activatedAt": "2026-11-28T15:46:34.452Z",
+      "notes": "ACCEPTED FULL: 291 families, 770 products, gallery 86%"
     },
     {
       "brand": "PETITE JOLIE",

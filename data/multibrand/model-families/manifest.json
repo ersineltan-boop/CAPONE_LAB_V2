@@ -1,8 +1,8 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-11-28T11:43:38.423Z",
-  "totalFamilies": 19930,
+  "generatedAt": "2026-11-28T16:02:41.262Z",
+  "totalFamilies": 20221,
   "shardCount": 69,
   "shards": [
     {
@@ -12,13 +12,13 @@
     },
     {
       "file": "part-001.json",
-      "familyCount": 2278,
-      "bytes": 16775101
+      "familyCount": 2321,
+      "bytes": 16768686
     },
     {
       "file": "part-002.json",
-      "familyCount": 606,
-      "bytes": 4154421
+      "familyCount": 854,
+      "bytes": 5856935
     },
     {
       "file": "brands/4ccccees.json",
