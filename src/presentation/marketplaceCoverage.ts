@@ -1,6 +1,6 @@
 import type {CatalogShard} from '../catalog/types';
 const labels:Record<string,string> = {
-  espadrilles:'Espadril', slippers:'Ev terliği', mules:'Mule', loafers:'Loafer', ballerinas:'Babet',
+  espadrilles:'Espadril', slippers:'Ev terliği', mules:'Mule', loafers:'Loafer', ballerinas:'Babet', 'ballet-flats':'Babet',
   sandals:'Sandalet', pumps:'Topuklu', boots:'Bot / çizme', trainers:'Sneaker',
   'derby-oxford-shoes':'Oxford / Derby', 'flip-flops-slides':'Parmak arası / slide',
 };

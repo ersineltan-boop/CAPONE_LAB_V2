@@ -5,11 +5,18 @@ import { extractJsonLdBlocks } from "./schemaOrg";
 import type { PilotProduct } from "./types";
 
 const ORIGIN = "https://www.net-a-porter.com";
-const SCOPE_PATH = "/en-gb/shop/shoes/espadrilles";
-export const NET_A_PORTER_ESPADRILLES_URL = `${ORIGIN}${SCOPE_PATH}`;
+const SCOPES = {
+  espadrilles: { path: "/en-gb/shop/shoes/espadrilles", name: "Espadrilles", limit: 120 },
+  "ballet-flats": { path: "/en-gb/shop/shoes/flat-shoes/ballet-flats", name: "Ballet Flats", limit: 350 },
+  loafers: { path: "/en-gb/shop/shoes/flat-shoes/loafers", name: "Loafers", limit: 350 },
+} as const;
+export type NetAPorterScope = keyof typeof SCOPES;
+export const NET_A_PORTER_ESPADRILLES_URL = `${ORIGIN}${SCOPES.espadrilles.path}`;
+export const NET_A_PORTER_VERIFIED_CATEGORY_URLS = new Set(
+  Object.values(SCOPES).map(scope => ORIGIN + scope.path),
+);
 const SOURCE = "net-a-porter";
 const MAX_PAGES = 4;
-const MAX_PRODUCTS = 120;
 const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_BUDGET_MS = 10 * 60_000;
 
@@ -58,9 +65,20 @@ function sourceUrl(value: unknown): URL | null {
   }
 }
 
-function productId(url: URL): string | null {
+function productId(url: URL, scope: NetAPorterScope): string | null {
   if (url.search) return null;
-  return url.pathname.match(/^\/en-gb\/shop\/product\/[a-z0-9-]+\/shoes\/(?:espadrilles|flat|wedges)\/[a-z0-9-]+\/(\d+)$/)?.[1] ?? null;
+  let pathname: string;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    return null;
+  }
+  if (pathname.split("/").length !== url.pathname.split("/").length) return null;
+  const parts = pathname.match(/^\/en-gb\/shop\/product\/[a-z0-9-]+\/shoes\/([a-z0-9-]+)(?:\/[\p{L}\p{M}0-9-]+)?\/(\d+)$/u);
+  const categories = scope === "espadrilles"
+    ? ["espadrilles", "flat", "wedges"]
+    : ["ballet-flats", "pointed-toe-flats", "loafers", "moccasins", "brogues"];
+  return parts && categories.includes(parts[1]!) ? parts[2]! : null;
 }
 
 function jsonLdOfType(html: string, type: string): JsonObject[] {
@@ -88,25 +106,26 @@ function linksWithRelation(html: string, relation: string): string[] {
   });
 }
 
-function listingUrl(page: number): string {
-  return page === 1 ? NET_A_PORTER_ESPADRILLES_URL : `${NET_A_PORTER_ESPADRILLES_URL}?pageNumber=${page}`;
+function listingUrl(page: number, scope: NetAPorterScope): string {
+  const url = ORIGIN + SCOPES[scope].path;
+  return page === 1 ? url : `${url}?pageNumber=${page}`;
 }
 
-export function parseNetAPorterListing(html: string, page = 1): {
+export function parseNetAPorterListing(html: string, page = 1, scope: NetAPorterScope = "espadrilles"): {
   sourceTotal: number;
   products: ListingProduct[];
   nextPage: number | null;
 } {
   const lists = jsonLdOfType(html, "ItemList").filter(list => {
     const url = sourceUrl(list.url);
-    return list.name === "Espadrilles" && url?.pathname === SCOPE_PATH &&
-      (!url.search || url.href === listingUrl(page));
+    return list.name === SCOPES[scope].name && url?.pathname === SCOPES[scope].path &&
+      (!url.search || url.href === listingUrl(page, scope));
   });
   const list = lists[0];
   if (lists.length !== 1 || !list || typeof list.numberOfItems !== "number" ||
       !Number.isSafeInteger(list.numberOfItems) || list.numberOfItems <= 0 ||
       !Array.isArray(list.itemListElement) || !list.itemListElement.length) {
-    throw new Error("Official UK Espadrilles ItemList or source total is missing");
+    throw new Error("Official UK category ItemList or source total is missing");
   }
 
   const seen = new Set<string>();
@@ -114,18 +133,19 @@ export function parseNetAPorterListing(html: string, page = 1): {
     const listItem = asObject(entry);
     const item = asObject(listItem?.item);
     const url = sourceUrl(item?.url);
-    const id = url && productId(url);
+    const id = url && productId(url, scope);
     const brand = brandName(item?.brand);
     if (listItem?.["@type"] !== "ListItem" || item?.["@type"] !== "Product" || !url || !id ||
-        item.productID !== id || !brand || seen.has(id)) {
-      throw new Error("Listing has missing, mismatched or duplicate source product identity");
+        item.productID !== id || !brand) {
+      throw new Error(`Listing has missing or mismatched source product identity: ${url?.pathname ?? "unverified URL"}`);
     }
+    if (seen.has(id)) throw new Error(`Listing repeated source product identity ${id}`);
     seen.add(id);
     return { id, url: url.href, brand };
   });
 
   const nextLinks = linksWithRelation(html, "next");
-  if (nextLinks.length > 1 || (nextLinks.length === 1 && sourceUrl(nextLinks[0])?.href !== listingUrl(page + 1))) {
+  if (nextLinks.length > 1 || (nextLinks.length === 1 && sourceUrl(nextLinks[0])?.href !== listingUrl(page + 1, scope))) {
     throw new Error("Listing advertised an unexpected next page");
   }
   return { sourceTotal: list.numberOfItems, products, nextPage: nextLinks.length ? page + 1 : null };
@@ -144,7 +164,8 @@ function exactVariantImages(variant: JsonObject, id: string): string[] {
   return normalizeProductImageUrls([...angles.values()]);
 }
 
-export function parseNetAPorterProduct(html: string, listed: ListingProduct, checkedAt: string): PilotProduct {
+export function parseNetAPorterProduct(html: string, listed: ListingProduct, checkedAt: string, scope: NetAPorterScope = "espadrilles"): PilotProduct {
+  const category = SCOPES[scope];
   const expected = sourceUrl(listed.url);
   const canonical = linksWithRelation(html, "canonical");
   const groups = jsonLdOfType(html, "ProductGroup");
@@ -152,18 +173,23 @@ export function parseNetAPorterProduct(html: string, listed: ListingProduct, che
   const brand = brandName(group?.brand);
   const name = asText(group?.name);
   const description = asText(group?.description);
-  if (!expected || productId(expected) !== listed.id || canonical.length !== 1 ||
+  if (!expected || productId(expected, scope) !== listed.id || canonical.length !== 1 ||
       sourceUrl(canonical[0])?.href !== expected.href || groups.length !== 1 || !name ||
       !brand || normalizedLabel(brand) !== normalizedLabel(listed.brand) ||
       asObject(group?.audience)?.suggestedGender !== "female" || !Array.isArray(group?.hasVariant)) {
     throw new Error("PDP is missing its exact UK identity, designer or women's product evidence");
   }
 
+  const productCategory = expected.pathname.split("/")[6];
+  const productType = scope === "espadrilles" ? category.name
+    : productCategory === "ballet-flats" ? "Ballet Flats"
+      : productCategory === "loafers" || productCategory === "moccasins" ? "Loafers"
+        : productCategory === "brogues" ? "Brogues" : "Pointed-toe flats";
   const footwear = evaluateFootwearProduct({
     title: name,
-    productType: "Espadrilles",
+    productType,
     handle: expected.pathname,
-    collectionPath: SCOPE_PATH,
+    collectionPath: category.path,
     fromVerifiedFootwearCollection: true,
   });
   if (footwear.decision !== "ACCEPT_FOOTWEAR") throw new Error("PDP failed the women's footwear gate");
@@ -195,13 +221,13 @@ export function parseNetAPorterProduct(html: string, listed: ListingProduct, che
     source: SOURCE,
     sourceVerifiedAt: checkedAt,
     sourceModelCode: asText(group.productGroupId) || undefined,
-    sourceProductType: "Espadrilles",
+    sourceProductType: productType,
     brand,
     productName: name,
     productUrl: expected.href,
     imageUrl: first.imageUrl ?? null,
     images: first.images,
-    category: "OTHER_FOOTWEAR",
+    category: scope === "espadrilles" ? "OTHER_FOOTWEAR" : footwear.category,
     color: first.color,
     material: asText(group.material) || null,
     toeShape: null,
@@ -209,12 +235,12 @@ export function parseNetAPorterProduct(html: string, listed: ListingProduct, che
     heelHeight: null,
     details: description || null,
     discoveredAt: checkedAt,
-    collectionPath: SCOPE_PATH,
-    collectionLabel: "Espadrilles",
-    sourceCategoryId: "espadrilles",
-    sourceCategoryName: "Espadrilles",
-    sourceCategoryPath: SCOPE_PATH,
-    sourceCategoryUrl: NET_A_PORTER_ESPADRILLES_URL,
+    collectionPath: category.path,
+    collectionLabel: category.name,
+    sourceCategoryId: scope,
+    sourceCategoryName: category.name,
+    sourceCategoryPath: category.path,
+    sourceCategoryUrl: listingUrl(1, scope),
     isNewArrivalsCollection: false,
     hasNewBadge: false,
     variants,
@@ -227,13 +253,15 @@ const fetchPublicPage: FetchPage = async (url, signal) => {
 };
 
 export async function collectNetAPorterScope(options: {
+  scope?: NetAPorterScope;
   fetchPage?: FetchPage;
   requestDelayMs?: number;
   budgetMs?: number;
 } = {}): Promise<NetAPorterScopeReport> {
+  const scope = options.scope ?? "espadrilles";
   const report: NetAPorterScopeReport = {
     sourceId: SOURCE,
-    scope: NET_A_PORTER_ESPADRILLES_URL,
+    scope: listingUrl(1, scope),
     status: "FAILED",
     checkedAt: new Date().toISOString(),
     sourceTotal: null,
@@ -275,9 +303,9 @@ export async function collectNetAPorterScope(options: {
 
   try {
     const listed = new Map<string, ListingProduct>();
-    const first = await load(listingUrl(1), parseNetAPorterListing);
+    const first = await load(listingUrl(1, scope), html => parseNetAPorterListing(html, 1, scope));
     report.sourceTotal = first.sourceTotal;
-    if (first.sourceTotal > MAX_PRODUCTS) throw new Error("Official scope exceeds the product budget");
+    if (first.sourceTotal > SCOPES[scope].limit) throw new Error("Official scope exceeds the product budget");
 
     let current = first;
     for (let page = 1; ; page += 1) {
@@ -290,16 +318,16 @@ export async function collectNetAPorterScope(options: {
       if (current.nextPage === null) break;
       if (listed.size === first.sourceTotal) throw new Error("Source advertised more pages after its total was reached");
       if (page >= MAX_PAGES) throw new Error("Official scope exceeds the page budget");
-      current = await load(listingUrl(page + 1), html => parseNetAPorterListing(html, page + 1));
+      current = await load(listingUrl(page + 1, scope), html => parseNetAPorterListing(html, page + 1, scope));
     }
     if (listed.size !== first.sourceTotal) throw new Error(`Listing ended at ${listed.size}/${first.sourceTotal} exact identities`);
     report.paginationExhausted = true;
 
     for (const item of listed.values()) {
-      report.products.push(await load(item.url, html => parseNetAPorterProduct(html, item, report.checkedAt)));
+      report.products.push(await load(item.url, html => parseNetAPorterProduct(html, item, report.checkedAt, scope)));
     }
 
-    const replay = await load(listingUrl(1), parseNetAPorterListing);
+    const replay = await load(listingUrl(1, scope), html => parseNetAPorterListing(html, 1, scope));
     if (replay.sourceTotal !== first.sourceTotal || replay.nextPage !== first.nextPage ||
         replay.products.length !== first.products.length || replay.products.some((item, i) =>
           item.id !== first.products[i]?.id || item.url !== first.products[i]?.url || item.brand !== first.products[i]?.brand)) {
