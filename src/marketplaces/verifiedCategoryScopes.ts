@@ -1,4 +1,5 @@
 import {farfetchCategoryKey} from '../collector/farfetch';
+import {NET_A_PORTER_ESPADRILLES_URL} from '../collector/netAPorter';
 import {normalizeProductUrl} from '../collector/mergeProducts';
 import type {PilotProduct} from '../collector/types';
 
@@ -19,14 +20,19 @@ export function validateVerifiedCategoryScopes(input: {
   preserveMissing: boolean; rawCollected: number; now?: number;
 }): string[] {
   const errors: string[] = [], union = new Set<string>(), categories = new Set<string>();
-  if (input.sourceId !== 'farfetch') errors.push('verified category publication is only enabled for Farfetch');
+  const netAPorter = input.sourceId === 'net-a-porter';
+  if (!netAPorter && input.sourceId !== 'farfetch') errors.push('source has no approved verified categories');
+  const productPrefix = netAPorter
+    ? 'https://www.net-a-porter.com/en-gb/shop/product/'
+    : 'https://www.farfetch.com/uk/shopping/women/';
   if (!input.preserveMissing) errors.push('verified categories require archive-preserving publication');
   if (!input.scopes.length) errors.push('verified category evidence is missing');
   const products = new Map(input.products.map(product => [normalizeProductUrl(product.productUrl), product]));
   const now = input.now ?? Date.now();
   for (const scope of input.scopes) {
-    const key = farfetchCategoryKey(scope.url);
-    if (!key || key === 'shoes' || categories.has(scope.url)) errors.push('invalid or duplicate verified category');
+    const farfetchKey = netAPorter ? null : farfetchCategoryKey(scope.url);
+    const validScope = netAPorter ? scope.url === NET_A_PORTER_ESPADRILLES_URL : farfetchKey && farfetchKey !== 'shoes';
+    if (!validScope || categories.has(scope.url)) errors.push('invalid or duplicate verified category');
     categories.add(scope.url);
     const age = now - Date.parse(scope.checkedAt);
     if (!Number.isFinite(age) || age < 0 || age > 60 * 60_000) errors.push('verified category evidence is stale');
@@ -41,7 +47,7 @@ export function validateVerifiedCategoryScopes(input: {
     for (const url of urls) {
       union.add(url);
       const product = products.get(url);
-      if (!url.startsWith('https://www.farfetch.com/uk/shopping/women/') || !product ||
+      if (!url.startsWith(productPrefix) || !product ||
           !(product.sourceCategoryUrl === scope.url || product.sourceCategories?.some(ref => ref.categoryUrl === scope.url))) {
         errors.push('product has no matching verified category evidence');
       }

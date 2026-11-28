@@ -8,7 +8,11 @@ export function marketplaceCoverageText(coverage:NonNullable<CatalogShard['cover
   if(coverage.verifiedProductCount)return `Kısmen güncellendi. Ürün sayfasından doğrulanan Mule kayıtları: ${coverage.verifiedProductCount}. Önceki kayıtlar korunuyor.${coverage.pending ? ` ${coverage.pending} ürün incelemede.` : ''}`;
   if (coverage.refreshedCategories?.length) {
     const names=coverage.refreshedCategories.map(category=>{
-      try {const key=new URL(category.url).pathname.split('/').at(-2)?.replace(/-1$/,'') ?? '';return labels[key] ?? 'Ayakkabı';}
+      try {
+        const key = new URL(category.url).pathname.split('/').reverse()
+          .map(segment => segment.replace(/-1$/, '')).find(segment => labels[segment]);
+        return key ? labels[key] : 'Ayakkabı';
+      }
       catch {return 'Ayakkabı';}
     });
     return `Kısmen güncellendi. Son doğrulanan kategoriler: ${[...new Set(names)].join(', ')}. Önceki kayıtlar korunuyor.${coverage.pending ? ` ${coverage.pending} ürün incelemede.` : ''}`;
