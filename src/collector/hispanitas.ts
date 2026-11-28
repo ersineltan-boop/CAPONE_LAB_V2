@@ -12,6 +12,9 @@ export const HISPANITAS_LISTING_URL = `${HISPANITAS_ORIGIN}/en/shoes/ladies`;
 export const HISPANITAS_SITEMAP_URL = `${HISPANITAS_ORIGIN}/sitemap_en.xml`;
 export const HISPANITAS_PAGE_SIZE = 24;
 export const HISPANITAS_PAGE_CAP = 40;
+/** Listing pages, sitemap, product pages, and the closing first-page recheck. */
+export const HISPANITAS_REQUEST_CAP = 450;
+export const HISPANITAS_BUDGET_MS = 180_000;
 
 /** Official Women Shoes menu. Sandal, outlet, and men's paths are separate listings. */
 export const HISPANITAS_CATEGORY_MAP = {
@@ -81,6 +84,37 @@ export interface HispanitasCollectResult extends CollectionAttemptResult {
   paginationTermination: "empty-body" | "x-has-more" | "not-terminated";
   xHasMoreObserved: boolean;
   pages: Array<{ page: number; cards: number; bytes: number; hasMore: string | null }>;
+  accessStopped: boolean;
+  requests: number;
+  firstPageConfirmed: boolean;
+  orderedFirstPageIds: string[];
+}
+
+/** A catalog page can load a recaptcha script. That is not an interstitial challenge. */
+export function hispanitasAccessStopped(status: number, text: string): boolean {
+  if (status === 401 || status === 403 || status === 429) return true;
+  const challenge = /access denied|attention required|cf-challenge|verify you are human|errors\.edgesuite\.net/i.test(text);
+  if (!challenge) return false;
+  return !/products in Women Shoes|id="fotosFichaD"|item_id\s*:/i.test(text);
+}
+
+export function hispanitasRefreshDecision(input: {
+  coverageFull: boolean;
+  qualityOk: boolean;
+  qualityCompleteness: string | null;
+  firstPageConfirmed: boolean;
+  accessStopped: boolean;
+}): "accept" | "retain-last-good" {
+  if (
+    input.accessStopped ||
+    !input.firstPageConfirmed ||
+    !input.coverageFull ||
+    !input.qualityOk ||
+    input.qualityCompleteness !== "FULL"
+  ) {
+    return "retain-last-good";
+  }
+  return "accept";
 }
 
 const PRODUCT_URL =
@@ -321,9 +355,16 @@ export async function collectHispanitas(options: {
   http?: HispanitasHttp;
   pageCap?: number;
   concurrency?: number;
+  requestCap?: number;
+  budgetMs?: number;
+  now?: () => number;
 } = {}): Promise<HispanitasCollectResult> {
   const http = options.http ?? defaultHispanitasHttp();
   const pageCap = options.pageCap ?? HISPANITAS_PAGE_CAP;
+  const requestCap = options.requestCap ?? HISPANITAS_REQUEST_CAP;
+  const budgetMs = options.budgetMs ?? HISPANITAS_BUDGET_MS;
+  const now = options.now ?? Date.now;
+  const startedAt = now();
   const errors: string[] = [];
   const discoveredAt = new Date().toISOString();
   const pages: HispanitasCollectResult["pages"] = [];
@@ -333,6 +374,37 @@ export async function collectHispanitas(options: {
   let paginationTermination: HispanitasCollectResult["paginationTermination"] = "not-terminated";
   let xHasMoreObserved = false;
   let pagesTraversed = 0;
+  let requests = 0;
+  let accessStopped = false;
+  let budgetStopped = false;
+  let orderedFirstPageIds: string[] = [];
+  let firstPageConfirmed = false;
+
+  const stopForBudget = (url: string): boolean => {
+    if (requests >= requestCap) {
+      budgetStopped = true;
+      errors.push(`HISPANITAS_REQUEST_BUDGET:${requests}/${requestCap}:${url}`);
+      return true;
+    }
+    if (now() - startedAt >= budgetMs) {
+      budgetStopped = true;
+      errors.push(`HISPANITAS_TIME_BUDGET:${now() - startedAt}/${budgetMs}:${url}`);
+      return true;
+    }
+    return false;
+  };
+
+  const fetchSource = async (url: string, init?: { headers?: Record<string, string> }): Promise<HispanitasHttpResponse & { skipped: boolean }> => {
+    if (accessStopped || budgetStopped) return { ok: false, status: 0, url, text: "", headers: {}, skipped: true };
+    if (stopForBudget(url)) return { ok: false, status: 0, url, text: "", headers: {}, skipped: true };
+    requests += 1;
+    const response = await http.fetchText(url, init);
+    if (hispanitasAccessStopped(response.status, response.text)) {
+      accessStopped = true;
+      errors.push(`HISPANITAS_ACCESS_STOP:${response.status}:${url}`);
+    }
+    return { ...response, skipped: false };
+  };
 
   for (let page = 1; page <= pageCap; page += 1) {
     const pageUrl = new URL(HISPANITAS_LISTING_URL);
@@ -342,7 +414,8 @@ export async function collectHispanitas(options: {
       pageUrl.searchParams.set("page", String(page));
       pageUrl.searchParams.set("pageSize", String(HISPANITAS_PAGE_SIZE));
     }
-    const response = await http.fetchText(pageUrl.toString(), ajax ? { headers: { "X-Requested-With": "XMLHttpRequest" } } : undefined);
+    const response = await fetchSource(pageUrl.toString(), ajax ? { headers: { "X-Requested-With": "XMLHttpRequest" } } : undefined);
+    if (response.skipped || accessStopped) break;
     pagesTraversed += 1;
     if (!response.ok || new URL(response.url).origin !== HISPANITAS_ORIGIN) {
       errors.push(`HISPANITAS_HTTP:${response.status}:${pageUrl}`);
@@ -354,6 +427,7 @@ export async function collectHispanitas(options: {
     if (page === 1) {
       displayedTotal = parsed.displayedTotal;
       categories = parsed.categories;
+      orderedFirstPageIds = parsed.cards.map((card) => card.itemId);
       if (displayedTotal == null) errors.push("HISPANITAS_TOTAL_MISSING");
     }
     errors.push(...parsed.errors);
@@ -373,33 +447,42 @@ export async function collectHispanitas(options: {
       break;
     }
   }
-  if (paginationTermination === "not-terminated") errors.push("HISPANITAS_PAGINATION_NOT_EXHAUSTED");
+  const blocked = accessStopped || budgetStopped;
+  if (paginationTermination === "not-terminated" && !blocked) errors.push("HISPANITAS_PAGINATION_NOT_EXHAUSTED");
 
   const allowed = new Set(categories.map((category) => category.slug));
   for (const slug of allowed) {
     if (!hispanitasCategory(slug)) errors.push(`HISPANITAS_UNMAPPED_CATEGORY:${slug}`);
   }
-  const sitemap = await http.fetchText(HISPANITAS_SITEMAP_URL);
-  const officialUrls = sitemap.ok ? parseHispanitasSitemap(sitemap.text, allowed) : [];
-  if (!sitemap.ok) errors.push(`HISPANITAS_SITEMAP:${sitemap.status}`);
-  if (displayedTotal != null && officialUrls.length !== displayedTotal) {
-    errors.push(`HISPANITAS_SITEMAP_TOTAL_MISMATCH:${officialUrls.length}/${displayedTotal}`);
+  let officialUrls: string[] = [];
+  if (!blocked && paginationTermination !== "not-terminated") {
+    const sitemap = await fetchSource(HISPANITAS_SITEMAP_URL);
+    if (!sitemap.skipped && !accessStopped) {
+      officialUrls = sitemap.ok ? parseHispanitasSitemap(sitemap.text, allowed) : [];
+      if (!sitemap.ok) errors.push(`HISPANITAS_SITEMAP:${sitemap.status}`);
+      if (displayedTotal != null && officialUrls.length !== displayedTotal) {
+        errors.push(`HISPANITAS_SITEMAP_TOTAL_MISMATCH:${officialUrls.length}/${displayedTotal}`);
+      }
+    }
   }
   const official = new Set(officialUrls);
   for (const card of listingCards) {
+    if (officialUrls.length === 0) break;
     if (!official.has(card.url)) errors.push(`HISPANITAS_LISTING_NOT_IN_SITEMAP:${card.url}`);
     if (!allowed.has(card.slug)) errors.push(`HISPANITAS_LISTING_CATEGORY:${card.url}`);
   }
   const listingUrls = new Set(listingCards.map((card) => card.url));
   const omittedFromListing = officialUrls.filter((url) => !listingUrls.has(url));
   const labels = new Map(categories.map((category) => [category.slug, category.label]));
+  const fatal = blocked || errors.some((error) =>
+    error.startsWith("HISPANITAS_TOTAL") || error.startsWith("HISPANITAS_SITEMAP") || error.startsWith("HISPANITAS_PAGINATION") || error.startsWith("HISPANITAS_UNMAPPED") || error.startsWith("HISPANITAS_REPEATED") || error.startsWith("HISPANITAS_HTTP") || error.startsWith("HISPANITAS_ACCESS") || error.startsWith("HISPANITAS_REQUEST") || error.startsWith("HISPANITAS_TIME"),
+  );
 
-  const parsedProducts = errors.some((error) =>
-    error.startsWith("HISPANITAS_TOTAL") || error.startsWith("HISPANITAS_SITEMAP") || error.startsWith("HISPANITAS_PAGINATION") || error.startsWith("HISPANITAS_UNMAPPED") || error.startsWith("HISPANITAS_REPEATED") || error.startsWith("HISPANITAS_HTTP"),
-  )
+  const parsedProducts = fatal
     ? []
     : await mapPool(officialUrls, options.concurrency ?? 4, async (url) => {
-        const response = await http.fetchText(url);
+        const response = await fetchSource(url);
+        if (response.skipped || accessStopped || budgetStopped) return { product: null, error: null };
         if (!response.ok || response.url.split("?")[0] !== url) {
           return { product: null, error: `HISPANITAS_HTTP:${response.status}:${url}` };
         }
@@ -414,6 +497,16 @@ export async function collectHispanitas(options: {
     .filter((product): product is PilotProduct => Boolean(product))
     .sort((a, b) => a.productUrl.localeCompare(b.productUrl));
 
+  if (!accessStopped && !budgetStopped && errors.length === 0 && products.length === officialUrls.length && officialUrls.length > 0) {
+    const recheck = await fetchSource(HISPANITAS_LISTING_URL);
+    if (!recheck.skipped && !accessStopped) {
+      const again = parseHispanitasListing(recheck.text);
+      const orderedIds = again.cards.map((card) => card.itemId);
+      firstPageConfirmed = again.displayedTotal === displayedTotal && orderedIds.join("\n") === orderedFirstPageIds.join("\n");
+      if (!firstPageConfirmed) errors.push("HISPANITAS_FIRST_PAGE_CHANGED");
+    }
+  }
+
   return {
     products,
     discoveredLinks: new Set(officialUrls),
@@ -422,9 +515,9 @@ export async function collectHispanitas(options: {
     pagesTraversed,
     rawProductUrlsDiscovered: officialUrls.length,
     duplicateCount: listingCards.length - listingUrls.size,
-    paginationExhausted: paginationTermination !== "not-terminated" && !errors.some((error) => error.startsWith("HISPANITAS_REPEATED")),
+    paginationExhausted: paginationTermination !== "not-terminated" && !blocked && !errors.some((error) => error.startsWith("HISPANITAS_REPEATED") || error.startsWith("HISPANITAS_FIRST_PAGE")),
     sourceReportedProductCount: displayedTotal,
-    hitCollectionCrawlCap: paginationTermination === "not-terminated",
+    hitCollectionCrawlCap: paginationTermination === "not-terminated" && !blocked,
     collectionsCrawled: [new URL(HISPANITAS_LISTING_URL).pathname],
     listingIdentities: listingUrls.size,
     omittedFromListing,
@@ -432,5 +525,9 @@ export async function collectHispanitas(options: {
     paginationTermination,
     xHasMoreObserved,
     pages,
+    accessStopped,
+    requests,
+    firstPageConfirmed,
+    orderedFirstPageIds,
   };
 }

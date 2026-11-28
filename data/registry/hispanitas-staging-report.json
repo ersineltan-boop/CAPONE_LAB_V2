@@ -4,7 +4,7 @@
   "status": "FULL",
   "activated": false,
   "baseline": true,
-  "refresh": "Wired through collectBrandByCollectorType. Hispanitas stays inactive, so the refresh cycle does not publish this baseline.",
+  "refresh": "Staging only. A refresh is bounded to 450 requests and 180000 ms. A 401, 403, 429, or challenge stops every later source request, including the sitemap, and this validated snapshot stays in place. Complete coverage requires the first-page total and ordered ids to match again at the end.",
   "listingUrl": "https://www.hispanitas.com/en/shoes/ladies",
   "sitemapUrl": "https://www.hispanitas.com/sitemap_en.xml",
   "displayedTotal": 283,

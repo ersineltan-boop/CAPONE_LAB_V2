@@ -1,11 +1,18 @@
-/** First Hispanitas import. Does not activate the brand or publish the catalog.
+/** Repeatable Hispanitas staging refresh. Does not activate the brand or publish the catalog.
  * Run: npx tsx scripts/collect-hispanitas-staging.ts
  */
-import { mkdir, writeFile } from "node:fs/promises";
-import { collectHispanitas } from "../src/collector/hispanitas";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { collectHispanitas, HISPANITAS_BUDGET_MS, HISPANITAS_REQUEST_CAP, hispanitasRefreshDecision } from "../src/collector/hispanitas";
 import { prepareFirstBrandBaseline } from "../src/onboarding/activate";
 import { evaluateOfficialSourceCoverage, evaluateQualityGate } from "../src/onboarding/validate";
 
+const validatedPath = "data/onboarding/validated/hispanitas.json";
+let lastGood: string | null = null;
+try {
+  lastGood = await readFile(validatedPath, "utf8");
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+}
 const result = await collectHispanitas();
 const products = prepareFirstBrandBaseline(result.products);
 const coverage = evaluateOfficialSourceCoverage({
@@ -17,7 +24,14 @@ const coverage = evaluateOfficialSourceCoverage({
   hitCollectionCrawlCap: result.hitCollectionCrawlCap,
 });
 const quality = products.length ? evaluateQualityGate(products) : null;
-const full = coverage.full && quality?.completeness === "FULL" && quality.ok;
+const decision = hispanitasRefreshDecision({
+  coverageFull: coverage.full,
+  qualityOk: quality?.ok === true,
+  qualityCompleteness: quality?.completeness ?? null,
+  firstPageConfirmed: result.firstPageConfirmed,
+  accessStopped: result.accessStopped,
+});
+const full = decision === "accept";
 const categories = [...products.reduce((counts, product) => {
   const name = product.sourceCategoryName ?? product.sourceCategoryId ?? "unknown";
   counts.set(name, (counts.get(name) ?? 0) + 1);
@@ -29,7 +43,13 @@ const report = {
   status: full ? "FULL" : "BLOCKED",
   activated: false,
   baseline: full,
-  refresh: "Wired through collectBrandByCollectorType. Hispanitas stays inactive, so the refresh cycle does not publish this baseline.",
+  refresh: "Staging only. A refresh is bounded to 450 requests and 180000 ms. A 401, 403, 429, or challenge stops every later source request, including the sitemap, and this validated snapshot stays in place. Complete coverage requires the first-page total and ordered ids to match again at the end.",
+  lastGoodRetained: !full && lastGood != null,
+  accessStopped: result.accessStopped,
+  requests: result.requests,
+  requestCap: HISPANITAS_REQUEST_CAP,
+  budgetMs: HISPANITAS_BUDGET_MS,
+  firstPageConfirmed: result.firstPageConfirmed,
   listingUrl: "https://www.hispanitas.com/en/shoes/ladies",
   sitemapUrl: "https://www.hispanitas.com/sitemap_en.xml",
   displayedTotal: result.sourceReportedProductCount,

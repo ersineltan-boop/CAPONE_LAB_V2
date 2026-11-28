@@ -7,6 +7,8 @@ import {
   HISPANITAS_LISTING_URL,
   HISPANITAS_SITEMAP_URL,
   collectHispanitas,
+  hispanitasAccessStopped,
+  hispanitasRefreshDecision,
   parseHispanitasListing,
   parseHispanitasProductPage,
   parseHispanitasSitemap,
@@ -86,6 +88,8 @@ describe("Hispanitas women's shoes listing", () => {
     expect(result.listingIdentities).toBe(1);
     expect(result.omittedFromListing).toEqual([secondUrl]);
     expect(result.errors).toEqual([]);
+    expect(result.firstPageConfirmed).toBe(true);
+    expect(result.accessStopped).toBe(false);
     expect(result.products).toHaveLength(2);
     expect(result.products[0]).toMatchObject({
       sourceModelCode: "HI265085",
@@ -187,5 +191,136 @@ describe("Hispanitas women's shoes listing", () => {
       collectionPath: "/en/shoes/ladies/derby",
     }).decision).toBe("ACCEPT_FOOTWEAR");
     expect(auditFootwearLeakage([parsed.product!])).toEqual([]);
+  });
+
+  it("stops on access denial or a challenge before the sitemap and keeps the refresh staged", async () => {
+    expect(hispanitasAccessStopped(200, `${hispanitasListingHtml}\nhttps://www.google.com/recaptcha/api.js`)).toBe(false);
+    expect(hispanitasAccessStopped(200, "<title>Attention Required</title><div class=\"cf-challenge\">verify you are human</div>")).toBe(true);
+    for (const status of [401, 403, 429]) {
+      const requested: string[] = [];
+      const result = await collectHispanitas({
+        concurrency: 1,
+        http: {
+          async fetchText(url) {
+            requested.push(url);
+            if (url.includes("ajax=1")) return { ok: false, status, url, text: "Access Denied", headers: {} };
+            if (url === HISPANITAS_LISTING_URL) return { ok: true, status: 200, url, text: hispanitasListingHtml, headers: {} };
+            return { ok: true, status: 200, url, text: hispanitasSitemapXml, headers: {} };
+          },
+        },
+      });
+      expect(result.accessStopped).toBe(true);
+      expect(result.paginationExhausted).toBe(false);
+      expect(requested).toEqual([
+        HISPANITAS_LISTING_URL,
+        `${HISPANITAS_LISTING_URL}?ajax=1&page=2&pageSize=24`,
+      ]);
+      expect(evaluateOfficialSourceCoverage({ ...result, acceptedProductCount: result.products.length }).full).toBe(false);
+      expect(hispanitasRefreshDecision({
+        coverageFull: false,
+        qualityOk: false,
+        qualityCompleteness: null,
+        firstPageConfirmed: result.firstPageConfirmed,
+        accessStopped: result.accessStopped,
+      })).toBe("retain-last-good");
+    }
+
+    const challengeRequests: string[] = [];
+    const challenge = await collectHispanitas({
+      http: {
+        async fetchText(url) {
+          challengeRequests.push(url);
+          return { ok: true, status: 200, url, text: "<title>Attention Required</title>cf-challenge", headers: {} };
+        },
+      },
+    });
+    expect(challenge.accessStopped).toBe(true);
+    expect(challengeRequests).toEqual([HISPANITAS_LISTING_URL]);
+
+    const sitemapRequests: string[] = [];
+    const sitemapDenied = await collectHispanitas({
+      concurrency: 1,
+      http: {
+        async fetchText(url) {
+          sitemapRequests.push(url);
+          if (url === HISPANITAS_SITEMAP_URL) return { ok: false, status: 403, url, text: "Access Denied", headers: {} };
+          if (url === HISPANITAS_LISTING_URL) return { ok: true, status: 200, url, text: hispanitasListingHtml, headers: {} };
+          return { ok: true, status: 200, url, text: "", headers: {} };
+        },
+      },
+    });
+    expect(sitemapDenied.accessStopped).toBe(true);
+    expect(sitemapRequests.at(-1)).toBe(HISPANITAS_SITEMAP_URL);
+    expect(sitemapRequests.some((url) => url.includes("/ankle-boot/"))).toBe(false);
+  });
+
+  it("does not claim complete coverage when the first page total or ordered ids change", async () => {
+    const changed = async (listingHtml: string) => {
+      let reads = 0;
+      const transport = http();
+      return collectHispanitas({
+        http: {
+          async fetchText(url) {
+            if (url === HISPANITAS_LISTING_URL && ++reads > 1) {
+              return { ok: true, status: 200, url, text: listingHtml, headers: {} };
+            }
+            return transport.http.fetchText(url);
+          },
+        },
+      });
+    };
+    const differentTotal = await changed(hispanitasListingHtml.replace("2 products", "9 products"));
+    expect(differentTotal.errors).toContain("HISPANITAS_FIRST_PAGE_CHANGED");
+    expect(differentTotal.firstPageConfirmed).toBe(false);
+    expect(evaluateOfficialSourceCoverage({ ...differentTotal, acceptedProductCount: differentTotal.products.length }).full).toBe(false);
+
+    const reordered = hispanitasListingHtml
+      .replaceAll("hi265085-62172", "hi999999-11111")
+      .replaceAll("HI265085", "HI999999")
+      .replaceAll("62172", "11111");
+    const differentOrder = await changed(reordered);
+    expect(differentOrder.orderedFirstPageIds).toEqual(["HI265085-62172"]);
+    expect(differentOrder.errors).toContain("HISPANITAS_FIRST_PAGE_CHANGED");
+    expect(hispanitasRefreshDecision({
+      coverageFull: false,
+      qualityOk: true,
+      qualityCompleteness: "FULL",
+      firstPageConfirmed: false,
+      accessStopped: false,
+    })).toBe("retain-last-good");
+  });
+
+  it("stops when the request or time budget is spent", async () => {
+    let elapsed = 0;
+    const requested: string[] = [];
+    const timed = await collectHispanitas({
+      budgetMs: 5,
+      now: () => elapsed,
+      http: {
+        async fetchText(url) {
+          elapsed += 10;
+          requested.push(url);
+          return { ok: true, status: 200, url, text: hispanitasListingHtml, headers: {} };
+        },
+      },
+    });
+    expect(timed.requests).toBe(1);
+    expect(requested).toEqual([HISPANITAS_LISTING_URL]);
+    expect(timed.errors.some((error) => error.startsWith("HISPANITAS_TIME_BUDGET"))).toBe(true);
+    expect(timed.accessStopped).toBe(false);
+
+    const cappedRequests: string[] = [];
+    const capped = await collectHispanitas({
+      requestCap: 1,
+      http: {
+        async fetchText(url) {
+          cappedRequests.push(url);
+          return { ok: true, status: 200, url, text: url === HISPANITAS_SITEMAP_URL ? hispanitasSitemapXml : hispanitasListingHtml, headers: {} };
+        },
+      },
+    });
+    expect(capped.requests).toBe(1);
+    expect(cappedRequests).toEqual([HISPANITAS_LISTING_URL]);
+    expect(capped.errors.some((error) => error.startsWith("HISPANITAS_REQUEST_BUDGET"))).toBe(true);
   });
 });
