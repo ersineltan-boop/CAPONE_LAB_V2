@@ -79,11 +79,10 @@ function parseCard(openTag: string, markup: string, brand: string, now: string):
   const model = text(title.match(/<span\b[^>]*class=["'][^"']*\bproduct_modele\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? "");
   const color = attr(listing, "data-gtm-item-variant");
   if (!model || !color || !images.length) throw new Error(`BOBBIES_INCOMPLETE_PRODUCT:${id}`);
-  // Keep the exact source category and spell out Derby Shoes in the title so
-  // the stored footwear review recognizes Derby models with opaque names.
-  const productName = sourceType === "Derbies"
-    ? `${model.replace(/^Derbies\b/i, "Derby Shoes")} - ${color}`
-    : `${model} - ${color}`;
+  // The family normalizer expects the official model before its category.
+  const modelName = model.startsWith(`${sourceType} `) ? model.slice(sourceType.length + 1) : model;
+  const categoryLabel = sourceType === "Derbies" ? "Derby Shoes" : sourceType;
+  const productName = `${modelName} ${categoryLabel} - ${color}`;
   const hasNewBadge = [...markup.matchAll(/(<li\b[^>]*>)([\s\S]*?)<\/li>/gi)]
     .some(([, tag, label]) => attr(tag!, "class").split(/\s+/).includes("product-flag") && detectNewBadgeInText(text(label ?? "")));
 

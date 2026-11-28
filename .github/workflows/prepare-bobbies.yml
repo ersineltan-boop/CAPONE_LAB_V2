@@ -2,7 +2,7 @@ name: Prepare verified BOBBIES delivery
 
 on:
   push:
-    branches: [codex/prepare-bobbies-20261128]
+    branches: [codex/prepare-bobbies-verified-20261128]
     paths: [".github/workflows/prepare-bobbies.yml"]
 
 permissions:
@@ -60,7 +60,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Add the verified BOBBIES official catalog"
-          git push origin HEAD:refs/heads/codex/bobbies-20261128
+          git push origin HEAD:refs/heads/codex/bobbies-verified-20261128
       - uses: actions/upload-artifact@v4
         if: always()
         with:
