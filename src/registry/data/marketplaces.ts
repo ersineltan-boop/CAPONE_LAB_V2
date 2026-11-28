@@ -95,14 +95,14 @@ const FALLBACK_PILOTS: Record<string, MarketplaceRegistryEntry> = {
   },
   "net-a-porter": {
     id: "net-a-porter",
-    name: "Net-a-Porter",
+    name: "NET-A-PORTER",
     country: "UK",
     kind: "LUXURY_MARKETPLACE",
     officialUrl: "https://www.net-a-porter.com",
     isActive: true,
     discoveryStatus: "ACTIVE",
     newArrivalDiscoveryStatus: "NEEDS_PROBE",
-    notes: "Fallback luxury marketplace pilot",
+    notes: "Verified UK women's espadrilles scope; marketplace coverage is partial.",
   },
   "moda-operandi": {
     id: "moda-operandi",

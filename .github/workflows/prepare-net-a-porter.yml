@@ -1,0 +1,70 @@
+name: Prepare verified NET-A-PORTER category
+
+on:
+  push:
+    branches: [codex/prepare-net-a-porter-20261128]
+    paths: [".github/workflows/prepare-net-a-porter.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Restore the verified catalog archive
+        run: node --import tsx scripts/refresh-archive-handoff.ts hydrate
+      - name: Prepare the official UK espadrilles baseline
+        run: |
+          node --import tsx --input-type=module <<'NODE'
+          import { collectNetAPorterCandidate } from './src/marketplaces/netAPorterCandidate.ts';
+          import { publishMarketplaceDelivery, loadMarketplaceDeliveries } from './src/collector/marketplaceDelivery.ts';
+          import { cycleCatalogSnapshot } from './src/refresh/cycleCatalogSnapshot.ts';
+          import { buildRefreshCyclePlan } from './src/refresh/refreshCycle.ts';
+          const root = process.cwd();
+          const before = new Set((await cycleCatalogSnapshot(root)).modelIds);
+          const candidate = await collectNetAPorterCandidate();
+          if (candidate.publicationMode !== 'verified-categories' || candidate.errors.length ||
+              candidate.sourceTotal !== candidate.products.length) {
+            throw new Error(JSON.stringify({ sourceTotal: candidate.sourceTotal, products: candidate.products.length, errors: candidate.errors }));
+          }
+          const decision = await publishMarketplaceDelivery(root, candidate, 'https://www.net-a-porter.com');
+          if (!decision.report.accepted || !decision.report.baseline || decision.report.publicationCoverage !== 'PARTIAL' ||
+              decision.quarantined.length || decision.eligibleProducts.length !== candidate.sourceTotal) {
+            throw new Error(JSON.stringify(decision.report));
+          }
+          const after = await cycleCatalogSnapshot(root);
+          const afterIds = new Set(after.modelIds);
+          if ([...before].some(id => !afterIds.has(id)) || after.sourceNew['net-a-porter']) {
+            throw new Error('Marketplace baseline would lose previous models or add an unsupported NEW claim');
+          }
+          const plan = await buildRefreshCyclePlan(root);
+          if (!plan.activeMarketplaces.includes('net-a-porter')) throw new Error('NET-A-PORTER must be on the active refresh schedule');
+          const delivered = (await loadMarketplaceDeliveries(root)).find(delivery => delivery.sourceId === 'net-a-porter');
+          if (!delivered || delivered.products.length !== candidate.sourceTotal) throw new Error('Stored product count mismatch');
+          console.log(JSON.stringify({ products: delivered.products.length, models: delivered.families.length,
+            priorModelsRetained: before.size, report: decision.report }));
+          NODE
+      - name: Stage the isolated marketplace delivery
+        run: |
+          set -euo pipefail
+          git add -- data/multibrand/model-families/marketplaces/net-a-porter.json
+          if test -d data/multibrand/model-families/marketplaces/net-a-porter; then
+            git add -- data/multibrand/model-families/marketplaces/net-a-porter
+          fi
+          git rm .github/workflows/prepare-net-a-porter.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add the verified NET-A-PORTER UK espadrilles delivery"
+          git push origin HEAD:refs/heads/codex/net-a-porter-20261128

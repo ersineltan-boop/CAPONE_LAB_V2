@@ -657,7 +657,9 @@ export function evaluateStoredPilotProduct(input: {
 
   const exactProductFootwearCategory=/\/women\/shoes\/(?:ballet-pumps|oxfords-derbies|sneakers|loafers)(?:\/|\s|$)|\/uk\/shopping\/women\/(?:espadrilles|derby-oxford-shoes|slippers|flip-flops-slides)-1\/items\.aspx(?:\s|$)/
     .test(`${input.sourceCategoryPath??''} ${input.sourceCategoryUrl??''}`);
-  if(input.category==='OTHER_FOOTWEAR'&&exactProductFootwearCategory)return {
+  const exactNetAPorterEspadrilles = input.sourceCategoryUrl === 'https://www.net-a-porter.com/en-gb/shop/shoes/espadrilles' &&
+    /^https:\/\/www\.net-a-porter\.com\/en-gb\/shop\/product\//.test(input.productUrl);
+  if(input.category==='OTHER_FOOTWEAR'&&(exactProductFootwearCategory || exactNetAPorterEspadrilles))return {
     decision:'ACCEPT_FOOTWEAR',category:input.category,validationMethod:'STORED_PRODUCT_REVIEW',
     matchedSignals:['exact-source-product-category'],
   };
