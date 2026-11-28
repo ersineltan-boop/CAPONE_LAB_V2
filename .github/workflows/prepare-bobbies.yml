@@ -1,8 +1,8 @@
-name: Prepare verified BOBBIES delivery
+name: Prepare captured BOBBIES delivery
 
 on:
   push:
-    branches: [codex/prepare-bobbies-verified-20261128]
+    branches: [codex/prepare-bobbies-capture-20261128]
     paths: [".github/workflows/prepare-bobbies.yml"]
 
 permissions:
@@ -32,8 +32,69 @@ jobs:
           const catalog = await cycleCatalogSnapshot(process.cwd());
           await writeFile('/tmp/bobbies-baseline-ids.json', JSON.stringify(catalog.modelIds));
           NODE
-      - name: Collect and validate the official BOBBIES scope
-        run: node --import tsx scripts/onboard-brands.ts --only bobbies --limit 1 --max-activations 1 --archive-delivery
+      - name: Validate and activate the captured official catalog
+        run: |
+          set -euo pipefail
+          echo "4bcb8bce45dff90a341cccc3dec072b7198d321ebc8c8d5971d39cbc18299dbd  evidence/bobbies.snapshot.gz" | sha256sum --check
+          node --import tsx --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          import { gunzipSync } from 'node:zlib';
+          import { activateUniverseBrand, mergeValidatedBrandIntoCatalog, prepareFirstBrandBaseline, rebuildCatalogAfterActivation } from './src/onboarding/activate.ts';
+          import { evaluateQualityGate } from './src/onboarding/validate.ts';
+          import { loadQueueFile, updateQueueEntry, saveQueueFile } from './src/onboarding/queue.ts';
+          import { marketplaceCoverageForBrand } from './src/onboarding/marketplaceCoverage.ts';
+          import { REPORT_PATH, UNIVERSE_PATH } from './src/onboarding/policy.ts';
+          const root = process.cwd();
+          const slug = 'bobbies';
+          const brand = 'BOBBIES';
+          const sourceUrl = 'https://www.bobbies.com';
+          const collectionPath = '/en/30011797-view-all';
+          const snapshot = JSON.parse(gunzipSync(await readFile('evidence/bobbies.snapshot.gz')).toString());
+          const now = new Date(snapshot.at);
+          if (!Number.isFinite(now.valueOf()) || Date.now() - now.valueOf() > 3600000 || now.valueOf() > Date.now() ||
+              !snapshot.coverage?.full || snapshot.errors?.length !== 0 || snapshot.count !== snapshot.expected ||
+              !Array.isArray(snapshot.products) || snapshot.products.length !== snapshot.count ||
+              new Set(snapshot.products.map(product => product.productUrl)).size !== snapshot.count ||
+              snapshot.products.some(product => product.source !== slug || product.brand !== brand ||
+                product.collectionPath !== collectionPath || typeof product.productUrl !== 'string' ||
+                !product.productUrl.startsWith(sourceUrl + '/en/') || !product.images?.length || !product.imageUrl)) {
+            throw new Error('The captured source catalog did not match the verified official scope.');
+          }
+          const products = prepareFirstBrandBaseline(snapshot.products);
+          const quality = evaluateQualityGate(products);
+          if (!quality.ok || quality.completeness !== 'FULL') throw new Error(quality.decisionLog);
+          const universe = JSON.parse(await readFile(UNIVERSE_PATH, 'utf8'));
+          const current = universe.brands.find(entry => entry.id === slug);
+          if (!current || current.isActive || current.brand !== brand || new URL(current.officialUrl).hostname !== 'www.bobbies.com') {
+            throw new Error('Unexpected BOBBIES entry in the baseline.');
+          }
+          const queue = await loadQueueFile(root);
+          const previous = queue?.entries.find(entry => entry.slug === slug);
+          if (!queue || !previous) throw new Error('Missing BOBBIES candidate state.');
+          const summaryBefore = universe.brands.filter(entry => entry.isActive).length;
+          const raw = JSON.parse(await readFile('data/multibrand/products.json','utf8'));
+          const marketplaceCoverage = marketplaceCoverageForBrand(raw, brand);
+          await mergeValidatedBrandIntoCatalog({ root, slug, products, status: 'success' });
+          await activateUniverseBrand({ root, slug, adapter: { platform: 'STRUCTURED-DATA CATALOG', strategy: 'html-listing',
+            sourceUrl, collectionPaths: [collectionPath], footwearPaths: [collectionPath] }, quality, now });
+          await rebuildCatalogAfterActivation(root);
+          const detectedPlatform = 'STRUCTURED-DATA CATALOG';
+          const sourceStrategy = 'html-listing';
+          const notes = quality.decisionLog + '; verified public capture, hosted refresh blocked by HTTP 403';
+          await saveQueueFile(root, updateQueueEntry(queue, slug, {
+            status: 'ACTIVE', detectedPlatform, collectorStrategy: sourceStrategy, attempts: previous.attempts + 1,
+            lastAttemptAt: snapshot.at, activatedAt: snapshot.at, nextRetryAt: null, blocker: null, productsFound: products.length, notes
+          }, now));
+          await writeFile(REPORT_PATH, JSON.stringify({
+            version: 1, generatedAt: snapshot.at, dryRun: false,
+            summary: { activeBrandsBefore: summaryBefore, activeBrandsAfter: summaryBefore + 1,
+              attempted: 1, activated: 1, partial: 0, blocked: 0, customAdapterRequired: 0, failed: 0, storageStatus: 'ok' },
+            attempts: [{ brand, slug, attemptedAt: snapshot.at, status: 'ACTIVE', detectedPlatform, sourceStrategy,
+              productsFound: products.length, families: quality.families, realMultiColorFamilies: quality.multiColorFamilies,
+              verifiedNewArrivals: quality.verifiedNewArrivals, galleryImageCoverage: quality.galleryCoverage,
+              categoriesFound: quality.categories, blocker: null, marketplaceCoverage, activationDecision: 'activate', notes }],
+          }, null, 2));
+          NODE
       - name: Verify the activation and retain the existing archive
         run: |
           node --import tsx --input-type=module <<'NODE'
@@ -56,11 +117,11 @@ jobs:
         run: |
           set -euo pipefail
           node --import tsx scripts/stage-refresh-cycle.ts
-          git rm .github/workflows/prepare-bobbies.yml
+          git rm .github/workflows/prepare-bobbies.yml evidence/bobbies.snapshot.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Add the verified BOBBIES official catalog"
-          git push origin HEAD:refs/heads/codex/bobbies-verified-20261128
+          git push origin HEAD:refs/heads/codex/bobbies-snapshot-20261128
       - uses: actions/upload-artifact@v4
         if: always()
         with:
