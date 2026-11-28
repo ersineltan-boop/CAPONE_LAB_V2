@@ -1,8 +1,8 @@
-name: Prepare verified NET-A-PORTER category
+name: Prepare captured NET-A-PORTER category
 
 on:
   push:
-    branches: [codex/prepare-net-a-porter-20261128]
+    branches: [codex/prepare-net-a-porter-capture-20261128]
     paths: [".github/workflows/prepare-net-a-porter.yml"]
 
 permissions:
@@ -25,16 +25,21 @@ jobs:
       - run: npm ci
       - name: Restore the verified catalog archive
         run: node --import tsx scripts/refresh-archive-handoff.ts hydrate
-      - name: Prepare the official UK espadrilles baseline
+      - name: Verify and stage the captured official UK espadrilles baseline
         run: |
+          set -euo pipefail
+          echo "3f83b236ee3f8c13950066fa2a9c467be6d920370bc7ac1b4dc5a111ef4f1232  evidence/net-a-porter-candidate.json.gz" | sha256sum --check
           node --import tsx --input-type=module <<'NODE'
-          import { collectNetAPorterCandidate } from './src/marketplaces/netAPorterCandidate.ts';
+          import { readFile } from 'node:fs/promises';
+          import { gunzipSync } from 'node:zlib';
           import { publishMarketplaceDelivery, loadMarketplaceDeliveries } from './src/collector/marketplaceDelivery.ts';
           import { cycleCatalogSnapshot } from './src/refresh/cycleCatalogSnapshot.ts';
           import { buildRefreshCyclePlan } from './src/refresh/refreshCycle.ts';
           const root = process.cwd();
           const before = new Set((await cycleCatalogSnapshot(root)).modelIds);
-          const candidate = await collectNetAPorterCandidate();
+          const candidate = JSON.parse(gunzipSync(await readFile('evidence/net-a-porter-candidate.json.gz')).toString());
+          if (candidate.sourceId !== 'net-a-porter') throw new Error('Captured source identity mismatch');
+          candidate.collectionProgress = { delivery: 'verified-public-capture', automaticSourceProbe: 'HTTP_403' };
           if (candidate.publicationMode !== 'verified-categories' || candidate.errors.length ||
               candidate.sourceTotal !== candidate.products.length) {
             throw new Error(JSON.stringify({ sourceTotal: candidate.sourceTotal, products: candidate.products.length, errors: candidate.errors }));
@@ -63,7 +68,7 @@ jobs:
           if test -d data/multibrand/model-families/marketplaces/net-a-porter; then
             git add -- data/multibrand/model-families/marketplaces/net-a-porter
           fi
-          git rm .github/workflows/prepare-net-a-porter.yml
+          git rm .github/workflows/prepare-net-a-porter.yml evidence/net-a-porter-candidate.json.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Add the verified NET-A-PORTER UK espadrilles delivery"
