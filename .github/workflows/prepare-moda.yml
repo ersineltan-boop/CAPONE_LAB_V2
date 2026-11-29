@@ -1,0 +1,60 @@
+name: Validate and prepare Moda Operandi launch
+on:
+  push:
+    branches: [codex/prepare-moda-operandi-live]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx scripts/refresh-archive-handoff.ts hydrate
+      - name: Verify source, existing archive and partial scope
+        run: |
+          set -euo pipefail
+          echo '385b277a6f546085a05961e568dba6dfe64af65e2bcfa1f728e6145adaecf3dc  moda-capture.json.gz' | sha256sum -c -
+          node --import tsx --input-type=module <<'NODE'
+          import { readFile } from 'node:fs/promises';
+          import { gunzipSync } from 'node:zlib';
+          import { cycleCatalogSnapshot } from './src/refresh/cycleCatalogSnapshot.ts';
+          import { buildRefreshCyclePlan } from './src/refresh/refreshCycle.ts';
+          import { buildModaOperandiCandidate } from './src/marketplaces/modaOperandiCandidate.ts';
+          import { publishMarketplaceDelivery, loadMarketplaceDeliveries } from './src/collector/marketplaceDelivery.ts';
+          const root = process.cwd();
+          const report = JSON.parse(gunzipSync(await readFile('moda-capture.json.gz')).toString());
+          const candidate = buildModaOperandiCandidate(report);
+          if (report.sourceId !== 'moda-operandi' || candidate.verifiedScopes?.length !== 1 || candidate.errors.length || candidate.products.length !== 103) throw Error('Incomplete official scope');
+          const previous = await cycleCatalogSnapshot(root);
+          const gate = await publishMarketplaceDelivery(root,candidate,'https://www.modaoperandi.com');
+          if (!gate.report.accepted || !gate.report.baseline || gate.report.publicationCoverage !== 'PARTIAL' ||
+              gate.eligibleProducts.length !== 97 || gate.quarantined.length !== 6 ||
+              gate.quarantined.some(row => row.reasons.join() !== 'unresolved category')) throw Error(JSON.stringify(gate.report));
+          const delivered = (await loadMarketplaceDeliveries(root)).find(row => row.sourceId === 'moda-operandi');
+          const after = await cycleCatalogSnapshot(root);
+          const ids = new Set(after.modelIds);
+          if (previous.modelIds.some(id => !ids.has(id)) || after.sourceNew['moda-operandi']) throw Error('Archived IDs or newness changed');
+          if (delivered?.products.length !== 97) throw Error('Published products mismatch');
+          if (!(await buildRefreshCyclePlan(root)).activeMarketplaces.includes('moda-operandi')) throw Error('Refresh route missing');
+          console.log(JSON.stringify({products: delivered.products.length, models: delivered.families.length, pending: gate.quarantined.length, priorModels:previous.modelIds.length}));
+          NODE
+      - name: Create release branch
+        run: |
+          set -euo pipefail
+          git add data/multibrand/model-families/marketplaces/moda-operandi.json
+          if test -d data/multibrand/model-families/marketplaces/moda-operandi; then
+            git add data/multibrand/model-families/marketplaces/moda-operandi
+          fi
+          git rm .github/workflows/prepare-moda.yml moda-capture.json.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deliver verified Moda Operandi New In catalog"
+          git push origin HEAD:refs/heads/codex/moda-operandi-live

@@ -1,3 +1,4 @@
+import { MODA_OPERANDI_NEW_IN_URL } from '../collector/modaOperandiNewIn';
 import {farfetchCategoryKey} from '../collector/farfetch';
 import {NET_A_PORTER_VERIFIED_CATEGORY_URLS} from '../collector/netAPorter';
 import {normalizeProductUrl} from '../collector/mergeProducts';
@@ -21,17 +22,18 @@ export function validateVerifiedCategoryScopes(input: {
 }): string[] {
   const errors: string[] = [], union = new Set<string>(), categories = new Set<string>();
   const netAPorter = input.sourceId === 'net-a-porter';
-  if (!netAPorter && input.sourceId !== 'farfetch') errors.push('source has no approved verified categories');
+  const modaOperandi = input.sourceId === 'moda-operandi';
+  if (!netAPorter && !modaOperandi && input.sourceId !== 'farfetch') errors.push('source has no approved verified categories');
   const productPrefix = netAPorter
     ? 'https://www.net-a-porter.com/en-gb/shop/product/'
-    : 'https://www.farfetch.com/uk/shopping/women/';
+    : modaOperandi ? 'https://www.modaoperandi.com/women/p/' : 'https://www.farfetch.com/uk/shopping/women/';
   if (!input.preserveMissing) errors.push('verified categories require archive-preserving publication');
   if (!input.scopes.length) errors.push('verified category evidence is missing');
   const products = new Map(input.products.map(product => [normalizeProductUrl(product.productUrl), product]));
   const now = input.now ?? Date.now();
   for (const scope of input.scopes) {
     const farfetchKey = netAPorter ? null : farfetchCategoryKey(scope.url);
-    const validScope = netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url) : farfetchKey && farfetchKey !== 'shoes';
+    const validScope = netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url) : modaOperandi ? scope.url === MODA_OPERANDI_NEW_IN_URL : farfetchKey && farfetchKey !== 'shoes';
     if (!validScope || categories.has(scope.url)) errors.push('invalid or duplicate verified category');
     categories.add(scope.url);
     const age = now - Date.parse(scope.checkedAt);
