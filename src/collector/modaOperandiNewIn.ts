@@ -1,4 +1,4 @@
-import { evaluateFootwearProduct } from "./footwearGate";
+import { evaluateFootwearProduct, inferFootwearCategoryFromSignals } from "./footwearGate";
 import { sleep } from "./http";
 import { extractJsonLdBlocks } from "./schemaOrg";
 import type { FootwearCategory, PilotProduct } from "./types";
@@ -8,6 +8,9 @@ const CDN = "https://cdn.modaoperandi.com";
 const SCOPE_PATH = "/women/products/new/shoes";
 export const MODA_OPERANDI_NEW_IN_URL = `${ORIGIN}${SCOPE_PATH}`;
 const SOURCE = "moda-operandi";
+const ALL_SHOES_PATH = "/women/products/shoes";
+export const MODA_OPERANDI_ALL_SHOES_URL = `${ORIGIN}${ALL_SHOES_PATH}`;
+const ALL_SHOES_NAME = "Women's Shoes";
 const PAGE_SIZE = 180;
 const MAX_PRODUCTS = PAGE_SIZE;
 const SCOPE_NAME = "Women's Shoes New";
@@ -54,6 +57,7 @@ export interface ModaOperandiListingPage extends ModaOperandiListingFacets {
   sourceTotal: number;
   pageName: string;
   products: ModaOperandiListedVariant[];
+  catalogProducts?: PilotProduct[];
 }
 
 export interface ModaOperandiPreorderCounts {
@@ -205,7 +209,16 @@ function facetCount(value: unknown): number | null {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
-export function parseModaOperandiListing(html: string, page = 1): ModaOperandiListingPage {
+export function parseModaOperandiListing(
+  html: string,
+  page = 1,
+  scope: "new" | "shop" = "new",
+  checkedAt = new Date().toISOString(),
+): ModaOperandiListingPage {
+  const allShoes = scope === "shop";
+  const pageName = allShoes ? ALL_SHOES_NAME : SCOPE_NAME;
+  const slug = allShoes ? "women/shoes" : "new/women/shoes";
+  const catalogProducts: PilotProduct[] = [];
   const queries = readApolloState(html);
   const keys = Object.keys(queries).filter((key) => key.startsWith("ProductListPageCategoryQuery("));
   const variables = keys.length === 1 ? queryVariables(keys[0]!, "ProductListPageCategoryQuery") : null;
@@ -221,10 +234,10 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
   const cursorObject = asObject(cursor);
   const cursorKeys = cursorObject ? Object.keys(cursorObject).sort().join(",") : "";
   if (!variables || variables.categoryPath !== "women/shoes" || variables.countryCode !== "US" ||
-      variables.section !== "new" || variables.slug !== "new/women/shoes" ||
+      variables.section !== scope || variables.slug !== slug ||
       cursorKeys !== "first,page,sort" || cursorObject?.page !== expectedCursor.page ||
       cursorObject?.first !== expectedCursor.first || cursorObject?.sort !== expectedCursor.sort) {
-    throw new Error("Listing cursor does not match the bounded public New In page");
+    throw new Error("Listing cursor does not match the public women's shoe listing page");
   }
 
   const availability = asObject(category?.availability);
@@ -236,10 +249,10 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
   const edges = asObject(category?.variants)?.edges;
   const lists = nodesOfType(html, "ItemList");
   const listItems = lists.length === 1 && Array.isArray(lists[0]?.itemListElement) ? lists[0].itemListElement : null;
-  if (!category || category.pageName !== SCOPE_NAME || category.redirectUrl != null || !sourceTotal ||
+  if (!category || category.pageName !== pageName || category.redirectUrl != null || !sourceTotal ||
       availableNow === null || preorder === null || trunkshow === null ||
       availableNow + preorder + trunkshow !== sourceTotal || !designers || !Array.isArray(edges) || !listItems) {
-    throw new Error("Official New In total, page or availability evidence is missing");
+    throw new Error("Official shoe total, page or availability evidence is missing");
   }
 
   const parsedDesigners = designers.map((entry) => {
@@ -252,7 +265,7 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
     }
     return { name, slug, totalItems };
   });
-  if (parsedDesigners.reduce((sum, designer) => sum + designer.totalItems, 0) !== sourceTotal ||
+  if ((!allShoes && parsedDesigners.reduce((sum, designer) => sum + designer.totalItems, 0) !== sourceTotal) ||
       new Set(parsedDesigners.map((designer) => designer.slug)).size !== parsedDesigners.length) {
     throw new Error("Designer facets do not reconcile to the official New In total");
   }
@@ -283,7 +296,7 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
       throw new Error("Listing has missing, mismatched or duplicate source product identity");
     }
     seen.add(id);
-    return {
+    const listed: ModaOperandiListedVariant = {
       id,
       productId: String(productId),
       url,
@@ -296,6 +309,8 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
       availability: availabilityValue,
       label,
     };
+    if (allShoes) catalogProducts.push(productFromListing(listed, master, checkedAt));
+    return listed;
   });
   if (listItems.length !== products.length) throw new Error("Public list identities do not match the catalog state");
 
@@ -316,7 +331,7 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
     });
     if (codes["1"] !== availableNow || codes["3"] !== preorder || codes["5"] !== trunkshow ||
         labels.preorder !== preorder || labels.trunkshow !== trunkshow ||
-        !designersMatch || bySlug.size !== parsedDesigners.length) {
+        (!allShoes && (!designersMatch || bySlug.size !== parsedDesigners.length))) {
       throw new Error("Availability or designer counts do not reconcile to the public list");
     }
   } else if (products.length !== 0) {
@@ -327,8 +342,9 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
 
   return {
     sourceTotal,
-    pageName: SCOPE_NAME,
+    pageName,
     products,
+    ...(allShoes ? { catalogProducts } : {}),
     availableNow,
     preorder,
     trunkshow,
@@ -353,6 +369,64 @@ function ownGallery(values: unknown, productId: string, variantId: string): stri
     if (!images.includes(parsed.href)) images.push(parsed.href);
   }
   return images;
+}
+
+function productFromListing(listed: ModaOperandiListedVariant, master: JsonObject, checkedAt: string): PilotProduct {
+  const primary = asObject(master.primaryImageUrls)?.large;
+  const primaryImages = ownGallery([primary], listed.productId, listed.id);
+  const additional = Array.isArray(master.alternateImageUrls) ? master.alternateImageUrls : [];
+  const images = [...new Set([...primaryImages, ...additional.flatMap(entry =>
+    ownGallery([asObject(entry)?.large], listed.productId, listed.id))])];
+  const sourceCategoryId = listed.subcategories[0]!.toLowerCase();
+  const sourceCategoryName = sourceCategoryId[0]!.toUpperCase() + sourceCategoryId.slice(1);
+  const signals = { title: listed.name, productType: sourceCategoryName };
+  const category = inferFootwearCategoryFromSignals(signals) ?? EXACT_BREADCRUMB_CATEGORY[sourceCategoryName] ?? "OTHER_FOOTWEAR";
+  const sizes = (Array.isArray(master.inventory) ? master.inventory : []).flatMap(entry => {
+    const row = asObject(entry);
+    const sku = asText(row?.sku);
+    const size = asText(row?.size);
+    return sku && size && typeof row?.canSell === "boolean"
+      ? [{ sku, size, displaySize: size, selectable: row.canSell }]
+      : [];
+  });
+  const tags = { "1": "available-now", "3": "preorder", "5": "trunkshow" };
+  return {
+    source: SOURCE,
+    sourceVerifiedAt: checkedAt,
+    sourceModelCode: listed.productId,
+    sourceProductType: sourceCategoryName,
+    sourceProductTags: [tags[listed.availability]],
+    sourceSizes: sizes,
+    brand: listed.designerName,
+    productName: listed.name,
+    productUrl: listed.url,
+    imageUrl: primaryImages[0] ?? null,
+    images: primaryImages.length ? images : [],
+    category,
+    color: listed.color,
+    material: null,
+    toeShape: null,
+    heelType: null,
+    heelHeight: null,
+    details: null,
+    discoveredAt: checkedAt,
+    collectionPath: ALL_SHOES_PATH,
+    collectionLabel: ALL_SHOES_NAME,
+    sourceCategoryId,
+    sourceCategoryName,
+    sourceCategoryPath: `${ALL_SHOES_PATH}/${sourceCategoryId}`,
+    sourceCategoryUrl: `${MODA_OPERANDI_ALL_SHOES_URL}/${sourceCategoryId}`,
+    sourceCategories: [{
+      categoryId: "shoes",
+      categoryName: ALL_SHOES_NAME,
+      categoryPath: ALL_SHOES_PATH,
+      categoryUrl: MODA_OPERANDI_ALL_SHOES_URL,
+    }],
+    isNewArrivalsCollection: false,
+    hasNewBadge: false,
+    variants: sizes.map(({ sku, size }) => ({ title: `${listed.name} - ${listed.color}, Size ${size}`, sku, color: listed.color,
+      imageUrl: primaryImages[0] ?? null, images: primaryImages.length ? images : [] })),
+  };
 }
 
 function offerAvailability(value: unknown): string[] {
@@ -642,4 +716,47 @@ export async function collectModaOperandiNewIn(options: {
     report.preorder = null;
   }
   return report;
+}
+
+export async function collectModaOperandiAllShoes(
+  fetchPage: FetchPage = fetchPublicPage,
+): Promise<{ products: PilotProduct[]; checkedAt: string; sourceTotal: number }> {
+  const checkedAt = new Date().toISOString();
+  const load = async (page: number) => {
+    const url = page === 1 ? MODA_OPERANDI_ALL_SHOES_URL : `${MODA_OPERANDI_ALL_SHOES_URL}?page=${page}`;
+    const response = await fetchPage(url, AbortSignal.timeout(REQUEST_TIMEOUT_MS));
+    if (response.status !== 200) throw new Error(`Women's shoes page ${page}: HTTP ${response.status}`);
+    if (response.url !== url) throw new Error(`Women's shoes page ${page}: unexpected response URL`);
+    if (response.html.length < 15_000 && /captcha|access denied|verify (?:that )?you are human/i.test(response.html)) {
+      throw new Error("Source requires access or human verification");
+    }
+    return parseModaOperandiListing(response.html, page, "shop", checkedAt);
+  };
+
+  const first = await load(1);
+  const expectedPages = Math.ceil(first.sourceTotal / PAGE_SIZE);
+  if (expectedPages > 30) throw new Error("Women's shoes catalog exceeds the pagination bound");
+  const pages = [first];
+  for (let page = 2; page <= expectedPages + 1; page++) {
+    await sleep(500);
+    pages.push(await load(page));
+  }
+
+  const rows = pages.flatMap(page => page.products);
+  const availability = { "1": 0, "3": 0, "5": 0 };
+  for (const row of rows) availability[row.availability]++;
+  if (pages.some((page, index) => !sameListing(first, page) ||
+      page.products.length !== Math.min(PAGE_SIZE, Math.max(0, first.sourceTotal - index * PAGE_SIZE))) ||
+      new Set(rows.map(row => row.id)).size !== first.sourceTotal ||
+      availability["1"] !== first.availableNow || availability["3"] !== first.preorder || availability["5"] !== first.trunkshow) {
+    throw new Error("Women's shoes page identities, counts or availability do not reconcile");
+  }
+  for (const [index, page] of pages.entries()) {
+    await sleep(500);
+    const replay = await load(index + 1);
+    if (!sameListing(page, replay) || !sameIdentities(page.products, replay.products)) {
+      throw new Error(`Women's shoes page ${index + 1} changed during collection`);
+    }
+  }
+  return { products: pages.flatMap(page => page.catalogProducts ?? []), checkedAt, sourceTotal: first.sourceTotal };
 }

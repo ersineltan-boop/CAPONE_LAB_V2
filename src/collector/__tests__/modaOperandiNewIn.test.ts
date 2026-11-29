@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   collectModaOperandiNewIn,
   MODA_OPERANDI_NEW_IN_URL,
+  MODA_OPERANDI_ALL_SHOES_URL,
   modaOperandiListingUrl,
   parseModaOperandiListing,
   parseModaOperandiProduct,
@@ -56,13 +57,18 @@ function cursor(page: number): string {
   return Buffer.from(JSON.stringify({ page, first: 180, sort: "default" })).toString("base64");
 }
 
-function listing(items: FixtureItem[], page = 1, total = items.length, facetItems = items) {
+function listing(items: FixtureItem[], page = 1, total = items.length, facetItems = items, shop = false) {
   const edges = items.map((item) => ({
     node: {
       id: item.id, productId: Number(item.productId), gender: 0, designerSlug: item.designerSlug,
       productSlug: item.productSlug, designerName: item.designer, name: item.name, category: ["SHOES"],
       subcategory: item.subcategories, availability: item.availability,
-      masterVariant: { id: item.id, color: item.color, label: item.label },
+      masterVariant: {
+        id: item.id, color: item.color, label: item.label,
+        primaryImageUrls: { large: image(item) },
+        alternateImageUrls: [{ large: image(item, "f") }, { large: image({ ...item, id: "999" }) }],
+        inventory: [{ sku: "123", size: "IT 37", canSell: true }],
+      },
     },
   }));
   const designers = [...new Map(facetItems.map((item) => [item.designerSlug, item])).values()].map((item) => ({
@@ -75,10 +81,10 @@ function listing(items: FixtureItem[], page = 1, total = items.length, facetItem
   const state = {
     readOnlyQueryData: {
       [`ProductListPageCategoryQuery(${JSON.stringify({
-        after: cursor(page - 1), categoryPath: "women/shoes", countryCode: "US", section: "new", slug: "new/women/shoes",
+        after: cursor(page - 1), categoryPath: "women/shoes", countryCode: "US", section: shop ? "shop" : "new", slug: shop ? "women/shoes" : "new/women/shoes",
       })})`]: {
         categoryResult: {
-          pageName: "Women's Shoes New", redirectUrl: null, totalItems: total,
+          pageName: shop ? "Women's Shoes" : "Women's Shoes New", redirectUrl: null, totalItems: total,
           availability: { availableNow: Math.max(0, total - preorder - trunk), preorder, trunkshow: trunk },
           designers, variants: { edges },
         },
@@ -257,4 +263,17 @@ describe("Moda Operandi women's New In shoes", () => {
     expect(report.preorder).toBeNull();
     expect(report.errors[0]).toMatch(/first-page identity changed/);
   });
+});
+
+
+it("verifies the exact shop listing identity and keeps only that color's owned gallery", () => {
+  const html = listing([mule], 1, 1, [mule], true);
+  expect(() => parseModaOperandiListing(html)).toThrow();
+  const result = parseModaOperandiListing(html, 1, "shop", checkedAt);
+  expect(result.catalogProducts).toEqual([expect.objectContaining({
+    productUrl: productUrl(mule), category: "MULE", images: [image(mule), image(mule, "f")],
+    sourceSizes: [{ sku: "123", size: "IT 37", displaySize: "IT 37", selectable: true }],
+    sourceCategories: [expect.objectContaining({ categoryUrl: MODA_OPERANDI_ALL_SHOES_URL })],
+    sourceVerifiedAt: checkedAt, isNewArrivalsCollection: false, hasNewBadge: false,
+  })]);
 });

@@ -1,5 +1,5 @@
 import { inferFootwearCategoryFromSignals } from "../collector/footwearGate";
-import { collectModaOperandiNewIn, MODA_OPERANDI_NEW_IN_URL, type ModaOperandiNewInReport } from "../collector/modaOperandiNewIn";
+import { collectModaOperandiAllShoes, MODA_OPERANDI_ALL_SHOES_URL, MODA_OPERANDI_NEW_IN_URL, type ModaOperandiNewInReport } from "../collector/modaOperandiNewIn";
 import type { MarketplaceRefreshCandidate } from "./automation";
 import { isExcludedMarketplaceBrand } from "./marketplacePolicy";
 
@@ -45,6 +45,28 @@ export function buildModaOperandiCandidate(result: ModaOperandiNewInReport): Mar
   };
 }
 
-export async function collectModaOperandiCandidate() {
-  return buildModaOperandiCandidate(await collectModaOperandiNewIn());
+export async function collectModaOperandiCandidate(
+  collect: typeof collectModaOperandiAllShoes = collectModaOperandiAllShoes,
+): Promise<MarketplaceRefreshCandidate> {
+  const { products, checkedAt, sourceTotal } = await collect();
+  return {
+    sourceId: "moda-operandi",
+    products,
+    coverageStatus: "PARTIAL",
+    sourceTotal,
+    rawCollected: products.length,
+    eligibleTotal: products.filter(product => !isExcludedMarketplaceBrand(product.brand)).length,
+    paginationExhausted: true,
+    errors: [],
+    publicationMode: "verified-categories",
+    verifiedScopes: [{
+      url: MODA_OPERANDI_ALL_SHOES_URL,
+      sourceTotal,
+      rawCollected: products.length,
+      productUrls: products.map(product => product.productUrl),
+      checkedAt,
+      coverageStatus: "FULL",
+      paginationExhausted: true,
+    }],
+  };
 }

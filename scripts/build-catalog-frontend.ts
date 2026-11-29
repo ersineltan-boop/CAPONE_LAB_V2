@@ -1,8 +1,9 @@
-import { mkdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { applyMarketplaceDeliveries, loadMarketplaceDeliveries } from "../src/collector/marketplaceDelivery";
+import { MARKETPLACE_REFRESH_STATUS_PATH, type MarketplaceRefreshAttempt } from "../src/catalog/types";
 import { buildCatalogDelivery } from "../src/catalog/buildCatalogDelivery";
 import { loadBrandUpdateEvidence } from "./load-brand-update-evidence";
 import { buildVisualDelivery } from "../src/visual/buildVisualDelivery";
@@ -43,6 +44,7 @@ export async function buildCatalogFrontend(options?: { force?: boolean }): Promi
       status: delivery.report.publicationCoverage,
       ready: delivery.products.length,
       pending: delivery.quarantined.length,
+      addedProducts: delivery.report.addedProducts,
       unmapped: delivery.report.unmappedProducts,
       lastVerifiedAt: delivery.report.accepted && Number.isFinite(Date.parse(delivery.updatedAt))
         ? delivery.updatedAt
@@ -51,12 +53,19 @@ export async function buildCatalogFrontend(options?: { force?: boolean }): Promi
       verifiedProductCount: delivery.report.verifiedProductCount,
     },
   ] as const));
+  const marketplaceAttempts = await readFile(join(ROOT, MARKETPLACE_REFRESH_STATUS_PATH), "utf8")
+    .then(body => JSON.parse(body) as Record<string, MarketplaceRefreshAttempt>)
+    .catch(error => {
+      if (error.code === "ENOENT") return undefined;
+      throw error;
+    });
   const artifacts = buildCatalogDelivery({
     families,
     brands,
     marketplaces: browsableMarketplaces(),
     brandUpdates: await loadBrandUpdateEvidence(ROOT, brands.filter((brand) => brand.isActive).map((brand) => brand.id)),
     marketplaceCoverage,
+    marketplaceAttempts,
   });
   const emptyBrands = artifacts.brandShards.filter((shard) => shard.families.length === 0);
   if (emptyBrands.length > 0) {
