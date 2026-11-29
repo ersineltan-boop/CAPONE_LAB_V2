@@ -1,3 +1,4 @@
+import { collectModaOperandiCandidate } from "../src/marketplaces/modaOperandiCandidate";
 import { appendFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +28,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ARTIFACT_DIR = join(ROOT, "data", "onboarding", "staging", "marketplace-refresh");
 const REPORT_PATH = join(ARTIFACT_DIR, "report.json");
 const PROGRESS_DIR = join(ROOT, "logs/marketplace-progress");
-const COOLDOWN_SOURCES = new Set([FARFETCH_ID, LEVEL_SHOES_ID, FREE_PEOPLE_ID, '24s', THE_WEBSTER_ID, 'net-a-porter']);
+const COOLDOWN_SOURCES = new Set([FARFETCH_ID, LEVEL_SHOES_ID, FREE_PEOPLE_ID, '24s', THE_WEBSTER_ID, 'net-a-porter', 'moda-operandi']);
 
 interface MarketplaceAutomationReport {
   schemaVersion: 1;
@@ -58,6 +59,7 @@ function excludedCount(products: readonly PilotProduct[]): number {
 }
 
 async function collectCandidate(sourceId: AutomatedMarketplaceId): Promise<MarketplaceRefreshCandidate> {
+  if (sourceId === "moda-operandi") return collectModaOperandiCandidate();
   if (sourceId === "net-a-porter") return collectNetAPorterCandidate();
   if (sourceId === '24s') {
     const result = await collect24S();
@@ -177,7 +179,7 @@ async function main(): Promise<void> {
   const publish = async (candidate:MarketplaceRefreshCandidate, artifactId=candidate.sourceId) => {
     const origins: Record<string, string> = {"24s": "https://www.24s.com", "level-shoes": "https://www.levelshoes.com",
       "farfetch": "https://www.farfetch.com", "free-people": "https://www.freepeople.com", "the-webster": "https://thewebster.com",
-      "net-a-porter": "https://www.net-a-porter.com"};
+      "net-a-porter": "https://www.net-a-porter.com", "moda-operandi": "https://www.modaoperandi.com"};
     let decision;
     try {decision=await publishMarketplaceDelivery(ROOT,candidate,origins[candidate.sourceId]);}
     catch(error){decision=evaluateMarketplaceCandidate({candidate:failedCandidate(candidate.sourceId,error),previousLastGood:[]});}
