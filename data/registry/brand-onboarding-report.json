@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T15:34:59.938Z",
+  "generatedAt": "2026-11-29T17:52:57.666Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 85,
@@ -9,57 +9,15 @@
     "activated": 0,
     "partial": 0,
     "blocked": 4,
-    "customAdapterRequired": 1,
-    "failed": 0,
+    "customAdapterRequired": 0,
+    "failed": 1,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "LUIZA BARCELOS",
-      "slug": "luiza-barcelos",
-      "attemptedAt": "2026-11-29T15:34:59.938Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
-    },
-    {
-      "brand": "SANTA LOLLA",
-      "slug": "santa-lolla",
-      "attemptedAt": "2026-11-29T15:34:59.938Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
-    },
-    {
-      "brand": "& OTHER STORIES",
-      "slug": "other-stories",
-      "attemptedAt": "2026-11-29T15:34:59.938Z",
+      "brand": "BALENCIAGA",
+      "slug": "balenciaga",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,53 +29,95 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "AUTRY",
-      "slug": "autry",
-      "attemptedAt": "2026-11-29T15:34:59.938Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 9,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "AXEL ARIGATO",
-      "slug": "axel-arigato",
-      "attemptedAt": "2026-11-29T15:34:59.938Z",
-      "detectedPlatform": "NEXT.JS PUBLIC DATA",
-      "sourceStrategy": "nextjs-public-data",
-      "status": "CUSTOM_ADAPTER_REQUIRED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Public storefront fingerprint found, but generic CAPONE collectors cannot safely model this catalog yet",
-      "marketplaceCoverage": {
-        "farfetch": 1,
+        "farfetch": 2,
         "levelShoes": 3
       },
       "activationDecision": "blocked",
-      "notes": "nextjs, jsonld"
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "CELINE",
+      "slug": "celine",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "CHARLES & KEITH",
+      "slug": "charles-keith",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Probe threw; recorded as blocked and continuing"
+    },
+    {
+      "brand": "COACH",
+      "slug": "coach",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 5,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "COURRÈGES",
+      "slug": "courr-ges",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "SITEMAP PRODUCT CRAWL",
+      "sourceStrategy": "sitemap-product-crawl",
+      "status": "FAILED",
+      "productsFound": 9,
+      "families": 5,
+      "realMultiColorFamilies": 1,
+      "verifiedNewArrivals": 0,
+      "galleryImageCoverage": 0,
+      "categoriesFound": [],
+      "blocker": "footwear leakage: 9",
+      "marketplaceCoverage": {
+        "farfetch": 1,
+        "levelShoes": 0
+      },
+      "activationDecision": "skip",
+      "notes": "Sitemap exposed 40 product URLs; REJECTED: footwear leakage: 9"
     }
   ]
 }
