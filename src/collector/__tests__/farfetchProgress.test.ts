@@ -237,3 +237,14 @@ describe('source retry windows',()=>{
   await recordSourceRetry(dir,'farfetch',['pagination metadata changed'],now);expect(await sourceRetryPause(dir,'farfetch',now)).toBeNull();
  });
 });
+
+
+it.each(["net-a-porter", "moda-operandi"])("records the automated retry state for %s", async sourceId => {
+  const dir = await directory();
+  const now = Date.now();
+  expect(await sourceRetryPause(dir, sourceId, now)).toBeNull();
+  await recordSourceRetry(dir, sourceId, ["Source requires access or human verification"], now);
+  expect(await sourceRetryPause(dir, sourceId, now + 60_000)).not.toBeNull();
+  await recordSourceRetry(dir, sourceId, [], now + 60_000);
+  expect(await sourceRetryPause(dir, sourceId, now + 60_000)).toBeNull();
+});
