@@ -9,7 +9,9 @@ export function marketplaceCoverageText(coverage:NonNullable<CatalogShard['cover
   if (coverage.refreshedCategories?.length) {
     const names=coverage.refreshedCategories.map(category=>{
       try {
-        const key = new URL(category.url).pathname.split('/').reverse()
+        const url = new URL(category.url);
+        if (url.hostname === 'www.modaoperandi.com' && url.pathname === '/women/products/shoes') return 'Kadın ayakkabıları';
+        const key = url.pathname.split('/').reverse()
           .map(segment => segment.replace(/-1$/, '')).find(segment => labels[segment]);
         return key ? labels[key] : 'Ayakkabı';
       }
