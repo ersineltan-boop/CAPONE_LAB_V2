@@ -424,7 +424,7 @@ function productFromListing(listed: ModaOperandiListedVariant, master: JsonObjec
     }],
     isNewArrivalsCollection: false,
     hasNewBadge: false,
-    variants: sizes.map(({ sku }) => ({ title: `${listed.name} - ${listed.color}`, sku, color: listed.color,
+    variants: sizes.map(({ sku, size }) => ({ title: `${listed.name} - ${listed.color}, Size ${size}`, sku, color: listed.color,
       imageUrl: primaryImages[0] ?? null, images: primaryImages.length ? images : [] })),
   };
 }

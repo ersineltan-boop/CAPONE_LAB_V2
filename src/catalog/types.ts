@@ -18,6 +18,15 @@ export interface CatalogMarketplaceSummary {
   verifiedNewCount: number;
   images: string[];
   marketplaceFreshness?: CatalogSourceFreshness;
+  marketplaceCoverage?: CatalogShard["coverage"];
+  refreshAttempt?: MarketplaceRefreshAttempt;
+}
+
+export const MARKETPLACE_REFRESH_STATUS_PATH = "data/multibrand/model-families/marketplace-refresh-status.json";
+
+export interface MarketplaceRefreshAttempt {
+  at: string;
+  outcome: "updated" | "access" | "verification" | "error";
 }
 
 export interface CatalogSummary {
@@ -38,6 +47,7 @@ export interface CatalogShard {
     status: "FULL" | "PARTIAL";
     ready: number;
     pending: number;
+    addedProducts?: number;
     unmapped?: number;
     lastVerifiedAt?: string;
     verifiedProductCount?: number;

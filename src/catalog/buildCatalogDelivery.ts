@@ -20,6 +20,7 @@ import type {
   CatalogSourceFreshness,
   CatalogSummary,
   FamilyLocator,
+  MarketplaceRefreshAttempt,
 } from "./types";
 import { MAX_BRAND_CARD_IMAGES } from "./types";
 import { countFamiliesByBasicCategory } from "../visual/basicCategories";
@@ -30,6 +31,7 @@ export interface CatalogDeliveryInput {
   marketplaces: Array<Pick<MarketplaceRegistryEntry, "id" | "name" | "isActive">>;
   brandUpdates?: ReadonlyMap<string, BrandUpdateEvidence>;
   marketplaceCoverage?: ReadonlyMap<string, NonNullable<CatalogShard["coverage"]>>;
+  marketplaceAttempts?: Readonly<Record<string, MarketplaceRefreshAttempt>>;
   generatedAt?: string;
 }
 
@@ -157,6 +159,8 @@ export function buildCatalogDelivery(input: CatalogDeliveryInput): CatalogDelive
         verifiedNewCount: countVerifiedNewForSource(shard.families, shard.id),
         images: selectBrandCardImages(shard.families, MAX_BRAND_CARD_IMAGES),
         marketplaceFreshness: shard.marketplaceFreshness,
+        marketplaceCoverage: shard.coverage,
+        refreshAttempt: input.marketplaceAttempts?.[shard.id],
       };
     }),
   };

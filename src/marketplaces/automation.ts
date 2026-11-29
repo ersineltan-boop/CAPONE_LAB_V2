@@ -58,6 +58,7 @@ export interface MarketplaceGateReport {
   retryWindow?: Record<string, unknown>;
   publicationCoverage: "FULL" | "PARTIAL";
   quarantinedProducts: number;
+  addedProducts?: number;
   sourceId: string;
   accepted: boolean;
   decision: "PUBLISH_TO_PROPOSAL" | "PRESERVE_LAST_GOOD";
