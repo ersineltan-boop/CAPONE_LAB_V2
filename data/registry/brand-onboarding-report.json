@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T12:22:10.903Z",
+  "generatedAt": "2026-11-29T15:34:59.938Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 85,
@@ -8,16 +8,16 @@
     "attempted": 5,
     "activated": 0,
     "partial": 0,
-    "blocked": 5,
-    "customAdapterRequired": 0,
+    "blocked": 4,
+    "customAdapterRequired": 1,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "SAINT LAURENT",
-      "slug": "saint-laurent",
-      "attemptedAt": "2026-11-29T12:22:10.903Z",
+      "brand": "LUIZA BARCELOS",
+      "slug": "luiza-barcelos",
+      "attemptedAt": "2026-11-29T15:34:59.938Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -27,18 +27,18 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 7,
-        "levelShoes": 27
+        "farfetch": 0,
+        "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+      "notes": "Probe threw; recorded as blocked and continuing"
     },
     {
-      "brand": "ROGER VIVIER",
-      "slug": "roger-vivier",
-      "attemptedAt": "2026-11-29T12:22:10.903Z",
+      "brand": "SANTA LOLLA",
+      "slug": "santa-lolla",
+      "attemptedAt": "2026-11-29T15:34:59.938Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -48,18 +48,18 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 5,
-        "levelShoes": 21
+        "farfetch": 0,
+        "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+      "notes": "Probe threw; recorded as blocked and continuing"
     },
     {
-      "brand": "COS",
-      "slug": "cos",
-      "attemptedAt": "2026-11-29T12:22:10.903Z",
+      "brand": "& OTHER STORIES",
+      "slug": "other-stories",
+      "attemptedAt": "2026-11-29T15:34:59.938Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,16 +71,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 1,
+        "farfetch": 0,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "STUART WEITZMAN",
-      "slug": "stuart-weitzman",
-      "attemptedAt": "2026-11-29T12:22:10.903Z",
+      "brand": "AUTRY",
+      "slug": "autry",
+      "attemptedAt": "2026-11-29T15:34:59.938Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -92,32 +92,32 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 15,
-        "levelShoes": 3
+        "farfetch": 9,
+        "levelShoes": 0
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "SAM EDELMAN",
-      "slug": "sam-edelman",
-      "attemptedAt": "2026-11-29T12:22:10.903Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
+      "brand": "AXEL ARIGATO",
+      "slug": "axel-arigato",
+      "attemptedAt": "2026-11-29T15:34:59.938Z",
+      "detectedPlatform": "NEXT.JS PUBLIC DATA",
+      "sourceStrategy": "nextjs-public-data",
+      "status": "CUSTOM_ADAPTER_REQUIRED",
       "productsFound": 0,
       "families": null,
       "realMultiColorFamilies": null,
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "blocker": "Public storefront fingerprint found, but generic CAPONE collectors cannot safely model this catalog yet",
       "marketplaceCoverage": {
-        "farfetch": 3,
-        "levelShoes": 39
+        "farfetch": 1,
+        "levelShoes": 3
       },
       "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+      "notes": "nextjs, jsonld"
     }
   ]
 }
