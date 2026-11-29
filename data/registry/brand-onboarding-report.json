@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T17:21:53.108Z",
+  "generatedAt": "2026-11-29T12:22:10.903Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 85,
     "activeBrandsAfter": 85,
     "attempted": 5,
     "activated": 0,
-    "partial": 1,
-    "blocked": 4,
+    "partial": 0,
+    "blocked": 5,
     "customAdapterRequired": 0,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "JIMMY CHOO",
-      "slug": "jimmy-choo",
-      "attemptedAt": "2026-11-28T17:21:53.108Z",
+      "brand": "SAINT LAURENT",
+      "slug": "saint-laurent",
+      "attemptedAt": "2026-11-29T12:22:10.903Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -29,16 +29,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 28,
-        "levelShoes": 35
+        "farfetch": 7,
+        "levelShoes": 27
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "CHRISTIAN LOUBOUTIN",
-      "slug": "christian-louboutin",
-      "attemptedAt": "2026-11-28T17:21:53.108Z",
+      "brand": "ROGER VIVIER",
+      "slug": "roger-vivier",
+      "attemptedAt": "2026-11-29T12:22:10.903Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -50,16 +50,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 12,
-        "levelShoes": 34
+        "farfetch": 5,
+        "levelShoes": 21
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "BOTTEGA VENETA",
-      "slug": "bottega-veneta",
-      "attemptedAt": "2026-11-28T17:21:53.108Z",
+      "brand": "COS",
+      "slug": "cos",
+      "attemptedAt": "2026-11-29T12:22:10.903Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,55 +71,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 20
+        "farfetch": 1,
+        "levelShoes": 0
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "VINCE CAMUTO",
-      "slug": "vince-camuto",
-      "attemptedAt": "2026-11-28T17:21:53.108Z",
-      "detectedPlatform": "SHOPIFY",
-      "sourceStrategy": "shopify-public",
-      "status": "PARTIAL",
-      "productsFound": 179,
-      "families": 82,
-      "realMultiColorFamilies": 53,
-      "verifiedNewArrivals": 66,
-      "galleryImageCoverage": 1,
-      "categoriesFound": [
-        "Womens Sale Boots Booties",
-        "Womens Sale Pumps",
-        "Shoes Under 200",
-        "Womens Standard Calf Boots",
-        "Womens Wide Calf Boots",
-        "Womens Sale Flats",
-        "Womens Best Seller Shoes",
-        "Womens Narrow Calf Boots",
-        "Womens Red Boots",
-        "Womens Western Boots",
-        "Womens Sale Sandals",
-        "Womens Blue Boots",
-        "Sangeti Knee High Boot",
-        "Womens Beige Boots",
-        "Bold Hardware",
-        "Womens Sale Loafers",
-        "Womens Sale Mules"
-      ],
-      "blocker": "Kaynak URL kapsamı eksik: 808/2180; Kabul edilen ayakkabı kapsamı eksik: 179/2180",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 5
-      },
-      "activationDecision": "partial",
-      "notes": "ACCEPTED FULL: 82 families, 179 products, gallery 100%; coverage not FULL: Kaynak URL kapsamı eksik: 808/2180; Kabul edilen ayakkabı kapsamı eksik: 179/2180"
-    },
-    {
-      "brand": "GUCCI",
-      "slug": "gucci",
-      "attemptedAt": "2026-11-28T17:21:53.108Z",
+      "brand": "STUART WEITZMAN",
+      "slug": "stuart-weitzman",
+      "attemptedAt": "2026-11-29T12:22:10.903Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -129,13 +90,34 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 2,
-        "levelShoes": 29
+        "farfetch": 15,
+        "levelShoes": 3
       },
       "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "SAM EDELMAN",
+      "slug": "sam-edelman",
+      "attemptedAt": "2026-11-29T12:22:10.903Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 3,
+        "levelShoes": 39
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     }
   ]
 }
