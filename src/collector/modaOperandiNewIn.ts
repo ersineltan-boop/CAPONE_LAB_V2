@@ -213,7 +213,8 @@ export function parseModaOperandiListing(html: string, page = 1): ModaOperandiLi
   const expectedCursor = { page: page - 1, first: PAGE_SIZE, sort: "default" };
   let cursor: unknown;
   try {
-    cursor = JSON.parse(Buffer.from(asText(variables?.after), "base64").toString("utf8"));
+    const bytes = Uint8Array.from(atob(asText(variables?.after)), char => char.charCodeAt(0));
+    cursor = JSON.parse(new TextDecoder().decode(bytes));
   } catch {
     cursor = null;
   }
