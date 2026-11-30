@@ -1,7 +1,8 @@
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  isNewTeamPassword,
+  isInitialTeamPassword,
+  MIN_INITIAL_TEAM_PASSWORD_LENGTH,
   normalizeTeamUsername,
 } from "../../supabase/functions/_shared/teamCredentials";
 import type { NewTeamMemberRequest } from "./teamClient";
@@ -30,7 +31,7 @@ export default function TeamMemberForm({
     const role = fields.get("role");
     const password = String(fields.get("initial-password") ?? "");
     (form.elements.namedItem("initial-password") as HTMLInputElement).value = "";
-    if (!username || !displayName || (role !== "partner" && role !== "employee") || !isNewTeamPassword(password)) {
+    if (!username || !displayName || (role !== "partner" && role !== "employee") || !isInitialTeamPassword(password)) {
       setFeedback({ message: "Kullanıcı adı, ad soyad ve şifre kurallarını kontrol et.", isError: true });
       return;
     }
@@ -88,13 +89,13 @@ export default function TeamMemberForm({
           name="initial-password"
           type="password"
           autoComplete="new-password"
-          minLength={12}
+          minLength={MIN_INITIAL_TEAM_PASSWORD_LENGTH}
           maxLength={72}
           required
           className={fieldClass}
         />
       </label>
-      <p className="text-xs text-ink-muted">En az 12 karakter kullan.</p>
+      <p className="text-xs text-ink-muted">En az {MIN_INITIAL_TEAM_PASSWORD_LENGTH} karakter kullan.</p>
       <div className="flex flex-wrap gap-1">
         <button type="submit" disabled={pending} className="touch-target border border-ink bg-ink px-3 py-1.5 text-xs text-cream disabled:opacity-60">
           {pending ? "Ekleniyor…" : "Üyeyi ekle"}
