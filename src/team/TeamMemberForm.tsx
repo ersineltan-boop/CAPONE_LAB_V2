@@ -5,6 +5,8 @@ import {
   MIN_INITIAL_TEAM_PASSWORD_LENGTH,
   normalizeTeamUsername,
 } from "../../supabase/functions/_shared/teamCredentials";
+import { isNewTeamMemberRole, NEW_TEAM_MEMBER_ROLES } from "../../supabase/functions/_shared/teamRoles";
+import { TEAM_ROLE_LABELS } from "./teamClient";
 import type { NewTeamMemberRequest } from "./teamClient";
 
 const fieldClass = "w-full border border-line bg-cream px-2 py-1.5 text-base sm:text-sm";
@@ -31,7 +33,7 @@ export default function TeamMemberForm({
     const role = fields.get("role");
     const password = String(fields.get("initial-password") ?? "");
     (form.elements.namedItem("initial-password") as HTMLInputElement).value = "";
-    if (!username || !displayName || (role !== "partner" && role !== "employee") || !isInitialTeamPassword(password)) {
+    if (!username || !displayName || !isNewTeamMemberRole(role) || !isInitialTeamPassword(password)) {
       setFeedback({ message: "Kullanıcı adı, ad soyad ve şifre kurallarını kontrol et.", isError: true });
       return;
     }
@@ -78,9 +80,10 @@ export default function TeamMemberForm({
       </p>
       <div className="space-y-1">
         <label htmlFor={roleId} className="block text-xs font-medium">Rol</label>
-        <select id={roleId} name="role" required className={fieldClass}>
-          <option value="employee">Çalışan</option>
-          <option value="partner">Ortak</option>
+        <select id={roleId} name="role" defaultValue="employee" required className={fieldClass}>
+          {NEW_TEAM_MEMBER_ROLES.map((role) => (
+            <option key={role} value={role}>{TEAM_ROLE_LABELS[role]}</option>
+          ))}
         </select>
       </div>
       <label className="block space-y-1 text-xs font-medium">

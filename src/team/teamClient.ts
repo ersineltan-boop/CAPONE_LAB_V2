@@ -1,15 +1,16 @@
 /// <reference types="vite/client" />
 
 import { createClient } from "@supabase/supabase-js";
+import type { NewTeamMemberRole } from "../../supabase/functions/_shared/teamRoles";
+
+export type TeamRole = "owner" | NewTeamMemberRole;
 
 export const TEAM_ROLE_LABELS = {
   owner: "Sahip",
   partner: "Ortak",
-  employee: "Çalışan",
-} as const;
-
-export type TeamRole = keyof typeof TEAM_ROLE_LABELS;
-export type NewTeamMemberRole = Exclude<TeamRole, "owner">;
+  employee: "Personel",
+  manufacturer: "Üretici",
+} satisfies Record<TeamRole, string>;
 
 export interface NewTeamMemberRequest {
   username: string;

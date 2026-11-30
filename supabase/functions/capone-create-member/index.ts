@@ -4,6 +4,7 @@ import {
   normalizeTeamUsername,
   teamLoginAddress,
 } from "../_shared/teamCredentials.ts";
+import { isNewTeamMemberRole } from "../_shared/teamRoles.ts";
 
 type ErrorCode =
   | "invalid_request"
@@ -51,7 +52,7 @@ async function readMemberInput(request: Request) {
 
   const { username: rawUsername, displayName: rawDisplayName, role, password } = input;
   if (typeof rawUsername !== "string" || typeof rawDisplayName !== "string" ||
-      typeof password !== "string" || (role !== "partner" && role !== "employee")) return null;
+      typeof password !== "string" || !isNewTeamMemberRole(role)) return null;
 
   const username = normalizeTeamUsername(rawUsername);
   const displayName = rawDisplayName.trim();
