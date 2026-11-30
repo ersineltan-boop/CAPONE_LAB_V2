@@ -83,7 +83,7 @@ describe("Visual basic categories", () => {
   });
 
   it("exposes only the basic footwear level and no Pazar Özeti", () => {
-    expect(PRIMARY_NAV_ITEMS.map((item) => item.label)).toContain("VISUAL");
+    expect(PRIMARY_NAV_ITEMS.map((item) => item.label)).toContain("LAB");
     expect(PAZAR_OZETI_ENABLED).toBe(false);
     expect(VISUAL_BASIC_CATEGORIES.map((item) => item.label)).toEqual([
       "TÜMÜ",
