@@ -15,7 +15,7 @@ export interface PrimaryNavItem {
 export const CATALOG_NAV_ITEMS: readonly PrimaryNavItem[] = [
   { id: "brands", label: "MARKALAR" },
   { id: "marketplaces", label: "PAZARYERLERİ" },
-  { id: "visual-wall", label: "LAB" },
+  { id: "visual-wall", label: "All Styles" },
 ];
 
 export const SECONDARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
