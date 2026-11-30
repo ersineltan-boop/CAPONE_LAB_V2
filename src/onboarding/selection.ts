@@ -1,5 +1,6 @@
 import { salesforceScope } from "../collector/salesforceCommerce/integration";
 import { officialWaveScope, sameOfficialWaveScope } from "../collector/officialBrandWave";
+import { vagabondOfficialScope } from "../collector/vagabond";
 import { isValidHttpUrl } from "../registry/build/normalize";
 import { priorityBrandRank } from "./adapterWorkQueue";
 import type { BrandOnboardingQueueEntry, BrandOnboardingQueueFile, OnboardingStatus } from "./types";
@@ -37,10 +38,12 @@ export function selectQueueCandidates(
       if (options.scheduled && (!entry.sourceUrl || !isValidHttpUrl(entry.sourceUrl))) return false;
       const scope = salesforceScope(entry.slug);
       const wave = officialWaveScope(entry.slug);
+      const vagabond = vagabondOfficialScope(entry.slug);
       const deliveredCustomAdapter = entry.status === "CUSTOM_ADAPTER_REQUIRED" &&
         Boolean(entry.sourceUrl && isValidHttpUrl(entry.sourceUrl) &&
           ((scope !== null && new URL(entry.sourceUrl).origin === scope.officialUrl) ||
-            (wave !== null && sameOfficialWaveScope(wave.origin, new URL(entry.sourceUrl).origin))));
+            (wave !== null && sameOfficialWaveScope(wave.origin, new URL(entry.sourceUrl).origin)) ||
+            (vagabond !== null && new URL(entry.sourceUrl).origin === vagabond.officialUrl)));
       if (TERMINAL_SKIP_STATUSES.has(entry.status) && !deliveredCustomAdapter) return false;
       if (entry.status === "BLOCKED" && (!entry.sourceUrl || !isValidHttpUrl(entry.sourceUrl))) return false;
       if (!RETRYABLE_STATUSES.has(entry.status) && entry.status !== "READY" && !deliveredCustomAdapter) return false;

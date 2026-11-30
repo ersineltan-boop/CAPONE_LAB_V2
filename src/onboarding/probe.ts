@@ -85,6 +85,12 @@ export async function probeBrandSource(input: {
     return probeBobbies(input.http);
   }
 
+  if (input.slug === "vagabond-shoemakers") {
+    const { VAGABOND_ORIGIN, probeVagabond } = await import("../collector/vagabond");
+    if (new URL(baseUrl).origin !== VAGABOND_ORIGIN) throw new Error("Unregistered Vagabond source");
+    return probeVagabond(input.http);
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");
