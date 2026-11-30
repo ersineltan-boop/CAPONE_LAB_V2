@@ -253,7 +253,8 @@ export function assignPrimaryCategory(input: CategoryAssignmentInput): CategoryA
   const exactSourceCategory =
     sourceText.includes("ballet pumps") || sourceText.includes("/women/shoes/ballet-pumps")
       ? "BALLET_FLAT"
-      : sourceText.includes("/uk/shopping/women/espadrilles-1/items.aspx")
+      : sourceText.includes("/uk/shopping/women/espadrilles-1/items.aspx") ||
+          sourceText.includes("/en-gb/shop/shoes/espadrilles")
         ? "ESPADRILLE"
         : sourceText.includes("/uk/shopping/women/derby-oxford-shoes-1/items.aspx")
           ? "OXFORD_DERBY"

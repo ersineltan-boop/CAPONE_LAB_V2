@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T11:44:30.040Z",
+  "generatedAt": "2026-11-29T17:52:39.776Z",
   "entries": [
     {
       "sourceId": "schutz",
@@ -609,7 +609,7 @@
       "pagesTraversed": null,
       "paginationStatus": "READY_AUTOMATIC",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 14,
+      "verifiedNewProductCount": 2,
       "verifiedNewCount": 86,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -924,8 +924,8 @@
       "rawProductUrlsDiscovered": 1221,
       "productsDiscovered": 1221,
       "uniqueProductsAfterDedupe": 1221,
-      "modelFamilyCount": 752,
-      "duplicateCount": 469,
+      "modelFamilyCount": 756,
+      "duplicateCount": 465,
       "estimatedCoveragePercent": null,
       "sourceCategoryCount": 75,
       "productsWithCategoryMembership": 1217,
@@ -933,7 +933,7 @@
       "pagesTraversed": null,
       "paginationStatus": "READY_AUTOMATIC",
       "newArrivalsSourceDiscovered": false,
-      "verifiedNewProductCount": 120,
+      "verifiedNewProductCount": 118,
       "verifiedNewCount": 269,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -1208,8 +1208,8 @@
       "rawProductUrlsDiscovered": 1555,
       "productsDiscovered": 1555,
       "uniqueProductsAfterDedupe": 1555,
-      "modelFamilyCount": 924,
-      "duplicateCount": 631,
+      "modelFamilyCount": 925,
+      "duplicateCount": 630,
       "estimatedCoveragePercent": null,
       "sourceCategoryCount": 128,
       "productsWithCategoryMembership": 1549,
@@ -1217,7 +1217,7 @@
       "pagesTraversed": null,
       "paginationStatus": "READY_AUTOMATIC",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 147,
+      "verifiedNewProductCount": 148,
       "verifiedNewCount": 495,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -1903,7 +1903,7 @@
       "pagesTraversed": null,
       "paginationStatus": "READY_AUTOMATIC",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 33,
+      "verifiedNewProductCount": 32,
       "verifiedNewCount": 214,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -2112,6 +2112,52 @@
         "Pagination not proven exhausted",
         "2 footwear collection path(s) crawled",
         "174 / 191 products have source category membership"
+      ],
+      "limitations": [
+        "FULL requires exhausted pagination and agreement with the source women's footwear total"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "sourceId": "bobbies",
+      "sourceName": "BOBBIES",
+      "sourceType": "BRAND_OFFICIAL",
+      "country": "Fransa",
+      "officialUrl": "https://www.bobbies.com",
+      "collectorType": "CUSTOM_ADAPTER",
+      "platform": "CUSTOM_ADAPTER",
+      "footwearRoots": [
+        "/en/30011797-view-all"
+      ],
+      "footwearRootDiscovered": true,
+      "footwearCategoryCount": 1,
+      "categoryNames": [
+        "Ballet Flats"
+      ],
+      "sourceReportedProductCount": null,
+      "observedExpectedProductCount": null,
+      "collectedProductCount": 435,
+      "rawProductUrlsDiscovered": 435,
+      "productsDiscovered": 435,
+      "uniqueProductsAfterDedupe": 435,
+      "modelFamilyCount": 183,
+      "duplicateCount": 252,
+      "estimatedCoveragePercent": null,
+      "sourceCategoryCount": 1,
+      "productsWithCategoryMembership": 435,
+      "galleryCoverage": 100,
+      "pagesTraversed": null,
+      "paginationStatus": "READY_AUTOMATIC",
+      "newArrivalsSourceDiscovered": false,
+      "verifiedNewProductCount": 0,
+      "verifiedNewCount": 0,
+      "collectionStatus": "READY_AUTOMATIC",
+      "coverageStatus": "PARTIAL",
+      "evidence": [
+        "Pagination not proven exhausted",
+        "1 footwear collection path(s) crawled",
+        "435 / 435 products have source category membership"
       ],
       "limitations": [
         "FULL requires exhausted pagination and agreement with the source women's footwear total"
@@ -4516,6 +4562,52 @@
       ]
     },
     {
+      "sourceId": "pedro-miralles",
+      "sourceName": "PEDRO MIRALLES",
+      "sourceType": "BRAND_OFFICIAL",
+      "country": "Spain",
+      "officialUrl": "https://www.pedromiralles.com",
+      "collectorType": "SHOPIFY_PUBLIC",
+      "platform": "SHOPIFY_PUBLIC",
+      "footwearRoots": [
+        "/collections/ver-todo-calzado"
+      ],
+      "footwearRootDiscovered": true,
+      "footwearCategoryCount": 1,
+      "categoryNames": [
+        "Women's Shoes"
+      ],
+      "sourceReportedProductCount": null,
+      "observedExpectedProductCount": null,
+      "collectedProductCount": 773,
+      "rawProductUrlsDiscovered": 773,
+      "productsDiscovered": 773,
+      "uniqueProductsAfterDedupe": 773,
+      "modelFamilyCount": 291,
+      "duplicateCount": 482,
+      "estimatedCoveragePercent": null,
+      "sourceCategoryCount": 1,
+      "productsWithCategoryMembership": 773,
+      "galleryCoverage": 86.5,
+      "pagesTraversed": null,
+      "paginationStatus": "READY_AUTOMATIC",
+      "newArrivalsSourceDiscovered": false,
+      "verifiedNewProductCount": 0,
+      "verifiedNewCount": 0,
+      "collectionStatus": "READY_AUTOMATIC",
+      "coverageStatus": "PARTIAL",
+      "evidence": [
+        "Pagination not proven exhausted",
+        "1 footwear collection path(s) crawled",
+        "773 / 773 products have source category membership"
+      ],
+      "limitations": [
+        "FULL requires exhausted pagination and agreement with the source women's footwear total"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
       "sourceId": "mascar-",
       "sourceName": "MASCARÓ",
       "sourceType": "BRAND_OFFICIAL",
@@ -5439,7 +5531,7 @@
       "pagesTraversed": 13,
       "paginationStatus": "success",
       "newArrivalsSourceDiscovered": false,
-      "verifiedNewProductCount": 40,
+      "verifiedNewProductCount": 39,
       "verifiedNewCount": 42,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -5882,7 +5974,7 @@
       "pagesTraversed": 4,
       "paginationStatus": "success",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 8,
+      "verifiedNewProductCount": 7,
       "verifiedNewCount": 13,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -6232,7 +6324,7 @@
       "pagesTraversed": null,
       "paginationStatus": "READY_AUTOMATIC",
       "newArrivalsSourceDiscovered": false,
-      "verifiedNewProductCount": 35,
+      "verifiedNewProductCount": 33,
       "verifiedNewCount": 1,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -6390,7 +6482,7 @@
       "pagesTraversed": null,
       "paginationStatus": "ACTIVE",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 189,
+      "verifiedNewProductCount": 185,
       "verifiedNewCount": 1209,
       "collectionStatus": "ACTIVE",
       "coverageStatus": "PARTIAL",
@@ -6636,6 +6728,98 @@
       ],
       "errors": [],
       "warnings": [
+        "Henüz toplanmış ürün yok"
+      ]
+    },
+    {
+      "sourceId": "net-a-porter",
+      "sourceName": "NET-A-PORTER",
+      "sourceType": "LUXURY_MARKETPLACE",
+      "country": "UK",
+      "officialUrl": "https://www.net-a-porter.com",
+      "collectorType": "MARKETPLACE_ADAPTER",
+      "platform": "MARKETPLACE_ADAPTER",
+      "footwearRoots": [],
+      "footwearRootDiscovered": false,
+      "footwearCategoryCount": 0,
+      "categoryNames": [],
+      "sourceReportedProductCount": null,
+      "observedExpectedProductCount": null,
+      "collectedProductCount": 0,
+      "rawProductUrlsDiscovered": 0,
+      "productsDiscovered": 0,
+      "uniqueProductsAfterDedupe": 0,
+      "modelFamilyCount": 0,
+      "duplicateCount": 0,
+      "estimatedCoveragePercent": null,
+      "sourceCategoryCount": 0,
+      "productsWithCategoryMembership": 0,
+      "galleryCoverage": null,
+      "pagesTraversed": null,
+      "paginationStatus": "ACTIVE",
+      "newArrivalsSourceDiscovered": false,
+      "verifiedNewProductCount": 0,
+      "verifiedNewCount": 0,
+      "collectionStatus": "ACTIVE",
+      "coverageStatus": "PARTIAL",
+      "evidence": [
+        "0 source products",
+        "0 model families",
+        "New In not fully verified"
+      ],
+      "limitations": [
+        "Yeni Gelenler keşfi doğrulanmadı",
+        "Henüz toplanmış ürün yok"
+      ],
+      "errors": [],
+      "warnings": [
+        "Yeni Gelenler keşfi doğrulanmadı",
+        "Henüz toplanmış ürün yok"
+      ]
+    },
+    {
+      "sourceId": "moda-operandi",
+      "sourceName": "Moda Operandi",
+      "sourceType": "LUXURY_MARKETPLACE",
+      "country": "US",
+      "officialUrl": "https://www.modaoperandi.com",
+      "collectorType": "MARKETPLACE_ADAPTER",
+      "platform": "MARKETPLACE_ADAPTER",
+      "footwearRoots": [],
+      "footwearRootDiscovered": false,
+      "footwearCategoryCount": 0,
+      "categoryNames": [],
+      "sourceReportedProductCount": null,
+      "observedExpectedProductCount": null,
+      "collectedProductCount": 0,
+      "rawProductUrlsDiscovered": 0,
+      "productsDiscovered": 0,
+      "uniqueProductsAfterDedupe": 0,
+      "modelFamilyCount": 0,
+      "duplicateCount": 0,
+      "estimatedCoveragePercent": null,
+      "sourceCategoryCount": 0,
+      "productsWithCategoryMembership": 0,
+      "galleryCoverage": null,
+      "pagesTraversed": null,
+      "paginationStatus": "ACTIVE",
+      "newArrivalsSourceDiscovered": false,
+      "verifiedNewProductCount": 0,
+      "verifiedNewCount": 0,
+      "collectionStatus": "ACTIVE",
+      "coverageStatus": "PARTIAL",
+      "evidence": [
+        "0 source products",
+        "0 model families",
+        "New In not fully verified"
+      ],
+      "limitations": [
+        "Yeni Gelenler keşfi doğrulanmadı",
+        "Henüz toplanmış ürün yok"
+      ],
+      "errors": [],
+      "warnings": [
+        "Yeni Gelenler keşfi doğrulanmadı",
         "Henüz toplanmış ürün yok"
       ]
     }

@@ -1,41 +1,123 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T15:47:13.877Z",
+  "generatedAt": "2026-11-29T17:52:57.666Z",
   "dryRun": false,
   "summary": {
-    "activeBrandsBefore": 83,
-    "activeBrandsAfter": 84,
-    "attempted": 1,
-    "activated": 1,
+    "activeBrandsBefore": 85,
+    "activeBrandsAfter": 85,
+    "attempted": 5,
+    "activated": 0,
     "partial": 0,
-    "blocked": 0,
+    "blocked": 4,
     "customAdapterRequired": 0,
-    "failed": 0,
+    "failed": 1,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "PEDRO MIRALLES",
-      "slug": "pedro-miralles",
-      "attemptedAt": "2026-11-28T15:47:13.877Z",
-      "detectedPlatform": "SHOPIFY",
-      "sourceStrategy": "shopify-public",
-      "status": "ACTIVE",
-      "productsFound": 770,
-      "families": 291,
-      "realMultiColorFamilies": 181,
-      "verifiedNewArrivals": 555,
-      "galleryImageCoverage": 0.8649350649350649,
-      "categoriesFound": [
-        "Women's Shoes"
-      ],
-      "blocker": null,
+      "brand": "BALENCIAGA",
+      "slug": "balenciaga",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 3,
+        "farfetch": 2,
+        "levelShoes": 3
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "CELINE",
+      "slug": "celine",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 0,
         "levelShoes": 0
       },
-      "activationDecision": "activate",
-      "notes": "ACCEPTED FULL: 291 families, 770 products, gallery 86%"
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "CHARLES & KEITH",
+      "slug": "charles-keith",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Probe threw; recorded as blocked and continuing"
+    },
+    {
+      "brand": "COACH",
+      "slug": "coach",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 5,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "COURRÈGES",
+      "slug": "courr-ges",
+      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "detectedPlatform": "SITEMAP PRODUCT CRAWL",
+      "sourceStrategy": "sitemap-product-crawl",
+      "status": "FAILED",
+      "productsFound": 9,
+      "families": 5,
+      "realMultiColorFamilies": 1,
+      "verifiedNewArrivals": 0,
+      "galleryImageCoverage": 0,
+      "categoriesFound": [],
+      "blocker": "footwear leakage: 9",
+      "marketplaceCoverage": {
+        "farfetch": 1,
+        "levelShoes": 0
+      },
+      "activationDecision": "skip",
+      "notes": "Sitemap exposed 40 product URLs; REJECTED: footwear leakage: 9"
     }
   ]
 }

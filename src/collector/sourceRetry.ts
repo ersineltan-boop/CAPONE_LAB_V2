@@ -1,9 +1,13 @@
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 interface Pause {reason: string; checkedAt: string; retryAt: string;}
-const allowed = new Set(['farfetch','free-people','level-shoes','24s','the-webster']);
+const allowed = new Set(['farfetch', 'free-people', 'level-shoes', '24s', 'the-webster', 'net-a-porter', 'moda-operandi']);
+
+export function supportsSourceRetry(sourceId: string): boolean {
+  return allowed.has(sourceId);
+}
 const pathFor = (directory: string, sourceId: string) => {
-  if (!allowed.has(sourceId)) throw new Error('Unsupported retry source'); return join(directory, `${sourceId}-retry.json`);
+  if (!supportsSourceRetry(sourceId)) throw new Error('Unsupported retry source'); return join(directory, `${sourceId}-retry.json`);
 };
 export async function sourceRetryPause(directory: string, sourceId: string, now = Date.now()): Promise<Pause | null> {
   try {
@@ -14,7 +18,7 @@ export async function sourceRetryPause(directory: string, sourceId: string, now 
   } catch (error) {if ((error as NodeJS.ErrnoException).code === 'ENOENT' || error instanceof SyntaxError) return null; throw error;}
 }
 export async function recordSourceRetry(directory: string, sourceId: string, errors: readonly string[], now = Date.now()) {
-  const reason = errors.find(error => /HTTP\s*(?:401|403)\b|access blocked|anti-bot\/challenge page|verify (?:that )?you are human/i.test(error)) ?? errors.find(error => /HTTP\s*429\b/.test(error)) ?? null;
+  const reason = errors.find(error => /HTTP\s*(?:401|403)\b|access blocked|requires access|human verification|anti-bot\/challenge page|verify (?:that )?you are human/i.test(error)) ?? errors.find(error => /HTTP\s*429\b/.test(error)) ?? null;
   // Denied access and human-verification pages require access work; 429 is temporary throttling. Do not classify
   // schema/pagination failures or ordinary timeouts as permanent access blocks.
   const delay = reason ? (/HTTP\s*429\b/.test(reason) ? 3600_000 : 7 * 86400_000) : 0;

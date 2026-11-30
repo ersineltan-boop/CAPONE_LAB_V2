@@ -122,6 +122,7 @@ export async function publishMarketplaceDelivery(root: string, candidate: Market
       sourceCategoryRefs: family.sourceCategoryRefs?.filter(ref => ref.sourceId === candidate.sourceId)}));
   const current = new Map(decision.eligibleProducts.map(product => [product.productUrl, product]));
   const old = new Map(priorProducts.map(product => [product.productUrl, product]));
+  decision.report.addedProducts = [...current.keys()].filter(url => !old.has(url)).length;
   const products = replaceVerifiedMarketplaceCatalog({existing: priorProducts, sourceId: candidate.sourceId,
     verified: decision.eligibleProducts, preserveMissing: true}).map(product => {
       const observed = current.get(product.productUrl);

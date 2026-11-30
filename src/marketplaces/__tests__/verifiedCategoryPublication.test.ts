@@ -2,6 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {evaluateMarketplaceCandidate,replaceVerifiedMarketplaceCatalog,type MarketplaceRefreshCandidate} from '../automation';
 import type {PilotProduct} from '../../collector/types';
 import {marketplaceCoverageText} from '../../presentation/marketplaceCoverage';
+import { NET_A_PORTER_ESPADRILLES_URL } from '../../collector/netAPorter';
 const category='https://www.farfetch.com/uk/shopping/women/espadrilles-1/items.aspx';
 function product(id:number) {return {source:'farfetch',brand:'Aeyde',productName:`Leather mule ${id}`,
  productUrl:`https://www.farfetch.com/uk/shopping/women/leather-mule-item-${id}.aspx`,imageUrl:`https://images.test/${id}.jpg`,images:[`https://images.test/${id}.jpg`],category:'MULE',sourceCategoryUrl:category,
@@ -14,6 +15,28 @@ function candidate():MarketplaceRefreshCandidate {
   verifiedScopes:[{url:category,sourceTotal:2,rawCollected:2,productUrls:rows.map(p=>p.productUrl),checkedAt:new Date().toISOString(),coverageStatus:'FULL',paginationExhausted:true}]};
 }
 describe('verified category publication',()=>{
+ it('publishes only the verified NET-A-PORTER UK espadrilles scope as partial coverage', () => {
+  const refresh = candidate();
+  refresh.sourceId = 'net-a-porter';
+  refresh.errors = [];
+  refresh.products = refresh.products.map((row, index) => ({
+   ...row,
+   source: 'net-a-porter',
+   sourceCategoryUrl: NET_A_PORTER_ESPADRILLES_URL,
+   productUrl: `https://www.net-a-porter.com/en-gb/shop/product/aeyde/shoes/espadrilles/leather-espadrilles/${index + 1}`,
+  }));
+  refresh.verifiedScopes = [{
+   ...refresh.verifiedScopes![0]!,
+   url: NET_A_PORTER_ESPADRILLES_URL,
+   productUrls: refresh.products.map(row => row.productUrl),
+  }];
+  const evaluate = () => evaluateMarketplaceCandidate({ candidate: refresh, previousLastGood: [], preserveMissing: true }).report;
+  const report = evaluate();
+  expect(report).toMatchObject({ accepted: true, publicationCoverage: 'PARTIAL', baseline: true });
+  expect(marketplaceCoverageText({ status: 'PARTIAL', ready: 2, pending: 0, refreshedCategories: report.refreshedCategories })).toContain('Espadril');
+  refresh.verifiedScopes[0]!.url = 'https://www.net-a-porter.com/en-gb/shop/shoes';
+  expect(evaluate().accepted).toBe(false);
+ });
  it('allows only matched individual product proofs, always with PARTIAL coverage and archive preservation',()=>{
   const refresh=candidate();refresh.publicationMode='verified-products';refresh.verifiedScopes=undefined;
   const mule=category.replace('espadrilles','mules');

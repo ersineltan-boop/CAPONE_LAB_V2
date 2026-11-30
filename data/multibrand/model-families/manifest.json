@@ -1,24 +1,24 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-11-28T15:53:26.212Z",
-  "totalFamilies": 20221,
+  "generatedAt": "2026-11-29T17:52:03.663Z",
+  "totalFamilies": 20409,
   "shardCount": 69,
   "shards": [
     {
       "file": "part-000.json",
-      "familyCount": 2761,
-      "bytes": 16777056
+      "familyCount": 2845,
+      "bytes": 16762278
     },
     {
       "file": "part-001.json",
-      "familyCount": 2321,
-      "bytes": 16768686
+      "familyCount": 2164,
+      "bytes": 16776449
     },
     {
       "file": "part-002.json",
-      "familyCount": 854,
-      "bytes": 5856935
+      "familyCount": 1110,
+      "bytes": 7218322
     },
     {
       "file": "brands/4ccccees.json",
@@ -102,8 +102,8 @@
     },
     {
       "file": "brands/dolce-vita.json",
-      "familyCount": 752,
-      "bytes": 7979729
+      "familyCount": 756,
+      "bytes": 7997815
     },
     {
       "file": "brands/emme-parsons.json",
@@ -113,7 +113,7 @@
     {
       "file": "brands/exe.json",
       "familyCount": 304,
-      "bytes": 1418296
+      "bytes": 1418301
     },
     {
       "file": "brands/flabelus.json",
@@ -123,7 +123,7 @@
     {
       "file": "brands/flattered.json",
       "familyCount": 120,
-      "bytes": 1277145
+      "bytes": 1277151
     },
     {
       "file": "brands/fly-london.json",
@@ -143,7 +143,7 @@
     {
       "file": "brands/isabel-marant.json",
       "familyCount": 60,
-      "bytes": 640868
+      "bytes": 641690
     },
     {
       "file": "brands/jeffrey-campbell.json",
@@ -312,8 +312,8 @@
     },
     {
       "file": "brands/steve-madden.json",
-      "familyCount": 924,
-      "bytes": 7139328
+      "familyCount": 925,
+      "bytes": 7134354
     },
     {
       "file": "brands/studio-amelia.json",

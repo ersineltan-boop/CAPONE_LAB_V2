@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T11:29:48.807Z",
+  "generatedAt": "2026-11-29T17:41:51.102Z",
   "brands": [
     {
       "id": "schutz",
@@ -1135,23 +1135,29 @@
       "segment": "CONTEMPORARY",
       "influenceRole": "MARKET",
       "trackingPriority": "P1",
-      "isActive": false,
-      "collectorType": "UNKNOWN",
-      "collectionStatus": "NEEDS_PROBE",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Expansion Wave 1 — COMMERCIAL",
+      "notes": "Onboarding FULL: html-listing",
       "footwearInfluence": 58,
       "directionalInfluence": 45,
       "commercialInfluence": 72,
       "collectionUrl": null,
-      "collectionPaths": [],
-      "productLimit": 20,
-      "supportsMultipleImages": false,
+      "collectionPaths": [
+        "/en/30011797-view-all"
+      ],
+      "productLimit": 80,
+      "supportsMultipleImages": true,
       "discoverySources": [],
       "classificationStatus": "REVIEWED",
-      "radarEligible": true
+      "radarEligible": true,
+      "collectionDiscoveryStatus": "AUTO_DISCOVERED",
+      "footwearCollectionHandles": [
+        "/en/30011797-view-all"
+      ]
     },
     {
       "id": "senso",
@@ -4553,7 +4559,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=1171. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=1170. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,

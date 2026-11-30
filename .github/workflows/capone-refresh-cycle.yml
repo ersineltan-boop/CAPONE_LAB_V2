@@ -15,6 +15,7 @@ on:
     paths:
       - ".github/workflows/capone-refresh-cycle.yml"
       - "scripts/run-refresh-cycle.ts"
+      - "scripts/refresh-marketplaces-automated.ts"
       - "src/refresh/refreshCycle.ts"
       - "src/registry/build/convertBrandUniverse.ts"
 

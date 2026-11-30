@@ -1,6 +1,6 @@
 import type {CatalogShard} from '../catalog/types';
 const labels:Record<string,string> = {
-  espadrilles:'Espadril', slippers:'Ev terliği', mules:'Mule', loafers:'Loafer', ballerinas:'Babet',
+  'new':'Yeni Gelenler', espadrilles:'Espadril', slippers:'Ev terliği', mules:'Mule', loafers:'Loafer', ballerinas:'Babet', 'ballet-flats':'Babet',
   sandals:'Sandalet', pumps:'Topuklu', boots:'Bot / çizme', trainers:'Sneaker',
   'derby-oxford-shoes':'Oxford / Derby', 'flip-flops-slides':'Parmak arası / slide',
 };
@@ -8,7 +8,13 @@ export function marketplaceCoverageText(coverage:NonNullable<CatalogShard['cover
   if(coverage.verifiedProductCount)return `Kısmen güncellendi. Ürün sayfasından doğrulanan Mule kayıtları: ${coverage.verifiedProductCount}. Önceki kayıtlar korunuyor.${coverage.pending ? ` ${coverage.pending} ürün incelemede.` : ''}`;
   if (coverage.refreshedCategories?.length) {
     const names=coverage.refreshedCategories.map(category=>{
-      try {const key=new URL(category.url).pathname.split('/').at(-2)?.replace(/-1$/,'') ?? '';return labels[key] ?? 'Ayakkabı';}
+      try {
+        const url = new URL(category.url);
+        if (url.hostname === 'www.modaoperandi.com' && url.pathname === '/women/products/shoes') return 'Kadın ayakkabıları';
+        const key = url.pathname.split('/').reverse()
+          .map(segment => segment.replace(/-1$/, '')).find(segment => labels[segment]);
+        return key ? labels[key] : 'Ayakkabı';
+      }
       catch {return 'Ayakkabı';}
     });
     return `Kısmen güncellendi. Son doğrulanan kategoriler: ${[...new Set(names)].join(', ')}. Önceki kayıtlar korunuyor.${coverage.pending ? ` ${coverage.pending} ürün incelemede.` : ''}`;

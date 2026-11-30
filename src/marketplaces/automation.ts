@@ -19,6 +19,8 @@ export const AUTOMATED_MARKETPLACE_IDS = [
   "free-people",
   "the-webster",
   "24s",
+  "net-a-porter",
+  "moda-operandi",
 ] as const;
 
 export const MIN_LAST_GOOD_RETENTION_RATIO = 0.6;
@@ -56,6 +58,7 @@ export interface MarketplaceGateReport {
   retryWindow?: Record<string, unknown>;
   publicationCoverage: "FULL" | "PARTIAL";
   quarantinedProducts: number;
+  addedProducts?: number;
   sourceId: string;
   accepted: boolean;
   decision: "PUBLISH_TO_PROPOSAL" | "PRESERVE_LAST_GOOD";
@@ -220,6 +223,9 @@ export function evaluateMarketplaceCandidate(input: {
   }
 
   if (!ALLOWED_IDS.has(sourceId)) reasons.push("source is not on the approved adapter allow-list");
+  if ((sourceId === "net-a-porter" || sourceId === "moda-operandi") && input.candidate.publicationMode !== "verified-categories") {
+    reasons.push("Source requires complete verification of its approved category");
+  }
   if (wrongSourceCount > 0) reasons.push(`${wrongSourceCount} product(s) belong to another source`);
   if (!scoped && !websterSubset && input.candidate.coverageStatus !== "FULL") {
     reasons.push(`coverage is ${input.candidate.coverageStatus}, not FULL`);
