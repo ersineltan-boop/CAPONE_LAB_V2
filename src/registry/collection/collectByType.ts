@@ -213,6 +213,11 @@ export async function collectBrandByCollectorType(
     return collectBobbies(config);
   }
 
+  if (entry.id === "unisa") {
+    const { collectUnisa } = await import("../../collector/unisa");
+    return collectUnisa();
+  }
+
   if (entry.id === "casadei" || entry.id === "jil-sander") {
     const { collectOfficialSalesforce } = await import("../../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce(config);

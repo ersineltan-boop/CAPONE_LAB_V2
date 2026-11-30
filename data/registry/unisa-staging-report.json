@@ -1,0 +1,235 @@
+{
+  "sourceId": "unisa",
+  "locale": "en-GB",
+  "generatedAt": "2026-11-30T08:26:31.963Z",
+  "status": "FULL",
+  "activated": false,
+  "baseline": true,
+  "refresh": "Staging only. A refresh is bounded to 1600 requests and 420000 ms. A 401, 403, 429, or challenge page stops later source requests, and the validated snapshot stays in place. Complete coverage requires the en-GB see-all model and colorway identity set to match again at the end.",
+  "lastGoodRetained": false,
+  "accessStopped": false,
+  "requests": 1007,
+  "requestCap": 1600,
+  "budgetMs": 420000,
+  "firstPageConfirmed": true,
+  "listingUrl": "https://www.unisa-europa.com/en-GB/women-shoes/",
+  "listingModels": 737,
+  "listingColorways": 1037,
+  "footwearListingColorways": 984,
+  "acceptedProducts": 982,
+  "excludedBags": 40,
+  "excludedCare": 8,
+  "excludedByProductPage": 1,
+  "salePricedListingColorways": 952,
+  "shoeCareModels": 7,
+  "outlet": {
+    "models": 674,
+    "colorways": 948,
+    "overlapModels": 643,
+    "onlyModels": 31
+  },
+  "blackFriday": {
+    "models": 481,
+    "colorways": 684,
+    "overlapModels": 439,
+    "onlyModels": 42
+  },
+  "newIn": {
+    "models": 28,
+    "colorways": 40,
+    "overlapModels": 20,
+    "onlyModels": 8
+  },
+  "officialCategories": [
+    {
+      "label": "Loafers",
+      "path": "/en-GB/women-shoes/Loafers/",
+      "models": 49,
+      "colorways": 79
+    },
+    {
+      "label": "Mary Jane",
+      "path": "/en-GB/women-shoes/Mary-Jane/",
+      "models": 63,
+      "colorways": 81
+    },
+    {
+      "label": "Ballerinas",
+      "path": "/en-GB/women-shoes/ballerinas/",
+      "models": 43,
+      "colorways": 63
+    },
+    {
+      "label": "Pumps",
+      "path": "/en-GB/women-shoes/court-shoes/",
+      "models": 47,
+      "colorways": 75
+    },
+    {
+      "label": "Sneakers",
+      "path": "/en-GB/women-shoes/Sneakers/",
+      "models": 25,
+      "colorways": 34
+    },
+    {
+      "label": "Ankle boots",
+      "path": "/en-GB/women-shoes/ankle-boots/",
+      "models": 204,
+      "colorways": 283
+    },
+    {
+      "label": "Boots",
+      "path": "/en-GB/women-shoes/boots/",
+      "models": 67,
+      "colorways": 102
+    },
+    {
+      "label": "Sandals",
+      "path": "/en-GB/women-shoes/sandals/",
+      "models": 162,
+      "colorways": 225
+    },
+    {
+      "label": "Heeled Sandals",
+      "path": "/en-GB/women-shoes/heeled-sandals/",
+      "models": 81,
+      "colorways": 113
+    },
+    {
+      "label": "Flat Sandals",
+      "path": "/en-GB/women-shoes/flat-sandals/",
+      "models": 40,
+      "colorways": 59
+    },
+    {
+      "label": "Espadrilles",
+      "path": "/en-GB/women-shoes/Espadrilles/",
+      "models": 18,
+      "colorways": 32
+    },
+    {
+      "label": "Wedges",
+      "path": "/en-GB/women-shoes/Wedges/",
+      "models": 38,
+      "colorways": 49
+    },
+    {
+      "label": "Slingbacks",
+      "path": "/en-GB/women-shoes/Slingbacks/",
+      "models": 36,
+      "colorways": 41
+    },
+    {
+      "label": "Mules",
+      "path": "/en-GB/women-shoes/Mules/",
+      "models": 5,
+      "colorways": 9
+    },
+    {
+      "label": "Rubber Boots",
+      "path": "/en-GB/hottest/rubber-boots/",
+      "models": 4,
+      "colorways": 9
+    },
+    {
+      "label": "Over-the-knee boots",
+      "path": "/en-GB/women-shoes/Over-the-knee boots/",
+      "models": 2,
+      "colorways": 4
+    }
+  ],
+  "categories": [
+    {
+      "name": "Ankle boots",
+      "count": 281
+    },
+    {
+      "name": "Ballerinas",
+      "count": 50
+    },
+    {
+      "name": "Boots",
+      "count": 102
+    },
+    {
+      "name": "Espadrilles",
+      "count": 29
+    },
+    {
+      "name": "Loafers",
+      "count": 79
+    },
+    {
+      "name": "Mary Jane",
+      "count": 54
+    },
+    {
+      "name": "Mules",
+      "count": 11
+    },
+    {
+      "name": "Pumps",
+      "count": 78
+    },
+    {
+      "name": "Sandals",
+      "count": 160
+    },
+    {
+      "name": "Slingbacks",
+      "count": 34
+    },
+    {
+      "name": "Sneakers",
+      "count": 31
+    },
+    {
+      "name": "Wedges",
+      "count": 49
+    },
+    {
+      "name": "Women's shoes",
+      "count": 24
+    }
+  ],
+  "modelFamilies": 688,
+  "galleryProducts": 982,
+  "coverage": {
+    "full": true,
+    "reasons": []
+  },
+  "quality": {
+    "ok": true,
+    "completeness": "FULL",
+    "reasons": [],
+    "families": 688,
+    "multiColorFamilies": 222,
+    "verifiedNewArrivals": 0,
+    "galleryCoverage": 1,
+    "categories": [
+      "Ballerinas",
+      "Sandals",
+      "Slingbacks",
+      "Mary Jane",
+      "Boots",
+      "Wedges",
+      "Ankle boots",
+      "Mules",
+      "Loafers",
+      "Espadrilles",
+      "Women's shoes",
+      "Pumps",
+      "Sneakers"
+    ],
+    "leakageCount": 0,
+    "decisionLog": "ACCEPTED FULL: 688 families, 982 products, gallery 100%"
+  },
+  "excludedSurfaces": {
+    "bags": "Handbags, scarves and hats in the women's shoes landing and category grids are excluded by name and product-page breadcrumb.",
+    "shoeCare": "Shoe Care in the women's shoes menu is outside the footwear count.",
+    "outlet": "Outlet women's listings are measured and not added again. Overlapping models stay once in the current women's catalog; outlet-only models stay out.",
+    "blackFriday": "Black Friday is a separate sale surface. Discounted colorways already in the women's shoes listing stay in this baseline; Black Friday-only models stay out.",
+    "newIn": "New In is a merchandising menu. This first import clears new badges so later refreshes can tell arrivals from the baseline."
+  },
+  "errors": []
+}
