@@ -40,7 +40,7 @@ export default function Header({ onNavigate, currentView }: HeaderProps) {
                     currentView === item.id ? "text-ink underline" : "text-ink-muted"
                   }`}
                 >
-                  {item.label.toLocaleLowerCase(item.id === "visual-wall" ? "en" : "tr")}
+                  {item.id === "visual-wall" ? item.label : item.label.toLocaleLowerCase("tr")}
                 </button>
               ))}
             </div>
