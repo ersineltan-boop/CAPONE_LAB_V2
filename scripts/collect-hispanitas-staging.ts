@@ -91,5 +91,5 @@ if (full) {
     products,
   }, null, 2)}\n`);
 }
-console.log(JSON.stringify({ status: report.status, displayedTotal: report.displayedTotal, listingIdentities: report.listingIdentities, acceptedProducts: products.length, errors: result.errors.slice(0, 12) }, null, 2));
-if (!full) process.exitCode = 1;
+console.log(JSON.stringify({ status: report.status, displayedTotal: report.displayedTotal, listingIdentities: report.listingIdentities, acceptedProducts: products.length, lastGoodRetained: report.lastGoodRetained, errors: result.errors.slice(0, 12) }, null, 2));
+if (!full && lastGood == null) process.exitCode = 1;
