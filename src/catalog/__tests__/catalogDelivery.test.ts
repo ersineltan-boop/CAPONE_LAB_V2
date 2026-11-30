@@ -408,7 +408,7 @@ describe("startup architecture", () => {
     expect(PRIMARY_NAV_ITEMS.map((item) => item.label)).toEqual([
       "MARKALAR",
       "PAZARYERLERİ",
-      "LAB",
+      "All Styles",
       "KAYDETTİKLERİM",
       "MARKA ADAYLARI",
     ]);
