@@ -5552,26 +5552,35 @@
       "segment": "UNCLASSIFIED",
       "influenceRole": "UNCLASSIFIED",
       "trackingPriority": "P2",
-      "isActive": false,
+      "isActive": true,
       "collectorType": "CUSTOM_ADAPTER",
-      "collectionStatus": "NEEDS_CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Official UNISA en-GB women's footwear catalog. Activation requires a full refresh and gallery validation.",
+      "notes": "Onboarding FULL: html-listing locale=en-GB",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
       "collectionUrl": "https://www.unisa-europa.com",
-      "collectionPaths": ["/en-GB/women-shoes/"],
-      "footwearCollectionUrls": ["https://www.unisa-europa.com/en-GB/women-shoes/"],
-      "collectionDiscoveryStatus": "VERIFIED",
+      "collectionPaths": [
+        "/en-GB/women-shoes/"
+      ],
+      "footwearCollectionUrls": [
+        "https://www.unisa-europa.com/en-GB/women-shoes/"
+      ],
+      "collectionDiscoveryStatus": "AUTO_DISCOVERED",
       "productLimit": 1200,
       "backfillLimit": 1200,
       "supportsMultipleImages": true,
-      "discoverySources": ["official-unisa-en-gb"],
+      "discoverySources": [
+        "official-unisa-en-gb"
+      ],
       "classificationStatus": "UNREVIEWED",
-      "radarEligible": false
+      "radarEligible": false,
+      "footwearCollectionHandles": [
+        "/en-GB/women-shoes/"
+      ]
     }
   ]
 }

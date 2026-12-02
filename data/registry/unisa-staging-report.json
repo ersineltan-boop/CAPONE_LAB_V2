@@ -1,51 +1,82 @@
 {
   "sourceId": "unisa",
   "locale": "en-GB",
-  "generatedAt": "2026-11-30T08:26:31.963Z",
+  "generatedAt": "2026-12-02T09:22:25.644Z",
   "status": "FULL",
   "activated": false,
   "baseline": true,
-  "refresh": "Staging only. A refresh is bounded to 1600 requests and 420000 ms. A 401, 403, 429, or challenge page stops later source requests, and the validated snapshot stays in place. Complete coverage requires the en-GB see-all model and colorway identity set to match again at the end.",
-  "lastGoodRetained": false,
-  "accessStopped": false,
-  "requests": 1007,
-  "requestCap": 1600,
-  "budgetMs": 420000,
-  "firstPageConfirmed": true,
   "listingUrl": "https://www.unisa-europa.com/en-GB/women-shoes/",
-  "listingModels": 737,
-  "listingColorways": 1037,
-  "footwearListingColorways": 984,
-  "acceptedProducts": 982,
-  "excludedBags": 40,
+  "listingModels": 742,
+  "listingColorways": 1044,
+  "footwearListingColorways": 989,
+  "acceptedProducts": 987,
+  "excludedBags": 41,
   "excludedCare": 8,
   "excludedByProductPage": 1,
-  "salePricedListingColorways": 952,
+  "colorwayDifferences": [
+    {
+      "modelId": 10196,
+      "sku": "CUZZI_YAK-BLACK",
+      "colorId": 17,
+      "color": "BLACK",
+      "url": "https://www.unisa-europa.com/en-GB/cuzzi-yak-10196?color=BLACK",
+      "name": "Furry Mary Janes",
+      "reason": "outlet-only",
+      "galleryImages": 5,
+      "crumbs": [
+        "Unisa",
+        "Outlet",
+        "Women's shoes",
+        "Furry Mary Janes",
+        "Yolanda Coolen",
+        "Yolanda Coolen"
+      ]
+    },
+    {
+      "modelId": 10196,
+      "sku": "CUZZI_YAK-IVORY",
+      "colorId": 85,
+      "color": "IVORY",
+      "url": "https://www.unisa-europa.com/en-GB/cuzzi-yak-10196?color=IVORY",
+      "name": "Furry Mary Janes",
+      "reason": "outlet-only",
+      "galleryImages": 6,
+      "crumbs": [
+        "Unisa",
+        "Outlet",
+        "Women's shoes",
+        "Furry Mary Janes",
+        "Yolanda Coolen",
+        "Yolanda Coolen"
+      ]
+    }
+  ],
+  "salePricedListingColorways": 657,
   "shoeCareModels": 7,
   "outlet": {
-    "models": 674,
-    "colorways": 948,
-    "overlapModels": 643,
-    "onlyModels": 31
+    "models": 672,
+    "colorways": 946,
+    "overlapModels": 640,
+    "onlyModels": 32
   },
   "blackFriday": {
-    "models": 481,
-    "colorways": 684,
-    "overlapModels": 439,
-    "onlyModels": 42
+    "models": 0,
+    "colorways": 0,
+    "overlapModels": 0,
+    "onlyModels": 0
   },
   "newIn": {
-    "models": 28,
-    "colorways": 40,
+    "models": 31,
+    "colorways": 41,
     "overlapModels": 20,
-    "onlyModels": 8
+    "onlyModels": 11
   },
   "officialCategories": [
     {
       "label": "Loafers",
       "path": "/en-GB/women-shoes/Loafers/",
-      "models": 49,
-      "colorways": 79
+      "models": 50,
+      "colorways": 80
     },
     {
       "label": "Mary Jane",
@@ -74,26 +105,26 @@
     {
       "label": "Ankle boots",
       "path": "/en-GB/women-shoes/ankle-boots/",
-      "models": 204,
-      "colorways": 283
+      "models": 207,
+      "colorways": 287
     },
     {
       "label": "Boots",
       "path": "/en-GB/women-shoes/boots/",
-      "models": 67,
-      "colorways": 102
+      "models": 68,
+      "colorways": 103
     },
     {
       "label": "Sandals",
       "path": "/en-GB/women-shoes/sandals/",
-      "models": 162,
-      "colorways": 225
+      "models": 161,
+      "colorways": 224
     },
     {
       "label": "Heeled Sandals",
       "path": "/en-GB/women-shoes/heeled-sandals/",
-      "models": 81,
-      "colorways": 113
+      "models": 80,
+      "colorways": 112
     },
     {
       "label": "Flat Sandals",
@@ -129,7 +160,7 @@
       "label": "Rubber Boots",
       "path": "/en-GB/hottest/rubber-boots/",
       "models": 4,
-      "colorways": 9
+      "colorways": 6
     },
     {
       "label": "Over-the-knee boots",
@@ -138,62 +169,8 @@
       "colorways": 4
     }
   ],
-  "categories": [
-    {
-      "name": "Ankle boots",
-      "count": 281
-    },
-    {
-      "name": "Ballerinas",
-      "count": 50
-    },
-    {
-      "name": "Boots",
-      "count": 102
-    },
-    {
-      "name": "Espadrilles",
-      "count": 29
-    },
-    {
-      "name": "Loafers",
-      "count": 79
-    },
-    {
-      "name": "Mary Jane",
-      "count": 54
-    },
-    {
-      "name": "Mules",
-      "count": 11
-    },
-    {
-      "name": "Pumps",
-      "count": 78
-    },
-    {
-      "name": "Sandals",
-      "count": 160
-    },
-    {
-      "name": "Slingbacks",
-      "count": 34
-    },
-    {
-      "name": "Sneakers",
-      "count": 31
-    },
-    {
-      "name": "Wedges",
-      "count": 49
-    },
-    {
-      "name": "Women's shoes",
-      "count": 24
-    }
-  ],
-  "modelFamilies": 688,
-  "galleryProducts": 982,
+  "modelFamilies": 692,
+  "galleryProducts": 987,
   "coverage": {
     "full": true,
     "reasons": []
@@ -202,8 +179,8 @@
     "ok": true,
     "completeness": "FULL",
     "reasons": [],
-    "families": 688,
-    "multiColorFamilies": 222,
+    "families": 692,
+    "multiColorFamilies": 223,
     "verifiedNewArrivals": 0,
     "galleryCoverage": 1,
     "categories": [
@@ -222,14 +199,12 @@
       "Sneakers"
     ],
     "leakageCount": 0,
-    "decisionLog": "ACCEPTED FULL: 688 families, 982 products, gallery 100%"
+    "decisionLog": "ACCEPTED FULL: 692 families, 987 products, gallery 100%"
   },
-  "excludedSurfaces": {
-    "bags": "Handbags, scarves and hats in the women's shoes landing and category grids are excluded by name and product-page breadcrumb.",
-    "shoeCare": "Shoe Care in the women's shoes menu is outside the footwear count.",
-    "outlet": "Outlet women's listings are measured and not added again. Overlapping models stay once in the current women's catalog; outlet-only models stay out.",
-    "blackFriday": "Black Friday is a separate sale surface. Discounted colorways already in the women's shoes listing stay in this baseline; Black Friday-only models stay out.",
-    "newIn": "New In is a merchandising menu. This first import clears new badges so later refreshes can tell arrivals from the baseline."
-  },
-  "errors": []
+  "errors": [],
+  "priorStagingGap": {
+    "footwearListingColorways": 984,
+    "acceptedProducts": 982,
+    "note": "The 30 Nov gap is CUZZI_YAK BLACK and IVORY. Both product-page colorways are women's shoes with complete official galleries. The breadcrumb is Outlet and there is no women's silhouette category, so both stay out as outlet-only."
+  }
 }

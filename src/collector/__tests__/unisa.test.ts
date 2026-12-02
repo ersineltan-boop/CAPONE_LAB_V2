@@ -261,9 +261,74 @@ describe("UNISA en-GB women's footwear", () => {
     });
     expect(result.products).toEqual([]);
     expect(result.excludedByProductPage).toBe(1);
+    expect(result.excludedColorways.map((colorway) => colorway.reason)).toEqual(["not-footwear", "not-footwear"]);
+    expect(result.excludedColorways.map((colorway) => colorway.sku)).toEqual(["DIMAS_F26_BS-BROWN", "DIMAS_F26_BS-MISTRAL"]);
     expect(result.errors).toEqual([]);
     expect(result.footwearListingColorways).toBe(2);
     expect(evaluateOfficialSourceCoverage({ ...result, acceptedProductCount: 0 }).full).toBe(false);
+  });
+
+  it("records both outlet colorways and keeps a complete official gallery out of the footwear count", async () => {
+    const outletUrl = "https://www.unisa-europa.com/en-GB/cuzzi-yak-10196";
+    const outletListing = listingHtml.replace(
+      "productsLeft = [",
+      `productsLeft = [{"name":"Furry Mary Janes","id":10196,"url":"${outletUrl}","tags":[],"price":{"percent":0},"colors":{"17":{"nameUrl":"BLACK","idColor":17},"85":{"nameUrl":"IVORY","idColor":85}}},`,
+    );
+    const outletPage = page(`
+<ol>
+<li><span itemprop="name">Unisa</span></li>
+<li><span itemprop="name">Outlet</span></li>
+<li><span itemprop="name">Women's shoes</span></li>
+<li><span itemprop="name">Furry Mary Janes</span></li>
+</ol>
+<h1 class="product-title">Furry Mary Janes</h1>
+<div class="images-product">
+<a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-black-63504.jpg"></a>
+<a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-black-0d37d.jpg"></a>
+</div>
+<div class="product-detail">
+<span class="product-reference">CUZZI_YAK</span>
+<meta itemprop="sku" content="CUZZI_YAK" />
+<input id="idProduct" value="10196" />
+<ul><li class="product-color selected" data-id="17"></li><li class="product-color" data-id="85"></li></ul>
+<div class="js-composition">Color: Black (Black)</div>
+</div>
+`, outletUrl);
+    const ivory = JSON.stringify({
+      data: {
+        images: `<div class="images-product"><a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-ivory-bd6e5.jpg"></a><a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-ivory-52869.jpg"></a><a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-ivory-9df02.jpg"></a><a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-ivory-847af.jpg"></a><a href="https://www.unisa-europa.com/uploads/sandalias-cuzzi-yak-ivory-61eb0.jpg"></a></div>`,
+        features: "Color: Ivory (White)",
+      },
+    });
+    const transport = http({ listing: outletListing });
+    const result = await collectUnisa({
+      concurrency: 1,
+      http: {
+        async fetchText(url) {
+          if (url.startsWith(outletUrl) && url.includes("type=ajax")) return { ok: true, status: 200, url, text: ivory };
+          if (url.startsWith(outletUrl)) return { ok: true, status: 200, url, text: outletPage };
+          return transport.http.fetchText(url);
+        },
+      },
+    });
+    expect(result.errors).toEqual([]);
+    expect(result.excludedColorways).toEqual([
+      expect.objectContaining({
+        sku: "CUZZI_YAK-BLACK",
+        url: `${outletUrl}?color=BLACK`,
+        reason: "outlet-only",
+        galleryImages: 2,
+        name: "Furry Mary Janes",
+      }),
+      expect.objectContaining({
+        sku: "CUZZI_YAK-IVORY",
+        url: `${outletUrl}?color=IVORY`,
+        reason: "outlet-only",
+        galleryImages: 5,
+      }),
+    ]);
+    expect(result.products.map((product) => product.color)).toEqual(["BROWN", "MISTRAL"]);
+    expect(result.footwearListingColorways).toBe(result.products.length + result.excludedColorways.length);
   });
 
   it("retries a color gallery after a transient server error", async () => {

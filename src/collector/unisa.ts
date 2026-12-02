@@ -137,6 +137,18 @@ interface ParsedProduct {
   errors: string[];
 }
 
+export interface UnisaExcludedColorway {
+  modelId: number;
+  sku: string;
+  colorId: number;
+  color: string;
+  url: string;
+  name: string;
+  reason: "outlet-only" | "not-footwear";
+  galleryImages: number;
+  crumbs: string[];
+}
+
 export interface UnisaCollectionResult extends CollectionAttemptResult {
   requests: number;
   accessStopped: boolean;
@@ -147,6 +159,7 @@ export interface UnisaCollectionResult extends CollectionAttemptResult {
   excludedBags: number;
   excludedCare: number;
   excludedByProductPage: number;
+  excludedColorways: UnisaExcludedColorway[];
   salePricedListingColorways: number;
   outlet: SurfaceCount;
   blackFriday: SurfaceCount;
@@ -532,20 +545,27 @@ export function parseUnisaProductPage(html: string, pageUrl: string): ParsedProd
   };
 }
 
-export function parseUnisaColorAjax(text: string, slug: string, colorId: number): ProductColor | null {
-  let imagesHtml = text;
-  let features = text;
-  if (text.trim().startsWith("{")) {
-    try {
-      const parsed = JSON.parse(text) as { data?: { images?: unknown; features?: unknown } };
-      imagesHtml = String(parsed.data?.images ?? "");
-      features = String(parsed.data?.features ?? "");
-    } catch {
-      return null;
-    }
+function colorResponse(text: string): { imagesHtml: string; features: string } | null {
+  if (!text.trim().startsWith("{")) return { imagesHtml: text, features: text };
+  try {
+    const parsed = JSON.parse(text) as { data?: { images?: unknown; features?: unknown } };
+    return { imagesHtml: String(parsed.data?.images ?? ""), features: String(parsed.data?.features ?? "") };
+  } catch {
+    return null;
   }
-  const fields = compositionFields(features);
-  const images = galleryFor(imagesHtml, slug);
+}
+
+/** Images the official color response actually contains, including a short gallery. */
+export function countUnisaColorImages(text: string, slug: string): number {
+  const response = colorResponse(text);
+  return response ? galleryFor(response.imagesHtml, slug).length : 0;
+}
+
+export function parseUnisaColorAjax(text: string, slug: string, colorId: number): ProductColor | null {
+  const response = colorResponse(text);
+  if (!response) return null;
+  const fields = compositionFields(response.features);
+  const images = galleryFor(response.imagesHtml, slug);
   if (!fields.token || images.length < 2) return null;
   return { colorId, token: fields.token, images, material: fields.material, heelHeight: fields.heelHeight, toeShape: fields.toeShape };
 }
@@ -612,6 +632,7 @@ function emptyResult(state: CollectState, extra: Partial<UnisaCollectionResult> 
     excludedBags: 0,
     excludedCare: 0,
     excludedByProductPage: 0,
+    excludedColorways: [],
     salePricedListingColorways: 0,
     outlet: emptySurface(),
     blackFriday: emptySurface(),
@@ -760,6 +781,7 @@ export async function collectUnisa(options: {
   const products: PilotProduct[] = [];
   const discovered = new Set<string>();
   const excludedModels = new Set<number>();
+  const excludedColorways: UnisaExcludedColorway[] = [];
   let excludedByProductPage = 0;
   const acceptedKeys = new Set<string>();
   const concurrency = Math.max(1, options.concurrency ?? 4);
@@ -777,9 +799,32 @@ export async function collectUnisa(options: {
       return;
     }
     const crumbCategory = categoryFromCrumbs(parsed.crumbs);
-    if (crumbCategory === "exclude" || isUnisaNonFootwear(parsed.name, model.url)) {
+    const namedNonFootwear = isUnisaNonFootwear(parsed.name, model.url);
+    if (crumbCategory === "exclude" || namedNonFootwear) {
       excludedModels.add(model.id);
       excludedByProductPage += 1;
+      const outletOnly = parsed.crumbs.some((crumb) => /\boutlet\b/i.test(crumb)) && !namedNonFootwear;
+      const reason = outletOnly ? "outlet-only" : "not-footwear";
+      for (const [colorId, listed] of model.colors) {
+        let galleryImages = colorId === parsed.selectedColorId ? parsed.colors[0]?.images.length ?? 0 : 0;
+        if (colorId !== parsed.selectedColorId) {
+          const ajax = await fetchPage(`${model.url}?color=${colorId}&type=ajax`, false);
+          galleryImages = ajax ? countUnisaColorImages(ajax.text, slug) : 0;
+          if (state.stop) return;
+        }
+        const token = listed.nameUrl || parsed.colors.find((color) => color.colorId === colorId)?.token || "";
+        excludedColorways.push({
+          modelId: model.id,
+          sku: token ? `${parsed.sku}-${token}` : parsed.sku,
+          colorId,
+          color: token,
+          url: token ? `${model.url}?color=${encodeURIComponent(token)}` : model.url,
+          name: parsed.name,
+          reason,
+          galleryImages,
+          crumbs: parsed.crumbs,
+        });
+      }
       return;
     }
     let category = crumbCategory?.category ?? null;
@@ -922,6 +967,7 @@ export async function collectUnisa(options: {
     excludedBags,
     excludedCare,
     excludedByProductPage,
+    excludedColorways: excludedColorways.sort((a, b) => a.url.localeCompare(b.url)),
     salePricedListingColorways,
     outlet: combine(exclusionListings.outlet),
     blackFriday: combine(exclusionListings.blackFriday),

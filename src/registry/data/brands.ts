@@ -4964,5 +4964,40 @@ export const brandEntries: BrandRegistryEntry[] = [
     notes: "Official Europe PT BATA-only women. 641 rows reconciled; 509 footwear; 132 excluded. Country denotes Czech brand origin (official company history). Influence scores not assessed. Existing refresh schedule unchanged.",
     classificationStatus: "UNREVIEWED",
     radarEligible: false,
+  }),
+  brand({
+    id: "unisa",
+    brand: "UNISA",
+    country: "Spain",
+    collectionUrl: "https://www.unisa-europa.com",
+    footwearCollectionUrls: [
+      "https://www.unisa-europa.com/en-GB/women-shoes/",
+    ],
+    footwearCollectionHandles: [
+      "/en-GB/women-shoes/",
+    ],
+    collectionDiscoveryStatus: "AUTO_DISCOVERED",
+    backfillLimit: 1200,
+    segment: "UNCLASSIFIED",
+    role: "UNCLASSIFIED",
+    footwearInfluence: 0,
+    directionalInfluence: 0,
+    commercialInfluence: 0,
+    trackingPriority: "P2",
+    officialUrl: "https://www.unisa-europa.com",
+    collectionPaths: [
+      "/en-GB/women-shoes/",
+    ],
+    collectorType: "CUSTOM_ADAPTER",
+    collectionStatus: "READY_AUTOMATIC",
+    productLimit: 1200,
+    supportsMultipleImages: true,
+    discoverySources: [
+      "official-unisa-en-gb",
+    ],
+    isActive: true,
+    notes: "Onboarding FULL: html-listing locale=en-GB",
+    classificationStatus: "UNREVIEWED",
+    radarEligible: false,
   })
 ];

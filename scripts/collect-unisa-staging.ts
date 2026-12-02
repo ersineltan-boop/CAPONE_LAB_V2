@@ -70,6 +70,7 @@ const report = {
   excludedBags: result.excludedBags,
   excludedCare: result.excludedCare,
   excludedByProductPage: result.excludedByProductPage,
+  colorwayDifferences: result.excludedColorways,
   salePricedListingColorways: result.salePricedListingColorways,
   shoeCareModels: result.shoeCareModels,
   outlet: result.outlet,
