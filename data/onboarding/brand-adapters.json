@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T07:25:45.288Z",
+  "updatedAt": "2026-12-02T08:29:02.533Z",
   "adapters": {
     "alexandre-birman": {
       "platform": "SHOPIFY",
@@ -186,6 +186,18 @@
       ],
       "footwearPaths": [
         "/en/shoes/ladies"
+      ]
+    },
+    "unisa": {
+      "platform": "EXISTING CAPONE ADAPTER",
+      "strategy": "html-listing",
+      "sourceUrl": "https://www.unisa-europa.com",
+      "locale": "en-GB",
+      "collectionPaths": [
+        "/en-GB/women-shoes/"
+      ],
+      "footwearPaths": [
+        "/en-GB/women-shoes/"
       ]
     }
   }

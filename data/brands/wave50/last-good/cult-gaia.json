@@ -2,8 +2,8 @@
   "slug": "cult-gaia",
   "brand": "CULT GAIA",
   "officialUrl": "https://cultgaia.com",
-  "snapshotId": "cult-gaia:2026-11-28T08:59:32.656Z",
-  "collectedAt": "2026-11-28T08:59:32.656Z",
+  "snapshotId": "cult-gaia:2026-12-02T07:28:41.416Z",
+  "collectedAt": "2026-12-02T07:28:41.416Z",
   "catalogPaths": [
     "/collections/shoes"
   ],
@@ -11,18 +11,18 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 172,
-    "collected": 172,
+    "sourceTotal": 174,
+    "collected": 174,
     "missing": 0,
     "coverage": 100,
     "excluded": 0,
     "paginationExhausted": true,
-    "galleryComplete": 172,
+    "galleryComplete": 174,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 36,
+  "newArrivalsFootwear": 38,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -5703,6 +5703,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "cult-gaia--maryam-raffia-sandal",
+      "brand": "CULT GAIA",
+      "canonicalName": "Maryam Raffia Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309462.jpg?v=1795564119",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/261117_DR_CG_PF27_149_JEMMIA_DRESS_OW_0016.jpg?v=1795460829",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309632.jpg?v=1795564119",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309552.jpg?v=1795564119",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309612.jpg?v=1795564119"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://cultgaia.com/products/maryam-raffia-sandal-natural",
+          "handle": "maryam-raffia-sandal-natural",
+          "title": "MARYAM RAFFIA SANDAL - NATURAL",
+          "color": "NATURAL",
+          "sku": "SDUH4146RF4165TAN35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309462.jpg?v=1795564119",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/261117_DR_CG_PF27_149_JEMMIA_DRESS_OW_0016.jpg?v=1795460829",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309632.jpg?v=1795564119",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309552.jpg?v=1795564119",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/MARYAMSANDAL_NAT_261016_CultGaia_R27309612.jpg?v=1795564119"
+          ],
+          "category": "SANDAL",
+          "productType": "SHOES",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "cult-gaia--maryam-sandal-luwak",
       "brand": "CULT GAIA",
       "canonicalName": "Maryam Sandal Luwak",
@@ -5947,6 +5983,44 @@
             "https://cdn.shopify.com/s/files/1/0336/7793/files/PENELOPEPUMP_BLK_261016_CultGaia_R2729916.jpg?v=1793748080"
           ],
           "category": "PUMP",
+          "productType": "SHOES",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "cult-gaia--reign-raffia-sandal",
+      "brand": "CULT GAIA",
+      "canonicalName": "Reign Raffia Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIAHEEL_NAT_261016_CultGaia_R27293882.jpg?v=1795564072",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_261014_DR_CG_R27_ECOM_67_SHOES_0054.jpg?v=1795564064",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_NAT_261016_CultGaia_R27296032.jpg?v=1795564072",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_261014_DR_CG_R27_ECOM_67_SHOES_0058.jpg?v=1795564064",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_NAT_261016_CultGaia_R27294322.jpg?v=1795564072",
+        "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_NAT_261016_CultGaia_R27295072.jpg?v=1795564072"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://cultgaia.com/products/reign-raffia-sandal-natural",
+          "handle": "reign-raffia-sandal-natural",
+          "title": "REIGN RAFFIA SANDAL - NATURAL",
+          "color": "NATURAL",
+          "sku": "SDMH381023SH1471TAN35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIAHEEL_NAT_261016_CultGaia_R27293882.jpg?v=1795564072",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_261014_DR_CG_R27_ECOM_67_SHOES_0054.jpg?v=1795564064",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_NAT_261016_CultGaia_R27296032.jpg?v=1795564072",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_261014_DR_CG_R27_ECOM_67_SHOES_0058.jpg?v=1795564064",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_NAT_261016_CultGaia_R27294322.jpg?v=1795564072",
+            "https://cdn.shopify.com/s/files/1/0336/7793/files/REIGNRAFFIASANDAL_NAT_261016_CultGaia_R27295072.jpg?v=1795564072"
+          ],
+          "category": "SANDAL",
           "productType": "SHOES",
           "inNewArrivals": true,
           "isNew": true,
@@ -6329,6 +6403,7 @@
     "https://cultgaia.com/products/kristy-mule-luwak",
     "https://cultgaia.com/products/luna-woven-mule-toffee",
     "https://cultgaia.com/products/luna-woven-mule-caramel",
+    "https://cultgaia.com/products/maryam-raffia-sandal-natural",
     "https://cultgaia.com/products/maryam-sandal-luwak",
     "https://cultgaia.com/products/mina-sandal-luwak",
     "https://cultgaia.com/products/noa-sandal-black",
@@ -6336,6 +6411,7 @@
     "https://cultgaia.com/products/penelope-embellished-pump-bloom-multi",
     "https://cultgaia.com/products/noa-sandal-cava",
     "https://cultgaia.com/products/penelope-pump-black",
+    "https://cultgaia.com/products/reign-raffia-sandal-natural",
     "https://cultgaia.com/products/raya-pave-sandal-sand-dollar",
     "https://cultgaia.com/products/raya-pave-sandal-clear",
     "https://cultgaia.com/products/stella-sandal-black",

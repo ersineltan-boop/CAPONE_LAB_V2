@@ -2,8 +2,8 @@
   "slug": "naked-wolfe",
   "brand": "NAKED WOLFE",
   "officialUrl": "https://nakedwolfe.com",
-  "snapshotId": "naked-wolfe:2026-11-29T14:42:36.573Z",
-  "collectedAt": "2026-11-29T14:42:36.573Z",
+  "snapshotId": "naked-wolfe:2026-12-02T07:28:41.416Z",
+  "collectedAt": "2026-12-02T07:28:41.416Z",
   "catalogPaths": [
     "/collections/view-all-womens"
   ],
@@ -11,23 +11,83 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 272,
-    "collected": 272,
+    "sourceTotal": 274,
+    "collected": 274,
     "missing": 0,
     "coverage": 100,
     "excluded": 56,
     "paginationExhausted": true,
-    "galleryComplete": 272,
+    "galleryComplete": 274,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 103,
+  "newArrivalsFootwear": 105,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
   "referenceNewArrivalsMatch": null,
   "families": [
+    {
+      "modelFamilyId": "naked-wolfe--myla-black-leather",
+      "brand": "NAKED WOLFE",
+      "canonicalName": "Myla Black Leather",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-01.jpg?v=1796032590",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-02.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-03.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-04.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-05.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-01.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-02.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-03.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-04.jpg?v=1796032591",
+        "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-05.jpg?v=1796032591"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://nakedwolfe.com/products/myla-black-leather",
+          "handle": "myla-black-leather",
+          "title": "Myla Black Leather",
+          "color": null,
+          "sku": "5059796524189",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-01.jpg?v=1796032590",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-02.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-03.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-04.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-BLACK-05.jpg?v=1796032591"
+          ],
+          "category": "PUMP",
+          "productType": "Heels",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://nakedwolfe.com/products/myla-zebra-pony",
+          "handle": "myla-zebra-pony",
+          "title": "Myla Zebra Pony",
+          "color": "Myla Zebra Pony",
+          "sku": "5059796834301",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-01.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-02.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-03.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-04.jpg?v=1796032591",
+            "https://cdn.shopify.com/s/files/1/1117/4418/files/MYLA-ZEBRA-05.jpg?v=1796032591"
+          ],
+          "category": "PUMP",
+          "productType": "Heels",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "shopify-variant-tag"
+    },
     {
       "modelFamilyId": "naked-wolfe--haute-zebra-pony",
       "brand": "NAKED WOLFE",
@@ -8381,6 +8441,8 @@
     }
   ],
   "productUrls": [
+    "https://nakedwolfe.com/products/myla-black-leather",
+    "https://nakedwolfe.com/products/myla-zebra-pony",
     "https://nakedwolfe.com/products/haute-zebra-pony",
     "https://nakedwolfe.com/products/haute-black-leather",
     "https://nakedwolfe.com/products/haute-black-suede",

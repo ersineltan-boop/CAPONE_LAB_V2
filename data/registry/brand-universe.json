@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T17:41:51.102Z",
+  "generatedAt": "2026-12-02T08:15:22.491Z",
   "brands": [
     {
       "id": "schutz",
@@ -3639,7 +3639,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=38. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=34. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -4565,7 +4565,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=1170. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=1167. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -5552,26 +5552,35 @@
       "segment": "UNCLASSIFIED",
       "influenceRole": "UNCLASSIFIED",
       "trackingPriority": "P2",
-      "isActive": false,
+      "isActive": true,
       "collectorType": "CUSTOM_ADAPTER",
-      "collectionStatus": "NEEDS_CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Official UNISA en-GB women's footwear catalog. Activation requires a full refresh and gallery validation.",
+      "notes": "Onboarding FULL: html-listing locale=en-GB",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
       "collectionUrl": "https://www.unisa-europa.com",
-      "collectionPaths": ["/en-GB/women-shoes/"],
-      "footwearCollectionUrls": ["https://www.unisa-europa.com/en-GB/women-shoes/"],
-      "collectionDiscoveryStatus": "VERIFIED",
+      "collectionPaths": [
+        "/en-GB/women-shoes/"
+      ],
+      "footwearCollectionUrls": [
+        "https://www.unisa-europa.com/en-GB/women-shoes/"
+      ],
+      "collectionDiscoveryStatus": "AUTO_DISCOVERED",
       "productLimit": 1200,
       "backfillLimit": 1200,
       "supportsMultipleImages": true,
-      "discoverySources": ["official-unisa-en-gb"],
+      "discoverySources": [
+        "official-unisa-en-gb"
+      ],
       "classificationStatus": "UNREVIEWED",
-      "radarEligible": false
+      "radarEligible": false,
+      "footwearCollectionHandles": [
+        "/en-GB/women-shoes/"
+      ]
     }
   ]
 }
