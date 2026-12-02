@@ -85,6 +85,12 @@ export async function probeBrandSource(input: {
     return probeBobbies(input.http);
   }
 
+  if (input.slug === "unisa") {
+    const { UNISA_ORIGIN, probeUnisa } = await import("../collector/unisa");
+    if (new URL(baseUrl).origin !== UNISA_ORIGIN) throw new Error("Unregistered UNISA source");
+    return probeUnisa(input.http);
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");

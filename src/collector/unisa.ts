@@ -1,4 +1,5 @@
-import { defaultOnboardingHttp } from "../onboarding/http";
+import { defaultOnboardingHttp, type OnboardingHttp } from "../onboarding/http";
+import type { ProbeResult } from "../onboarding/types";
 import type { CollectionAttemptResult } from "./collectWithFallback";
 import { inferFootwearCategoryFromSignals } from "./footwearGate";
 import type { FootwearCategory, PilotProduct } from "./types";
@@ -6,7 +7,8 @@ import type { FootwearCategory, PilotProduct } from "./types";
 /** Official storefront locale for this catalog: English, United Kingdom. */
 export const UNISA_ORIGIN = "https://www.unisa-europa.com";
 export const UNISA_LOCALE = "en-GB";
-export const UNISA_LISTING_URL = `${UNISA_ORIGIN}/${UNISA_LOCALE}/women-shoes/`;
+export const UNISA_FOOTWEAR_PATH = `/${UNISA_LOCALE}/women-shoes/`;
+export const UNISA_LISTING_URL = `${UNISA_ORIGIN}${UNISA_FOOTWEAR_PATH}`;
 export const UNISA_REQUEST_CAP = 1600;
 export const UNISA_BUDGET_MS = 420_000;
 
@@ -54,6 +56,35 @@ const ENTITIES: Readonly<Record<string, string>> = {
 
 export interface UnisaHttp {
   fetchText(url: string): Promise<{ ok: boolean; status: number; url: string; text: string }>;
+}
+
+export function unisaStorefrontHttp(http: OnboardingHttp): UnisaHttp {
+  return {
+    fetchText: (url) => http.fetchText(url, {
+      headers: { Cookie: "_lang=en; _pais=GB", "Accept-Language": "en-GB,en;q=0.9" },
+      timeoutMs: 25_000,
+    }),
+  };
+}
+
+export async function probeUnisa(http: OnboardingHttp): Promise<ProbeResult> {
+  const response = await unisaStorefrontHttp(http).fetchText(UNISA_LISTING_URL);
+  const blocked = unisaAccessStopped(response.status, response.text);
+  const locale = !blocked && response.ok ? localeError(response.url, response.text, true) : null;
+  const listing = !blocked && response.ok && !locale ? parseUnisaListing(response.text) : null;
+  const verified = Boolean(listing?.models.size && !listing.errors.length);
+  return {
+    platform: "EXISTING CAPONE ADAPTER",
+    strategy: "html-listing",
+    status: verified ? "VALIDATING" : "PRIORITY_BLOCKED",
+    sourceUrl: UNISA_ORIGIN,
+    locale: UNISA_LOCALE,
+    collectionPaths: verified ? [UNISA_FOOTWEAR_PATH] : [],
+    footwearPaths: verified ? [UNISA_FOOTWEAR_PATH] : [],
+    products: [],
+    blocker: verified ? null : locale ?? listing?.errors[0] ?? `UNISA listing unavailable (HTTP ${response.status})`,
+    notes: "Official en-GB women's footwear. Full collection verifies exact product galleries.",
+  };
 }
 
 export interface UnisaMenuLink {
@@ -596,15 +627,7 @@ export async function collectUnisa(options: {
   now?: () => number;
   log?: (message: string) => void;
 } = {}): Promise<UnisaCollectionResult> {
-  const http = options.http ?? {
-    async fetchText(url: string) {
-      const response = await defaultOnboardingHttp.fetchText(url, {
-        headers: { Cookie: "_lang=en; _pais=GB", "Accept-Language": "en-GB,en;q=0.9" },
-        timeoutMs: 25000,
-      });
-      return { ok: response.ok, status: response.status, url: response.url, text: response.text };
-    },
-  };
+  const http = options.http ?? unisaStorefrontHttp(defaultOnboardingHttp);
   const cap = options.requestCap ?? UNISA_REQUEST_CAP;
   const budgetMs = options.budgetMs ?? UNISA_BUDGET_MS;
   const started = (options.now ?? Date.now)();

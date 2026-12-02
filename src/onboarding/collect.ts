@@ -70,6 +70,12 @@ export async function collectCandidateToStaging(input: {
     if (config) return collectBobbies(config, http);
   }
 
+  if (input.slug === "unisa" && input.probe.strategy === "html-listing") {
+    const { UNISA_ORIGIN, collectUnisa, unisaStorefrontHttp } = await import("../collector/unisa");
+    if (new URL(input.sourceUrl).origin !== UNISA_ORIGIN) throw new Error("Unregistered UNISA source");
+    return collectUnisa({ http: unisaStorefrontHttp(http) });
+  }
+
   if ((input.slug === "casadei" || input.slug === "jil-sander") && input.probe.strategy === "salesforce-public") {
     const { collectOfficialSalesforce } = await import("../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce({ id: input.slug, brand: input.brand, baseUrl: input.sourceUrl, collectionPaths: input.probe.footwearPaths, maxProducts: 200, collectMode: "full" }, http);

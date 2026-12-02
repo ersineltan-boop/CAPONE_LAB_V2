@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { prepareFirstBrandBaseline } from "../../onboarding/activate";
 import { auditFootwearLeakage, evaluateOfficialSourceCoverage, evaluateQualityGate } from "../../onboarding/validate";
 import { extractStyleIdentity } from "../../modelFamily/styleCode";
+import { collectCandidateToStaging } from "../../onboarding/collect";
+import { probeBrandSource } from "../../onboarding/probe";
 import {
   UNISA_LISTING_URL,
   collectUnisa,
@@ -108,6 +110,30 @@ function http(overrides: { listing?: string; product?: string; status?: number }
 }
 
 describe("UNISA en-GB women's footwear", () => {
+  it("routes official onboarding through the same UK catalog and gallery checks", async () => {
+    const sourceUrl = new URL(UNISA_LISTING_URL).origin;
+    const http = {
+      async fetchText(url: string) {
+        return { ok: true, status: 200, url, text: listingHtml };
+      },
+    };
+    const probe = await probeBrandSource({ slug: "unisa", brand: "UNISA", sourceUrl, http });
+    expect(probe).toMatchObject({
+      status: "VALIDATING",
+      locale: "en-GB",
+      footwearPaths: ["/en-GB/women-shoes/"],
+    });
+    const blocked = await collectCandidateToStaging({
+      slug: "unisa",
+      brand: "UNISA",
+      sourceUrl,
+      probe,
+      http: { async fetchText(url) { return { ok: false, status: 403, url, text: "" }; } },
+    });
+    expect(blocked.products).toEqual([]);
+    expect(blocked.errors).toEqual(["UNISA_ACCESS:403"]);
+  });
+
   it("keeps bags, shoe care and a repeated editorial card out of the colorway identity", () => {
     expect(isUnisaNonFootwear("Leather ankle boot with a track sole", productUrl)).toBeNull();
     expect(isUnisaNonFootwear("Leather soles with latex foam")).toBe("care");
