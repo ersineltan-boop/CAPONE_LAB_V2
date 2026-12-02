@@ -291,7 +291,10 @@ export function extractStyleIdentity(product: RawAnalyzedProduct): StyleIdentity
   const source = product.source.trim().toLowerCase();
   const sku = firstVariantSku(product);
 
-  if ((source === "casadei" || source === "jil-sander" || source === "unisa") && product.sourceModelCode?.trim()) {
+  if (
+    (source === "casadei" || source === "jil-sander" || source === "hispanitas" || source === "unisa") &&
+    product.sourceModelCode?.trim()
+  ) {
     return { code: product.sourceModelCode.trim(), verified: true };
   }
 

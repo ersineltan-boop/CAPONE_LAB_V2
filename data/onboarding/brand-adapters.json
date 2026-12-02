@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T16:11:11.712Z",
+  "updatedAt": "2026-11-30T07:25:45.288Z",
   "adapters": {
     "alexandre-birman": {
       "platform": "SHOPIFY",
@@ -175,6 +175,17 @@
       ],
       "footwearPaths": [
         "/en/30011797-view-all"
+      ]
+    },
+    "hispanitas": {
+      "platform": "EXISTING CAPONE ADAPTER",
+      "strategy": "html-listing",
+      "sourceUrl": "https://www.hispanitas.com",
+      "collectionPaths": [
+        "/en/shoes/ladies"
+      ],
+      "footwearPaths": [
+        "/en/shoes/ladies"
       ]
     }
   }

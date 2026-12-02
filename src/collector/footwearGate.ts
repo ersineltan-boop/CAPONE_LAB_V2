@@ -672,6 +672,22 @@ export function evaluateStoredPilotProduct(input: {
     matchedSignals:['exact-source-product-category'],
   };
 
+  // Hispanitas publishes Derby and Transitional Barefoot as their own women's
+  // shoe categories. The shared taxonomy has no silhouette for either name.
+  const hispanitasPath = input.sourceCategoryPath ?? input.collectionPath ?? "";
+  const hispanitasOpaque = input.category === "OTHER_FOOTWEAR" &&
+    /^https:\/\/www\.hispanitas\.com\/en\/shoes\/ladies\/(?:derby|transitional-barefoot)\/[a-z0-9]+-\d+$/i.test(input.productUrl) &&
+    hispanitasPath.startsWith("/en/shoes/ladies/") &&
+    input.productUrl.startsWith(`https://www.hispanitas.com${hispanitasPath}/`);
+  if (hispanitasOpaque) {
+    return {
+      decision: "ACCEPT_FOOTWEAR",
+      category: "OTHER_FOOTWEAR",
+      validationMethod: "STORED_PRODUCT_REVIEW",
+      matchedSignals: ["official-hispanitas-category"],
+    };
+  }
+
   const titleSupport = hasTitleHandleFootwearSupport({
     title: input.productName,
     handle,

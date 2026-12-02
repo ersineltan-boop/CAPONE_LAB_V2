@@ -60,7 +60,7 @@ describe("primary navigation", () => {
     expect(CATALOG_NAV_ITEMS.map((item) => item.label)).toEqual([
       "MARKALAR",
       "PAZARYERLERİ",
-      "VISUAL",
+      "All Styles",
     ]);
     expect(SECONDARY_NAV_ITEMS.map((item) => item.label)).toEqual([
       "KAYDETTİKLERİM",

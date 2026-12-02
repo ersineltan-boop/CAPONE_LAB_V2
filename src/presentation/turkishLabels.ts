@@ -468,7 +468,7 @@ export const UI_COPY = {
   brandNewArrivals: "YENİ GELENLER",
   categoryAllChip: "TÜMÜ",
   categoriesHeading: "KATEGORİLER",
-  visualTitle: "VISUAL",
+  visualTitle: "All Styles",
   visualOnlyNew: "Sadece yeni gelenler",
   visualNewFirst: "Kaynakta yeni olanlar önce",
   visualSubtitle: "Toplanan kadın ayakkabıları — temel kategori duvarı",
