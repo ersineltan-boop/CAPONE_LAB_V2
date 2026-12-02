@@ -233,6 +233,11 @@ export async function collectBrandByCollectorType(
     return collectJwAnderson(config);
   }
 
+  if (entry.id === "hispanitas") {
+    const { collectHispanitas } = await import("../../collector/hispanitas");
+    return collectHispanitas();
+  }
+
   if (entry.id === "sergio-rossi") {
     return collectSergioRossi(config);
   }
