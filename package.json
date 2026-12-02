@@ -81,6 +81,7 @@
     "collect:official-shopify": "tsx scripts/collect-official-shopify.ts",
     "collect:official-shopify-next": "tsx scripts/collect-official-shopify-next.ts",
     "collect:salesforce-womens-footwear": "tsx scripts/collect-salesforce-womens-footwear.ts",
+    "collect:vagabond-staging": "tsx scripts/collect-vagabond-staging.ts",
     "postinstall": "node scripts/hydrate-existing-brand-delivery.mjs"
   },
   "dependencies": {
