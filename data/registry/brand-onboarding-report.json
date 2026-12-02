@@ -1,23 +1,57 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T17:52:57.666Z",
+  "generatedAt": "2026-12-02T08:29:02.533Z",
   "dryRun": false,
   "summary": {
-    "activeBrandsBefore": 85,
-    "activeBrandsAfter": 85,
+    "activeBrandsBefore": 86,
+    "activeBrandsAfter": 87,
     "attempted": 5,
-    "activated": 0,
-    "partial": 0,
-    "blocked": 4,
+    "activated": 1,
+    "partial": 1,
+    "blocked": 3,
     "customAdapterRequired": 0,
-    "failed": 1,
+    "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "BALENCIAGA",
-      "slug": "balenciaga",
-      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "brand": "VAGABOND",
+      "slug": "vagabond-shoemakers",
+      "attemptedAt": "2026-12-02T08:29:02.533Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "html-listing",
+      "status": "PARTIAL",
+      "productsFound": 231,
+      "families": 89,
+      "realMultiColorFamilies": 51,
+      "verifiedNewArrivals": 0,
+      "galleryImageCoverage": 1,
+      "categoriesFound": [
+        "Ankle Boots",
+        "Loafers",
+        "Pumps",
+        "Shoes",
+        "Boots",
+        "Slingback",
+        "Sneakers",
+        "Ballet Flats",
+        "Mary Janes",
+        "Sandals",
+        "Thong",
+        "Mules"
+      ],
+      "blocker": "Toplayıcı hataları var; Sayfalamanın tamamlandığı doğrulanamadı; Resmî kadın ayakkabısı kaynak toplamı eksik",
+      "marketplaceCoverage": {
+        "farfetch": 10,
+        "levelShoes": 49
+      },
+      "activationDecision": "partial",
+      "notes": "ACCEPTED FULL: 89 families, 231 products, gallery 100%; coverage not FULL: Toplayıcı hataları var; Sayfalamanın tamamlandığı doğrulanamadı; Resmî kadın ayakkabısı kaynak toplamı eksik"
+    },
+    {
+      "brand": "FERRAGAMO",
+      "slug": "ferragamo",
+      "attemptedAt": "2026-12-02T08:29:02.533Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -29,37 +63,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 2,
-        "levelShoes": 3
+        "farfetch": 15,
+        "levelShoes": 6
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "CELINE",
-      "slug": "celine",
-      "attemptedAt": "2026-11-29T17:52:57.666Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "CHARLES & KEITH",
-      "slug": "charles-keith",
-      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "brand": "INTENTIONALLY BLANK",
+      "slug": "intentionally-blank",
+      "attemptedAt": "2026-12-02T08:29:02.533Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,16 +84,16 @@
       "categoriesFound": [],
       "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
+        "farfetch": 8,
+        "levelShoes": 49
       },
       "activationDecision": "blocked",
       "notes": "Probe threw; recorded as blocked and continuing"
     },
     {
-      "brand": "COACH",
-      "slug": "coach",
-      "attemptedAt": "2026-11-29T17:52:57.666Z",
+      "brand": "JORGE BISCHOFF",
+      "slug": "jorge-bischoff",
+      "attemptedAt": "2026-12-02T08:29:02.533Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -90,34 +103,48 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 5,
+        "farfetch": 14,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+      "notes": "Probe threw; recorded as blocked and continuing"
     },
     {
-      "brand": "COURRÈGES",
-      "slug": "courr-ges",
-      "attemptedAt": "2026-11-29T17:52:57.666Z",
-      "detectedPlatform": "SITEMAP PRODUCT CRAWL",
-      "sourceStrategy": "sitemap-product-crawl",
-      "status": "FAILED",
-      "productsFound": 9,
-      "families": 5,
-      "realMultiColorFamilies": 1,
-      "verifiedNewArrivals": 0,
-      "galleryImageCoverage": 0,
-      "categoriesFound": [],
-      "blocker": "footwear leakage: 9",
+      "brand": "UNISA",
+      "slug": "unisa",
+      "attemptedAt": "2026-12-02T08:29:02.533Z",
+      "detectedPlatform": "EXISTING CAPONE ADAPTER",
+      "sourceStrategy": "html-listing",
+      "status": "ACTIVE",
+      "productsFound": 987,
+      "families": 692,
+      "realMultiColorFamilies": 223,
+      "verifiedNewArrivals": 2,
+      "galleryImageCoverage": 1,
+      "categoriesFound": [
+        "Ballerinas",
+        "Sandals",
+        "Slingbacks",
+        "Mary Jane",
+        "Boots",
+        "Wedges",
+        "Ankle boots",
+        "Mules",
+        "Loafers",
+        "Espadrilles",
+        "Women's shoes",
+        "Pumps",
+        "Sneakers"
+      ],
+      "blocker": null,
       "marketplaceCoverage": {
-        "farfetch": 1,
+        "farfetch": 0,
         "levelShoes": 0
       },
-      "activationDecision": "skip",
-      "notes": "Sitemap exposed 40 product URLs; REJECTED: footwear leakage: 9"
+      "activationDecision": "activate",
+      "notes": "ACCEPTED FULL: 692 families, 987 products, gallery 100%"
     }
   ]
 }

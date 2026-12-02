@@ -2,8 +2,8 @@
   "slug": "khaite",
   "brand": "KHAITE",
   "officialUrl": "https://khaite.com",
-  "snapshotId": "khaite:2026-11-28T08:59:32.656Z",
-  "collectedAt": "2026-11-28T08:59:32.656Z",
+  "snapshotId": "khaite:2026-12-02T07:28:41.416Z",
+  "collectedAt": "2026-12-02T07:28:41.416Z",
   "catalogPaths": [
     "/collections/shoes",
     "/collections/sale-shoes"
@@ -12,13 +12,13 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 204,
-    "collected": 204,
+    "sourceTotal": 197,
+    "collected": 197,
     "missing": 0,
     "coverage": 100,
     "excluded": 4,
     "paginationExhausted": true,
-    "galleryComplete": 204,
+    "galleryComplete": 197,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
@@ -270,11 +270,11 @@
           "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -352,83 +352,7 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--arizona-mid-platform-boot",
-      "brand": "KHAITE",
-      "canonicalName": "Arizona Mid Platform Boot",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_A.jpg?v=1790264874",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_B_5e7ad4ce-b46c-4214-bbfe-4610c5cb6ab4.jpg?v=1793126613",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_C.jpg?v=1790264873",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_D.jpg?v=1790264873",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_E.jpg?v=1790264873",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/black_ce7ec180-94a9-46db-95e5-6a0cf171bf12.png?v=1792373088"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/arizona-mid-calf-platform-boot-in-black-leather",
-          "handle": "arizona-mid-calf-platform-boot-in-black-leather",
-          "title": "Arizona Mid-Calf Platform Boot in Black Leather",
-          "color": "BLACK",
-          "sku": "F1136-994-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_A.jpg?v=1790264874",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_B_5e7ad4ce-b46c-4214-bbfe-4610c5cb6ab4.jpg?v=1793126613",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_C.jpg?v=1790264873",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_D.jpg?v=1790264873",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_E.jpg?v=1790264873",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/black_ce7ec180-94a9-46db-95e5-6a0cf171bf12.png?v=1792373088"
-          ],
-          "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--arizona-stretch-ankle-boot",
-      "brand": "KHAITE",
-      "canonicalName": "Arizona Stretch Ankle Boot",
-      "category": "ANKLE_BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_A.jpg?v=1792079272",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_B_d5c14b4c-77f2-413c-8cc1-895bc0794cb8.jpg?v=1793126065",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_C.jpg?v=1792079272",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_D.jpg?v=1792079273",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_E.jpg?v=1792079272",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at5.59.23PM.png?v=1792447172"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/arizona-stretch-ankle-boot-in-saddle-suede",
-          "handle": "arizona-stretch-ankle-boot-in-saddle-suede",
-          "title": "Arizona Stretch Ankle Boot in Saddle Suede",
-          "color": "SADDLE",
-          "sku": "F1122-1047-799",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_A.jpg?v=1792079272",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_B_d5c14b4c-77f2-413c-8cc1-895bc0794cb8.jpg?v=1793126065",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_C.jpg?v=1792079272",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_D.jpg?v=1792079273",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_E.jpg?v=1792079272",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at5.59.23PM.png?v=1792447172"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--arizona-stretch-ankle-boot--arizona-stretch-ankle-boot-in-dark-grey-suede",
       "brand": "KHAITE",
       "canonicalName": "Arizona Stretch Ankle Boot",
       "category": "ANKLE_BOOT",
@@ -466,42 +390,104 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--nevada-stretch-high-boot",
+      "modelFamilyId": "khaite--arizona-stretch-ankle-boot--arizona-stretch-ankle-boot-in-saddle-suede",
       "brand": "KHAITE",
-      "canonicalName": "Nevada Stretch High Boot",
-      "category": "BOOT",
+      "canonicalName": "Arizona Stretch Ankle Boot",
+      "category": "ANKLE_BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_A.jpg?v=1792079285",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_B_21b05077-1ef6-424b-ba08-94da5c47c71e.jpg?v=1793312138",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_C.jpg?v=1792079286",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_D.jpg?v=1792079285",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_E.jpg?v=1792079286",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.37.57PM.png?v=1792467487"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_A.jpg?v=1792079272",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_B_d5c14b4c-77f2-413c-8cc1-895bc0794cb8.jpg?v=1793126065",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_C.jpg?v=1792079272",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_D.jpg?v=1792079273",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_E.jpg?v=1792079272",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at5.59.23PM.png?v=1792447172"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/nevada-stretch-high-boot-in-saddle-suede",
-          "handle": "nevada-stretch-high-boot-in-saddle-suede",
-          "title": "Nevada Stretch High Boot in Saddle Suede",
+          "productUrl": "https://khaite.com/products/arizona-stretch-ankle-boot-in-saddle-suede",
+          "handle": "arizona-stretch-ankle-boot-in-saddle-suede",
+          "title": "Arizona Stretch Ankle Boot in Saddle Suede",
           "color": "SADDLE",
-          "sku": "F1067-1047-799",
+          "sku": "F1122-1047-799",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_A.jpg?v=1792079285",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_B_21b05077-1ef6-424b-ba08-94da5c47c71e.jpg?v=1793312138",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_C.jpg?v=1792079286",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_D.jpg?v=1792079285",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_E.jpg?v=1792079286",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.37.57PM.png?v=1792467487"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_A.jpg?v=1792079272",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_B_d5c14b4c-77f2-413c-8cc1-895bc0794cb8.jpg?v=1793126065",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_C.jpg?v=1792079272",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_D.jpg?v=1792079273",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_SADDLE_F1122-1047-799_E.jpg?v=1792079272",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at5.59.23PM.png?v=1792447172"
           ],
-          "category": "BOOT",
+          "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--arizona-stretch-ankle-boot--arizona-ankle-boot-40-in-bordeaux",
+      "brand": "KHAITE",
+      "canonicalName": "Arizona Stretch Ankle Boot",
+      "category": "ANKLE_BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
+          "handle": "arizona-ankle-boot-40-in-bordeaux",
+          "title": "Arizona Stretch Ankle Boot in Bordeaux",
+          "color": "BORDEAUX",
+          "sku": "F1122-994-531",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-black",
+          "handle": "arizona-ankle-boot-40-in-black",
+          "title": "Arizona Stretch Ankle Boot in Black Leather",
+          "color": "BLACK",
+          "sku": "F1122-994-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "khaite--anouk-fringe-loafer",
@@ -670,7 +656,7 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "khaite--nevada-stretch-high-boot--nevada-ankle-stretch-boot-85-in-dark-brown",
+      "modelFamilyId": "khaite--nevada-stretch-high-boot",
       "brand": "KHAITE",
       "canonicalName": "Nevada Stretch High Boot",
       "category": "ANKLE_BOOT",
@@ -730,66 +716,80 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "khaite--arizona-stretch-ankle-boot--arizona-ankle-boot-40-in-bordeaux",
+      "modelFamilyId": "khaite--nevada-stretch-high-boot--nevada-stretch-high-boot-in-saddle-suede",
       "brand": "KHAITE",
-      "canonicalName": "Arizona Stretch Ankle Boot",
-      "category": "ANKLE_BOOT",
+      "canonicalName": "Nevada Stretch High Boot",
+      "category": "BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_A.jpg?v=1792079285",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_B_21b05077-1ef6-424b-ba08-94da5c47c71e.jpg?v=1793312138",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_C.jpg?v=1792079286",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_D.jpg?v=1792079285",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_E.jpg?v=1792079286",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.37.57PM.png?v=1792467487"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
-          "handle": "arizona-ankle-boot-40-in-bordeaux",
-          "title": "Arizona Stretch Ankle Boot in Bordeaux",
-          "color": "BORDEAUX",
-          "sku": "F1122-994-531",
+          "productUrl": "https://khaite.com/products/nevada-stretch-high-boot-in-saddle-suede",
+          "handle": "nevada-stretch-high-boot-in-saddle-suede",
+          "title": "Nevada Stretch High Boot in Saddle Suede",
+          "color": "SADDLE",
+          "sku": "F1067-1047-799",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_A.jpg?v=1792079285",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_B_21b05077-1ef6-424b-ba08-94da5c47c71e.jpg?v=1793312138",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_C.jpg?v=1792079286",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_D.jpg?v=1792079285",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/NEVADA-ANKLE-BOOT-85_SADDLE_F1067-1047-799_E.jpg?v=1792079286",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.37.57PM.png?v=1792467487"
           ],
-          "category": "ANKLE_BOOT",
+          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-black",
-          "handle": "arizona-ankle-boot-40-in-black",
-          "title": "Arizona Stretch Ankle Boot in Black Leather",
-          "color": "BLACK",
-          "sku": "F1122-994-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": false,
-      "groupingReason": "handle-family"
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--arizona-mid-platform-boot",
+      "brand": "KHAITE",
+      "canonicalName": "Arizona Mid Platform Boot",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_A.jpg?v=1790264874",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_B_5e7ad4ce-b46c-4214-bbfe-4610c5cb6ab4.jpg?v=1793126613",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_C.jpg?v=1790264873",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_D.jpg?v=1790264873",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_E.jpg?v=1790264873",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/black_ce7ec180-94a9-46db-95e5-6a0cf171bf12.png?v=1792373088"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/arizona-mid-calf-platform-boot-in-black-leather",
+          "handle": "arizona-mid-calf-platform-boot-in-black-leather",
+          "title": "Arizona Mid-Calf Platform Boot in Black Leather",
+          "color": "BLACK",
+          "sku": "F1136-994-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_A.jpg?v=1790264874",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_B_5e7ad4ce-b46c-4214-bbfe-4610c5cb6ab4.jpg?v=1793126613",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_C.jpg?v=1790264873",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_D.jpg?v=1790264873",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-MIDCALF-PLATFORM-90_BLACK_F1136-994-200_E.jpg?v=1790264873",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/black_ce7ec180-94a9-46db-95e5-6a0cf171bf12.png?v=1792373088"
+          ],
+          "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--colt-slip-on-loafer",
@@ -2197,13 +2197,7 @@
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-SUEDE_F1100-964-200_D_jpg.jpg?v=1754339003",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-SUEDE_F1100-964-200_C_jpg.jpg?v=1754339003",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-SUEDE_F1100-964-200_E_jpg.jpg?v=1752850760",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at4.23.08PM.png?v=1754338994",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_A_jpg.jpg?v=1757969628",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_B_jpg.jpg?v=1757969628",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_D_jpg.jpg?v=1759344115",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_C_jpg.jpg?v=1759344115",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_E_jpg.jpg?v=1757969628",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.41.36PM.png?v=1759344102"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at4.23.08PM.png?v=1754338994"
       ],
       "variants": [
         {
@@ -2224,8 +2218,8 @@
           "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         },
         {
           "productUrl": "https://khaite.com/products/ona-ankle-boot-55-in-camel-black",
@@ -2266,29 +2260,9 @@
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/ona-ankle-boot-55-in-black-white",
-          "handle": "ona-ankle-boot-55-in-black-white",
-          "title": "Ona Ankle Boot in Zebra Print Haircalf",
-          "color": "BLACK / WHITE",
-          "sku": "F1100-711-294",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_A_jpg.jpg?v=1757969628",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_B_jpg.jpg?v=1757969628",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_D_jpg.jpg?v=1759344115",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_C_jpg.jpg?v=1759344115",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_BLACK-WHITE_F1100-711-294_E_jpg.jpg?v=1757969628",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.41.36PM.png?v=1759344102"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "handle-family"
     },
     {
@@ -5150,152 +5124,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marfa-knee-high-boot",
-      "brand": "KHAITE",
-      "canonicalName": "Marfa Knee High Boot",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1992_Product_4a06d113-a570-4612-ba75-ec44d40fd2f2.jpg?v=1747859992",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_be90ba3b-97f7-4455-ae8e-f0fc7d94cdfd.jpg?v=1747859992",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2072_Product_cbadbd44-910c-4a6e-90aa-130112150786.jpg?v=1747859992",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2020_Product_5debbafb-6f1c-4b96-9333-bce616c5fb6f.jpg?v=1747859992",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_On-Figure.jpg?v=1747859992",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-12at4.58.42PM.png?v=1747859992"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-black",
-          "handle": "marfa-classic-flat-knee-high-boot-in-black",
-          "title": "Marfa Knee-High Boot in Black Leather",
-          "color": "BLACK",
-          "sku": "F1071-824-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1992_Product_4a06d113-a570-4612-ba75-ec44d40fd2f2.jpg?v=1747859992",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_be90ba3b-97f7-4455-ae8e-f0fc7d94cdfd.jpg?v=1747859992",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2072_Product_cbadbd44-910c-4a6e-90aa-130112150786.jpg?v=1747859992",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2020_Product_5debbafb-6f1c-4b96-9333-bce616c5fb6f.jpg?v=1747859992",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_On-Figure.jpg?v=1747859992",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-12at4.58.42PM.png?v=1747859992"
-          ],
-          "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--fallon-boot",
-      "brand": "KHAITE",
-      "canonicalName": "Fallon Boot",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_A_jpg.jpg?v=1757969598",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_B_jpg.jpg?v=1757969598",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_D_jpg.jpg?v=1759328628",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_C_jpg.jpg?v=1759328628",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_E_jpg.jpg?v=1757969598",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at10.23.31AM.png?v=1759328618"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/fallon-boot-35-in-black",
-          "handle": "fallon-boot-35-in-black",
-          "title": "Fallon Boot in Black Leather",
-          "color": "BLACK",
-          "sku": "F1121-994-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_A_jpg.jpg?v=1757969598",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_B_jpg.jpg?v=1757969598",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_D_jpg.jpg?v=1759328628",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_C_jpg.jpg?v=1759328628",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_E_jpg.jpg?v=1757969598",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at10.23.31AM.png?v=1759328618"
-          ],
-          "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--apollo-flat-ankle-boot",
-      "brand": "KHAITE",
-      "canonicalName": "Apollo Flat Ankle Boot",
-      "category": "ANKLE_BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6451_PRODUCT_878cd2e3-1370-406e-ade5-694569e39176.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6465_PRODUCT_72d0737e-8937-4a15-bc01-9925b44631b1.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6312_PRODUCT_72257386-3b90-4a25-9985-bb7ae9c4bdfc.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_0004_ADJ_d2ff14f9-9dd0-4922-9fb7-913440e30069.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2023-09-28at11.07.07AM.png?v=1747859986"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/apollo-ankle-boot-in-black",
-          "handle": "apollo-ankle-boot-in-black",
-          "title": "Apollo Flat Ankle Boot in Black Leather",
-          "color": "BLACK",
-          "sku": "F1082-836-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6451_PRODUCT_878cd2e3-1370-406e-ade5-694569e39176.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6465_PRODUCT_72d0737e-8937-4a15-bc01-9925b44631b1.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6312_PRODUCT_72257386-3b90-4a25-9985-bb7ae9c4bdfc.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_0004_ADJ_d2ff14f9-9dd0-4922-9fb7-913440e30069.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2023-09-28at11.07.07AM.png?v=1747859986"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marfa-ankle-boot-coffee",
-      "brand": "KHAITE",
-      "canonicalName": "Marfa Ankle Boot Coffee",
-      "category": "ANKLE_BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
-          "handle": "marfa-classic-flat-ankle-boot-in-coffee",
-          "title": "Marfa Ankle Boot in Coffee Suede",
-          "color": "COFFEE",
-          "sku": "F1066-726-899",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--miles-loafer-ebano",
       "brand": "KHAITE",
       "canonicalName": "Miles Loafer Ebano",
@@ -5402,42 +5230,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--miles-loafer--miles-loafer-35-in-vintage-brown-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Miles Loafer",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_A_jpg.jpg?v=1757969860",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_B_jpg.jpg?v=1757969860",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_D_jpg.jpg?v=1757969860",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_E_jpg.jpg?v=1757969860",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.09.43PM.png?v=1759342188"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miles-loafer-35-in-vintage-brown-leather",
-          "handle": "miles-loafer-35-in-vintage-brown-leather",
-          "title": "Miles Loafer in Vintage Brown Leather",
-          "color": "VINTAGE BROWN",
-          "sku": "F4060-992-646",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_A_jpg.jpg?v=1757969860",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_B_jpg.jpg?v=1757969860",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_D_jpg.jpg?v=1757969860",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_E_jpg.jpg?v=1757969860",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.09.43PM.png?v=1759342188"
-          ],
-          "category": "LOAFER",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--marlene-ballerina",
       "brand": "KHAITE",
       "canonicalName": "Marlene Ballerina",
@@ -5482,58 +5274,11 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marlene-low-pump",
+      "modelFamilyId": "khaite--jett-d-orsay-low-pump-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Marlene Low Pump",
+      "canonicalName": "Jett D Orsay Low Pump Glazed",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A_Alt.jpg?v=1777501338",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A.jpg?v=1777501338",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B.jpg?v=1777501339",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B-ALT.jpg?v=1777501338",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_C.jpg?v=1777501339",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_D.jpg?v=1777501339",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_E.jpg?v=1777501338",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.43PM.png?v=1778442768"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marlene-pump-50-in-pale-yellow",
-          "handle": "marlene-pump-50-in-pale-yellow",
-          "title": "Marlene Low Pump in Pale Yellow",
-          "color": "PALE YELLOW",
-          "sku": "F2055-1027-615",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A_Alt.jpg?v=1777501338",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A.jpg?v=1777501338",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B.jpg?v=1777501339",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B-ALT.jpg?v=1777501338",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_C.jpg?v=1777501339",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_D.jpg?v=1777501339",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_E.jpg?v=1777501338",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.43PM.png?v=1778442768"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--jett-d-orsay-low-pump-in-python-embossed-taupe",
-      "brand": "KHAITE",
-      "canonicalName": "Jett D'Orsay Low Pump in Python-Embossed Taupe",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_A_jpg.jpg?v=1752850694",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_B_jpg.jpg?v=1752850694",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_D_jpg.jpg?v=1754333868",
@@ -5542,25 +5287,6 @@
         "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850"
       ],
       "variants": [
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
-          "handle": "jett-dorsay-pump-45-in-taupe",
-          "title": "Jett D'Orsay Low Pump in Python-Embossed Taupe",
-          "color": "TAUPE",
-          "sku": "F2041-803-461",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
         {
           "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-black",
           "handle": "jett-dorsay-pump-45-in-black",
@@ -5574,44 +5300,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_C_jpg.jpg?v=1754333868",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_E_jpg.jpg?v=1752850694",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--bella-low-pump",
-      "brand": "KHAITE",
-      "canonicalName": "Bella Low Pump",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_A.jpg?v=1768486308",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_B.jpg?v=1768486308",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_C.jpg?v=1768486308",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_D.jpg?v=1768486309",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_E.jpg?v=1768486309",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.13.01PM.png?v=1768594385"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/bella-pump-55-in-natural-python-embossed-leather",
-          "handle": "bella-pump-55-in-natural-python-embossed-leather",
-          "title": "Bella Low Pump in Natural Python-Embossed Leather",
-          "color": "NATURAL",
-          "sku": "F2049-803-121",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_A.jpg?v=1768486308",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_B.jpg?v=1768486308",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_C.jpg?v=1768486308",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_D.jpg?v=1768486309",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_NATURAL-PYTHON-EMBOSSED_F2049-803-121_E.jpg?v=1768486309",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.13.01PM.png?v=1768594385"
           ],
           "category": "PUMP",
           "productType": "Shoes",
@@ -5798,6 +5486,118 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at10.24.27AM.png?v=1759328672"
           ],
           "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--harvey-over-knee-high-boot-morning-dove",
+      "brand": "KHAITE",
+      "canonicalName": "Harvey Over Knee High Boot Morning Dove",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_A_jpg.jpg?v=1757969606",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_B_jpg.jpg?v=1757969606",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_D_jpg.jpg?v=1759331189",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_C_jpg.jpg?v=1759331189",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_E_jpg.jpg?v=1757969606",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.06.10AM.png?v=1759331176"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/harvey-otk-boot-85-in-morning-dove-taupe",
+          "handle": "harvey-otk-boot-85-in-morning-dove-taupe",
+          "title": "Harvey Over-the-Knee High Boot in Morning Dove Suede and Taupe Python-Embossed Leather",
+          "color": "MORNING DOVE / TAUPE",
+          "sku": "F1119-996-648",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_A_jpg.jpg?v=1757969606",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_B_jpg.jpg?v=1757969606",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_D_jpg.jpg?v=1759331189",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_C_jpg.jpg?v=1759331189",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_E_jpg.jpg?v=1757969606",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.06.10AM.png?v=1759331176"
+          ],
+          "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--harvey-over-knee-high-boot-zebra-haircalf",
+      "brand": "KHAITE",
+      "canonicalName": "Harvey Over Knee High Boot Zebra Haircalf",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_A_jpg.jpg?v=1757969621",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_B_jpg.jpg?v=1757969621",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_D_jpg.jpg?v=1759331245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_C_jpg.jpg?v=1759331245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_E_jpg.jpg?v=1757969621",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.07.01AM.png?v=1759331226"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
+          "handle": "harvey-otk-boot-85-in-black-white",
+          "title": "Harvey Over-the-Knee High Boot in Zebra Print Haircalf and Black Suede",
+          "color": "BLACK / WHITE",
+          "sku": "F1119-997-294",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_A_jpg.jpg?v=1757969621",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_B_jpg.jpg?v=1757969621",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_D_jpg.jpg?v=1759331245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_C_jpg.jpg?v=1759331245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_E_jpg.jpg?v=1757969621",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.07.01AM.png?v=1759331226"
+          ],
+          "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--apollo-flat-ankle-boot",
+      "brand": "KHAITE",
+      "canonicalName": "Apollo Flat Ankle Boot",
+      "category": "ANKLE_BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6451_PRODUCT_878cd2e3-1370-406e-ade5-694569e39176.jpg?v=1747859986",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6465_PRODUCT_72d0737e-8937-4a15-bc01-9925b44631b1.jpg?v=1747859986",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6312_PRODUCT_72257386-3b90-4a25-9985-bb7ae9c4bdfc.jpg?v=1747859986",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_0004_ADJ_d2ff14f9-9dd0-4922-9fb7-913440e30069.jpg?v=1747859986",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2023-09-28at11.07.07AM.png?v=1747859986"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/apollo-ankle-boot-in-black",
+          "handle": "apollo-ankle-boot-in-black",
+          "title": "Apollo Flat Ankle Boot in Black Leather",
+          "color": "BLACK",
+          "sku": "F1082-836-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6451_PRODUCT_878cd2e3-1370-406e-ade5-694569e39176.jpg?v=1747859986",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6465_PRODUCT_72d0737e-8937-4a15-bc01-9925b44631b1.jpg?v=1747859986",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6312_PRODUCT_72257386-3b90-4a25-9985-bb7ae9c4bdfc.jpg?v=1747859986",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_0004_ADJ_d2ff14f9-9dd0-4922-9fb7-913440e30069.jpg?v=1747859986",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2023-09-28at11.07.07AM.png?v=1747859986"
+          ],
+          "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -7012,98 +6812,32 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--bella-pump-glazed",
+      "modelFamilyId": "khaite--jett-d-orsay-pump--jett-dorsay-pump-85-in-taupe",
       "brand": "KHAITE",
-      "canonicalName": "Bella Pump Glazed",
+      "canonicalName": "Jett D Orsay Pump",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_A.jpg?v=1768486274",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_B.jpg?v=1768486274",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_C.jpg?v=1768486274",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_D.jpg?v=1768486274",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_E.jpg?v=1768486273",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.11.33PM.png?v=1769812922",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_A.jpg?v=1768486263",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_B.jpg?v=1768486263",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_C.jpg?v=1768486263",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_D.jpg?v=1768486262",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_E.jpg?v=1768486263",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.21.55PM.png?v=1768594920"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_A.jpg?v=1777501254",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_B.jpg?v=1777501254",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_C.jpg?v=1777501254",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_D.jpg?v=1777501254",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.29.09PM.png?v=1778185753"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/bella-pump-100-in-black-leather",
-          "handle": "bella-pump-100-in-black-leather",
-          "title": "Bella Pump in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F2048-1027-200",
+          "productUrl": "https://khaite.com/products/jett-dorsay-pump-85-in-taupe",
+          "handle": "jett-dorsay-pump-85-in-taupe",
+          "title": "Jett D'Orsay Pump in Python-Embossed Taupe",
+          "color": "TAUPE",
+          "sku": "F2040-803-461",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_A.jpg?v=1768486274",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_B.jpg?v=1768486274",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_C.jpg?v=1768486274",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_D.jpg?v=1768486274",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_BLACK_F2048-1027-200_E.jpg?v=1768486273",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.11.33PM.png?v=1769812922"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_A.jpg?v=1777501254",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_B.jpg?v=1777501254",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_C.jpg?v=1777501254",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_D.jpg?v=1777501254",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.29.09PM.png?v=1778185753"
           ],
           "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/bella-pump-100-in-chalk-leather",
-          "handle": "bella-pump-100-in-chalk-leather",
-          "title": "Bella Pump in Chalk Glazed Leather",
-          "color": "CHALK",
-          "sku": "F2048-1027-168",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_A.jpg?v=1768486263",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_B.jpg?v=1768486263",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_C.jpg?v=1768486263",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_D.jpg?v=1768486262",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-100_CHALK_F2048-1027-168_E.jpg?v=1768486263",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.21.55PM.png?v=1768594920"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--harvey-over-knee-high-boot-morning-dove",
-      "brand": "KHAITE",
-      "canonicalName": "Harvey Over Knee High Boot Morning Dove",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_A_jpg.jpg?v=1757969606",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_B_jpg.jpg?v=1757969606",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_D_jpg.jpg?v=1759331189",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_C_jpg.jpg?v=1759331189",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_E_jpg.jpg?v=1757969606",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.06.10AM.png?v=1759331176"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/harvey-otk-boot-85-in-morning-dove-taupe",
-          "handle": "harvey-otk-boot-85-in-morning-dove-taupe",
-          "title": "Harvey Over-the-Knee High Boot in Morning Dove Suede and Taupe Python-Embossed Leather",
-          "color": "MORNING DOVE / TAUPE",
-          "sku": "F1119-996-648",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_A_jpg.jpg?v=1757969606",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_B_jpg.jpg?v=1757969606",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_D_jpg.jpg?v=1759331189",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_C_jpg.jpg?v=1759331189",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_MORNING-DOVE-TAUPE_F1119-996-648_E_jpg.jpg?v=1757969606",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.06.10AM.png?v=1759331176"
-          ],
-          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -7114,32 +6848,66 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--harvey-over-knee-high-boot-zebra-haircalf",
+      "modelFamilyId": "khaite--marfa-ankle-boot-coffee",
       "brand": "KHAITE",
-      "canonicalName": "Harvey Over Knee High Boot Zebra Haircalf",
-      "category": "BOOT",
+      "canonicalName": "Marfa Ankle Boot Coffee",
+      "category": "ANKLE_BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_A_jpg.jpg?v=1757969621",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_B_jpg.jpg?v=1757969621",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_D_jpg.jpg?v=1759331245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_C_jpg.jpg?v=1759331245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_E_jpg.jpg?v=1757969621",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.07.01AM.png?v=1759331226"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
-          "handle": "harvey-otk-boot-85-in-black-white",
-          "title": "Harvey Over-the-Knee High Boot in Zebra Print Haircalf and Black Suede",
-          "color": "BLACK / WHITE",
-          "sku": "F1119-997-294",
+          "productUrl": "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
+          "handle": "marfa-classic-flat-ankle-boot-in-coffee",
+          "title": "Marfa Ankle Boot in Coffee Suede",
+          "color": "COFFEE",
+          "sku": "F1066-726-899",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_A_jpg.jpg?v=1757969621",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_B_jpg.jpg?v=1757969621",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_D_jpg.jpg?v=1759331245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_C_jpg.jpg?v=1759331245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/HARVEY-OTK-BOOT-85_BLACK-WHITE_F1119-997-294_E_jpg.jpg?v=1757969621",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at11.07.01AM.png?v=1759331226"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marfa-knee-high-boot",
+      "brand": "KHAITE",
+      "canonicalName": "Marfa Knee High Boot",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1992_Product_4a06d113-a570-4612-ba75-ec44d40fd2f2.jpg?v=1747859992",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_be90ba3b-97f7-4455-ae8e-f0fc7d94cdfd.jpg?v=1747859992",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2072_Product_cbadbd44-910c-4a6e-90aa-130112150786.jpg?v=1747859992",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2020_Product_5debbafb-6f1c-4b96-9333-bce616c5fb6f.jpg?v=1747859992",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_On-Figure.jpg?v=1747859992",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-12at4.58.42PM.png?v=1747859992"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-black",
+          "handle": "marfa-classic-flat-knee-high-boot-in-black",
+          "title": "Marfa Knee-High Boot in Black Leather",
+          "color": "BLACK",
+          "sku": "F1071-824-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1992_Product_4a06d113-a570-4612-ba75-ec44d40fd2f2.jpg?v=1747859992",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_be90ba3b-97f7-4455-ae8e-f0fc7d94cdfd.jpg?v=1747859992",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2072_Product_cbadbd44-910c-4a6e-90aa-130112150786.jpg?v=1747859992",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_2020_Product_5debbafb-6f1c-4b96-9333-bce616c5fb6f.jpg?v=1747859992",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_BLACK_1997_Product_On-Figure.jpg?v=1747859992",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-12at4.58.42PM.png?v=1747859992"
           ],
           "category": "BOOT",
           "productType": "Shoes",
@@ -7153,18 +6921,18 @@
     }
   ],
   "productUrls": [
-    "https://khaite.com/products/arizona-mid-calf-platform-boot-in-black-leather",
-    "https://khaite.com/products/arizona-stretch-ankle-boot-in-saddle-suede",
     "https://khaite.com/products/arizona-stretch-ankle-boot-in-dark-grey-suede",
-    "https://khaite.com/products/nevada-stretch-high-boot-in-saddle-suede",
+    "https://khaite.com/products/arizona-stretch-ankle-boot-in-saddle-suede",
+    "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
+    "https://khaite.com/products/arizona-ankle-boot-40-in-black",
     "https://khaite.com/products/anouk-fringe-loafer-in-black-and-white",
     "https://khaite.com/products/irene-pump-in-black-pebbled-leather",
     "https://khaite.com/products/vivien-pump-in-taupe",
     "https://khaite.com/products/vivien-pump-in-black-patent-leather",
     "https://khaite.com/products/nevada-ankle-stretch-boot-85-in-dark-brown",
+    "https://khaite.com/products/nevada-stretch-high-boot-in-saddle-suede",
     "https://khaite.com/products/nevada-ankle-stretch-boot-85-in-black-nappa",
-    "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
-    "https://khaite.com/products/arizona-ankle-boot-40-in-black",
+    "https://khaite.com/products/arizona-mid-calf-platform-boot-in-black-leather",
     "https://khaite.com/products/colt-slip-on-loafer-in-bordeaux",
     "https://khaite.com/products/colt-slip-on-loafer-in-black",
     "https://khaite.com/products/irene-loafer-in-black-pebbled-leather",
@@ -7292,29 +7060,21 @@
     "https://khaite.com/products/ona-ankle-boot-55-in-camel-black",
     "https://khaite.com/products/ona-ankle-boot-55-in-black-suede",
     "https://khaite.com/products/bella-knee-high-boot-100-in-black",
-    "https://khaite.com/products/ona-knee-high-boot-55-in-camel-black",
     "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-coffee",
-    "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-black",
-    "https://khaite.com/products/fallon-boot-35-in-black",
-    "https://khaite.com/products/apollo-ankle-boot-in-black",
-    "https://khaite.com/products/ona-ankle-boot-55-in-black-white",
-    "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
     "https://khaite.com/products/miles-loafer-35-in-ebano-suede",
     "https://khaite.com/products/miles-loafer-35-in-goldenrod-suede",
     "https://khaite.com/products/miles-loafer-35-in-black-leather",
-    "https://khaite.com/products/miles-loafer-35-in-vintage-brown-leather",
     "https://khaite.com/products/marlene-ballerina-in-pale-yellow",
-    "https://khaite.com/products/marlene-pump-50-in-pale-yellow",
-    "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
-    "https://khaite.com/products/bella-pump-55-in-natural-python-embossed-leather",
     "https://khaite.com/products/jett-dorsay-pump-45-in-black",
     "https://khaite.com/products/jett-dorsay-pump-85-in-black-1",
     "https://khaite.com/products/jett-dorsay-pump-45-in-cacao",
     "https://khaite.com/products/jett-dorsay-pump-85-in-cacao",
     "https://khaite.com/products/n-a",
-    "https://khaite.com/products/bella-knee-high-boot-100-in-bordeaux",
     "https://khaite.com/products/colt-otk-boot-in-black",
     "https://khaite.com/products/fallon-otk-boot-35-in-black",
+    "https://khaite.com/products/harvey-otk-boot-85-in-morning-dove-taupe",
+    "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
+    "https://khaite.com/products/apollo-ankle-boot-in-black",
     "https://khaite.com/products/colt-wedge-mule-75-in-black",
     "https://khaite.com/products/cloak-mule-w-studs-75-in-black",
     "https://khaite.com/products/manhattan-sandal-35-in-black",
@@ -7343,7 +7103,6 @@
     "https://khaite.com/products/boden-tie-flat-in-black-leather",
     "https://khaite.com/products/milly-flat-in-black-pebbled-leather",
     "https://khaite.com/products/milly-flat-in-caramel-suede",
-    "https://khaite.com/products/milly-flat-in-chalk",
     "https://khaite.com/products/milly-pump-45-in-black-pebbled-leather",
     "https://khaite.com/products/milly-pump-45-in-caramel-suede",
     "https://khaite.com/products/marlow-mule-in-chalk",
@@ -7351,11 +7110,13 @@
     "https://khaite.com/products/liria-sandal-in-cuoio",
     "https://khaite.com/products/marlow-mule-55-in-cuoio-leather",
     "https://khaite.com/products/bella-pump-55-in-cuoio-leather",
-    "https://khaite.com/products/bella-pump-100-in-black-leather",
-    "https://khaite.com/products/bella-pump-100-in-chalk-leather",
-    "https://khaite.com/products/harvey-otk-boot-85-in-morning-dove-taupe",
-    "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
     "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-taupe",
-    "https://khaite.com/products/cecilia-pump-50-in-grey"
+    "https://khaite.com/products/cecilia-pump-50-in-grey",
+    "https://khaite.com/products/jett-dorsay-pump-85-in-taupe",
+    "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
+    "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-black",
+    "https://khaite.com/products/milly-flat-in-chalk",
+    "https://khaite.com/products/ona-knee-high-boot-55-in-camel-black",
+    "https://khaite.com/products/bella-knee-high-boot-100-in-bordeaux"
   ]
 }
