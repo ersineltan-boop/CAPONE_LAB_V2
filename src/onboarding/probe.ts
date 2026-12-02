@@ -85,6 +85,12 @@ export async function probeBrandSource(input: {
     return probeBobbies(input.http);
   }
 
+  if (input.slug === "unisa") {
+    const { UNISA_ORIGIN, probeUnisa } = await import("../collector/unisa");
+    if (new URL(baseUrl).origin !== UNISA_ORIGIN) throw new Error("Unregistered UNISA source");
+    return probeUnisa(input.http);
+  }
+
   if (input.slug === "vagabond-shoemakers") {
     const { VAGABOND_ORIGIN, probeVagabond } = await import("../collector/vagabond");
     if (new URL(baseUrl).origin !== VAGABOND_ORIGIN) throw new Error("Unregistered Vagabond source");

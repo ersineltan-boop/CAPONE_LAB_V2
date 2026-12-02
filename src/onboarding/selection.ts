@@ -1,5 +1,6 @@
 import { salesforceScope } from "../collector/salesforceCommerce/integration";
 import { officialWaveScope, sameOfficialWaveScope } from "../collector/officialBrandWave";
+import { UNISA_ORIGIN } from "../collector/unisa";
 import { vagabondOfficialScope } from "../collector/vagabond";
 import { isValidHttpUrl } from "../registry/build/normalize";
 import { priorityBrandRank } from "./adapterWorkQueue";
@@ -43,7 +44,8 @@ export function selectQueueCandidates(
         Boolean(entry.sourceUrl && isValidHttpUrl(entry.sourceUrl) &&
           ((scope !== null && new URL(entry.sourceUrl).origin === scope.officialUrl) ||
             (wave !== null && sameOfficialWaveScope(wave.origin, new URL(entry.sourceUrl).origin)) ||
-            (vagabond !== null && new URL(entry.sourceUrl).origin === vagabond.officialUrl)));
+            (vagabond !== null && new URL(entry.sourceUrl).origin === vagabond.officialUrl) ||
+            (entry.slug === "unisa" && new URL(entry.sourceUrl).origin === UNISA_ORIGIN)));
       if (TERMINAL_SKIP_STATUSES.has(entry.status) && !deliveredCustomAdapter) return false;
       if (entry.status === "BLOCKED" && (!entry.sourceUrl || !isValidHttpUrl(entry.sourceUrl))) return false;
       if (!RETRYABLE_STATUSES.has(entry.status) && entry.status !== "READY" && !deliveredCustomAdapter) return false;

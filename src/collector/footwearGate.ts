@@ -298,6 +298,9 @@ export function hasStrongNonFootwearSignal(input: FootwearGateInput): string | n
   const officialTrainers = explicitShoeType && input.fromVerifiedFootwearCollection === true &&
     /^(?:https:\/\/www\.farfetch\.com)?\/uk\/shopping\/women\/trainers-1\/items\.aspx$/.test(input.collectionPath ?? '');
   let reviewTitle=input.title,reviewHandle=input.handle??'';
+  if (/^https:\/\/www\.unisa-europa\.com\/en-GB\//i.test(reviewHandle)) {
+    reviewHandle = reviewHandle.replace(/\?color=[^&#]*/i, "");
+  }
   if(officialTrainers&&/\b(?:sneakers?|trainers?)\s*$/i.test(input.title)){
     // A quoted model/colorway nickname is not its product type. Remove only
     // that quoted span and its unambiguous URL slug; outside evidence stays.
@@ -360,6 +363,9 @@ export function hasStrongNonFootwearSignal(input: FootwearGateInput): string | n
   // lipstick with a footwear-print name remains cosmetics.
   const lipstickFootwearStyle = explicitShoeType && input.fromVerifiedFootwearCollection === true &&
     /\blipstick\b/i.test(input.title) && /\b(?:loafers?|ballet flats?)\s*$/i.test(input.title);
+  const officialUnisaDressFootwear =
+    /^https:\/\/www\.unisa-europa\.com\/en-GB\/[a-z0-9-]+-\d+(?:\?|#|$)/i.test(input.officialProductUrl || input.handle || "") &&
+    /^dress\s+(?:sandals?|shoes?|boots?|loafers?|pumps?|mules?|wedges?|sneakers?|espadrilles?|ballerinas?|flats?|slingbacks?)\b/i.test(input.title.trim());
 
   if (input.handle && /^bag/i.test(input.handle)) return "handle:bag";
   if (input.handle && /^b-/i.test(input.handle) && /\bbag\b/i.test(haystack)) {
@@ -388,6 +394,7 @@ export function hasStrongNonFootwearSignal(input: FootwearGateInput): string | n
       if (footwearOverride && overrideSafe) {
         continue;
       }
+      if (officialUnisaDressFootwear && source.includes("dress")) continue;
       return source;
     }
   }
@@ -630,6 +637,7 @@ export function evaluateStoredPilotProduct(input: {
     productType: officialRingBallerina ? "Ballerina" : verifiedFarfetchCollection ? "Shoes" : "",
     tags: verifiedFarfetchCollection ? ['women'] : [],
     handle,
+    officialProductUrl: input.productUrl,
     fromVerifiedFootwearCollection: verifiedFarfetchCollection,
     collectionPath: verifiedFarfetchCollection ? input.sourceCategoryPath ?? input.sourceCategoryUrl ?? undefined : undefined,
   });

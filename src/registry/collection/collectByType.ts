@@ -213,6 +213,11 @@ export async function collectBrandByCollectorType(
     return collectBobbies(config);
   }
 
+  if (entry.id === "unisa") {
+    const { collectUnisa } = await import("../../collector/unisa");
+    return collectUnisa();
+  }
+
   if (entry.id === "vagabond-shoemakers") {
     const { collectVagabond } = await import("../../collector/vagabond");
     return collectVagabond(config);
