@@ -82,7 +82,9 @@ export async function probeUnisa(http: OnboardingHttp): Promise<ProbeResult> {
     collectionPaths: verified ? [UNISA_FOOTWEAR_PATH] : [],
     footwearPaths: verified ? [UNISA_FOOTWEAR_PATH] : [],
     products: [],
-    blocker: verified ? null : locale ?? listing?.errors[0] ?? `UNISA listing unavailable (HTTP ${response.status})`,
+    blocker: verified ? null : blocked
+      ? `UNISA_ACCESS:${response.status}`
+      : locale ?? listing?.errors[0] ?? `UNISA listing unavailable (HTTP ${response.status})`,
     notes: "Official en-GB women's footwear. Full collection verifies exact product galleries.",
   };
 }
@@ -220,6 +222,7 @@ export function isUnisaNonFootwear(name: string, url = ""): "bag" | "care" | nul
 
 export function unisaAccessStopped(status: number, text: string): boolean {
   if (status === 401 || status === 403 || status === 429) return true;
+  if (status === 202 && /challenge/i.test(text)) return true;
   const title = text.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "";
   if (/attention required|just a moment|access denied/i.test(title)) return true;
   return /cf-challenge|challenge-platform/i.test(text) && /verify you are human|attention required/i.test(text);

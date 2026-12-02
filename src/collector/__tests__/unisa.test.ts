@@ -128,10 +128,10 @@ describe("UNISA en-GB women's footwear", () => {
       brand: "UNISA",
       sourceUrl,
       probe,
-      http: { async fetchText(url) { return { ok: false, status: 403, url, text: "" }; } },
+      http: { async fetchText(url) { return { ok: true, status: 202, url, text: "challenge" }; } },
     });
     expect(blocked.products).toEqual([]);
-    expect(blocked.errors).toEqual(["UNISA_ACCESS:403"]);
+    expect(blocked.errors).toEqual(["UNISA_ACCESS:202"]);
   });
 
   it("keeps bags, shoe care and a repeated editorial card out of the colorway identity", () => {
