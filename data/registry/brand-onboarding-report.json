@@ -1,57 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T08:29:02.533Z",
+  "generatedAt": "2026-12-03T02:34:46.148Z",
   "dryRun": false,
   "summary": {
-    "activeBrandsBefore": 86,
+    "activeBrandsBefore": 87,
     "activeBrandsAfter": 87,
     "attempted": 5,
-    "activated": 1,
-    "partial": 1,
-    "blocked": 3,
-    "customAdapterRequired": 0,
+    "activated": 0,
+    "partial": 0,
+    "blocked": 4,
+    "customAdapterRequired": 1,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "VAGABOND",
-      "slug": "vagabond-shoemakers",
-      "attemptedAt": "2026-12-02T08:29:02.533Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "html-listing",
-      "status": "PARTIAL",
-      "productsFound": 231,
-      "families": 89,
-      "realMultiColorFamilies": 51,
-      "verifiedNewArrivals": 0,
-      "galleryImageCoverage": 1,
-      "categoriesFound": [
-        "Ankle Boots",
-        "Loafers",
-        "Pumps",
-        "Shoes",
-        "Boots",
-        "Slingback",
-        "Sneakers",
-        "Ballet Flats",
-        "Mary Janes",
-        "Sandals",
-        "Thong",
-        "Mules"
-      ],
-      "blocker": "Toplayıcı hataları var; Sayfalamanın tamamlandığı doğrulanamadı; Resmî kadın ayakkabısı kaynak toplamı eksik",
-      "marketplaceCoverage": {
-        "farfetch": 10,
-        "levelShoes": 49
-      },
-      "activationDecision": "partial",
-      "notes": "ACCEPTED FULL: 89 families, 231 products, gallery 100%; coverage not FULL: Toplayıcı hataları var; Sayfalamanın tamamlandığı doğrulanamadı; Resmî kadın ayakkabısı kaynak toplamı eksik"
-    },
-    {
-      "brand": "FERRAGAMO",
-      "slug": "ferragamo",
-      "attemptedAt": "2026-12-02T08:29:02.533Z",
+      "brand": "KATE SPADE",
+      "slug": "kate-spade",
+      "attemptedAt": "2026-12-03T02:34:46.148Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -63,16 +29,37 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 15,
-        "levelShoes": 6
+        "farfetch": 0,
+        "levelShoes": 0
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "INTENTIONALLY BLANK",
-      "slug": "intentionally-blank",
-      "attemptedAt": "2026-12-02T08:29:02.533Z",
+      "brand": "MAGUIRE",
+      "slug": "maguire",
+      "attemptedAt": "2026-12-03T02:34:46.148Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "CUSTOM_ADAPTER_REQUIRED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "Shopify products.json did not yield women's footwear",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": null
+    },
+    {
+      "brand": "MELISSA",
+      "slug": "melissa",
+      "attemptedAt": "2026-12-03T02:34:46.148Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -85,15 +72,15 @@
       "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
         "farfetch": 8,
-        "levelShoes": 49
+        "levelShoes": 11
       },
       "activationDecision": "blocked",
       "notes": "Probe threw; recorded as blocked and continuing"
     },
     {
-      "brand": "JORGE BISCHOFF",
-      "slug": "jorge-bischoff",
-      "attemptedAt": "2026-12-02T08:29:02.533Z",
+      "brand": "MICHAEL KORS",
+      "slug": "michael-kors",
+      "attemptedAt": "2026-12-03T02:34:46.148Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -103,48 +90,34 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 14,
+        "farfetch": 4,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "UNISA",
-      "slug": "unisa",
-      "attemptedAt": "2026-12-02T08:29:02.533Z",
-      "detectedPlatform": "EXISTING CAPONE ADAPTER",
-      "sourceStrategy": "html-listing",
-      "status": "ACTIVE",
-      "productsFound": 987,
-      "families": 692,
-      "realMultiColorFamilies": 223,
-      "verifiedNewArrivals": 2,
-      "galleryImageCoverage": 1,
-      "categoriesFound": [
-        "Ballerinas",
-        "Sandals",
-        "Slingbacks",
-        "Mary Jane",
-        "Boots",
-        "Wedges",
-        "Ankle boots",
-        "Mules",
-        "Loafers",
-        "Espadrilles",
-        "Women's shoes",
-        "Pumps",
-        "Sneakers"
-      ],
-      "blocker": null,
+      "brand": "NOMASEI",
+      "slug": "nomasei",
+      "attemptedAt": "2026-12-03T02:34:46.148Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
         "farfetch": 0,
         "levelShoes": 0
       },
-      "activationDecision": "activate",
-      "notes": "ACCEPTED FULL: 692 families, 987 products, gallery 100%"
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     }
   ]
 }
