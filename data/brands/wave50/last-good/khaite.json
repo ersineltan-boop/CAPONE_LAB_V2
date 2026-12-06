@@ -2,8 +2,8 @@
   "slug": "khaite",
   "brand": "KHAITE",
   "officialUrl": "https://khaite.com",
-  "snapshotId": "khaite:2026-12-03T01:36:07.399Z",
-  "collectedAt": "2026-12-03T01:36:07.399Z",
+  "snapshotId": "khaite:2026-12-06T11:23:24.353Z",
+  "collectedAt": "2026-12-06T11:23:24.353Z",
   "catalogPaths": [
     "/collections/shoes",
     "/collections/sale-shoes"
@@ -12,13 +12,13 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 205,
-    "collected": 205,
+    "sourceTotal": 160,
+    "collected": 160,
     "missing": 0,
     "coverage": 100,
-    "excluded": 4,
+    "excluded": 48,
     "paginationExhausted": true,
-    "galleryComplete": 205,
+    "galleryComplete": 160,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
@@ -858,11 +858,11 @@
           "category": "LOAFER",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -3244,9 +3244,9 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--ona-knee-high-boot-in-black-glazed-leather",
+      "modelFamilyId": "khaite--ona-knee-high-boot-glazed--ona-knee-high-boot-55-in-black",
       "brand": "KHAITE",
-      "canonicalName": "Ona Knee-High Boot in Black Glazed Leather",
+      "canonicalName": "Ona Knee High Boot Glazed",
       "category": "BOOT",
       "images": [
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA_KNEEHIGH_BLACK_1014_product.jpg?v=1747859967",
@@ -3254,13 +3254,7 @@
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA_KNEEHIGH_BLACK_0930_product.jpg?v=1747859968",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA_ANKLE_BLACK_0539_product.jpg?v=1747859968",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA_KNEEHIGH_BLACK_0001.jpg?v=1747859968",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2024-10-06at6.08.46PM.png?v=1747859968",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_A_jpg.jpg?v=1752850792",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_B_jpg.jpg?v=1752850792",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_CAMEL-BLACK_F1100-969-836_C_jpg_0acb9031-da7c-4af5-a6d4-2d7b64749415.jpg?v=1756306766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_D_jpg.jpg?v=1756306766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_E.jpg?v=1756306766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at4.23.45PM_26b6c194-be24-4a87-86c9-0a405dcf62a9.png?v=1756306766"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2024-10-06at6.08.46PM.png?v=1747859968"
       ],
       "variants": [
         {
@@ -3282,30 +3276,10 @@
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/ona-knee-high-boot-55-in-camel-black",
-          "handle": "ona-knee-high-boot-55-in-camel-black",
-          "title": "Ona Knee-High Boot in Hyena Print Haircalf",
-          "color": "CAMEL / BLACK",
-          "sku": "F1099-969-836",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_A_jpg.jpg?v=1752850792",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_B_jpg.jpg?v=1752850792",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-ANKLE-BOOT-55_CAMEL-BLACK_F1100-969-836_C_jpg_0acb9031-da7c-4af5-a6d4-2d7b64749415.jpg?v=1756306766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_D_jpg.jpg?v=1756306766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ONA-KNEE-HIGH-BOOT-55_CAMEL-BLACK_F1099-969-836_E.jpg?v=1756306766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at4.23.45PM_26b6c194-be24-4a87-86c9-0a405dcf62a9.png?v=1756306766"
-          ],
-          "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
         }
       ],
       "isNew": false,
-      "groupingReason": "handle-family"
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--jane-flat-studs",
@@ -4705,13 +4679,7 @@
         "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_BLACK_0872_product.jpg?v=1747859945",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_BLACK_0787_product.jpg?v=1747859945",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_BLACK_0003.jpg?v=1747859945",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2024-10-06_at_5.21.55_PM_a017bd10-2436-44fe-9cf2-e659453c213a.png?v=1747859954",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_A.jpg?v=1770154900",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_B.jpg?v=1770154900",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_C.jpg?v=1770154900",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_D.jpg?v=1770154900",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_F.jpg?v=1770154900",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.29.11PM.png?v=1770154900"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2024-10-06_at_5.21.55_PM_a017bd10-2436-44fe-9cf2-e659453c213a.png?v=1747859954"
       ],
       "variants": [
         {
@@ -4732,30 +4700,10 @@
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/loop-kitten-heel-sandal-35-in-chalk",
-          "handle": "loop-kitten-heel-sandal-35-in-chalk",
-          "title": "Loop Kitten Heel Sandal in Chalk Leather",
-          "color": "CHALK",
-          "sku": "F3076-920-168",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_A.jpg?v=1770154900",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_B.jpg?v=1770154900",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_C.jpg?v=1770154900",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_D.jpg?v=1770154900",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CHALK_F3076-920-168_F.jpg?v=1770154900",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.29.11PM.png?v=1770154900"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
         }
       ],
       "isNew": false,
-      "groupingReason": "handle-family"
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--loop-sandal",
@@ -4860,60 +4808,58 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--bella-ankle-boot",
+      "modelFamilyId": "khaite--jett-d-orsay-low-pump-in-black-glazed-leather",
       "brand": "KHAITE",
-      "canonicalName": "Bella Ankle Boot",
-      "category": "ANKLE_BOOT",
+      "canonicalName": "Jett D'Orsay Low Pump in Black Glazed Leather",
+      "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_A_jpg.jpg?v=1757968124",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_B_jpg.jpg?v=1757968124",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_D_jpg.jpg?v=1758815392",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_C_jpg.jpg?v=1758815392",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_E_jpg.jpg?v=1757968124",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.57.44AM.png?v=1758815869",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_A_jpg.jpg?v=1757969636",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_B_jpg.jpg?v=1757969636",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_D_jpg.jpg?v=1758815468",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_C_jpg.jpg?v=1758815468",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_E_jpg.jpg?v=1757969636",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.56.58AM.png?v=1758815824"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_A_jpg.jpg?v=1752850694",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_B_jpg.jpg?v=1752850694",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_D_jpg.jpg?v=1754333868",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_C_jpg.jpg?v=1754333868",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_E_jpg.jpg?v=1752850694",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/bella-ankle-boot-55-in-black",
-          "handle": "bella-ankle-boot-55-in-black",
-          "title": "Bella Ankle Boot in Black Leather",
+          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-black",
+          "handle": "jett-dorsay-pump-45-in-black",
+          "title": "Jett D'Orsay Low Pump in Black Glazed Leather",
           "color": "BLACK",
-          "sku": "F1116-992-200",
+          "sku": "F2041-943-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_A_jpg.jpg?v=1757968124",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_B_jpg.jpg?v=1757968124",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_D_jpg.jpg?v=1758815392",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_C_jpg.jpg?v=1758815392",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BLACK_F1116-992-200_E_jpg.jpg?v=1757968124",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.57.44AM.png?v=1758815869"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_A_jpg.jpg?v=1752850694",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_B_jpg.jpg?v=1752850694",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_D_jpg.jpg?v=1754333868",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_C_jpg.jpg?v=1754333868",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_E_jpg.jpg?v=1752850694",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850"
           ],
-          "category": "ANKLE_BOOT",
+          "category": "PUMP",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
         },
         {
-          "productUrl": "https://khaite.com/products/bella-ankle-boot-55-in-bordeaux",
-          "handle": "bella-ankle-boot-55-in-bordeaux",
-          "title": "Bella Ankle Boot in Bordeaux Vintage Calf Leather",
-          "color": "BORDEAUX",
-          "sku": "F1116-987-531",
+          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
+          "handle": "jett-dorsay-pump-45-in-taupe",
+          "title": "Jett D'Orsay Low Pump in Python-Embossed Taupe",
+          "color": "TAUPE",
+          "sku": "F2041-803-461",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_A_jpg.jpg?v=1757969636",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_B_jpg.jpg?v=1757969636",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_D_jpg.jpg?v=1758815468",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_C_jpg.jpg?v=1758815468",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-ANKLE-BOOT-55_BORDEAUX_F1116-987-531_E_jpg.jpg?v=1757969636",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.56.58AM.png?v=1758815824"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
           ],
-          "category": "ANKLE_BOOT",
+          "category": "PUMP",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -4924,32 +4870,106 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "khaite--apollo-flat-ankle-boot",
+      "modelFamilyId": "khaite--liria-ankle-strap-sandal-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Apollo Flat Ankle Boot",
-      "category": "ANKLE_BOOT",
+      "canonicalName": "Liria Ankle Strap Sandal Glazed",
+      "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6451_PRODUCT_878cd2e3-1370-406e-ade5-694569e39176.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6465_PRODUCT_72d0737e-8937-4a15-bc01-9925b44631b1.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6312_PRODUCT_72257386-3b90-4a25-9985-bb7ae9c4bdfc.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_0004_ADJ_d2ff14f9-9dd0-4922-9fb7-913440e30069.jpg?v=1747859986",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2023-09-28at11.07.07AM.png?v=1747859986"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_A_jpg.jpg?v=1757969776",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_B_jpg_493052c4-4a62-40c9-af19-5a0866175d3a.jpg?v=1757969776",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_D_jpg.jpg?v=1757969776",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_C.jpg?v=1759431713",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_E_jpg_02e0f043-541f-42cf-bf8b-7ea90381dc8e.jpg?v=1759431713",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-02at3.01.35PM.png?v=1759431701"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/apollo-ankle-boot-in-black",
-          "handle": "apollo-ankle-boot-in-black",
-          "title": "Apollo Flat Ankle Boot in Black Leather",
+          "productUrl": "https://khaite.com/products/liria-ankle-strap-sandal-75-in-black-leather",
+          "handle": "liria-ankle-strap-sandal-75-in-black-leather",
+          "title": "Liria Ankle Strap Sandal in Black Glazed Leather",
           "color": "BLACK",
-          "sku": "F1082-836-200",
+          "sku": "F3100-943-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6451_PRODUCT_878cd2e3-1370-406e-ade5-694569e39176.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6465_PRODUCT_72d0737e-8937-4a15-bc01-9925b44631b1.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_6312_PRODUCT_72257386-3b90-4a25-9985-bb7ae9c4bdfc.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO_ANKLE_BLACK_0004_ADJ_d2ff14f9-9dd0-4922-9fb7-913440e30069.jpg?v=1747859986",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2023-09-28at11.07.07AM.png?v=1747859986"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_A_jpg.jpg?v=1757969776",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_B_jpg_493052c4-4a62-40c9-af19-5a0866175d3a.jpg?v=1757969776",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_D_jpg.jpg?v=1757969776",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_C.jpg?v=1759431713",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_E_jpg_02e0f043-541f-42cf-bf8b-7ea90381dc8e.jpg?v=1759431713",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-02at3.01.35PM.png?v=1759431701"
           ],
-          "category": "ANKLE_BOOT",
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--liria-ankle-strap-flat-sandal",
+      "brand": "KHAITE",
+      "canonicalName": "Liria Ankle Strap Flat Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_A.jpg?v=1777501452",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_B.jpg?v=1777501451",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_C.jpg?v=1777501452",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.57.50PM.png?v=1778187475"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-taupe",
+          "handle": "liria-ankle-strap-flat-sandal-in-taupe",
+          "title": "Liria Ankle Strap Flat Sandal in Python-Embossed Taupe",
+          "color": "TAUPE",
+          "sku": "F3125-803-461",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_A.jpg?v=1777501452",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_B.jpg?v=1777501451",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_C.jpg?v=1777501452",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.57.50PM.png?v=1778187475"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--mia-pump",
+      "brand": "KHAITE",
+      "canonicalName": "Mia Pump",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0533_Product.jpg?v=1738104669",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0526_Product.jpg?v=1738104669",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_1159_Product.jpg?v=1738104669",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0730_Product.jpg?v=1738104669",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0007.jpg?v=1738104669",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at3.06.20PM.png?v=1738104669"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/mia-pump-45-in-natural-python-embossed-leather",
+          "handle": "mia-pump-45-in-natural-python-embossed-leather",
+          "title": "Mia Pump in Python-Embossed Leather",
+          "color": "NATURAL",
+          "sku": "F3085-803-121",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0533_Product.jpg?v=1738104669",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0526_Product.jpg?v=1738104669",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_1159_Product.jpg?v=1738104669",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0730_Product.jpg?v=1738104669",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0007.jpg?v=1738104669",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at3.06.20PM.png?v=1738104669"
+          ],
+          "category": "SANDAL",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -5022,346 +5042,6 @@
       ],
       "isNew": false,
       "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--mia-pump",
-      "brand": "KHAITE",
-      "canonicalName": "Mia Pump",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_A_jpg.jpg?v=1757969561",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_B_jpg.jpg?v=1757969561",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_D_jpg.jpg?v=1759342037",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_C_jpg.jpg?v=1759342037",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_E_cba4327f-bd48-4434-8d3f-493999f54915.jpg?v=1759417554",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.07.03PM.png?v=1759417554",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0533_Product.jpg?v=1738104669",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0526_Product.jpg?v=1738104669",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_1159_Product.jpg?v=1738104669",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0730_Product.jpg?v=1738104669",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0007.jpg?v=1738104669",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at3.06.20PM.png?v=1738104669",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_A.jpg?v=1757083969",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_B.jpg?v=1757083969",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_D.jpg?v=1757083969",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_C.jpg?v=1757083969",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_E.jpg?v=1757083941",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-05at10.52.35AM.png?v=1757083960"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/mia-pump-45-in-black-patent-leather",
-          "handle": "mia-pump-45-in-black-patent-leather",
-          "title": "Mia Pump in Black Patent Leather",
-          "color": "BLACK",
-          "sku": "F3085-938-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_A_jpg.jpg?v=1757969561",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_B_jpg.jpg?v=1757969561",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_D_jpg.jpg?v=1759342037",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_C_jpg.jpg?v=1759342037",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BLACK_F3085-938-200_E_cba4327f-bd48-4434-8d3f-493999f54915.jpg?v=1759417554",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.07.03PM.png?v=1759417554"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/mia-pump-45-in-natural-python-embossed-leather",
-          "handle": "mia-pump-45-in-natural-python-embossed-leather",
-          "title": "Mia Pump in Python-Embossed Leather",
-          "color": "NATURAL",
-          "sku": "F3085-803-121",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0533_Product.jpg?v=1738104669",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0526_Product.jpg?v=1738104669",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_1159_Product.jpg?v=1738104669",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0730_Product.jpg?v=1738104669",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0007.jpg?v=1738104669",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at3.06.20PM.png?v=1738104669"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/mia-pump-45-in-bordeaux",
-          "handle": "mia-pump-45-in-bordeaux",
-          "title": "Mia Pump in Bordeaux Patent Leather",
-          "color": "BORDEAUX",
-          "sku": "F3085-938-531",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_A.jpg?v=1757083969",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_B.jpg?v=1757083969",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_D.jpg?v=1757083969",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_C.jpg?v=1757083969",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA-PUMP-45_BORDEAUX_F3085-938-531_E.jpg?v=1757083941",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-05at10.52.35AM.png?v=1757083960"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--liria-kitten-heel-sandal-in-black-glazed-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Liria Kitten Heel Sandal in Black Glazed Leather",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_A.jpg?v=1777501412",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_B.jpg?v=1777501411",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_D.jpg?v=1777501412",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_C.jpg?v=1777501412",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.58.53PM.png?v=1778187541",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_A.jpg?v=1777501429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_B.jpg?v=1777501429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_C.jpg?v=1777501429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_D.jpg?v=1777501429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.01.37PM.png?v=1778187702"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/liria-kitten-heel-sandal-35-in-black",
-          "handle": "liria-kitten-heel-sandal-35-in-black",
-          "title": "Liria Kitten Heel Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3124-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_A.jpg?v=1777501412",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_B.jpg?v=1777501411",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_D.jpg?v=1777501412",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_BLACK_F3124-1027-200_C.jpg?v=1777501412",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.58.53PM.png?v=1778187541"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/liria-kitten-heel-sandal-35-in-taupe",
-          "handle": "liria-kitten-heel-sandal-35-in-taupe",
-          "title": "Liria Kitten Heel Sandal in Python-Embossed Taupe",
-          "color": "TAUPE",
-          "sku": "F3124-803-461",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_A.jpg?v=1777501429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_B.jpg?v=1777501429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_C.jpg?v=1777501429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_TAUPE_F3124-803-461_D.jpg?v=1777501429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.01.37PM.png?v=1778187702"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--liria-ankle-strap-flat-sandal-in-python-embossed-taupe",
-      "brand": "KHAITE",
-      "canonicalName": "Liria Ankle Strap Flat Sandal in Python-Embossed Taupe",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_A.jpg?v=1777501452",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_B.jpg?v=1777501451",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_C.jpg?v=1777501452",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.57.50PM.png?v=1778187475",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_NUDE_F3125-1027-106_A.jpg?v=1777501444",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_NUDE_F3125-1027-106_B.jpg?v=1777501444",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_NUDE_F3125-1027-106_C.jpg?v=1777501444",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.53.36PM.png?v=1778187223",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_BLACK_F3125-1027-200_A.jpg?v=1777501436",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_BLACK_F3125-1027-200_B.jpg?v=1777501436",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_BLACK_F3125-1027-200_C.jpg?v=1777501436",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.51.59PM.png?v=1778187123"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-taupe",
-          "handle": "liria-ankle-strap-flat-sandal-in-taupe",
-          "title": "Liria Ankle Strap Flat Sandal in Python-Embossed Taupe",
-          "color": "TAUPE",
-          "sku": "F3125-803-461",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_A.jpg?v=1777501452",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_B.jpg?v=1777501451",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_TAUPE_F3125-803-461_C.jpg?v=1777501452",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.57.50PM.png?v=1778187475"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-nude",
-          "handle": "liria-ankle-strap-flat-sandal-in-nude",
-          "title": "Liria Ankle Strap Flat Sandal in Nude Glazed Leather",
-          "color": "NUDE",
-          "sku": "F3125-1027-106",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_NUDE_F3125-1027-106_A.jpg?v=1777501444",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_NUDE_F3125-1027-106_B.jpg?v=1777501444",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_NUDE_F3125-1027-106_C.jpg?v=1777501444",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.53.36PM.png?v=1778187223"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-black",
-          "handle": "liria-ankle-strap-flat-sandal-in-black",
-          "title": "Liria Ankle Strap Flat Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3125-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_BLACK_F3125-1027-200_A.jpg?v=1777501436",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_BLACK_F3125-1027-200_B.jpg?v=1777501436",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-FLAT-SANDAL_BLACK_F3125-1027-200_C.jpg?v=1777501436",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.51.59PM.png?v=1778187123"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--liria-ankle-strap-sandal-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Liria Ankle Strap Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_A.jpg?v=1777501384",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_B.jpg?v=1777501384",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_C.jpg?v=1777501384",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_D.jpg?v=1777501384",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.01.00PM.png?v=1778187664"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/liria-kitten-heel-sandal-75-in-nude",
-          "handle": "liria-kitten-heel-sandal-75-in-nude",
-          "title": "Liria Ankle Strap Sandal in Nude Glazed Leather",
-          "color": "NUDE",
-          "sku": "F3100-1027-106",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_A.jpg?v=1777501384",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_B.jpg?v=1777501384",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_C.jpg?v=1777501384",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_NUDE_F3100-1027-106_D.jpg?v=1777501384",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.01.00PM.png?v=1778187664"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--liria-ankle-strap-sandal-glazed--liria-ankle-strap-sandal-75-in-black-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Liria Ankle Strap Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_A_jpg.jpg?v=1757969776",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_B_jpg_493052c4-4a62-40c9-af19-5a0866175d3a.jpg?v=1757969776",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_D_jpg.jpg?v=1757969776",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_C.jpg?v=1759431713",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_E_jpg_02e0f043-541f-42cf-bf8b-7ea90381dc8e.jpg?v=1759431713",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-02at3.01.35PM.png?v=1759431701"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/liria-ankle-strap-sandal-75-in-black-leather",
-          "handle": "liria-ankle-strap-sandal-75-in-black-leather",
-          "title": "Liria Ankle Strap Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3100-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_A_jpg.jpg?v=1757969776",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_B_jpg_493052c4-4a62-40c9-af19-5a0866175d3a.jpg?v=1757969776",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_D_jpg.jpg?v=1757969776",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_C.jpg?v=1759431713",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_BLACK_F3100-943-200_E_jpg_02e0f043-541f-42cf-bf8b-7ea90381dc8e.jpg?v=1759431713",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-02at3.01.35PM.png?v=1759431701"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--liria-ankle-strap-sandal-ostrich",
-      "brand": "KHAITE",
-      "canonicalName": "Liria Ankle Strap Sandal Ostrich",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_A_jpg.jpg?v=1757969721",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_B_jpg.jpg?v=1757969721",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_D_jpg.jpg?v=1759337591",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_C_jpg.jpg?v=1759337591",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_E_jpg.jpg?v=1757969721",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at12.52.41PM.png?v=1759337566"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/liria-ankle-strap-sandal-75-in-crystal-blue-ostrich",
-          "handle": "liria-ankle-strap-sandal-75-in-crystal-blue-ostrich",
-          "title": "Liria Ankle Strap Sandal in Crystal Blue Ostrich",
-          "color": "CRYSTAL BLUE",
-          "sku": "F3100-993-655",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_A_jpg.jpg?v=1757969721",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_B_jpg.jpg?v=1757969721",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_D_jpg.jpg?v=1759337591",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_C_jpg.jpg?v=1759337591",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-75_CRYSTAL-BLUE_F3100-993-655_E_jpg.jpg?v=1757969721",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at12.52.41PM.png?v=1759337566"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--fallon-over-knee-boot",
@@ -5514,76 +5194,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--miles-loafer-ebano",
-      "brand": "KHAITE",
-      "canonicalName": "Miles Loafer Ebano",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_A.jpg?v=1758067682",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_B.jpg?v=1758067682",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_D_jpg.jpg?v=1758067682",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_E_jpg.jpg?v=1758067682",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.58.58PM.png?v=1758067682"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miles-loafer-35-in-ebano-suede",
-          "handle": "miles-loafer-35-in-ebano-suede",
-          "title": "Miles Loafer in Ebano Suede",
-          "color": "EBANO",
-          "sku": "F4060-726-893",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_A.jpg?v=1758067682",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_B.jpg?v=1758067682",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_D_jpg.jpg?v=1758067682",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_EBANO-SUEDE_F4060-726-893_E_jpg.jpg?v=1758067682",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.58.58PM.png?v=1758067682"
-          ],
-          "category": "LOAFER",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--miles-loafer-goldenrod",
-      "brand": "KHAITE",
-      "canonicalName": "Miles Loafer Goldenrod",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_GOLDENROD_F4060-1033-964_A.jpg?v=1769623104",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_GOLDENROD_F4060-1033-964_D.jpg?v=1769623104",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_GOLDENROD_F4060-1033-964_E.jpg?v=1769623104",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miles-loafer-35-in-goldenrod-suede",
-          "handle": "miles-loafer-35-in-goldenrod-suede",
-          "title": "Miles Loafer in Goldenrod Suede",
-          "color": "GOLDENROD",
-          "sku": "F4060-1033-964",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_GOLDENROD_F4060-1033-964_A.jpg?v=1769623104",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_GOLDENROD_F4060-1033-964_D.jpg?v=1769623104",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_GOLDENROD_F4060-1033-964_E.jpg?v=1769623104",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-          ],
-          "category": "LOAFER",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--miles-loafer",
       "brand": "KHAITE",
       "canonicalName": "Miles Loafer",
@@ -5656,348 +5266,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--jett-d-orsay-low-pump-in-black-glazed-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Jett D'Orsay Low Pump in Black Glazed Leather",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_A_jpg.jpg?v=1752850694",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_B_jpg.jpg?v=1752850694",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_D_jpg.jpg?v=1754333868",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_C_jpg.jpg?v=1754333868",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_E_jpg.jpg?v=1752850694",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-black",
-          "handle": "jett-dorsay-pump-45-in-black",
-          "title": "Jett D'Orsay Low Pump in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F2041-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_A_jpg.jpg?v=1752850694",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_B_jpg.jpg?v=1752850694",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_D_jpg.jpg?v=1754333868",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_C_jpg.jpg?v=1754333868",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_E_jpg.jpg?v=1752850694",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
-          "handle": "jett-dorsay-pump-45-in-taupe",
-          "title": "Jett D'Orsay Low Pump in Python-Embossed Taupe",
-          "color": "TAUPE",
-          "sku": "F2041-803-461",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--jett-d-orsay-pump",
-      "brand": "KHAITE",
-      "canonicalName": "Jett D Orsay Pump",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_A.jpg?v=1777928049",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_B.jpg?v=1777928057",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_C.jpg?v=1777928068",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_D.jpg?v=1777928076",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_E.jpg?v=1777928090",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.28.12PM.png?v=1778185699"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-85-in-black-1",
-          "handle": "jett-dorsay-pump-85-in-black-1",
-          "title": "Jett D'Orsay Pump in Black Patent Leather",
-          "color": "BLACK",
-          "sku": "F2040-938-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_A.jpg?v=1777928049",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_B.jpg?v=1777928057",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_C.jpg?v=1777928068",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_D.jpg?v=1777928076",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_BLACK-PATENT_F2040-938-200_E.jpg?v=1777928090",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.28.12PM.png?v=1778185699"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--jett-d-orsay-low-pump-cacao-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Jett D Orsay Low Pump Cacao Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_A.jpg?v=1777501280",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_B.jpg?v=1777501280",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_C.jpg?v=1777501280",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_D.jpg?v=1777501280",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at3.55.32PM.png?v=1778183738"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-cacao",
-          "handle": "jett-dorsay-pump-45-in-cacao",
-          "title": "Jett D'Orsay Low Pump in Cacao Glazed Leather",
-          "color": "CACAO",
-          "sku": "F2041-943-738",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_A.jpg?v=1777501280",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_B.jpg?v=1777501280",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_C.jpg?v=1777501280",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_CACAO_F2041-943-738_D.jpg?v=1777501280",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at3.55.32PM.png?v=1778183738"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--jett-d-orsay-pump-cacao-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Jett D Orsay Pump Cacao Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_A.jpg?v=1777501262",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_B.jpg?v=1777501262",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_C.jpg?v=1777501262",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_D.jpg?v=1777501262",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at3.55.32PM.png?v=1778183738"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-85-in-cacao",
-          "handle": "jett-dorsay-pump-85-in-cacao",
-          "title": "Jett D'Orsay Pump in Cacao Glazed Leather",
-          "color": "CACAO",
-          "sku": "F2040-943-738",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_A.jpg?v=1777501262",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_B.jpg?v=1777501262",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_C.jpg?v=1777501262",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_CACAO_F2040-943-738_D.jpg?v=1777501262",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at3.55.32PM.png?v=1778183738"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--colt-wedge-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Colt Wedge Glazed",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_1.jpg?v=1747936876",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_3.jpg?v=1747936876",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_4.jpg?v=1747936876",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_2.jpg?v=1747936876",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_0008.jpg?v=1747936876",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at4.07.55PM.png?v=1747936877"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/colt-wedge-mule-75-in-black",
-          "handle": "colt-wedge-mule-75-in-black",
-          "title": "Colt Wedge in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F6026-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_1.jpg?v=1747936876",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_3.jpg?v=1747936876",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_4.jpg?v=1747936876",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_2.jpg?v=1747936876",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_WEDGE_BLACK_0008.jpg?v=1747936876",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at4.07.55PM.png?v=1747936877"
-          ],
-          "category": "MULE",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--cloak-wedge-studs",
-      "brand": "KHAITE",
-      "canonicalName": "Cloak Wedge Studs",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_1.jpg?v=1747936781",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_3.jpg?v=1747936781",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_4.jpg?v=1747936781",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_2.jpg?v=1747936781",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK_0002.jpg?v=1747936782",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.54.41PM.png?v=1747936782"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/cloak-mule-w-studs-75-in-black",
-          "handle": "cloak-mule-w-studs-75-in-black",
-          "title": "Cloak Wedge in Black Leather with Silver Studs",
-          "color": "BLACK",
-          "sku": "F6024-942-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_1.jpg?v=1747936781",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_3.jpg?v=1747936781",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_4.jpg?v=1747936781",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK-STUDS_2.jpg?v=1747936781",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CLOAK_BLACK_0002.jpg?v=1747936782",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.54.41PM.png?v=1747936782"
-          ],
-          "category": "MULE",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--manhattan-sandal-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Manhattan Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BLACK_F3121-943-200_A.jpg?v=1777501392",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BLACK_F3121-943-200_B.jpg?v=1777501392",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BLACK_F3121-943-200_D.jpg?v=1777501392",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.41.56PM.png?v=1778442121",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_A.jpg?v=1777501402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_B_5bc18aad-40bc-4ebf-ae75-9a5b0e299b2d.jpg?v=1777501403",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_B.jpg?v=1777501402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_D_2268_Product.jpg?v=1777501402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-05-10_at_3.43.37_PM.png?v=1778442272"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/manhattan-sandal-35-in-black",
-          "handle": "manhattan-sandal-35-in-black",
-          "title": "Manhattan Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3121-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BLACK_F3121-943-200_A.jpg?v=1777501392",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BLACK_F3121-943-200_B.jpg?v=1777501392",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BLACK_F3121-943-200_D.jpg?v=1777501392",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.41.56PM.png?v=1778442121"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/manhattan-sandal-35-in-bordeaux",
-          "handle": "manhattan-sandal-35-in-bordeaux",
-          "title": "Manhattan Sandal in Bordeaux Glazed Leather",
-          "color": "BORDEAUX",
-          "sku": "F3121-943-531",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_A.jpg?v=1777501402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_B_5bc18aad-40bc-4ebf-ae75-9a5b0e299b2d.jpg?v=1777501403",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_B.jpg?v=1777501402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MANHATTAN-SANDAL-35_BORDEAUX_F3121-943-531_D_2268_Product.jpg?v=1777501402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-05-10_at_3.43.37_PM.png?v=1778442272"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--archer-flat-sandal",
-      "brand": "KHAITE",
-      "canonicalName": "Archer Flat Sandal",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_A.jpg?v=1768486146",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_B.jpg?v=1768486147",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_D.jpg?v=1768486147",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_E.jpg?v=1768486147",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at2.33.19PM.png?v=1768592004"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/archer-flat-sandal-in-black-leather",
-          "handle": "archer-flat-sandal-in-black-leather",
-          "title": "Archer Flat Sandal in Black Leather",
-          "color": "BLACK",
-          "sku": "F3107-1028-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_A.jpg?v=1768486146",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_B.jpg?v=1768486147",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_D.jpg?v=1768486147",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK_F3107-1028-200_E.jpg?v=1768486147",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at2.33.19PM.png?v=1768592004"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--archer-sandal",
       "brand": "KHAITE",
       "canonicalName": "Archer Sandal",
@@ -6024,42 +5292,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-SANDAL-55_BLACK_F3106-1028-200_D.jpg?v=1768486138",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-SANDAL-55_BLACK_F3106-1028-200_E.jpg?v=1768486138",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at2.33.19PM.png?v=1768592004"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--archer-flat-sandal-canvas",
-      "brand": "KHAITE",
-      "canonicalName": "Archer Flat Sandal Canvas",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_A.jpg?v=1768484991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_B.jpg?v=1768484991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_D.jpg?v=1768484991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_E.jpg?v=1768484991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.19.45_AM.png?v=1774365593"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/archer-thong-sandal-in-black-natural",
-          "handle": "archer-thong-sandal-in-black-natural",
-          "title": "Archer Flat Sandal in Black Leather and Natural Canvas",
-          "color": "BLACK / NATURAL",
-          "sku": "F3107-740-367",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_A.jpg?v=1768484991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_B.jpg?v=1768484991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_D.jpg?v=1768484991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARCHER-THONG-SANDAL_BLACK-NATURAL_F3107-740-367_E.jpg?v=1768484991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.19.45_AM.png?v=1774365593"
           ],
           "category": "SANDAL",
           "productType": "Shoes",
@@ -6108,70 +5340,6 @@
       ],
       "isNew": false,
       "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--liria-flat-sandal-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Liria Flat Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_A_jpg_93947dda-74a6-45f8-8a78-7f12e285560a.jpg?v=1757969766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_B_jpg_7936006c-c92c-4108-a92a-28e641a78df6.jpg?v=1757969766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_C_jpg.jpg?v=1757969766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_D_jpg.jpg?v=1757969766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_E_jpg.jpg?v=1757969766",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-12-05at11.00.13AM.png?v=1764950418",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_A_jpg.jpg?v=1757969729",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_B_jpg.jpg?v=1757969729",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_C_jpg.jpg?v=1757969729",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_D_jpg.jpg?v=1757969729",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_E_jpg.jpg?v=1757969729",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at12.54.49PM.png?v=1759337696"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/liria-flat-sandal-in-black-leather",
-          "handle": "liria-flat-sandal-in-black-leather",
-          "title": "Liria Flat Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3102-987-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_A_jpg_93947dda-74a6-45f8-8a78-7f12e285560a.jpg?v=1757969766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_B_jpg_7936006c-c92c-4108-a92a-28e641a78df6.jpg?v=1757969766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_C_jpg.jpg?v=1757969766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_D_jpg.jpg?v=1757969766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BLACK_F3102-987-200_E_jpg.jpg?v=1757969766",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-12-05at11.00.13AM.png?v=1764950418"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/liria-flat-sandal-in-butter-leather",
-          "handle": "liria-flat-sandal-in-butter-leather",
-          "title": "Liria Flat Sandal in Butter Glazed Leather",
-          "color": "BUTTER",
-          "sku": "F3102-987-102",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_A_jpg.jpg?v=1757969729",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_B_jpg.jpg?v=1757969729",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_C_jpg.jpg?v=1757969729",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_D_jpg.jpg?v=1757969729",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_E_jpg.jpg?v=1757969729",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at12.54.49PM.png?v=1759337696"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "khaite--liria-sandal-glazed",
@@ -6238,640 +5406,34 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "khaite--aimee-flat-sandal",
+      "modelFamilyId": "khaite--liria-flat-sandal-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Aimee Flat Sandal",
+      "canonicalName": "Liria Flat Sandal Glazed",
       "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_1.jpg?v=1747936768",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_2.jpg?v=1747936768",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_4.jpg?v=1747936768",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_3.jpg?v=1747936768",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_On-Figure.jpg?v=1747936768",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at2.59.53PM.png?v=1747936768",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_1.jpg?v=1747936722",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_2.jpg?v=1747936722",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_4.jpg?v=1747936722",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_3.jpg?v=1747936722",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_On-Figure.jpg?v=1747936722",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at2.57.59PM.png?v=1747936722"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_A_jpg.jpg?v=1757969729",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_B_jpg.jpg?v=1757969729",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_C_jpg.jpg?v=1757969729",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_D_jpg.jpg?v=1757969729",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_E_jpg.jpg?v=1757969729",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at12.54.49PM.png?v=1759337696"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/aimee-flat-sandal-in-black",
-          "handle": "aimee-flat-sandal-in-black",
-          "title": "Aimee Flat Sandal in Black Leather",
-          "color": "BLACK",
-          "sku": "F3089-942-200",
+          "productUrl": "https://khaite.com/products/liria-flat-sandal-in-butter-leather",
+          "handle": "liria-flat-sandal-in-butter-leather",
+          "title": "Liria Flat Sandal in Butter Glazed Leather",
+          "color": "BUTTER",
+          "sku": "F3102-987-102",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_1.jpg?v=1747936768",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_2.jpg?v=1747936768",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_4.jpg?v=1747936768",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_3.jpg?v=1747936768",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_BLACK_On-Figure.jpg?v=1747936768",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at2.59.53PM.png?v=1747936768"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_A_jpg.jpg?v=1757969729",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_B_jpg.jpg?v=1757969729",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_C_jpg.jpg?v=1757969729",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_D_jpg.jpg?v=1757969729",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-FLAT-SANDAL_BUTTER_F3102-987-102_E_jpg.jpg?v=1757969729",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at12.54.49PM.png?v=1759337696"
           ],
           "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/aimee-flat-sandal-in-beige",
-          "handle": "aimee-flat-sandal-in-beige",
-          "title": "Aimee Flat Sandal in Beige Leather",
-          "color": "NUDE",
-          "sku": "F3089-942-106",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_1.jpg?v=1747936722",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_2.jpg?v=1747936722",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_4.jpg?v=1747936722",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_3.jpg?v=1747936722",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_NUDE_On-Figure.jpg?v=1747936722",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at2.57.59PM.png?v=1747936722"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--aimee-flat-sandal-optic",
-      "brand": "KHAITE",
-      "canonicalName": "Aimee Flat Sandal Optic",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_1.jpg?v=1747936922",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_2_1.jpg?v=1747936922",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_4.jpg?v=1747936922",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_3.jpg?v=1747936922",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_On-Figure.jpg?v=1747936922",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.01.47PM.png?v=1747936923"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/aimee-flat-sandal-in-optic-white",
-          "handle": "aimee-flat-sandal-in-optic-white",
-          "title": "Aimee Flat Sandal in Optic White Leather",
-          "color": "OPTIC WHITE",
-          "sku": "F3089-942-131",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_1.jpg?v=1747936922",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_2_1.jpg?v=1747936922",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_4.jpg?v=1747936922",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_3.jpg?v=1747936922",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE_FLAT-SANDAL_OPTIC-WHITE_On-Figure.jpg?v=1747936922",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.01.47PM.png?v=1747936923"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--aimee-flat-sandal-cuoio",
-      "brand": "KHAITE",
-      "canonicalName": "Aimee Flat Sandal Cuoio",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE-FLAT-SANDAL_CUOIO_F3089-942-889_A.jpg?v=1769622592",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE-FLAT-SANDAL_CUOIO_F3089-942-889_B.jpg?v=1769622592",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE-FLAT-SANDAL_CUOIO_F3089-942-889_D.jpg?v=1769622592",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-28at12.49.57PM.png?v=1769622602"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/aimee-flat-sandal-in-cuoio-leather",
-          "handle": "aimee-flat-sandal-in-cuoio-leather",
-          "title": "Aimee Flat Sandal in Cuoio Leather",
-          "color": "CUOIO",
-          "sku": "F3089-942-889",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE-FLAT-SANDAL_CUOIO_F3089-942-889_A.jpg?v=1769622592",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE-FLAT-SANDAL_CUOIO_F3089-942-889_B.jpg?v=1769622592",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/AIMEE-FLAT-SANDAL_CUOIO_F3089-942-889_D.jpg?v=1769622592",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-28at12.49.57PM.png?v=1769622602"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--loop-kitten-heel-sandal-cuoio",
-      "brand": "KHAITE",
-      "canonicalName": "Loop Kitten Heel Sandal Cuoio",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_A.jpg?v=1770159039",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_B.jpg?v=1770159039",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_C.jpg?v=1770159039",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_D.jpg?v=1770159039",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-02-03at5.50.54PM.png?v=1770159061"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/loop-kitten-heel-sandal-35-in-cuoio",
-          "handle": "loop-kitten-heel-sandal-35-in-cuoio",
-          "title": "Loop Kitten Heel Sandal in Cuoio Leather",
-          "color": "CUOIO",
-          "sku": "F3076-920-889",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_A.jpg?v=1770159039",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_B.jpg?v=1770159039",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_C.jpg?v=1770159039",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP-KITTEN-HEEL-SANDAL-35_CUOIO_F3076-920-889_D.jpg?v=1770159039",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-02-03at5.50.54PM.png?v=1770159061"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--loop-kitten-heel-sandal--loop-kitten-heel-sandal-35-in-natural-2",
-      "brand": "KHAITE",
-      "canonicalName": "Loop Kitten Heel Sandal",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_NATURAL_WHSL_0846_product.jpg?v=1747859962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_NATURAL_WHSL_0854_product.jpg?v=1747859962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_NATURAL_WHSL_0766_product.jpg?v=1747859962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at10.32.53AM_6ac171d7-5a1a-4e2e-bc3e-988035bb327b.png?v=1747859962"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/loop-kitten-heel-sandal-35-in-natural-2",
-          "handle": "loop-kitten-heel-sandal-35-in-natural-2",
-          "title": "Loop Kitten Heel Sandal in Python-Embossed Leather",
-          "color": "NATURAL",
-          "sku": "F3076-803-121",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_NATURAL_WHSL_0846_product.jpg?v=1747859962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_NATURAL_WHSL_0854_product.jpg?v=1747859962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_35_NATURAL_WHSL_0766_product.jpg?v=1747859962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at10.32.53AM_6ac171d7-5a1a-4e2e-bc3e-988035bb327b.png?v=1747859962"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--boden-sandal-whip-stitch",
-      "brand": "KHAITE",
-      "canonicalName": "Boden Sandal Whip Stitch",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_A.jpg?v=1768486427",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_B.jpg?v=1768486427",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_C.jpg?v=1768486427",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_D.jpg?v=1768486427",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_E.jpg?v=1768486427",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/boden-whip-stitch-flat-in-caramel-suede",
-          "handle": "boden-whip-stitch-flat-in-caramel-suede",
-          "title": "Boden Sandal in Caramel Suede with Whip Stitch",
-          "color": "CARAMEL",
-          "sku": "F3110-964-902",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_A.jpg?v=1768486427",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_B.jpg?v=1768486427",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_C.jpg?v=1768486427",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_D.jpg?v=1768486427",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-WHIP-STITCH-FLAT_CARAMEL_F3110-964-902_E.jpg?v=1768486427",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--boden-sandal-raffia",
-      "brand": "KHAITE",
-      "canonicalName": "Boden Sandal Raffia",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_A.jpg?v=1768485061",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_B.jpg?v=1768485061",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_C.jpg?v=1768485061",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_D.jpg?v=1768485061",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_E.jpg?v=1768485061",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.12.45_AM.png?v=1774365177",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_A.jpg?v=1768486393",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_B.jpg?v=1768486393",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_C.jpg?v=1768486394",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_D.jpg?v=1768486393",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_E.jpg?v=1768486394",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.14.40PM.png?v=1768598084"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/boden-raffia-flat-in-natural",
-          "handle": "boden-raffia-flat-in-natural",
-          "title": "Boden Sandal in Natural Raffia",
-          "color": "NATURAL",
-          "sku": "F3114-711-121",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_A.jpg?v=1768485061",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_B.jpg?v=1768485061",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_C.jpg?v=1768485061",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_D.jpg?v=1768485061",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_NATURAL_F3114-711-121_E.jpg?v=1768485061",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.12.45_AM.png?v=1774365177"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/boden-raffia-flat-in-black-white",
-          "handle": "boden-raffia-flat-in-black-white",
-          "title": "Boden Sandal in Black and White Raffia",
-          "color": "BLACK / WHITE",
-          "sku": "F3114-711-294",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_A.jpg?v=1768486393",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_B.jpg?v=1768486393",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_C.jpg?v=1768486394",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_D.jpg?v=1768486393",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-RAFFIA-FLAT_BLACK-WHITE_F3114-711-294_E.jpg?v=1768486394",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.14.40PM.png?v=1768598084"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--boden-sandal-studs",
-      "brand": "KHAITE",
-      "canonicalName": "Boden Sandal Studs",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0244_Product.jpg?v=1738104685",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0257_Product.jpg?v=1738104685",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0463_Product.jpg?v=1738104686",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0521_Main.jpg?v=1738104686",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0006_dd59c9cb-3b14-4742-9694-414428db3fb2.jpg?v=1738104686",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at12.15.51PM.png?v=1744776025",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0274_Product.jpg?v=1738104673",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0297_Product.jpg?v=1738104673",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0501_Product.jpg?v=1738104673",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0515_Main.jpg?v=1738104673",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0003_0c7ef141-c046-4d69-bab5-398d9eb2023b.jpg?v=1738104673",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-03-14at1.42.51PM.png?v=1744777226",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0235_Product.jpg?v=1738104680",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0229_Product.jpg?v=1738104680",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0426_Product.jpg?v=1738104680",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0529_Main.jpg?v=1738104680",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0004_9b36eca6-a981-4c29-811e-ba19f9dc629b.jpg?v=1738104680",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at12.14.51PM.png?v=1744776048"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/boden-flat-w-silver-studs-in-dark-tan-leather",
-          "handle": "boden-flat-w-silver-studs-in-dark-tan-leather",
-          "title": "Boden Sandal in Dark Tan Leather with Silver Studs",
-          "color": "DARK TAN",
-          "sku": "F3086-930-621",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0244_Product.jpg?v=1738104685",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0257_Product.jpg?v=1738104685",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0463_Product.jpg?v=1738104686",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0521_Main.jpg?v=1738104686",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_DARK-TAN_0006_dd59c9cb-3b14-4742-9694-414428db3fb2.jpg?v=1738104686",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at12.15.51PM.png?v=1744776025"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/boden-flat-w-silver-studs-in-natural-python-embossed-leather",
-          "handle": "boden-flat-w-silver-studs-in-natural-python-embossed-leather",
-          "title": "Boden Sandal in Python-Embossed Leather with Silver Studs",
-          "color": "NATURAL",
-          "sku": "F3086-803-121",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0274_Product.jpg?v=1738104673",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0297_Product.jpg?v=1738104673",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0501_Product.jpg?v=1738104673",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0515_Main.jpg?v=1738104673",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_PYTHON_0003_0c7ef141-c046-4d69-bab5-398d9eb2023b.jpg?v=1738104673",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-03-14at1.42.51PM.png?v=1744777226"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/boden-flat-w-silver-studs-in-black-leather",
-          "handle": "boden-flat-w-silver-studs-in-black-leather",
-          "title": "Boden Sandal in Black Leather with Silver Studs",
-          "color": "BLACK",
-          "sku": "F3086-930-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0235_Product.jpg?v=1738104680",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0229_Product.jpg?v=1738104680",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0426_Product.jpg?v=1738104680",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0529_Main.jpg?v=1738104680",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN_BLACK_0004_9b36eca6-a981-4c29-811e-ba19f9dc629b.jpg?v=1738104680",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2025-01-09at12.14.51PM.png?v=1744776048"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--boden-tied-sandal",
-      "brand": "KHAITE",
-      "canonicalName": "Boden Tied Sandal",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_A.jpg?v=1768486402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_B.jpg?v=1768486402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_C.jpg?v=1768486402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_E.jpg?v=1768486402",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.11.33PM.png?v=1769812922"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/boden-tie-flat-in-black-leather",
-          "handle": "boden-tie-flat-in-black-leather",
-          "title": "Boden Tied Sandal in Black Leather",
-          "color": "BLACK",
-          "sku": "F3111-974-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_A.jpg?v=1768486402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_B.jpg?v=1768486402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_C.jpg?v=1768486402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BODEN-TIE-FLAT_BLACK_F3111-974-200_E.jpg?v=1768486402",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.11.33PM.png?v=1769812922"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--milly-flat-pebbled",
-      "brand": "KHAITE",
-      "canonicalName": "Milly Flat Pebbled",
-      "category": "OTHER_FOOTWEAR",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_A.jpg?v=1768488285",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_B.jpg?v=1768488285",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_D.jpg?v=1768488285",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_E.jpg?v=1768488285",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.27.06PM.png?v=1769811880"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/milly-flat-in-black-pebbled-leather",
-          "handle": "milly-flat-in-black-pebbled-leather",
-          "title": "Milly Flat in Black Pebbled Leather",
-          "color": "BLACK",
-          "sku": "F4062-966-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_A.jpg?v=1768488285",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_B.jpg?v=1768488285",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_D.jpg?v=1768488285",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_BLACK_F4062-966-200_E.jpg?v=1768488285",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.27.06PM.png?v=1769811880"
-          ],
-          "category": "OTHER_FOOTWEAR",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--milly-flat",
-      "brand": "KHAITE",
-      "canonicalName": "Milly Flat",
-      "category": "OTHER_FOOTWEAR",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_A.jpg?v=1768488275",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_B.jpg?v=1768488275",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_D.jpg?v=1768488275",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_E.jpg?v=1768488275",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_A.jpg?v=1768485328",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_B.jpg?v=1768485327",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_D.jpg?v=1768485327",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_E.jpg?v=1768485327",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.15.10_AM.png?v=1774365317"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/milly-flat-in-caramel-suede",
-          "handle": "milly-flat-in-caramel-suede",
-          "title": "Milly Flat in Caramel Suede",
-          "color": "CARAMEL",
-          "sku": "F4062-964-902",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_A.jpg?v=1768488275",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_B.jpg?v=1768488275",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_D.jpg?v=1768488275",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CARAMEL_F4062-964-902_E.jpg?v=1768488275",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-          ],
-          "category": "OTHER_FOOTWEAR",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/milly-flat-in-chalk",
-          "handle": "milly-flat-in-chalk",
-          "title": "Milly Flat in Chalk Leather",
-          "color": "CHALK",
-          "sku": "F4062-966-168",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_A.jpg?v=1768485328",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_B.jpg?v=1768485327",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_D.jpg?v=1768485327",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-FLAT_CHALK_F4062-966-168_E.jpg?v=1768485327",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.15.10_AM.png?v=1774365317"
-          ],
-          "category": "OTHER_FOOTWEAR",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--milly-pump-pebbled",
-      "brand": "KHAITE",
-      "canonicalName": "Milly Pump Pebbled",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_A_db2f46f6-31a2-4834-9799-6698ed3cb074.jpg?v=1768488321",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_B_9c00670f-20b9-4c79-a83a-3b40242eea56.jpg?v=1768488321",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_C_64d6796c-b1ce-4bc6-aab4-53119b3adc12.jpg?v=1768488321",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_D_048a70f0-4fed-432d-9f1a-3dac71234da9.jpg?v=1768488321",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_E_30b5ce74-4207-4b3a-9235-ef2ec635eb23.jpg?v=1768488321",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.30.10PM.png?v=1773945245"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/milly-pump-45-in-black-pebbled-leather",
-          "handle": "milly-pump-45-in-black-pebbled-leather",
-          "title": "Milly Pump in Black Pebbled Leather",
-          "color": "BLACK",
-          "sku": "F2051-966-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_A_db2f46f6-31a2-4834-9799-6698ed3cb074.jpg?v=1768488321",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_B_9c00670f-20b9-4c79-a83a-3b40242eea56.jpg?v=1768488321",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_C_64d6796c-b1ce-4bc6-aab4-53119b3adc12.jpg?v=1768488321",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_D_048a70f0-4fed-432d-9f1a-3dac71234da9.jpg?v=1768488321",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_BLACK_F2051-966-200_E_30b5ce74-4207-4b3a-9235-ef2ec635eb23.jpg?v=1768488321",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.30.10PM.png?v=1773945245"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--milly-pump",
-      "brand": "KHAITE",
-      "canonicalName": "Milly Pump",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_A.jpg?v=1768488310",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_B.jpg?v=1768488310",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_C.jpg?v=1768488310",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_D.jpg?v=1768488310",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_E.jpg?v=1768488310",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/milly-pump-45-in-caramel-suede",
-          "handle": "milly-pump-45-in-caramel-suede",
-          "title": "Milly Pump in Caramel Suede",
-          "color": "CARAMEL",
-          "sku": "F2051-964-902",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_A.jpg?v=1768488310",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_B.jpg?v=1768488310",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_C.jpg?v=1768488310",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_D.jpg?v=1768488310",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILLY-PUMP-45_CARAMEL_F2051-964-902_E.jpg?v=1768488310",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.15.08PM.png?v=1769623104"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marlow-mule-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Marlow Mule Glazed",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marlow-mule-in-chalk",
-          "handle": "marlow-mule-in-chalk",
-          "title": "Marlow Mule in Chalk Glazed Leather",
-          "color": "CHALK",
-          "sku": "F3108-1027-168",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
-          ],
-          "category": "MULE",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -7032,32 +5594,68 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--jett-d-orsay-pump--jett-dorsay-pump-85-in-taupe",
+      "modelFamilyId": "khaite--marfa-ankle-boot-coffee",
       "brand": "KHAITE",
-      "canonicalName": "Jett D Orsay Pump",
-      "category": "PUMP",
+      "canonicalName": "Marfa Ankle Boot Coffee",
+      "category": "ANKLE_BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_A.jpg?v=1777501254",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_B.jpg?v=1777501254",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_C.jpg?v=1777501254",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_D.jpg?v=1777501254",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.29.09PM.png?v=1778185753"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-85-in-taupe",
-          "handle": "jett-dorsay-pump-85-in-taupe",
-          "title": "Jett D'Orsay Pump in Python-Embossed Taupe",
-          "color": "TAUPE",
-          "sku": "F2040-803-461",
+          "productUrl": "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
+          "handle": "marfa-classic-flat-ankle-boot-in-coffee",
+          "title": "Marfa Ankle Boot in Coffee Suede",
+          "color": "COFFEE",
+          "sku": "F1066-726-899",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_A.jpg?v=1777501254",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_B.jpg?v=1777501254",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_C.jpg?v=1777501254",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-85_TAUPE_F2040-803-461_D.jpg?v=1777501254",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at4.29.09PM.png?v=1778185753"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
           ],
-          "category": "PUMP",
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlow-mule-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Marlow Mule Glazed",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlow-mule-in-chalk",
+          "handle": "marlow-mule-in-chalk",
+          "title": "Marlow Mule in Chalk Glazed Leather",
+          "color": "CHALK",
+          "sku": "F3108-1027-168",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
+          ],
+          "category": "MULE",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -7102,78 +5700,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.48.08PM.png?v=1778442493"
           ],
           "category": "BALLERINA",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marfa-ankle-boot-coffee",
-      "brand": "KHAITE",
-      "canonicalName": "Marfa Ankle Boot Coffee",
-      "category": "ANKLE_BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
-          "handle": "marfa-classic-flat-ankle-boot-in-coffee",
-          "title": "Marfa Ankle Boot in Coffee Suede",
-          "color": "COFFEE",
-          "sku": "F1066-726-899",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marfa-knee-high-boot-coffee",
-      "brand": "KHAITE",
-      "canonicalName": "Marfa Knee High Boot Coffee",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2007_Product_31dea7a1-497f-48b7-b0ff-d036aaad3fa5.jpg?v=1747859993",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2001_Product_8ca44547-4a6d-4dbf-9aca-969a156ecb3c.jpg?v=1747859993",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2079_Product_013fbbdb-7612-4556-bf1d-02e8143a07ff.jpg?v=1747859993",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2017_Main_23b4cba2-2094-4cf1-9cd0-984f7df48b9f.jpg?v=1747859993",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/F1071-726-899_FRONT_92368748-8df3-42fa-92ff-ded1e29a0d95.jpg?v=1747859993",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-12at5.07.24PM.png?v=1747859993"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-coffee",
-          "handle": "marfa-classic-flat-knee-high-boot-in-coffee",
-          "title": "Marfa Knee-High Boot in Coffee Suede",
-          "color": "COFFEE",
-          "sku": "F1071-726-899",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2007_Product_31dea7a1-497f-48b7-b0ff-d036aaad3fa5.jpg?v=1747859993",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2001_Product_8ca44547-4a6d-4dbf-9aca-969a156ecb3c.jpg?v=1747859993",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2079_Product_013fbbdb-7612-4556-bf1d-02e8143a07ff.jpg?v=1747859993",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_KNEEHIGH_COFFEE_2017_Main_23b4cba2-2094-4cf1-9cd0-984f7df48b9f.jpg?v=1747859993",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/F1071-726-899_FRONT_92368748-8df3-42fa-92ff-ded1e29a0d95.jpg?v=1747859993",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-12at5.07.24PM.png?v=1747859993"
-          ],
-          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -7315,80 +5841,35 @@
     "https://khaite.com/products/loop-sandal-75-in-black",
     "https://khaite.com/products/colt-ankle-boot-in-vintage-brown-leather",
     "https://khaite.com/products/colt-ankle-boot-in-bordeaux",
-    "https://khaite.com/products/bella-ankle-boot-55-in-black",
-    "https://khaite.com/products/bella-ankle-boot-55-in-bordeaux",
+    "https://khaite.com/products/jett-dorsay-pump-45-in-black",
+    "https://khaite.com/products/loop-sandal-75-in-natural",
+    "https://khaite.com/products/liria-ankle-strap-sandal-75-in-black-leather",
+    "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-taupe",
+    "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
+    "https://khaite.com/products/mia-pump-45-in-natural-python-embossed-leather",
     "https://khaite.com/products/ona-ankle-boot-55-in-camel-black",
-    "https://khaite.com/products/apollo-ankle-boot-in-black",
     "https://khaite.com/products/bella-knee-high-boot-100-in-black",
     "https://khaite.com/products/bella-knee-high-boot-100-in-bordeaux",
-    "https://khaite.com/products/ona-knee-high-boot-55-in-camel-black",
     "https://khaite.com/products/n-a",
-    "https://khaite.com/products/mia-pump-45-in-black-patent-leather",
-    "https://khaite.com/products/mia-pump-45-in-natural-python-embossed-leather",
-    "https://khaite.com/products/mia-pump-45-in-bordeaux",
-    "https://khaite.com/products/liria-kitten-heel-sandal-35-in-black",
-    "https://khaite.com/products/liria-kitten-heel-sandal-35-in-taupe",
-    "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-taupe",
-    "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-nude",
-    "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-black",
-    "https://khaite.com/products/liria-kitten-heel-sandal-75-in-nude",
-    "https://khaite.com/products/liria-ankle-strap-sandal-75-in-black-leather",
-    "https://khaite.com/products/liria-ankle-strap-sandal-75-in-crystal-blue-ostrich",
-    "https://khaite.com/products/loop-sandal-75-in-natural",
     "https://khaite.com/products/fallon-otk-boot-35-in-black",
     "https://khaite.com/products/colt-otk-boot-in-black",
     "https://khaite.com/products/harvey-otk-boot-85-in-morning-dove-taupe",
     "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
-    "https://khaite.com/products/miles-loafer-35-in-ebano-suede",
-    "https://khaite.com/products/miles-loafer-35-in-goldenrod-suede",
     "https://khaite.com/products/miles-loafer-35-in-black-leather",
     "https://khaite.com/products/miles-loafer-35-in-vintage-brown-leather",
-    "https://khaite.com/products/jett-dorsay-pump-45-in-black",
-    "https://khaite.com/products/jett-dorsay-pump-85-in-black-1",
-    "https://khaite.com/products/jett-dorsay-pump-45-in-cacao",
-    "https://khaite.com/products/jett-dorsay-pump-85-in-cacao",
-    "https://khaite.com/products/colt-wedge-mule-75-in-black",
-    "https://khaite.com/products/cloak-mule-w-studs-75-in-black",
-    "https://khaite.com/products/manhattan-sandal-35-in-black",
-    "https://khaite.com/products/manhattan-sandal-35-in-bordeaux",
-    "https://khaite.com/products/archer-flat-sandal-in-black-leather",
     "https://khaite.com/products/archer-sandal-55-in-black-leather",
-    "https://khaite.com/products/archer-thong-sandal-in-black-natural",
     "https://khaite.com/products/archer-sandal-in-black-natural",
-    "https://khaite.com/products/liria-flat-sandal-in-black-leather",
     "https://khaite.com/products/liria-sandal-55-in-black-leather",
     "https://khaite.com/products/liria-flat-sandal-in-butter-leather",
     "https://khaite.com/products/liria-sandal-55-in-butter-leather",
-    "https://khaite.com/products/aimee-flat-sandal-in-black",
-    "https://khaite.com/products/aimee-flat-sandal-in-optic-white",
-    "https://khaite.com/products/aimee-flat-sandal-in-beige",
-    "https://khaite.com/products/aimee-flat-sandal-in-cuoio-leather",
-    "https://khaite.com/products/loop-kitten-heel-sandal-35-in-cuoio",
-    "https://khaite.com/products/loop-kitten-heel-sandal-35-in-natural-2",
-    "https://khaite.com/products/loop-kitten-heel-sandal-35-in-chalk",
-    "https://khaite.com/products/boden-whip-stitch-flat-in-caramel-suede",
-    "https://khaite.com/products/boden-raffia-flat-in-natural",
-    "https://khaite.com/products/boden-raffia-flat-in-black-white",
-    "https://khaite.com/products/boden-flat-w-silver-studs-in-dark-tan-leather",
-    "https://khaite.com/products/boden-flat-w-silver-studs-in-natural-python-embossed-leather",
-    "https://khaite.com/products/boden-flat-w-silver-studs-in-black-leather",
-    "https://khaite.com/products/boden-tie-flat-in-black-leather",
-    "https://khaite.com/products/milly-flat-in-black-pebbled-leather",
-    "https://khaite.com/products/milly-flat-in-caramel-suede",
-    "https://khaite.com/products/milly-flat-in-chalk",
-    "https://khaite.com/products/milly-pump-45-in-black-pebbled-leather",
-    "https://khaite.com/products/milly-pump-45-in-caramel-suede",
-    "https://khaite.com/products/marlow-mule-in-chalk",
     "https://khaite.com/products/liria-flat-sandal-in-cuoio",
     "https://khaite.com/products/liria-sandal-in-cuoio",
     "https://khaite.com/products/marlow-mule-55-in-cuoio-leather",
     "https://khaite.com/products/bella-pump-55-in-cuoio-leather",
-    "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
-    "https://khaite.com/products/jett-dorsay-pump-85-in-taupe",
-    "https://khaite.com/products/cecilia-pump-50-in-grey",
-    "https://khaite.com/products/marlene-ballerina-in-pale-yellow",
     "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
-    "https://khaite.com/products/marfa-classic-flat-knee-high-boot-in-coffee",
-    "https://khaite.com/products/ona-ankle-boot-55-in-black-suede"
+    "https://khaite.com/products/ona-ankle-boot-55-in-black-suede",
+    "https://khaite.com/products/cecilia-pump-50-in-grey",
+    "https://khaite.com/products/marlow-mule-in-chalk",
+    "https://khaite.com/products/marlene-ballerina-in-pale-yellow"
   ]
 }

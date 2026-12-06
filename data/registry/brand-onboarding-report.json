@@ -1,23 +1,65 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T02:34:46.148Z",
+  "generatedAt": "2026-12-06T12:24:35.682Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 87,
     "activeBrandsAfter": 87,
     "attempted": 5,
     "activated": 0,
-    "partial": 0,
+    "partial": 1,
     "blocked": 4,
-    "customAdapterRequired": 1,
+    "customAdapterRequired": 0,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "KATE SPADE",
-      "slug": "kate-spade",
-      "attemptedAt": "2026-12-03T02:34:46.148Z",
+      "brand": "JIMMY CHOO",
+      "slug": "jimmy-choo",
+      "attemptedAt": "2026-12-06T12:24:35.682Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 28,
+        "levelShoes": 35
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "CHRISTIAN LOUBOUTIN",
+      "slug": "christian-louboutin",
+      "attemptedAt": "2026-12-06T12:24:35.682Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 12,
+        "levelShoes": 34
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "BOTTEGA VENETA",
+      "slug": "bottega-veneta",
+      "attemptedAt": "2026-12-06T12:24:35.682Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -30,36 +72,44 @@
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
         "farfetch": 0,
-        "levelShoes": 0
+        "levelShoes": 20
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "MAGUIRE",
-      "slug": "maguire",
-      "attemptedAt": "2026-12-03T02:34:46.148Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "CUSTOM_ADAPTER_REQUIRED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Shopify products.json did not yield women's footwear",
+      "brand": "VINCE CAMUTO",
+      "slug": "vince-camuto",
+      "attemptedAt": "2026-12-06T12:24:35.682Z",
+      "detectedPlatform": "SHOPIFY",
+      "sourceStrategy": "shopify-public",
+      "status": "PARTIAL",
+      "productsFound": 184,
+      "families": 85,
+      "realMultiColorFamilies": 54,
+      "verifiedNewArrivals": 70,
+      "galleryImageCoverage": 1,
+      "categoriesFound": [
+        "Womens Sale Sandals",
+        "Womens Sale Boots Booties",
+        "Womens Sale Pumps",
+        "Womens Sale Heels",
+        "Womens Sale Flats",
+        "Sale Shoes",
+        "Womens Sale Loafers"
+      ],
+      "blocker": "Kaynak URL kapsamı eksik: 595/2180; Kabul edilen ayakkabı kapsamı eksik: 184/2180",
       "marketplaceCoverage": {
         "farfetch": 0,
-        "levelShoes": 0
+        "levelShoes": 5
       },
-      "activationDecision": "blocked",
-      "notes": null
+      "activationDecision": "partial",
+      "notes": "ACCEPTED FULL: 85 families, 184 products, gallery 100%; coverage not FULL: Kaynak URL kapsamı eksik: 595/2180; Kabul edilen ayakkabı kapsamı eksik: 184/2180"
     },
     {
-      "brand": "MELISSA",
-      "slug": "melissa",
-      "attemptedAt": "2026-12-03T02:34:46.148Z",
+      "brand": "PEDRO",
+      "slug": "pedro",
+      "attemptedAt": "2026-12-06T12:24:35.682Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,53 +121,11 @@
       "categoriesFound": [],
       "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 8,
-        "levelShoes": 11
+        "farfetch": 3,
+        "levelShoes": 4
       },
       "activationDecision": "blocked",
       "notes": "Probe threw; recorded as blocked and continuing"
-    },
-    {
-      "brand": "MICHAEL KORS",
-      "slug": "michael-kors",
-      "attemptedAt": "2026-12-03T02:34:46.148Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 4,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "NOMASEI",
-      "slug": "nomasei",
-      "attemptedAt": "2026-12-03T02:34:46.148Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     }
   ]
 }
