@@ -2,8 +2,8 @@
   "slug": "the-row",
   "brand": "THE ROW",
   "officialUrl": "https://www.therow.com",
-  "snapshotId": "the-row:2026-12-06T11:23:24.353Z",
-  "collectedAt": "2026-12-06T11:23:24.353Z",
+  "snapshotId": "the-row:2026-12-12T15:30:14.345Z",
+  "collectedAt": "2026-12-12T15:30:14.345Z",
   "catalogPaths": [
     "/collections/women-shoes"
   ],
@@ -2570,6 +2570,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "the-row--caden-loafer",
+      "brand": "THE ROW",
+      "canonicalName": "Caden Loafer",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKG.jpg?v=1781474011",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKF.jpg?v=1781474012",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKR.jpg?v=1781474013",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKD.jpg?v=1781474011",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKZ.jpg?v=1781474011"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.therow.com/products/caden-loafer-black-1",
+          "handle": "caden-loafer-black-1",
+          "title": "Caden Loafer",
+          "color": "Black",
+          "sku": "F001039L894BLK35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKG.jpg?v=1781474011",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKF.jpg?v=1781474012",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKR.jpg?v=1781474013",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKD.jpg?v=1781474011",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKZ.jpg?v=1781474011"
+          ],
+          "category": "LOAFER",
+          "productType": "FLATS",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "the-row--nino-derby-shoe",
       "brand": "THE ROW",
       "canonicalName": "Nino Derby Shoe",
@@ -2594,42 +2630,6 @@
             "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894DEOR.jpg?v=1781474831",
             "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894DEOD.jpg?v=1781474832",
             "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894DEOZ.jpg?v=1781474831"
-          ],
-          "category": "OTHER_FOOTWEAR",
-          "productType": "FLATS",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "the-row--nino-derby-shoe--nino-derby-black",
-      "brand": "THE ROW",
-      "canonicalName": "Nino Derby Shoe",
-      "category": "OTHER_FOOTWEAR",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKG.jpg?v=1781474808",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKF.jpg?v=1781474808",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKR.jpg?v=1781474808",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKD.jpg?v=1781474808",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKZ.jpg?v=1781474808"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.therow.com/products/nino-derby-black",
-          "handle": "nino-derby-black",
-          "title": "Nino Derby Shoe",
-          "color": "Black",
-          "sku": "F001454L894BLK35",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKG.jpg?v=1781474808",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKF.jpg?v=1781474808",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKR.jpg?v=1781474808",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKD.jpg?v=1781474808",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKZ.jpg?v=1781474808"
           ],
           "category": "OTHER_FOOTWEAR",
           "productType": "FLATS",
@@ -5370,32 +5370,32 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "the-row--caden-loafer",
+      "modelFamilyId": "the-row--nino-derby-shoe--nino-derby-black",
       "brand": "THE ROW",
-      "canonicalName": "Caden Loafer",
-      "category": "LOAFER",
+      "canonicalName": "Nino Derby Shoe",
+      "category": "OTHER_FOOTWEAR",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKG.jpg?v=1781474011",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKF.jpg?v=1781474012",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKR.jpg?v=1781474013",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKD.jpg?v=1781474011",
-        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKZ.jpg?v=1781474011"
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKG.jpg?v=1781474808",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKF.jpg?v=1781474808",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKR.jpg?v=1781474808",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKD.jpg?v=1781474808",
+        "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKZ.jpg?v=1781474808"
       ],
       "variants": [
         {
-          "productUrl": "https://www.therow.com/products/caden-loafer-black-1",
-          "handle": "caden-loafer-black-1",
-          "title": "Caden Loafer",
+          "productUrl": "https://www.therow.com/products/nino-derby-black",
+          "handle": "nino-derby-black",
+          "title": "Nino Derby Shoe",
           "color": "Black",
-          "sku": "F001039L894BLK35",
+          "sku": "F001454L894BLK35",
           "images": [
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKG.jpg?v=1781474011",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKF.jpg?v=1781474012",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKR.jpg?v=1781474013",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKD.jpg?v=1781474011",
-            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001039L894BLKZ.jpg?v=1781474011"
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKG.jpg?v=1781474808",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKF.jpg?v=1781474808",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKR.jpg?v=1781474808",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKD.jpg?v=1781474808",
+            "https://cdn.shopify.com/s/files/1/0552/0313/5593/files/F001454L894BLKZ.jpg?v=1781474808"
           ],
-          "category": "LOAFER",
+          "category": "OTHER_FOOTWEAR",
           "productType": "FLATS",
           "inNewArrivals": false,
           "isNew": false,
@@ -6133,8 +6133,8 @@
     "https://www.therow.com/products/marc-loafer-black-1",
     "https://www.therow.com/products/soft-loafer-marine",
     "https://www.therow.com/products/soft-loafer-brown-4",
+    "https://www.therow.com/products/caden-loafer-black-1",
     "https://www.therow.com/products/nino-derby-brown-1",
-    "https://www.therow.com/products/nino-derby-black",
     "https://www.therow.com/products/soft-mocassin-two-lacquer-brown-3",
     "https://www.therow.com/products/soft-mocassin-two-cigare-1",
     "https://www.therow.com/products/lucca-slipper-lacquer-brown",
@@ -6223,7 +6223,7 @@
     "https://www.therow.com/products/city-flip-flop-black-natural-1",
     "https://www.therow.com/products/city-flip-flop-bordeaux-natural",
     "https://www.therow.com/products/city-flip-flop-red",
-    "https://www.therow.com/products/caden-loafer-black-1",
+    "https://www.therow.com/products/nino-derby-black",
     "https://www.therow.com/products/caden-loafer-brown-1",
     "https://www.therow.com/products/caden-loafer-brown-2",
     "https://www.therow.com/products/soft-mocassin-two-lacquer-brown-1",

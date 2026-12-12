@@ -2,8 +2,8 @@
   "slug": "neous",
   "brand": "NEOUS",
   "officialUrl": "https://www.neous.co.uk",
-  "snapshotId": "neous:2026-12-06T11:23:24.353Z",
-  "collectedAt": "2026-12-06T11:23:24.353Z",
+  "snapshotId": "neous:2026-12-12T15:30:14.345Z",
+  "collectedAt": "2026-12-12T15:30:14.345Z",
   "catalogPaths": [
     "/collections/pre-order-aw24-shoes",
     "/collections/autumn-winter-26-shoes",
@@ -28,18 +28,18 @@
     "/collections/shoes-new-in"
   ],
   "coverage": {
-    "sourceTotal": 67,
-    "collected": 67,
+    "sourceTotal": 63,
+    "collected": 63,
     "missing": 0,
     "coverage": 100,
     "excluded": 0,
     "paginationExhausted": true,
-    "galleryComplete": 67,
+    "galleryComplete": 63,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 62,
+  "newArrivalsFootwear": 47,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -145,12 +145,12 @@
           ],
           "category": "BOOT",
           "productType": "80MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -275,12 +275,12 @@
           ],
           "category": "BOOT",
           "productType": "35MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -309,12 +309,12 @@
           ],
           "category": "SLINGBACK",
           "productType": "85MM SLINGBACK",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -353,9 +353,9 @@
           ],
           "category": "BOOT",
           "productType": "40MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.neous.co.uk/products/poera-stretch-suede-boots-burgundy",
@@ -371,9 +371,9 @@
           ],
           "category": "BOOT",
           "productType": "40MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.neous.co.uk/products/poera-stretch-leather-boots-black",
@@ -457,12 +457,12 @@
           ],
           "category": "MULE",
           "productType": "80MM MULES",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -522,6 +522,62 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "neous--tapek--tapek-suede-boots-dark-chocolate",
+      "brand": "NEOUS",
+      "canonicalName": "Tapek",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00543B23TAPEKSUEDEDARKCHOCOLATESIDE-3.jpg?v=1783263972",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TAPEKSUEDECHOCOLATETOE.jpg?v=1783263973",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TAPEKSUEDECHOCOLATEBACK.jpg?v=1783263972",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.201.2_1.201.2.jpg?v=1790004564",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00543A01TAPEKLEATHERBLACKSIDE-2.jpg?v=1783263878",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00543A01TAPEKLEATHERBLACKtoe.jpg?v=1783263880",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.139.1_1.139.1.jpg?v=1789743072",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TAPEKBLACKBACK.jpg?v=1783263878"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.neous.co.uk/products/tapek-suede-boots-dark-chocolate",
+          "handle": "tapek-suede-boots-dark-chocolate",
+          "title": "TAPEK",
+          "color": "DARK CHOCOLATE",
+          "sku": "00543B23-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00543B23TAPEKSUEDEDARKCHOCOLATESIDE-3.jpg?v=1783263972",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TAPEKSUEDECHOCOLATETOE.jpg?v=1783263973",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TAPEKSUEDECHOCOLATEBACK.jpg?v=1783263972",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.201.2_1.201.2.jpg?v=1790004564"
+          ],
+          "category": "BOOT",
+          "productType": "35MM BOOTS",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://www.neous.co.uk/products/tapek-leather-boots-black",
+          "handle": "tapek-leather-boots-black",
+          "title": "TAPEK",
+          "color": "BLACK",
+          "sku": "00543A01-37",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00543A01TAPEKLEATHERBLACKSIDE-2.jpg?v=1783263878",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00543A01TAPEKLEATHERBLACKtoe.jpg?v=1783263880",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.139.1_1.139.1.jpg?v=1789743072",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TAPEKBLACKBACK.jpg?v=1783263878"
+          ],
+          "category": "BOOT",
+          "productType": "35MM BOOTS",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "neous--ran-underknee",
       "brand": "NEOUS",
       "canonicalName": "Ran Underknee",
@@ -548,9 +604,9 @@
           ],
           "category": "BOOT",
           "productType": "80MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.neous.co.uk/products/ran-underknee-stretch-leather-boots-black",
@@ -640,62 +696,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "neous--nervia",
-      "brand": "NEOUS",
-      "canonicalName": "Nervia",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N01NERVIALEATHERBLACKSIDE11.58.12.jpg?v=1783262876",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NERVIABLACKTOE.jpg?v=1783262876",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N01NERVIALEATHERBLACKBACK.jpg?v=1783262876",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N23NERVIALEATHERDARKCHOCOLATESIDE.jpg?v=1783262781",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N23NERVIALEATHERDARKCHOCOLATETOE2.jpg?v=1783262783",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N23NERVIALEATHERCREAMTOEBACK.png?v=1793981349",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.37.3_1.37.3_1.jpg?v=1789743389",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.33.1_1.33.1.jpg?v=1789743401"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.neous.co.uk/products/nervia-leather-boots-black",
-          "handle": "nervia-leather-boots-black",
-          "title": "NERVIA",
-          "color": "BLACK",
-          "sku": "00545N01-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N01NERVIALEATHERBLACKSIDE11.58.12.jpg?v=1783262876",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NERVIABLACKTOE.jpg?v=1783262876",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N01NERVIALEATHERBLACKBACK.jpg?v=1783262876"
-          ],
-          "category": "BOOT",
-          "productType": "60MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        },
-        {
-          "productUrl": "https://www.neous.co.uk/products/nervia-leather-boots-dark-chocolate",
-          "handle": "nervia-leather-boots-dark-chocolate",
-          "title": "NERVIA",
-          "color": "DARK CHOCOLATE",
-          "sku": "00545N23-35",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N23NERVIALEATHERDARKCHOCOLATESIDE.jpg?v=1783262781",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N23NERVIALEATHERDARKCHOCOLATETOE2.jpg?v=1783262783",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/00545N23NERVIALEATHERCREAMTOEBACK.png?v=1793981349",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.37.3_1.37.3_1.jpg?v=1789743389",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/1.33.1_1.33.1.jpg?v=1789743401"
-          ],
-          "category": "BOOT",
-          "productType": "60MM BOOTS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "handle-family"
-    },
-    {
       "modelFamilyId": "neous--berenices-sneaker",
       "brand": "NEOUS",
       "canonicalName": "Berenices Sneaker",
@@ -704,11 +704,7 @@
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-024.jpg?v=1767787997",
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-062.jpg?v=1767787997",
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-060.jpg?v=1767787997",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-026.jpg?v=1767787997",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-020.jpg?v=1767788069",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-064.jpg?v=1767788084",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-056.jpg?v=1767788084",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-022.jpg?v=1767788084"
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-026.jpg?v=1767787997"
       ],
       "variants": [
         {
@@ -728,28 +724,10 @@
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        },
-        {
-          "productUrl": "https://www.neous.co.uk/products/berenices-suede-leather-sneakers-olive-black",
-          "handle": "berenices-suede-leather-sneakers-olive-black",
-          "title": "BERENICES SNEAKER",
-          "color": "OLIVE/BLACK",
-          "sku": "00001BA44BA01-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-020.jpg?v=1767788069",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-064.jpg?v=1767788084",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-056.jpg?v=1767788084",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-022.jpg?v=1767788084"
-          ],
-          "category": "SNEAKER",
-          "productType": "SNEAKERS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
-      "groupingReason": "handle-family"
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "neous--beid",
@@ -794,9 +772,9 @@
           ],
           "category": "OTHER_FOOTWEAR",
           "productType": "5MM FLATS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
       "isNew": true,
@@ -990,12 +968,12 @@
           ],
           "category": "MULE",
           "productType": "65MM MULES",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -1179,58 +1157,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "neous--flege",
-      "brand": "NEOUS",
-      "canonicalName": "Flege",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEDARKCHCOOLATESIDE.jpg?v=1784310402",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEDARKCHOCOLATEDETAIL.jpg?v=1784310403",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEDARKCHOCOLATEBACK.jpg?v=1784310402",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGE_BLACK.png?v=1793981349",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEBLACKTOE.png?v=1784310105",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEBLACKBACK.png?v=1793981349"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.neous.co.uk/products/flege-leather-sandals-dark-chocolate",
-          "handle": "flege-leather-sandals-dark-chocolate",
-          "title": "FLEGE",
-          "color": "DARK CHOCOLATE",
-          "sku": "00523AS23-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEDARKCHCOOLATESIDE.jpg?v=1784310402",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEDARKCHOCOLATEDETAIL.jpg?v=1784310403",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEDARKCHOCOLATEBACK.jpg?v=1784310402"
-          ],
-          "category": "SANDAL",
-          "productType": "FLAT SANDALS",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://www.neous.co.uk/products/flege-leather-sandals-black",
-          "handle": "flege-leather-sandals-black",
-          "title": "FLEGE",
-          "color": "BLACK",
-          "sku": "00523AS01-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGE_BLACK.png?v=1793981349",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEBLACKTOE.png?v=1784310105",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/FLEGEBLACKBACK.png?v=1793981349"
-          ],
-          "category": "SANDAL",
-          "productType": "FLAT SANDALS",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
       "modelFamilyId": "neous--pherg",
       "brand": "NEOUS",
       "canonicalName": "Pherg",
@@ -1341,7 +1267,7 @@
       "modelFamilyId": "neous--megrez",
       "brand": "NEOUS",
       "canonicalName": "Megrez",
-      "category": "MULE",
+      "category": "SANDAL",
       "images": [
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-emerald-green-1.png?v=1793979865",
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-emerald-green-2.jpg?v=1793970251",
@@ -1359,7 +1285,7 @@
             "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-emerald-green-2.jpg?v=1793970251",
             "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-emerald-green-3.jpg?v=1793970251"
           ],
-          "category": "MULE",
+          "category": "SANDAL",
           "productType": "65MM SANDALS",
           "inNewArrivals": true,
           "isNew": true,
@@ -1373,7 +1299,7 @@
       "modelFamilyId": "neous--megrez--megrez-velvet-sandals-black",
       "brand": "NEOUS",
       "canonicalName": "Megrez",
-      "category": "MULE",
+      "category": "SANDAL",
       "images": [
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-black-1.jpg?v=1793970269",
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-black-2.jpg?v=1793970269",
@@ -1391,7 +1317,7 @@
             "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-black-2.jpg?v=1793970269",
             "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/megrez-velvet-sandals-black-3.jpg?v=1793970269"
           ],
-          "category": "MULE",
+          "category": "SANDAL",
           "productType": "65MM SANDALS",
           "inNewArrivals": true,
           "isNew": true,
@@ -1474,7 +1400,7 @@
           "productUrl": "https://www.neous.co.uk/products/matar-silk-mules-cream",
           "handle": "matar-silk-mules-cream",
           "title": "MATAR",
-          "color": "Cream",
+          "color": "CREAM",
           "sku": "00417CD10PA10-35",
           "images": [
             "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/MATARCREPECREAMSIDE.jpg?v=1701878853",
@@ -1656,40 +1582,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "neous--kamui",
-      "brand": "NEOUS",
-      "canonicalName": "Kamui",
-      "category": "SLINGBACK",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMSIDE.jpg?v=1709193182",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAM.jpg?v=1709193182",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMTOE.jpg?v=1709193182",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMBACK.jpg?v=1709193182"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.neous.co.uk/products/kamui-cady-leather-slingback-cream",
-          "handle": "kamui-cady-leather-slingback-cream",
-          "title": "KAMUI",
-          "color": "CREAM",
-          "sku": "00380CA10N10-35",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMSIDE.jpg?v=1709193182",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAM.jpg?v=1709193182",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMTOE.jpg?v=1709193182",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMBACK.jpg?v=1709193182"
-          ],
-          "category": "SLINGBACK",
-          "productType": "65MM SLINGBACK",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "neous--matar-lace",
       "brand": "NEOUS",
       "canonicalName": "Matar Lace",
@@ -1802,6 +1694,92 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "neous--tercus",
+      "brand": "NEOUS",
+      "canonicalName": "Tercus",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTCREAMSIDE13.15.5709.49.2109.57.39.jpg?v=1777289494",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSCREAMTOE13.15.5709.37.2209.49.2109.57.39.jpg?v=1777289494",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TURCUSPATENTCREAMBACK09.49.2109.57.39.jpg?v=1777289494",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKSIDE.jpg?v=1777289560",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSBLACKTOE.jpg?v=1778241982",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKBACK.jpg?v=1778241982"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.neous.co.uk/products/tercus-leather-sandals-cream",
+          "handle": "tercus-leather-sandals-cream",
+          "title": "TERCUS",
+          "color": "CREAM",
+          "sku": "00527P10-36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTCREAMSIDE13.15.5709.49.2109.57.39.jpg?v=1777289494",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSCREAMTOE13.15.5709.37.2209.49.2109.57.39.jpg?v=1777289494",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TURCUSPATENTCREAMBACK09.49.2109.57.39.jpg?v=1777289494"
+          ],
+          "category": "SANDAL",
+          "productType": "50MM SANDALS",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.neous.co.uk/products/tercus-leather-sandals-black",
+          "handle": "tercus-leather-sandals-black",
+          "title": "TERCUS",
+          "color": "BLACK",
+          "sku": "00527P01-36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKSIDE.jpg?v=1777289560",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSBLACKTOE.jpg?v=1778241982",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKBACK.jpg?v=1778241982"
+          ],
+          "category": "SANDAL",
+          "productType": "50MM SANDALS",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "neous--kamui",
+      "brand": "NEOUS",
+      "canonicalName": "Kamui",
+      "category": "SLINGBACK",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMSIDE.jpg?v=1709193182",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAM.jpg?v=1709193182",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMTOE.jpg?v=1709193182",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMBACK.jpg?v=1709193182"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.neous.co.uk/products/kamui-cady-leather-slingback-cream",
+          "handle": "kamui-cady-leather-slingback-cream",
+          "title": "KAMUI",
+          "color": "CREAM",
+          "sku": "00380CA10N10-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMSIDE.jpg?v=1709193182",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAM.jpg?v=1709193182",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMTOE.jpg?v=1709193182",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/KAMUICREAMBACK.jpg?v=1709193182"
+          ],
+          "category": "SLINGBACK",
+          "productType": "65MM SLINGBACK",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "neous--arneb",
       "brand": "NEOUS",
       "canonicalName": "Arneb",
@@ -1865,9 +1843,9 @@
           ],
           "category": "SANDAL",
           "productType": "40MM SANDALS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.neous.co.uk/products/safi-leather-sandals-cream",
@@ -1883,97 +1861,13 @@
           ],
           "category": "SANDAL",
           "productType": "40MM SANDALS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "neous--tercus",
-      "brand": "NEOUS",
-      "canonicalName": "Tercus",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTCREAMSIDE13.15.5709.49.2109.57.39.jpg?v=1777289494",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSCREAMTOE13.15.5709.37.2209.49.2109.57.39.jpg?v=1777289494",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TURCUSPATENTCREAMBACK09.49.2109.57.39.jpg?v=1777289494",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKSIDE.jpg?v=1777289560",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSBLACKTOE.jpg?v=1778241982",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKBACK.jpg?v=1778241982"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.neous.co.uk/products/tercus-leather-sandals-cream",
-          "handle": "tercus-leather-sandals-cream",
-          "title": "TERCUS",
-          "color": "CREAM",
-          "sku": "00527P10-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTCREAMSIDE13.15.5709.49.2109.57.39.jpg?v=1777289494",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSCREAMTOE13.15.5709.37.2209.49.2109.57.39.jpg?v=1777289494",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TURCUSPATENTCREAMBACK09.49.2109.57.39.jpg?v=1777289494"
-          ],
-          "category": "SANDAL",
-          "productType": "50MM SANDALS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        },
-        {
-          "productUrl": "https://www.neous.co.uk/products/tercus-leather-sandals-black",
-          "handle": "tercus-leather-sandals-black",
-          "title": "TERCUS",
-          "color": "BLACK",
-          "sku": "00527P01-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKSIDE.jpg?v=1777289560",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSBLACKTOE.jpg?v=1778241982",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/TERCUSPATENTBLACKBACK.jpg?v=1778241982"
-          ],
-          "category": "SANDAL",
-          "productType": "50MM SANDALS",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "neous--noqui",
-      "brand": "NEOUS",
-      "canonicalName": "Noqui",
-      "category": "SLINGBACK",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NOQUICREAMSIDE.jpg?v=1763380585",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NOQUICREAMTOE.jpg?v=1763380585",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NOQUICREAMBACK.jpg?v=1763380585"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.neous.co.uk/products/noqui-leather-slingback-cream",
-          "handle": "noqui-leather-slingback-cream",
-          "title": "NOQUI",
-          "color": "CREAM",
-          "sku": "00498N10-36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NOQUICREAMSIDE.jpg?v=1763380585",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NOQUICREAMTOE.jpg?v=1763380585",
-            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/NOQUICREAMBACK.jpg?v=1763380585"
-          ],
-          "category": "SLINGBACK",
-          "productType": "65MM SANDALS",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
         }
       ],
       "isNew": false,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     }
   ],
   "productUrls": [
@@ -1988,24 +1882,23 @@
     "https://www.neous.co.uk/products/moriah-suede-slingback-dark-chocolate",
     "https://www.neous.co.uk/products/tonat-printed-eel-leather-mules-black",
     "https://www.neous.co.uk/products/orani-crepe-fabric-heels-black",
+    "https://www.neous.co.uk/products/tapek-suede-boots-dark-chocolate",
+    "https://www.neous.co.uk/products/tapek-leather-boots-black",
     "https://www.neous.co.uk/products/ran-underknee-stretch-suede-boots-dark-chocolate",
     "https://www.neous.co.uk/products/orani-crepe-fabric-heels-cream",
     "https://www.neous.co.uk/products/moriah-crepe-de-chine-slingback-black",
     "https://www.neous.co.uk/products/naledi-satin-mules-cream",
-    "https://www.neous.co.uk/products/nervia-leather-boots-black",
     "https://www.neous.co.uk/products/poera-stretch-suede-boots-burgundy",
     "https://www.neous.co.uk/products/ran-underknee-stretch-leather-boots-black",
     "https://www.neous.co.uk/products/irena-crepe-de-chine-slingback-black",
     "https://www.neous.co.uk/products/poera-stretch-leather-boots-black",
     "https://www.neous.co.uk/products/berenices-suede-leather-sneakers-dark-chocolate-cream",
-    "https://www.neous.co.uk/products/nervia-leather-boots-dark-chocolate",
     "https://www.neous.co.uk/products/beid-leather-flats-dark-chocolate",
     "https://www.neous.co.uk/products/irena-lace-mesh-slingback-cream",
     "https://www.neous.co.uk/products/moriah-silk-slingback-cream",
     "https://www.neous.co.uk/products/berenices-nylon-fabric-leather-sneakers-burgundy-cream",
     "https://www.neous.co.uk/products/berenices-nylon-fabric-leather-sneakers-black-cream",
     "https://www.neous.co.uk/products/ran-stretch-suede-boots-black",
-    "https://www.neous.co.uk/products/berenices-suede-leather-sneakers-olive-black",
     "https://www.neous.co.uk/products/irena-lace-mesh-slingback-black",
     "https://www.neous.co.uk/products/geminga-satin-mules-black",
     "https://www.neous.co.uk/products/beid-suede-flats-dark-chocolate",
@@ -2015,8 +1908,6 @@
     "https://www.neous.co.uk/products/ibor-nappa-leather-slingback-dark-chocolate",
     "https://www.neous.co.uk/products/ibor-grosgrain-slingback-black",
     "https://www.neous.co.uk/products/ibor-nappa-leather-slingback-cream",
-    "https://www.neous.co.uk/products/flege-leather-sandals-dark-chocolate",
-    "https://www.neous.co.uk/products/flege-leather-sandals-black",
     "https://www.neous.co.uk/products/ibor-nappa-leather-slingback-gold",
     "https://www.neous.co.uk/products/pherg-satin-sandals-cream",
     "https://www.neous.co.uk/products/chamu-leather-sandals-gold",
@@ -2032,17 +1923,16 @@
     "https://www.neous.co.uk/products/pherg-leather-sandals-black",
     "https://www.neous.co.uk/products/chamu-leather-sandals-cream",
     "https://www.neous.co.uk/products/pherg-leather-sandals-cream",
-    "https://www.neous.co.uk/products/kamui-cady-leather-slingback-cream",
     "https://www.neous.co.uk/products/matar-lace-crepe-de-chine-mules-cream",
     "https://www.neous.co.uk/products/jumel-leather-sandals-cream",
     "https://www.neous.co.uk/products/jumel-leather-sandals-dark-chocolate",
-    "https://www.neous.co.uk/products/arneb-leather-sandals-cream",
-    "https://www.neous.co.uk/products/safi-leather-sandals-dark-chocolate",
     "https://www.neous.co.uk/products/tercus-leather-sandals-cream",
-    "https://www.neous.co.uk/products/noqui-leather-slingback-cream",
-    "https://www.neous.co.uk/products/safi-leather-sandals-cream",
     "https://www.neous.co.uk/products/tercus-leather-sandals-black",
+    "https://www.neous.co.uk/products/kamui-cady-leather-slingback-cream",
+    "https://www.neous.co.uk/products/arneb-leather-sandals-cream",
     "https://www.neous.co.uk/products/jumel-leather-sandals-dark-taupe",
-    "https://www.neous.co.uk/products/ibor-leather-slingback-black"
+    "https://www.neous.co.uk/products/ibor-leather-slingback-black",
+    "https://www.neous.co.uk/products/safi-leather-sandals-dark-chocolate",
+    "https://www.neous.co.uk/products/safi-leather-sandals-cream"
   ]
 }

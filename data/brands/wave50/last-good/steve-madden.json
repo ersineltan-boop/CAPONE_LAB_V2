@@ -2,8 +2,8 @@
   "slug": "steve-madden",
   "brand": "STEVE MADDEN",
   "officialUrl": "https://www.stevemadden.com",
-  "snapshotId": "steve-madden:2026-12-06T11:23:24.353Z",
-  "collectedAt": "2026-12-06T11:23:24.353Z",
+  "snapshotId": "steve-madden:2026-12-12T15:30:14.345Z",
+  "collectedAt": "2026-12-12T15:30:14.345Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -13,18 +13,18 @@
     "/collections/womens-new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 1142,
-    "collected": 1142,
+    "sourceTotal": 1165,
+    "collected": 1165,
     "missing": 0,
     "coverage": 100,
-    "excluded": 1285,
+    "excluded": 1296,
     "paginationExhausted": true,
-    "galleryComplete": 1142,
+    "galleryComplete": 1165,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 288,
+  "newArrivalsFootwear": 311,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -3331,6 +3331,42 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "steve-madden--bossa-animal",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Bossa Animal",
+      "category": "WEDGE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_01.jpg?v=1796754828",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_02.jpg?v=1796754828",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_05.jpg?v=1796754828",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_04.jpg?v=1796754828",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_03.jpg?v=1796754827"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/bossa-h-animal-multi",
+          "handle": "bossa-h-animal-multi",
+          "title": "BOSSA ANIMAL MULTI",
+          "color": "ANIMAL MULTI",
+          "sku": "BOSSA-H",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_01.jpg?v=1796754828",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_02.jpg?v=1796754828",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_05.jpg?v=1796754828",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_04.jpg?v=1796754828",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BOSSA-H_ANIMAL-MULTI-CROCO-LEATHER_03.jpg?v=1796754827"
+          ],
+          "category": "WEDGE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--bossa-brocade",
       "brand": "STEVE MADDEN",
       "canonicalName": "Bossa Brocade",
@@ -4833,11 +4869,11 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BLACK-LEATHER04.jpg?v=1769445538",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BLACK-LEATHER03.jpg?v=1769445538",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/SM_2026_UGC_CALICO_BLACK.jpg?v=1770394558",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_02_34b5193c-8d4c-4b0b-9a01-bca0f2c57654.jpg?v=1794842461",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_01.jpg?v=1775668183",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_04.jpg?v=1775668183",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_03_4e140b2f-8bcf-43dd-997a-5a13ec226300.jpg?v=1775668183",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_05_b555bb63-bd52-4608-b685-cadf17916cba.jpg?v=1775668183",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_02.jpg?v=1796739602",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_01.jpg?v=1796741778",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_03.jpg?v=1796741791",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_04.jpg?v=1796741831",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_05_c0ace1ab-24f0-49fc-9dcd-bf781093f88e.jpg?v=1796741872",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BLACK-LEATHER_0170_85aa52fe-6c44-4194-953c-cb74ed74be95.jpg?v=1775668183",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BUTTER-LEATHER02_fc5ff47b-108c-4ce9-8123-5372313b91e3.jpg?v=1794842266",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BUTTER-LEATHER_0148.jpg?v=1780604416",
@@ -4887,11 +4923,11 @@
           "color": "BONE LEATHER",
           "sku": "CALICO",
           "images": [
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_02_34b5193c-8d4c-4b0b-9a01-bca0f2c57654.jpg?v=1794842461",
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_01.jpg?v=1775668183",
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_04.jpg?v=1775668183",
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_03_4e140b2f-8bcf-43dd-997a-5a13ec226300.jpg?v=1775668183",
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_WOMENS_SHOES_CALICO_BONE-LEATHER_05_b555bb63-bd52-4608-b685-cadf17916cba.jpg?v=1775668183",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_02.jpg?v=1796739602",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_01.jpg?v=1796741778",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_03.jpg?v=1796741791",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_04.jpg?v=1796741831",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BONE-LEATHER_05_c0ace1ab-24f0-49fc-9dcd-bf781093f88e.jpg?v=1796741872",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BLACK-LEATHER_0170_85aa52fe-6c44-4194-953c-cb74ed74be95.jpg?v=1775668183"
           ],
           "category": "LOAFER",
@@ -5103,6 +5139,44 @@
       ],
       "isNew": false,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--calico",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Calico",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_02_0daf690c-7f32-4daf-987e-63c344c8127e.jpg?v=1796739596",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_01.jpg?v=1796676959",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_05.jpg?v=1796676959",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_04.jpg?v=1796676959",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_03.jpg?v=1796676959",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BLACK-LEATHER_0170_8c16acbd-2d97-42f3-ab26-1caa0168ba9e.jpg?v=1792767419"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/calico-denim-leather",
+          "handle": "calico-denim-leather",
+          "title": "CALICO DENIM LEATHER",
+          "color": "DENIM LEATHER",
+          "sku": "CALICO",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_02_0daf690c-7f32-4daf-987e-63c344c8127e.jpg?v=1796739596",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_01.jpg?v=1796676959",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_05.jpg?v=1796676959",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_04.jpg?v=1796676959",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_DENIM-LEATHER_03.jpg?v=1796676959",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CALICO_BLACK-LEATHER_0170_8c16acbd-2d97-42f3-ab26-1caa0168ba9e.jpg?v=1792767419"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "steve-madden--calico-rhinestones",
@@ -5938,6 +6012,44 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--casella-studs",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Casella Studs",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK01.jpg?v=1796666584",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_CASELLA_BLACK-STUD_01.jpg?v=1796666584",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK02.jpg?v=1796666584",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK05.jpg?v=1796666584",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK04.jpg?v=1796666584",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK03.jpg?v=1796666583"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/casella-stud-black",
+          "handle": "casella-stud-black",
+          "title": "CASELLA BLACK STUDS",
+          "color": "BLACK",
+          "sku": "CASELLA-STUD",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK01.jpg?v=1796666584",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_CASELLA_BLACK-STUD_01.jpg?v=1796666584",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK02.jpg?v=1796666584",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK05.jpg?v=1796666584",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK04.jpg?v=1796666584",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK03.jpg?v=1796666583"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -7739,6 +7851,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "steve-madden--daley",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Daley",
+      "category": "ANKLE_BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER01.jpg?v=1790802006",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER02.jpg?v=1790802006",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER05.jpg?v=1790802006",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER04.jpg?v=1790802006",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER03.jpg?v=1790802006"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/daley-cognac-leather",
+          "handle": "daley-cognac-leather",
+          "title": "DALEY COGNAC LEATHER",
+          "color": "COGNAC LEATHER",
+          "sku": "DALEY",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER01.jpg?v=1790802006",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER02.jpg?v=1790802006",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER05.jpg?v=1790802006",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER04.jpg?v=1790802006",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER03.jpg?v=1790802006"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--danika",
       "brand": "STEVE MADDEN",
       "canonicalName": "Danika",
@@ -7875,6 +8023,12 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_LIGHTBLUE_05.jpg?v=1788891635",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_LIGHTBLUE_04.jpg?v=1788891635",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_LIGHTBLUE_03.jpg?v=1788891635",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_01.jpg?v=1796747915",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_RED_08.jpg?v=1796072218",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_02.jpg?v=1796747915",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_05.jpg?v=1796747915",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_04.jpg?v=1796747915",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_03.jpg?v=1796747915",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_TAN-PATENT_02.jpg?v=1762354546",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_TAN-PATENT_0407.jpg?v=1771879436",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_TAN-PATENT_03.jpg?v=1771879436",
@@ -7949,6 +8103,26 @@
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_LIGHTBLUE_05.jpg?v=1788891635",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_LIGHTBLUE_04.jpg?v=1788891635",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_LIGHTBLUE_03.jpg?v=1788891635"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/davina-red",
+          "handle": "davina-red",
+          "title": "DAVINA RED",
+          "color": "RED",
+          "sku": "DAVINA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_01.jpg?v=1796747915",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_RED_08.jpg?v=1796072218",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_02.jpg?v=1796747915",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_05.jpg?v=1796747915",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_04.jpg?v=1796747915",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DAVINA_REDORANGEPATENT_03.jpg?v=1796747915"
           ],
           "category": "MULE",
           "productType": "Women's Shoes",
@@ -9617,6 +9791,106 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "steve-madden--doretta-mesh",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Doretta Mesh",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_01.jpg?v=1795533455",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA_BLACK-MESH_10.jpg?v=1796410040",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_02.jpg?v=1795533455",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_05.jpg?v=1795533455",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_04.jpg?v=1795533455",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_03.jpg?v=1795533455",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_01.jpg?v=1795534725",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_02.jpg?v=1795534725",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_03.jpg?v=1795534725",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_04.jpg?v=1795534725",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_05.jpg?v=1795534725"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/doretta-mesh-black",
+          "handle": "doretta-mesh-black",
+          "title": "DORETTA BLACK MESH",
+          "color": "BLACK",
+          "sku": "DORETTA-MESH",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_01.jpg?v=1795533455",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA_BLACK-MESH_10.jpg?v=1796410040",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_02.jpg?v=1795533455",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_05.jpg?v=1795533455",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_04.jpg?v=1795533455",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_BLACK_03.jpg?v=1795533455"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/doretta-mesh-light-blue",
+          "handle": "doretta-mesh-light-blue",
+          "title": "DORETTA LIGHT BLUE MESH",
+          "color": "LIGHT BLUE",
+          "sku": "DORETTA-MESH",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_01.jpg?v=1795534725",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_02.jpg?v=1795534725",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_03.jpg?v=1795534725",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_04.jpg?v=1795534725",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_LIGHT-BLUE-PATENT_05.jpg?v=1795534725"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--doretta-citron-mesh",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Doretta Citron Mesh",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_01.jpg?v=1795534792",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_10.jpg?v=1796410242",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_02.jpg?v=1795534792",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_05.jpg?v=1795534793",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_04.jpg?v=1795534793",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_03.jpg?v=1795534793"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/doretta-mesh-citron",
+          "handle": "doretta-mesh-citron",
+          "title": "DORETTA CITRON MESH",
+          "color": "CITRON",
+          "sku": "DORETTA-MESH",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_01.jpg?v=1795534792",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_10.jpg?v=1796410242",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_02.jpg?v=1795534792",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_05.jpg?v=1795534793",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_04.jpg?v=1795534793",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DORETTA-MESH_CITRON_03.jpg?v=1795534793"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--dotti-raffia",
       "brand": "STEVE MADDEN",
       "canonicalName": "Dotti Raffia",
@@ -10856,7 +11130,12 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_02.jpg?v=1790872524",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_05.jpg?v=1790872523",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_04.jpg?v=1790872524",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_03.jpg?v=1790872524"
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_03.jpg?v=1790872524",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_01_c2f446c5-dc44-4895-809d-9d2fae9a9f2c.jpg?v=1796840523",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_02_d109b78d-0f44-4b45-8804-f8c1b4d2c312.jpg?v=1796840523",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_05_5aa9516a-a660-4284-8002-e6043e8d7c66.jpg?v=1796840523",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_04_7fe65fe2-2220-434a-a340-6e06feca5168.jpg?v=1796840523",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_03_111e07a9-60a6-4678-8387-a94d3f471ea5.jpg?v=1796840523"
       ],
       "variants": [
         {
@@ -10877,10 +11156,29 @@
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/ennie-meshr-gold",
+          "handle": "ennie-meshr-gold",
+          "title": "ENNIE GOLD RHINESTONES",
+          "color": "GOLD",
+          "sku": "ENNIE-MESHR",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_01_c2f446c5-dc44-4895-809d-9d2fae9a9f2c.jpg?v=1796840523",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_02_d109b78d-0f44-4b45-8804-f8c1b4d2c312.jpg?v=1796840523",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_05_5aa9516a-a660-4284-8002-e6043e8d7c66.jpg?v=1796840523",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_04_7fe65fe2-2220-434a-a340-6e06feca5168.jpg?v=1796840523",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ENNIE-MESHR_GOLD-LEATH_03_111e07a9-60a6-4678-8387-a94d3f471ea5.jpg?v=1796840523"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "steve-madden--eralyn",
@@ -17619,12 +17917,17 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_BLACK-LEATHER_05.jpg?v=1783972982",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_BLACK-LEATHER_04.jpg?v=1783972982",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_BLACK-LEATHER_03.jpg?v=1783972982",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_01.jpg?v=1796677931",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_02.jpg?v=1796677931",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_05.jpg?v=1796677931",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_04.jpg?v=1796677931",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_03.jpg?v=1796677932",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_BLACK-LEATHER_1143_e6e04bc6-d419-4fbd-afd9-531a300643f7.jpg?v=1784560550",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_TAUPE-LEATHRE01.jpg?v=1784560541",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_TAUPE-LEATHRE02.jpg?v=1784560540",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_TAUPE-LEATHRE05.jpg?v=1784560540",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_TAUPE-LEATHRE04.jpg?v=1784560541",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_TAUPE-LEATHRE03.jpg?v=1784560540",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_BLACK-LEATHER_1143_e6e04bc6-d419-4fbd-afd9-531a300643f7.jpg?v=1784560550"
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_TAUPE-LEATHRE03.jpg?v=1784560540"
       ],
       "variants": [
         {
@@ -17648,6 +17951,26 @@
           "newnessEvidence": null
         },
         {
+          "productUrl": "https://www.stevemadden.com/products/kathy-bone-leather",
+          "handle": "kathy-bone-leather",
+          "title": "KATHY BONE LEATHER",
+          "color": "BONE LEATHER",
+          "sku": "KATHY",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_01.jpg?v=1796677931",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_02.jpg?v=1796677931",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_05.jpg?v=1796677931",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_04.jpg?v=1796677931",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE-MADDEN_SHOES_KATHY_BONE-LEATHER_03.jpg?v=1796677932",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_KATHY_BLACK-LEATHER_1143_e6e04bc6-d419-4fbd-afd9-531a300643f7.jpg?v=1784560550"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
           "productUrl": "https://www.stevemadden.com/products/kathy-taupe-leather",
           "handle": "kathy-taupe-leather",
           "title": "KATHY TAUPE LEATHER",
@@ -17668,7 +17991,7 @@
           "newnessEvidence": null
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "handle-family"
     },
     {
@@ -19807,6 +20130,66 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--leo",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Leo",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER01.jpg?v=1796661440",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER02.jpg?v=1796661440",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER05.jpg?v=1796661443",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER04.jpg?v=1796661440",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER03.jpg?v=1796661440",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_01.jpg?v=1796661522",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_06.jpg?v=1796661435",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_05.jpg?v=1796661435",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_04.jpg?v=1796661435",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_03.jpg?v=1796661435"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/leo-black-leather",
+          "handle": "leo-black-leather",
+          "title": "LEO BLACK LEATHER",
+          "color": "BLACK LEATHER",
+          "sku": "LEO",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER01.jpg?v=1796661440",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER02.jpg?v=1796661440",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER05.jpg?v=1796661443",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER04.jpg?v=1796661440",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_BLACK-LEATHER03.jpg?v=1796661440"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/leo-chestnut-suede",
+          "handle": "leo-chestnut-suede",
+          "title": "LEO CHESTNUT SUEDE",
+          "color": "CHESTNUT SUEDE",
+          "sku": "LEO",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_01.jpg?v=1796661522",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_06.jpg?v=1796661435",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_05.jpg?v=1796661435",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_04.jpg?v=1796661435",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LEO_CHESTNUT-SUEDE_03.jpg?v=1796661435"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "handle-family"
     },
     {
@@ -24916,6 +25299,107 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "steve-madden--myra-jelly-rhinestones",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Myra Jelly Rhinestones",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_01.jpg?v=1795106707",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_02.jpg?v=1795106707",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_05.jpg?v=1795106707",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_04.jpg?v=1795106707",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_03.jpg?v=1795106707",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_08.jpg?v=1796066420",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_01.jpg?v=1795106673",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_02.jpg?v=1795106673",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_05.jpg?v=1795106673",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_04.jpg?v=1795106673",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_03.jpg?v=1795106673"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/myra-jellyr-green",
+          "handle": "myra-jellyr-green",
+          "title": "MYRA JELLY GREEN RHINESTONES",
+          "color": "GREEN",
+          "sku": "MYRA-JELLYR",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_01.jpg?v=1795106707",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_02.jpg?v=1795106707",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_05.jpg?v=1795106707",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_04.jpg?v=1795106707",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_GREEN_03.jpg?v=1795106707",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_08.jpg?v=1796066420"
+          ],
+          "category": "SANDAL",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/myra-jellyr-tan",
+          "handle": "myra-jellyr-tan",
+          "title": "MYRA JELLY TAN RHINESTONES",
+          "color": "TAN",
+          "sku": "MYRA-JELLYR",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_01.jpg?v=1795106673",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_08.jpg?v=1796066420",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_02.jpg?v=1795106673",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_05.jpg?v=1795106673",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_04.jpg?v=1795106673",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLYR_TAN_03.jpg?v=1795106673"
+          ],
+          "category": "SANDAL",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--myra-jelly",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Myra Jelly",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_01.jpg?v=1795106647",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_08.jpg?v=1796073409",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_02.jpg?v=1795106647",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_05.jpg?v=1795106647",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_04.jpg?v=1795106647",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_03.jpg?v=1795106647"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/myra-jelly-tortoise",
+          "handle": "myra-jelly-tortoise",
+          "title": "MYRA JELLY TORTOISE",
+          "color": "TORTOISE",
+          "sku": "MYRA-JELLY",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_01.jpg?v=1795106647",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_08.jpg?v=1796073409",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_02.jpg?v=1795106647",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_05.jpg?v=1795106647",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_04.jpg?v=1795106647",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MYRA-JELLY_TORTOISE_03.jpg?v=1795106647"
+          ],
+          "category": "SANDAL",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--myrtle",
       "brand": "STEVE MADDEN",
       "canonicalName": "Myrtle",
@@ -26921,6 +27405,11 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLACK-PATENT_05.jpg?v=1791918236",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLACK-PATENT_04.jpg?v=1791918236",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLACK-PATENT_03.jpg?v=1791918236",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_01.jpg?v=1796665966",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_02.jpg?v=1796665966",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_03.jpg?v=1796665966",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_04.jpg?v=1796665965",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_05.jpg?v=1796665966",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_TAN-PATENT_01-1.jpg?v=1791918245",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_TAN-PATENT_02-1.jpg?v=1791918245",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_TAN-PATENT_05.jpg?v=1791918246",
@@ -26941,6 +27430,26 @@
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLACK-PATENT_05.jpg?v=1791918236",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLACK-PATENT_04.jpg?v=1791918236",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLACK-PATENT_03.jpg?v=1791918236"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/plum-red-suede",
+          "handle": "plum-red-suede",
+          "title": "PLUM RED SUEDE",
+          "color": "RED SUEDE",
+          "sku": "PLUM",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_01.jpg?v=1796665966",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_02.jpg?v=1796665966",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_03.jpg?v=1796665966",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_04.jpg?v=1796665965",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_RED-SUEDE_05.jpg?v=1796665966",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLUM_BLK-PATENT_08.jpg?v=1796066581"
           ],
           "category": "MULE",
           "productType": "Women's Shoes",
@@ -26970,6 +27479,42 @@
       ],
       "isNew": true,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--poesia",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Poesia",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_01.jpg?v=1796916493",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_02.jpg?v=1796916493",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_03.jpg?v=1796916493",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_04.jpg?v=1796916493",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_05.jpg?v=1796916493"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/poesia-black-multi",
+          "handle": "poesia-black-multi",
+          "title": "POESIA BLACK MULTI",
+          "color": "BLACK MULTI",
+          "sku": "POESIA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_01.jpg?v=1796916493",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_02.jpg?v=1796916493",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_03.jpg?v=1796916493",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_04.jpg?v=1796916493",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_POESIA_BLACK-MULTI-PATENT_05.jpg?v=1796916493"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "steve-madden--poof",
@@ -30012,6 +30557,96 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "steve-madden--rosetti",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Rosetti",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_01.jpg?v=1796671603",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEAT_08.jpg?v=1796671603",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_02.jpg?v=1796671603",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_05.jpg?v=1796671603",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_04.jpg?v=1796671603",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_03.jpg?v=1796671603",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_01.jpg?v=1796671910",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATH_08_2ea5e077-f30b-4585-9a50-4d8e8af77b36.jpg?v=1796066792",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_02.jpg?v=1796671910",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_05.jpg?v=1796671910",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_04.jpg?v=1796671910",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_03.jpg?v=1796671910",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_01.jpg?v=1796671936",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_02.jpg?v=1796671936",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_03.jpg?v=1796671936",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_04.jpg?v=1796671936",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_05.jpg?v=1796671936",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATH_08_f0009f97-b85c-4c12-8d97-011b4e7989cb.jpg?v=1796672319"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/rosetti-black-leather",
+          "handle": "rosetti-black-leather",
+          "title": "ROSETTI BLACK LEATHER",
+          "color": "BLACK LEATHER",
+          "sku": "ROSETTI",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_01.jpg?v=1796671603",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEAT_08.jpg?v=1796671603",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_02.jpg?v=1796671603",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_05.jpg?v=1796671603",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_04.jpg?v=1796671603",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BLACK-LEATHER_03.jpg?v=1796671603"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/rosetti-bone-leather",
+          "handle": "rosetti-bone-leather",
+          "title": "ROSETTI BONE LEATHER",
+          "color": "BONE LEATHER",
+          "sku": "ROSETTI",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_01.jpg?v=1796671910",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATH_08_2ea5e077-f30b-4585-9a50-4d8e8af77b36.jpg?v=1796066792",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_02.jpg?v=1796671910",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_05.jpg?v=1796671910",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_04.jpg?v=1796671910",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATHER_03.jpg?v=1796671910"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/rosetti-tan-leather",
+          "handle": "rosetti-tan-leather",
+          "title": "ROSETTI TAN LEATHER",
+          "color": "TAN LEATHER",
+          "sku": "ROSETTI",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_01.jpg?v=1796671936",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_02.jpg?v=1796671936",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_03.jpg?v=1796671936",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_04.jpg?v=1796671936",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_TAN-LEATHER_05.jpg?v=1796671936",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_ROSETTI_BONE-LEATH_08_f0009f97-b85c-4c12-8d97-011b4e7989cb.jpg?v=1796672319"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "steve-madden--rosie",
       "brand": "STEVE MADDEN",
       "canonicalName": "Rosie",
@@ -32743,6 +33378,78 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "steve-madden--solenne-crocodile",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Solenne Crocodile",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_01.jpg?v=1794946501",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_02.jpg?v=1794946501",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_05.jpg?v=1794946500",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_04.jpg?v=1794946500",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_03.jpg?v=1794946500"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/solenne-black-crocodile",
+          "handle": "solenne-black-crocodile",
+          "title": "SOLENNE BLACK CROCODILE",
+          "color": "BLACK CROCODILE",
+          "sku": "SOLENNE",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_01.jpg?v=1794946501",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_02.jpg?v=1794946501",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_05.jpg?v=1794946500",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_04.jpg?v=1794946500",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_BLACK-CROCO_03.jpg?v=1794946500"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--solenne-crocodile--solenne-red-crocodile",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Solenne Crocodile",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_01.jpg?v=1794946556",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_02.jpg?v=1794946555",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_05.jpg?v=1794946555",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_04.jpg?v=1794946555",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_03.jpg?v=1794946555"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/solenne-red-crocodile",
+          "handle": "solenne-red-crocodile",
+          "title": "SOLENNE RED CROCODILE",
+          "color": "RED CROCODILE",
+          "sku": "SOLENNE",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_01.jpg?v=1794946556",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_02.jpg?v=1794946555",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_05.jpg?v=1794946555",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_04.jpg?v=1794946555",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SOLENNE-LIVV_RED-CROCO_03.jpg?v=1794946555"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--solita",
       "brand": "STEVE MADDEN",
       "canonicalName": "Solita",
@@ -33966,6 +34673,44 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--swanky-zebra",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Swanky Zebra",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_01.jpg?v=1796673162",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_02.jpg?v=1796673162",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_05.jpg?v=1796673162",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_04.jpg?v=1796673162",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_03.jpg?v=1796673162",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY_BLACK-LEAT_0238_f5ccbca8-6adf-42ac-8975-44d492db2327.jpg?v=1784641706"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/swanky-zebra",
+          "handle": "swanky-zebra",
+          "title": "SWANKY ZEBRA",
+          "color": "ZEBRA",
+          "sku": "SWANKY-ZEBRA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_01.jpg?v=1796673162",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_02.jpg?v=1796673162",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_05.jpg?v=1796673162",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_04.jpg?v=1796673162",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY-ZEBRA_ZEBRA_03.jpg?v=1796673162",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_SWANKY_BLACK-LEAT_0238_f5ccbca8-6adf-42ac-8975-44d492db2327.jpg?v=1784641706"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -38420,6 +39165,7 @@
     "https://www.stevemadden.com/products/blizzard-chocolate-brown-suede",
     "https://www.stevemadden.com/products/bloss-black-leather",
     "https://www.stevemadden.com/products/bloss-bone-leather",
+    "https://www.stevemadden.com/products/bossa-h-animal-multi",
     "https://www.stevemadden.com/products/bossa-b-black-multi",
     "https://www.stevemadden.com/products/bossa-black-patent",
     "https://www.stevemadden.com/products/bossa-cherry-pearl",
@@ -38469,6 +39215,7 @@
     "https://www.stevemadden.com/products/calico-mesh-bone",
     "https://www.stevemadden.com/products/calico-butter-leather",
     "https://www.stevemadden.com/products/calico-burgundy-patent",
+    "https://www.stevemadden.com/products/calico-denim-leather",
     "https://www.stevemadden.com/products/calico-denim-rhinestones",
     "https://www.stevemadden.com/products/calico-purple-multi",
     "https://www.stevemadden.com/products/calico-mesh-red",
@@ -38497,6 +39244,7 @@
     "https://www.stevemadden.com/products/caro-dark-cherry-patent",
     "https://www.stevemadden.com/products/caro-pink-leather",
     "https://www.stevemadden.com/products/caro-silver-crinkle",
+    "https://www.stevemadden.com/products/casella-stud-black",
     "https://www.stevemadden.com/products/casella-lug-wheat",
     "https://www.stevemadden.com/products/casella-olive",
     "https://www.stevemadden.com/products/casella-plum",
@@ -38551,6 +39299,7 @@
     "https://www.stevemadden.com/products/cyntra-woven-champagne",
     "https://www.stevemadden.com/products/cyra-black-leather",
     "https://www.stevemadden.com/products/daciana-black-leather",
+    "https://www.stevemadden.com/products/daley-cognac-leather",
     "https://www.stevemadden.com/products/danika-cognac-leather",
     "https://www.stevemadden.com/products/darelis-black-box",
     "https://www.stevemadden.com/products/darelis-leopard-patent",
@@ -38561,6 +39310,7 @@
     "https://www.stevemadden.com/products/davina-clear",
     "https://www.stevemadden.com/products/davina-light-blue",
     "https://www.stevemadden.com/products/davina-r-pewter-multi",
+    "https://www.stevemadden.com/products/davina-red",
     "https://www.stevemadden.com/products/davina-tan-patent",
     "https://www.stevemadden.com/products/davina-tortoise",
     "https://www.stevemadden.com/products/davina-white-patent",
@@ -38605,6 +39355,9 @@
     "https://www.stevemadden.com/products/dolly-r-rhinestones",
     "https://www.stevemadden.com/products/dorelia-bone",
     "https://www.stevemadden.com/products/dorelia-burgundy",
+    "https://www.stevemadden.com/products/doretta-mesh-black",
+    "https://www.stevemadden.com/products/doretta-mesh-citron",
+    "https://www.stevemadden.com/products/doretta-mesh-light-blue",
     "https://www.stevemadden.com/products/dotti-raffia-multi",
     "https://www.stevemadden.com/products/drax-white",
     "https://www.stevemadden.com/products/drayce-black-leather",
@@ -38645,6 +39398,7 @@
     "https://www.stevemadden.com/products/elvia-brown-leather",
     "https://www.stevemadden.com/products/enella-black-crocodile",
     "https://www.stevemadden.com/products/ennie-meshr-gold-leather",
+    "https://www.stevemadden.com/products/ennie-meshr-gold",
     "https://www.stevemadden.com/products/eralyn-black",
     "https://www.stevemadden.com/products/eralyn-brown",
     "https://www.stevemadden.com/products/eras-white-leather",
@@ -38849,6 +39603,7 @@
     "https://www.stevemadden.com/products/karlson-black-leather",
     "https://www.stevemadden.com/products/karlson-burgundy-leather",
     "https://www.stevemadden.com/products/kathy-black-leather",
+    "https://www.stevemadden.com/products/kathy-bone-leather",
     "https://www.stevemadden.com/products/kathy-taupe-leather",
     "https://www.stevemadden.com/products/keela-black",
     "https://www.stevemadden.com/products/kelso-olive-suede",
@@ -38914,6 +39669,8 @@
     "https://www.stevemadden.com/products/lennox-black-leather1",
     "https://www.stevemadden.com/products/lennox-brown-suede",
     "https://www.stevemadden.com/products/lennox-taupe-suede",
+    "https://www.stevemadden.com/products/leo-black-leather",
+    "https://www.stevemadden.com/products/leo-chestnut-suede",
     "https://www.stevemadden.com/products/leon-black-leather",
     "https://www.stevemadden.com/products/leon-chocolate-brown-suede",
     "https://www.stevemadden.com/products/leora-black-leather",
@@ -39067,6 +39824,9 @@
     "https://www.stevemadden.com/products/myka-black-leather",
     "https://www.stevemadden.com/products/myka-chestnut-suede",
     "https://www.stevemadden.com/products/myka-zebra-raffia",
+    "https://www.stevemadden.com/products/myra-jellyr-green",
+    "https://www.stevemadden.com/products/myra-jellyr-tan",
+    "https://www.stevemadden.com/products/myra-jelly-tortoise",
     "https://www.stevemadden.com/products/myrtle-multi",
     "https://www.stevemadden.com/products/nabila-tan-multi",
     "https://www.stevemadden.com/products/neri-black-patent",
@@ -39131,7 +39891,9 @@
     "https://www.stevemadden.com/products/playing-red-suede",
     "https://www.stevemadden.com/products/playing-tortoise",
     "https://www.stevemadden.com/products/plum-black-patent",
+    "https://www.stevemadden.com/products/plum-red-suede",
     "https://www.stevemadden.com/products/plum-tan-patent",
+    "https://www.stevemadden.com/products/poesia-black-multi",
     "https://www.stevemadden.com/products/poof-brown",
     "https://www.stevemadden.com/products/poof-natural",
     "https://www.stevemadden.com/products/poppin-brown-raffia",
@@ -39223,6 +39985,9 @@
     "https://www.stevemadden.com/products/ronie-ost-turquoise-leather",
     "https://www.stevemadden.com/products/ronie-tan-leather",
     "https://www.stevemadden.com/products/ronie-h-zebra",
+    "https://www.stevemadden.com/products/rosetti-black-leather",
+    "https://www.stevemadden.com/products/rosetti-bone-leather",
+    "https://www.stevemadden.com/products/rosetti-tan-leather",
     "https://www.stevemadden.com/products/rosie-denim-multi",
     "https://www.stevemadden.com/products/rosie-ivory-satin",
     "https://www.stevemadden.com/products/rosie-red-satin",
@@ -39310,6 +40075,8 @@
     "https://www.stevemadden.com/products/soleil-bone",
     "https://www.stevemadden.com/products/solena-black",
     "https://www.stevemadden.com/products/solena-gold",
+    "https://www.stevemadden.com/products/solenne-black-crocodile",
+    "https://www.stevemadden.com/products/solenne-red-crocodile",
     "https://www.stevemadden.com/products/solita-blue-multi",
     "https://www.stevemadden.com/products/sorynn-bone-leather",
     "https://www.stevemadden.com/products/sorynn-seq-turquoise-multi",
@@ -39347,6 +40114,7 @@
     "https://www.stevemadden.com/products/swanky-bone-leather",
     "https://www.stevemadden.com/products/swanky-ost-green-leather",
     "https://www.stevemadden.com/products/swanky-plum-leather",
+    "https://www.stevemadden.com/products/swanky-zebra",
     "https://www.stevemadden.com/products/sylo-r-champagne",
     "https://www.stevemadden.com/products/sylo-r-pewter",
     "https://www.stevemadden.com/products/tabor-brown-suede",

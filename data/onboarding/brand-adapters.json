@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T08:29:02.533Z",
+  "updatedAt": "2026-12-12T16:33:50.677Z",
   "adapters": {
     "alexandre-birman": {
       "platform": "SHOPIFY",
@@ -198,6 +198,18 @@
       ],
       "footwearPaths": [
         "/en-GB/women-shoes/"
+      ]
+    },
+    "vagabond-shoemakers": {
+      "platform": "UNKNOWN",
+      "strategy": "html-listing",
+      "sourceUrl": "https://www.vagabond.com",
+      "locale": "us",
+      "collectionPaths": [
+        "/us/women/footwear/"
+      ],
+      "footwearPaths": [
+        "/us/women/footwear/"
       ]
     }
   }

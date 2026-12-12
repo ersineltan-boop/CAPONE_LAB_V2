@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T12:24:35.682Z",
+  "generatedAt": "2026-12-12T16:33:50.677Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 87,
-    "activeBrandsAfter": 87,
+    "activeBrandsAfter": 88,
     "attempted": 5,
-    "activated": 0,
-    "partial": 1,
-    "blocked": 4,
-    "customAdapterRequired": 0,
+    "activated": 1,
+    "partial": 0,
+    "blocked": 3,
+    "customAdapterRequired": 1,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "JIMMY CHOO",
-      "slug": "jimmy-choo",
-      "attemptedAt": "2026-12-06T12:24:35.682Z",
+      "brand": "SAINT LAURENT",
+      "slug": "saint-laurent",
+      "attemptedAt": "2026-12-12T16:33:50.677Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -29,87 +29,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 28,
-        "levelShoes": 35
+        "farfetch": 7,
+        "levelShoes": 27
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "CHRISTIAN LOUBOUTIN",
-      "slug": "christian-louboutin",
-      "attemptedAt": "2026-12-06T12:24:35.682Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 12,
-        "levelShoes": 34
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "BOTTEGA VENETA",
-      "slug": "bottega-veneta",
-      "attemptedAt": "2026-12-06T12:24:35.682Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 20
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "VINCE CAMUTO",
-      "slug": "vince-camuto",
-      "attemptedAt": "2026-12-06T12:24:35.682Z",
-      "detectedPlatform": "SHOPIFY",
-      "sourceStrategy": "shopify-public",
-      "status": "PARTIAL",
-      "productsFound": 184,
-      "families": 85,
-      "realMultiColorFamilies": 54,
-      "verifiedNewArrivals": 70,
-      "galleryImageCoverage": 1,
-      "categoriesFound": [
-        "Womens Sale Sandals",
-        "Womens Sale Boots Booties",
-        "Womens Sale Pumps",
-        "Womens Sale Heels",
-        "Womens Sale Flats",
-        "Sale Shoes",
-        "Womens Sale Loafers"
-      ],
-      "blocker": "Kaynak URL kapsamı eksik: 595/2180; Kabul edilen ayakkabı kapsamı eksik: 184/2180",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 5
-      },
-      "activationDecision": "partial",
-      "notes": "ACCEPTED FULL: 85 families, 184 products, gallery 100%; coverage not FULL: Kaynak URL kapsamı eksik: 595/2180; Kabul edilen ayakkabı kapsamı eksik: 184/2180"
-    },
-    {
-      "brand": "PEDRO",
-      "slug": "pedro",
-      "attemptedAt": "2026-12-06T12:24:35.682Z",
+      "brand": "GUCCI",
+      "slug": "gucci",
+      "attemptedAt": "2026-12-12T16:33:50.677Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -121,11 +50,87 @@
       "categoriesFound": [],
       "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 3,
-        "levelShoes": 4
+        "farfetch": 2,
+        "levelShoes": 29
       },
       "activationDecision": "blocked",
       "notes": "Probe threw; recorded as blocked and continuing"
+    },
+    {
+      "brand": "ROGER VIVIER",
+      "slug": "roger-vivier",
+      "attemptedAt": "2026-12-12T16:33:50.677Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 5,
+        "levelShoes": 21
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "VAGABOND",
+      "slug": "vagabond-shoemakers",
+      "attemptedAt": "2026-12-12T16:33:50.677Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "html-listing",
+      "status": "ACTIVE",
+      "productsFound": 180,
+      "families": 72,
+      "realMultiColorFamilies": 42,
+      "verifiedNewArrivals": 0,
+      "galleryImageCoverage": 1,
+      "categoriesFound": [
+        "Loafers",
+        "Ankle Boots",
+        "Boots",
+        "Sneakers",
+        "Slingback",
+        "Pumps",
+        "Mary Janes",
+        "Ballet Flats",
+        "Sandals",
+        "Thong",
+        "Mules",
+        "Shoes"
+      ],
+      "blocker": null,
+      "marketplaceCoverage": {
+        "farfetch": 10,
+        "levelShoes": 49
+      },
+      "activationDecision": "activate",
+      "notes": "ACCEPTED FULL: 72 families, 180 products, gallery 100%"
+    },
+    {
+      "brand": "PETITE JOLIE",
+      "slug": "petite-jolie",
+      "attemptedAt": "2026-12-12T16:33:50.677Z",
+      "detectedPlatform": "STRUCTURED-DATA CATALOG",
+      "sourceStrategy": "none",
+      "status": "CUSTOM_ADAPTER_REQUIRED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "Shopify products.json did not yield women's footwear",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "jsonld"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "slug": "malone-souliers",
   "brand": "MALONE SOULIERS",
   "officialUrl": "https://www.malonesouliers.com",
-  "snapshotId": "malone-souliers:2026-12-02T07:28:41.416Z",
-  "collectedAt": "2026-12-02T07:28:41.416Z",
+  "snapshotId": "malone-souliers:2026-12-12T15:30:14.345Z",
+  "collectedAt": "2026-12-12T15:30:14.345Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,18 +11,18 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 267,
-    "collected": 267,
+    "sourceTotal": 302,
+    "collected": 302,
     "missing": 0,
     "coverage": 100,
-    "excluded": 18,
+    "excluded": 23,
     "paginationExhausted": true,
-    "galleryComplete": 267,
+    "galleryComplete": 302,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 33,
+  "newArrivalsFootwear": 68,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -134,6 +134,40 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--alia-90-lace-mesh-slingback",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Alia 90 Lace Mesh Slingback",
+      "category": "SLINGBACK",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_A.png?v=1795552028",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_B.png?v=1795552027",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_C.png?v=1795552027",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_MESH.jpg?v=1793015420"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/alia-90-brown-lace-mesh-slingbacks",
+          "handle": "alia-90-brown-lace-mesh-slingbacks",
+          "title": "Alia 90 Brown Lace Mesh Slingbacks",
+          "color": "Brown",
+          "sku": "ALIA 90-21 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_A.png?v=1795552028",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_B.png?v=1795552027",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_C.png?v=1795552027",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ALIA90-21_TOBACCO_LACE_MESH.jpg?v=1793015420"
+          ],
+          "category": "SLINGBACK",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -347,6 +381,42 @@
           "inNewArrivals": false,
           "isNew": true,
           "newnessEvidence": "SOURCE_BADGE"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--aurora-70-mesh-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Aurora 70 Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_A.jpg?v=1796873725",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_B.jpg?v=1796873725",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_C.jpg?v=1796873725",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_D.jpg?v=1796873725",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH.jpg?v=1796873725"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/aurora-70-gold-mesh-pumps",
+          "handle": "aurora-70-gold-mesh-pumps",
+          "title": "Aurora 70 Gold Mesh Mules",
+          "color": "Gold",
+          "sku": "AURORA 70-30 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_A.jpg?v=1796873725",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_B.jpg?v=1796873725",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_C.jpg?v=1796873725",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH_D.jpg?v=1796873725",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/AURORA70-30_NUDE_MESH.jpg?v=1796873725"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -713,6 +783,42 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "malone-souliers--bettina-90-satin--bettina-90-pink-satin-pumps",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Bettina 90 Satin",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_A.jpg?v=1796874304",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_B.jpg?v=1796874304",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_C.jpg?v=1796874304",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_D.jpg?v=1796874304",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN.jpg?v=1796874304"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/bettina-90-pink-satin-pumps",
+          "handle": "bettina-90-pink-satin-pumps",
+          "title": "Bettina 90 Pink Satin Pumps",
+          "color": "Pink",
+          "sku": "BETTINA 90-17 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_A.jpg?v=1796874304",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_B.jpg?v=1796874304",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_C.jpg?v=1796874304",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN_D.jpg?v=1796874304",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BETTINA90-17_POWDER_PINK_SATIN.jpg?v=1796874304"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--bettina-90-satin--bettina-90-white-satin-heeled-pumps",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Bettina 90 Satin",
@@ -779,6 +885,114 @@
           "inNewArrivals": false,
           "isNew": true,
           "newnessEvidence": "SOURCE_BADGE"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--bloom-70-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Bloom 70 Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_A.jpg?v=1793015474",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_B.jpg?v=1793015475",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_C.jpg?v=1793015475",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_D.jpg?v=1793015475",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA.jpg?v=1793015474"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/bloom-70-black-leather-sandals",
+          "handle": "bloom-70-black-leather-sandals",
+          "title": "Bloom 70 Black Leather Sandals",
+          "color": "Black",
+          "sku": "BLOOM 70-2 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_A.jpg?v=1793015474",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_B.jpg?v=1793015475",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_C.jpg?v=1793015475",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA_D.jpg?v=1793015475",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BLOOM70-2_BLACK_LEATHER_NAPPA.jpg?v=1793015474"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--bond-70-dotted-slingback",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Bond 70 Dotted Slingback",
+      "category": "SLINGBACK",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_A.jpg?v=1793015672",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_B.jpg?v=1793015671",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_C.jpg?v=1793015671",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_D.jpg?v=1793015671",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER.jpg?v=1793015672"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/bond-70-dotted-embossed-leather-slingbacks",
+          "handle": "bond-70-dotted-embossed-leather-slingbacks",
+          "title": "Bond 70 Dotted Embossed Leather Slingbacks",
+          "color": "Black & White",
+          "sku": "BOND SB 70-3 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_A.jpg?v=1793015672",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_B.jpg?v=1793015671",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_C.jpg?v=1793015671",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER_D.jpg?v=1793015671",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-3_PEBBLE_DOTTED_EMBOSSED_LEATHER.jpg?v=1793015672"
+          ],
+          "category": "SLINGBACK",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--bond-70-slingback",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Bond 70 Slingback",
+      "category": "SLINGBACK",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_A.jpg?v=1793015578",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_B.jpg?v=1793015578",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_C.jpg?v=1793015578",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_D.jpg?v=1793015578",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT.jpg?v=1793015578"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/bond-70-red-patent-slingbacks",
+          "handle": "bond-70-red-patent-slingbacks",
+          "title": "Bond 70 Red Patent Slingbacks",
+          "color": "Red",
+          "sku": "BOND SB 70-2 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_A.jpg?v=1793015578",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_B.jpg?v=1793015578",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_C.jpg?v=1793015578",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT_D.jpg?v=1793015578",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/BONDSB70-2_CARNATION_PATENT.jpg?v=1793015578"
+          ],
+          "category": "SLINGBACK",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -894,6 +1108,42 @@
     },
     {
       "modelFamilyId": "malone-souliers--cecile-70-satin-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Cecile 70 Satin Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_A.jpg?v=1796874535",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_B.jpg?v=1796874534",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_C.jpg?v=1796874534",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_D.jpg?v=1796874534",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN.jpg?v=1796874534"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/cecile-70-pink-satin-mules",
+          "handle": "cecile-70-pink-satin-mules",
+          "title": "Cecile 70 Pink Satin Mules",
+          "color": "Pink",
+          "sku": "CECILE 70-4 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_A.jpg?v=1796874535",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_B.jpg?v=1796874534",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_C.jpg?v=1796874534",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN_D.jpg?v=1796874534",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/CECILE70-4_POWDER_PINK_SATIN.jpg?v=1796874534"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--cecile-70-satin-mule--cecile-70-white-satin-heeled-mules",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Cecile 70 Satin Mule",
       "category": "MULE",
@@ -1403,6 +1653,42 @@
       ],
       "isNew": false,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "malone-souliers--fiordaliso-125-satin-platform-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Fiordaliso 125 Satin Platform Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_A.jpg?v=1796655632",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_B.jpg?v=1796655632",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_C.jpg?v=1796655632",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_D.jpg?v=1796655632",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN.jpg?v=1796655632"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/fiordaliso-125-buff-satin-platform-sandals",
+          "handle": "fiordaliso-125-buff-satin-platform-sandals",
+          "title": "Fiordaliso 125 Buff Satin Platform Sandals",
+          "color": "Buff",
+          "sku": "FIORDALISO 125-4 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_A.jpg?v=1796655632",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_B.jpg?v=1796655632",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_C.jpg?v=1796655632",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN_D.jpg?v=1796655632",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/FIORDALISO125-4_BUFF_SATIN.jpg?v=1796655632"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "malone-souliers--fiordaliso-70-satin-mule",
@@ -2123,6 +2409,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--judd-70-satin-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Judd 70 Satin Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_A.jpg?v=1793016322",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_B.jpg?v=1793016322",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_C.jpg?v=1793016322",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_D.jpg?v=1793016322",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN.jpg?v=1793016322"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/judd-70-red-pink-satin-sandals",
+          "handle": "judd-70-red-pink-satin-sandals",
+          "title": "Judd 70 Red & Pink Satin Sandals",
+          "color": "Red & Pink",
+          "sku": "JUDD 70-1 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_A.jpg?v=1793016322",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_B.jpg?v=1793016322",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_C.jpg?v=1793016322",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN_D.jpg?v=1793016322",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/JUDD70-1_RED_SATIN.jpg?v=1793016322"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--kali-100-sandal",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Kali 100 Sandal",
@@ -2224,6 +2546,42 @@
     },
     {
       "modelFamilyId": "malone-souliers--keaton-125-satin-platform-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Keaton 125 Satin Platform Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_A.jpg?v=1796874497",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_B.jpg?v=1796874497",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_C.jpg?v=1796874497",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_D.jpg?v=1796874497",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN.jpg?v=1796874498"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/keaton-125-pink-satin-platform-sandals",
+          "handle": "keaton-125-pink-satin-platform-sandals",
+          "title": "Keaton 125 Pink Satin Platform Sandals",
+          "color": "Pink",
+          "sku": "KEATON 125-39 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_A.jpg?v=1796874497",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_B.jpg?v=1796874497",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_C.jpg?v=1796874497",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN_D.jpg?v=1796874497",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/KEATON125-39_POWDER_PINK_SATIN.jpg?v=1796874498"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--keaton-125-satin-platform-sandal--keaton-125-white-satin-platform-sandals",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Keaton 125 Satin Platform Sandal",
       "category": "SANDAL",
@@ -2772,6 +3130,114 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--leonor-90-lace-mesh-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Leonor 90 Lace Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_A.jpg?v=1793016731",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_B.jpg?v=1793016731",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_C.jpg?v=1793016731",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_D.jpg?v=1793016731",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH.jpg?v=1793016732"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/leonor-90-ivory-lace-mesh-mules",
+          "handle": "leonor-90-ivory-lace-mesh-mules",
+          "title": "Leonor 90 Ivory Lace Mesh Mules",
+          "color": "Ivory",
+          "sku": "LEONOR 90-2 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_A.jpg?v=1793016731",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_B.jpg?v=1793016731",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_C.jpg?v=1793016731",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH_D.jpg?v=1793016731",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-2_IVORY_LACE_MESH.jpg?v=1793016732"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--leonor-90-lace-mesh-mule--leonor-90-red-lace-mesh-mules",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Leonor 90 Lace Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_A.jpg?v=1793016743",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_B.jpg?v=1793016743",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_C.jpg?v=1793016743",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_D.jpg?v=1793016743",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH.jpg?v=1793016743"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/leonor-90-red-lace-mesh-mules",
+          "handle": "leonor-90-red-lace-mesh-mules",
+          "title": "Leonor 90 Red Lace Mesh Mules",
+          "color": "Red",
+          "sku": "LEONOR 90-3 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_A.jpg?v=1793016743",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_B.jpg?v=1793016743",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_C.jpg?v=1793016743",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH_D.jpg?v=1793016743",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR90-3_CARNATION_LACE_MESH.jpg?v=1793016743"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--leonor-lace-mesh-flat-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Leonor Lace Mesh Flat Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_A.jpg?v=1793016536",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_B.jpg?v=1793016536",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_C.jpg?v=1793016536",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_D.jpg?v=1793016536",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH.jpg?v=1793016536"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/leonor-brown-lace-mesh-flat-mules",
+          "handle": "leonor-brown-lace-mesh-flat-mules",
+          "title": "Leonor Brown Lace Mesh Flat Mules",
+          "color": "Brown",
+          "sku": "LEONOR 10-2 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_A.jpg?v=1793016536",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_B.jpg?v=1793016536",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_C.jpg?v=1793016536",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH_D.jpg?v=1793016536",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/LEONOR10-2_TOBACCO_LACE_MESH.jpg?v=1793016536"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -3453,6 +3919,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--maureen-100-lace-mesh-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen 100 Lace Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_A.png?v=1795552230",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_B.png?v=1795552230",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_C.png?v=1795552230",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_D.png?v=1795552230",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN100-406_CARNATION_LACE_MESH.jpg?v=1793016847"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-100-red-lace-mesh-mules",
+          "handle": "maureen-100-red-lace-mesh-mules",
+          "title": "Maureen 100 Red Lace Mesh Mules",
+          "color": "Red",
+          "sku": "MAUREEN 100-406 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_A.png?v=1795552230",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_B.png?v=1795552230",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_C.png?v=1795552230",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_100_406_RED_LACE_D.png?v=1795552230",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN100-406_CARNATION_LACE_MESH.jpg?v=1793016847"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--maureen-100-mule--maureen-100mm-silver-gold-leather-stiletto-mules",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Maureen 100 Mule",
@@ -3561,6 +4063,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--maureen-45-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen 45 Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_A.jpg?v=1796655147",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_B.jpg?v=1796655147",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_C.jpg?v=1796655147",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_D.jpg?v=1796655147",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT.jpg?v=1796655147"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-45-black-embossed-leather-mules",
+          "handle": "maureen-45-black-embossed-leather-mules",
+          "title": "Maureen 45 Black Embossed Leather Mules",
+          "color": "Black",
+          "sku": "MAUREEN 45-60 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_A.jpg?v=1796655147",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_B.jpg?v=1796655147",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_C.jpg?v=1796655147",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT_D.jpg?v=1796655147",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-60_BLACK_EMBOSSED_LEATHER_PATENT.jpg?v=1796655147"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--maureen-45-mesh-kitten-heel-mule",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Maureen 45 Mesh Kitten Heel Mule",
@@ -3633,7 +4171,43 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "malone-souliers--maureen-45-mule",
+      "modelFamilyId": "malone-souliers--maureen-45-lace-mesh-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen 45 Lace Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_A.jpg?v=1796654639",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_B.jpg?v=1796654639",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_C.jpg?v=1796654639",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_D.jpg?v=1796654639",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH.jpg?v=1796654639"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-45-brown-lace-mesh-mules",
+          "handle": "maureen-45-brown-lace-mesh-mules",
+          "title": "Maureen 45 Brown Lace Mesh Mules",
+          "color": "Brown",
+          "sku": "MAUREEN 45-55 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_A.jpg?v=1796654639",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_B.jpg?v=1796654639",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_C.jpg?v=1796654639",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH_D.jpg?v=1796654639",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN45-55_TOBACCO_LACE_MESH.jpg?v=1796654639"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--maureen-45-mule--maureen-45-dark-brown-embossed-leather-mules",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Maureen 45 Mule",
       "category": "MULE",
@@ -4098,6 +4672,42 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--maureen-70-mule--maureen-70-dark-brown-croc-embossed-leather-mules",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen 70 Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_A.jpg?v=1796652990",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_B.jpg?v=1796652991",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_D.jpg?v=1796653003",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_C.jpg?v=1796652990",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER.jpg?v=1793016765"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-70-dark-brown-croc-embossed-leather-mules",
+          "handle": "maureen-70-dark-brown-croc-embossed-leather-mules",
+          "title": "Maureen 70 Dark Brown Croc-Embossed Leather Mules",
+          "color": "Dark Brown",
+          "sku": "MAUREEN 70-520 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_A.jpg?v=1796652990",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_B.jpg?v=1796652991",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_D.jpg?v=1796653003",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN_70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER_COCCO_C.jpg?v=1796652990",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN70-520_ANTIQUE_BROWN_EMBOSSED_LEATHER.jpg?v=1793016765"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -4641,6 +5251,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--maureen-85-mesh-mule--maureen-85-gold-mesh-mules",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen 85 Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_A.jpg?v=1796874192",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_B.jpg?v=1796874192",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_C.jpg?v=1796874192",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_D.jpg?v=1796874192",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH.jpg?v=1796874192"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-85-gold-mesh-mules",
+          "handle": "maureen-85-gold-mesh-mules",
+          "title": "Maureen 85 Gold Mesh Mules",
+          "color": "Gold",
+          "sku": "MAUREEN 85-359 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_A.jpg?v=1796874192",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_B.jpg?v=1796874192",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_C.jpg?v=1796874192",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH_D.jpg?v=1796874192",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREEN85-359_NUDE_MESH.jpg?v=1796874192"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--maureen-85-canvas-mule",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Maureen 85 Canvas Mule",
@@ -4785,7 +5431,79 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--maureen-arc-45-lace-mesh-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen Arc 45 Lace Mesh Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_A.jpg?v=1796755517",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_D.jpg?v=1796755517",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_B.jpg?v=1796755518",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_C.jpg?v=1796755517",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_MESH.jpg?v=1793016856"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-arc-45-red-lace-mesh-mules",
+          "handle": "maureen-arc-45-red-lace-mesh-mules",
+          "title": "Maureen Arc 45 Red Lace Mesh Mules",
+          "color": "Red",
+          "sku": "MAUREEN ARC 45-5 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_A.jpg?v=1796755517",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_D.jpg?v=1796755517",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_B.jpg?v=1796755518",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_C.jpg?v=1796755517",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC45-5_CARNATION_LACE_MESH.jpg?v=1793016856"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--maureen-arc-70-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen Arc 70 Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_A.jpg?v=1793016884",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_B.jpg?v=1793016884",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_C.jpg?v=1793016883",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_D.jpg?v=1793016884",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA.jpg?v=1793016884"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-arc-70-black-leather-mules",
+          "handle": "maureen-arc-70-black-leather-mules",
+          "title": "Maureen Arc 70 Black Leather Mules",
+          "color": "Black",
+          "sku": "MAUREEN ARC 70-5 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_A.jpg?v=1793016884",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_B.jpg?v=1793016884",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_C.jpg?v=1793016883",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA_D.jpg?v=1793016884",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENARC70-5_BLACK_LEATHER_NAPPA.jpg?v=1793016884"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--maureen-arc-70-mule--maureen-arc-70-black-suede-mules",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Maureen Arc 70 Mule",
       "category": "MULE",
@@ -5457,6 +6175,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--maureen-mesh-flat-mule",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Maureen Mesh Flat Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_A.jpg?v=1793016961",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_B.jpg?v=1793016961",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_C.jpg?v=1793016961",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_D.jpg?v=1793016961",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH.jpg?v=1793016961"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/maureen-gold-mesh-flat-mules",
+          "handle": "maureen-gold-mesh-flat-mules",
+          "title": "Maureen Gold Mesh Flat Mules",
+          "color": "Gold",
+          "sku": "MAUREEN FLAT 399 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_A.jpg?v=1793016961",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_B.jpg?v=1793016961",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_C.jpg?v=1793016961",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH_D.jpg?v=1793016961",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/MAUREENFLAT399_ANTIQUE_GOLD_METALLIC_MESH.jpg?v=1793016961"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--maureen-flat-mule--maureen-silver-gold-leather-pointed-flats",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Maureen Flat Mule",
@@ -5745,6 +6499,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--noah-70-lace-mesh-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Noah 70 Lace Mesh Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_A.jpg?v=1796653258",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_B.jpg?v=1796653257",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_C.jpg?v=1796653257",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_D.jpg?v=1796653258",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_MESH_c7f7cfb4-edbf-40d6-b0f2-228e11ce46d2.jpg?v=1796653258"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/noah-70-brown-lace-mesh-sandals",
+          "handle": "noah-70-brown-lace-mesh-sandals",
+          "title": "Noah 70 Brown Lace Mesh Sandals",
+          "color": "Brown",
+          "sku": "NOAH 70-26 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_A.jpg?v=1796653258",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_B.jpg?v=1796653257",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_C.jpg?v=1796653257",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_D.jpg?v=1796653258",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-26_TOBACCO_LACE_MESH_c7f7cfb4-edbf-40d6-b0f2-228e11ce46d2.jpg?v=1796653258"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--noah-70-sandal",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Noah 70 Sandal",
@@ -5769,6 +6559,42 @@
             "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-19_ANTIQUE_GOLD_METALLIC_NAPPA_C.jpg?v=1766135164",
             "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-19_ANTIQUE_GOLD_METALLIC_NAPPA_D.jpg?v=1766135164",
             "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH70-19_ANTIQUE_GOLD_METALLIC_NAPPA.jpg?v=1766135164"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--noah-70-mesh-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Noah 70 Mesh Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_A.png?v=1795553602",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_B.png?v=1795553602",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_C.png?v=1795553602",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_D.png?v=1795553603",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH.png?v=1795553602"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/noah-70-silver-mesh-sandals",
+          "handle": "noah-70-silver-mesh-sandals",
+          "title": "Noah 70 Silver Mesh Sandals",
+          "color": "Silver",
+          "sku": "NOAH 70-31 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_A.png?v=1795553602",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_B.png?v=1795553602",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_C.png?v=1795553602",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH_D.png?v=1795553603",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH_70-31_SILVER_MESH.png?v=1795553602"
           ],
           "category": "SANDAL",
           "productType": "Shoes",
@@ -5911,6 +6737,42 @@
       ],
       "isNew": true,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "malone-souliers--noah-90-dotted-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Noah 90 Dotted Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_A.jpg?v=1796654031",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_B.jpg?v=1796654031",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_C.jpg?v=1796654031",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_D.jpg?v=1796654031",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_LEATHER_4031e872-e6de-437e-ba63-7e54d968d2df.jpg?v=1796654031"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/noah-90-dotted-embossed-leather-sandals",
+          "handle": "noah-90-dotted-embossed-leather-sandals",
+          "title": "Noah 90 Dotted Embossed Leather Sandals",
+          "color": "Black & White",
+          "sku": "NOAH 90-56 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_A.jpg?v=1796654031",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_B.jpg?v=1796654031",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_C.jpg?v=1796654031",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_EL_D.jpg?v=1796654031",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NOAH90-56_PEBBLE_DOTTED_EMBOSSED_LEATHER_4031e872-e6de-437e-ba63-7e54d968d2df.jpg?v=1796654031"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "malone-souliers--noah-90-embellished-satin-sandal",
@@ -6216,6 +7078,11 @@
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-1_BUFF_NAPPA_C.jpg?v=1795708762",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-1_BUFF_NAPPA_D.jpg?v=1795708762",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-1_BUFF_NAPPA.jpg?v=1795708763",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_A.png?v=1795552392",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_B.png?v=1795552392",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_C.png?v=1795552392",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_D.png?v=1795552392",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER.jpg?v=1795552456",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-9_OLIVE_EMBOSSED_LEATHER_COCCO_A.jpg?v=1795708403",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-9_OLIVE_EMBOSSED_LEATHER_COCCO_B.jpg?v=1795708404",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-9_OLIVE_EMBOSSED_LEATHER_COCCO_C.jpg?v=1795708403",
@@ -6267,6 +7134,25 @@
           "newnessEvidence": null
         },
         {
+          "productUrl": "https://www.malonesouliers.com/products/norah-45-dark-brown-embossed-leather-sandals",
+          "handle": "norah-45-dark-brown-embossed-leather-sandals",
+          "title": "Norah 45 Dark Brown Embossed Leather Sandals",
+          "color": "Dark Brown",
+          "sku": "NORAH 45-14 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_A.png?v=1795552392",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_B.png?v=1795552392",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_C.png?v=1795552392",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER_D.png?v=1795552392",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_45-14_ANTIQUE_BROWN_EMBOSSED_LEATHER.jpg?v=1795552456"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
           "productUrl": "https://www.malonesouliers.com/products/norah-45-dark-green-croc-embossed-leather-sandals",
           "handle": "norah-45-dark-green-croc-embossed-leather-sandals",
           "title": "Norah 45 Dark Green Croc-Embossed Leather Sandals",
@@ -6305,8 +7191,80 @@
           "newnessEvidence": null
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "malone-souliers--norah-45-mesh-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Norah 45 Mesh Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_A.jpg?v=1796873806",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_B.jpg?v=1796873806",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_C.jpg?v=1796873806",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_D.jpg?v=1796873806",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH.jpg?v=1796873806"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/norah-45-gold-mesh-sandals",
+          "handle": "norah-45-gold-mesh-sandals",
+          "title": "Norah 45 Gold Mesh Sandals",
+          "color": "Gold",
+          "sku": "NORAH 45-21 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_A.jpg?v=1796873806",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_B.jpg?v=1796873806",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_C.jpg?v=1796873806",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH_D.jpg?v=1796873806",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-21_NUDE_MESH.jpg?v=1796873806"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--norah-45-lace-mesh-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Norah 45 Lace Mesh Sandal",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_A.jpg?v=1796874405",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_B.jpg?v=1796874405",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_C.jpg?v=1796874405",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_D.jpg?v=1796874405",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_MESH.jpg?v=1796874405"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/norah-45-red-lace-mesh-sandals",
+          "handle": "norah-45-red-lace-mesh-sandals",
+          "title": "Norah 45 Red Lace Mesh Sandals",
+          "color": "Red",
+          "sku": "NORAH 45-15 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_A.jpg?v=1796874405",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_B.jpg?v=1796874405",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_C.jpg?v=1796874405",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_D.jpg?v=1796874405",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH45-15_CARNATION_LACE_MESH.jpg?v=1796874405"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "malone-souliers--norah-70-polka-dot-raffia-sandal",
@@ -6525,9 +7483,9 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "malone-souliers--norah-70-sandal--norah-70-buff-embossed-leather-sandals",
+      "modelFamilyId": "malone-souliers--norah-70-buff-embossed-leather-sandals",
       "brand": "MALONE SOULIERS",
-      "canonicalName": "Norah 70 Sandal",
+      "canonicalName": "Norah 70 Buff Embossed Leather Sandals",
       "category": "SANDAL",
       "images": [
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-191_BUFF_EMBOSSED_COCCO_A.jpg?v=1751900220",
@@ -6539,7 +7497,12 @@
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_70-220_DARK_BROWN_EMBOSSED_LEATHER_PATENT_B.jpg?v=1795708166",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_70-220_DARK_BROWN_EMBOSSED_LEATHER_PATENT_C.jpg?v=1795708166",
         "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_70-220_DARK_BROWN_EMBOSSED_LEATHER_PATENT_D.jpg?v=1795708166",
-        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_70-220_DARK_BROWN_EMBOSSED_LEATHER_PATENT.jpg?v=1795708166"
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH_70-220_DARK_BROWN_EMBOSSED_LEATHER_PATENT.jpg?v=1795708166",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_A.jpg?v=1796655544",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_B.jpg?v=1796655544",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_C.jpg?v=1796655544",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_D.jpg?v=1796655544",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA.jpg?v=1796655544"
       ],
       "variants": [
         {
@@ -6579,6 +7542,25 @@
           "inNewArrivals": false,
           "isNew": true,
           "newnessEvidence": "SOURCE_BADGE"
+        },
+        {
+          "productUrl": "https://www.malonesouliers.com/products/norah-70-off-white-leather-sandals",
+          "handle": "norah-70-off-white-leather-sandals",
+          "title": "Norah 70 Off-White Leather Sandals",
+          "color": "Off-White",
+          "sku": "NORAH 70-238 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_A.jpg?v=1796655544",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_B.jpg?v=1796655544",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_C.jpg?v=1796655544",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA_D.jpg?v=1796655544",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/NORAH70-238_PEBBLE_NAPPA.jpg?v=1796655544"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -7265,6 +8247,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--perla-70-mesh-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Perla 70 Mesh Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_A.jpg?v=1796874103",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_B.jpg?v=1796874103",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_C.jpg?v=1796874103",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_D.jpg?v=1796874103",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH.jpg?v=1796874104"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/perla-70-bronze-mesh-sandals",
+          "handle": "perla-70-bronze-mesh-sandals",
+          "title": "Perla 70 Bronze Mesh Sandals",
+          "color": "Bronze",
+          "sku": "PERLA 70-155 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_A.jpg?v=1796874103",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_B.jpg?v=1796874103",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_C.jpg?v=1796874103",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH_D.jpg?v=1796874103",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-155_BRONZE_MESH.jpg?v=1796874104"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--perla-70-sandal",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Perla 70 Sandal",
@@ -7337,7 +8355,7 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "malone-souliers--perla-70-mesh-sandal",
+      "modelFamilyId": "malone-souliers--perla-70-mesh-sandal--perla-70-gold-mesh-heeled-sandals",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Perla 70 Mesh Sandal",
       "category": "SANDAL",
@@ -7370,6 +8388,42 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--perla-70-mesh-sandal--perla-70-silver-mesh-sandals",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Perla 70 Mesh Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_A.jpg?v=1793017191",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_B_c37f4998-d147-4552-848d-5bd931473a5b.jpg?v=1793017246",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_C.jpg?v=1793017191",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_D.jpg?v=1793017191",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH.jpg?v=1793017191"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/perla-70-silver-mesh-sandals",
+          "handle": "perla-70-silver-mesh-sandals",
+          "title": "Perla 70 Silver Mesh Sandals",
+          "color": "Silver",
+          "sku": "PERLA 70-146 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_A.jpg?v=1793017191",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_B_c37f4998-d147-4552-848d-5bd931473a5b.jpg?v=1793017246",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_C.jpg?v=1793017191",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH_D.jpg?v=1793017191",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLA70-146_SILVER_METALLIC_MESH.jpg?v=1793017191"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -7481,6 +8535,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--perla-mesh-flat-sandal--perla-bronze-mesh-flat-sandals",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Perla Mesh Flat Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_A.jpg?v=1796874064",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_B.jpg?v=1796874064",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_C.jpg?v=1796874064",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_D.jpg?v=1796874064",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH.jpg?v=1796874064"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/perla-bronze-mesh-flat-sandals",
+          "handle": "perla-bronze-mesh-flat-sandals",
+          "title": "Perla Bronze Mesh Flat Sandals",
+          "color": "Bronze",
+          "sku": "PERLA FLAT 105 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_A.jpg?v=1796874064",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_B.jpg?v=1796874064",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_C.jpg?v=1796874064",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH_D.jpg?v=1796874064",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT105_BRONZE_MESH.jpg?v=1796874064"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--perla-flat-sandal",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Perla Flat Sandal",
@@ -7514,6 +8604,42 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--perla-dotted-flat-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Perla Dotted Flat Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_A.jpg?v=1796653148",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_B.jpg?v=1796653149",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_C.jpg?v=1796653148",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_D.jpg?v=1796653148",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_LEATHER_25fa3569-1f69-4b92-9be4-c930d54e8f73.jpg?v=1796653148"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/perla-dotted-embossed-leather-flat-sandals",
+          "handle": "perla-dotted-embossed-leather-flat-sandals",
+          "title": "Perla Dotted Embossed Leather Flat Sandals",
+          "color": "Black & White",
+          "sku": "PERLA FLAT 101 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_A.jpg?v=1796653148",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_B.jpg?v=1796653149",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_C.jpg?v=1796653148",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_EL_D.jpg?v=1796653148",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/PERLAFLAT101_PEBBLE_DOTTED_EMBOSSED_LEATHER_25fa3569-1f69-4b92-9be4-c930d54e8f73.jpg?v=1796653148"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -8054,6 +9180,42 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--roxanne-flat-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Roxanne Flat Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_A.jpg?v=1796653086",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_B.jpg?v=1796653086",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_D.jpg?v=1796653086",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_C.jpg?v=1796653086",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_NAPPA_e1dd7e75-6a49-4d9b-911b-f3c25af6a879.jpg?v=1796653086"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/roxanne-black-leather-flat-sandals",
+          "handle": "roxanne-black-leather-flat-sandals",
+          "title": "Roxanne Black Leather Flat Sandals",
+          "color": "Black",
+          "sku": "ROXANNE 10-1 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_A.jpg?v=1796653086",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_B.jpg?v=1796653086",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_D.jpg?v=1796653086",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_CAPRETTO_C.jpg?v=1796653086",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/ROXANNE10-1_BLACK_NAPPA_e1dd7e75-6a49-4d9b-911b-f3c25af6a879.jpg?v=1796653086"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -8621,6 +9783,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "malone-souliers--sylvie-125-lace-mesh-platform-sandal",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Sylvie 125 Lace Mesh Platform Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_A.jpg?v=1793017308",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_B.jpg?v=1793017309",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_C.jpg?v=1793017309",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_D.jpg?v=1793017309",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH.jpg?v=1793017309"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/sylvie-125-brown-lace-mesh-platform-sandals",
+          "handle": "sylvie-125-brown-lace-mesh-platform-sandals",
+          "title": "Sylvie 125 Brown Lace Mesh Platform Sandals",
+          "color": "Brown",
+          "sku": "SYLVIE 125-22 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_A.jpg?v=1793017308",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_B.jpg?v=1793017309",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_C.jpg?v=1793017309",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH_D.jpg?v=1793017309",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE125-22_TOBACCO_LACE_MESH.jpg?v=1793017309"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "malone-souliers--sylvie-125-platform-sandal",
       "brand": "MALONE SOULIERS",
       "canonicalName": "Sylvie 125 Platform Sandal",
@@ -8645,6 +9843,42 @@
             "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125-21_GOLD_EMBOSSED_LEATHER_METALLIC_NAPPA_C.jpg?v=1795708193",
             "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125-21_GOLD_EMBOSSED_LEATHER_METALLIC_NAPPA_D.jpg?v=1795708193",
             "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125-21_GOLD_EMBOSSED_LEATHER_METALLIC_NAPPA.jpg?v=1795708193"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "malone-souliers--sylvie-125-lace-mesh-platform-sandal--sylvie-125-ivory-lace-mesh-platform-sandals",
+      "brand": "MALONE SOULIERS",
+      "canonicalName": "Sylvie 125 Lace Mesh Platform Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_A.png?v=1795552514",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_B.png?v=1795552514",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_C.png?v=1795552514",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_D.png?v=1795552515",
+        "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH.png?v=1795552514"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.malonesouliers.com/products/sylvie-125-ivory-lace-mesh-platform-sandals",
+          "handle": "sylvie-125-ivory-lace-mesh-platform-sandals",
+          "title": "Sylvie 125 Ivory Lace Mesh Platform Sandals",
+          "color": "Ivory",
+          "sku": "SYLVIE 125-27 - 35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_A.png?v=1795552514",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_B.png?v=1795552514",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_C.png?v=1795552514",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH_D.png?v=1795552515",
+            "https://cdn.shopify.com/s/files/1/0775/2699/files/SYLVIE_125_27_IVORY_LACE_MESH.png?v=1795552514"
           ],
           "category": "SANDAL",
           "productType": "Shoes",
@@ -9270,12 +10504,14 @@
     }
   ],
   "productUrls": [
+    "https://www.malonesouliers.com/products/alia-90-brown-lace-mesh-slingbacks",
     "https://www.malonesouliers.com/products/alia-flat-beige-leather-lace-up-flat-slingbacks",
     "https://www.malonesouliers.com/products/alia-burgundy-leather-flat-slingbacks",
     "https://www.malonesouliers.com/products/arc-100-black-leather-slingbacks",
     "https://www.malonesouliers.com/products/arc-100-black-mesh-ankle-boots",
     "https://www.malonesouliers.com/products/arc-100-burgundy-leather-slingbacks",
     "https://www.malonesouliers.com/products/aurora-70-black-suede-mules",
+    "https://www.malonesouliers.com/products/aurora-70-gold-mesh-pumps",
     "https://www.malonesouliers.com/products/aurora-white-glitter-mesh-heeled-mules",
     "https://www.malonesouliers.com/products/bardot-90-champagne-broderie-anglaise-metallic-leather-mules",
     "https://www.malonesouliers.com/products/bettina-black-patent-heels",
@@ -9284,14 +10520,19 @@
     "https://www.malonesouliers.com/products/bettina-90-olive-patent-heeled-pumps",
     "https://www.malonesouliers.com/products/bettina-90-leopard-print-calf-hair-pumps",
     "https://www.malonesouliers.com/products/bettina-navy-suede-pumps",
+    "https://www.malonesouliers.com/products/bettina-90-pink-satin-pumps",
     "https://www.malonesouliers.com/products/bettina-90-silver-leather-pumps",
     "https://www.malonesouliers.com/products/bettina-90-white-satin-heeled-pumps",
     "https://www.malonesouliers.com/products/bettina-black-suede-flat-pumps",
     "https://www.malonesouliers.com/products/bettina-leopard-print-calf-hair-flat-pumps",
     "https://www.malonesouliers.com/products/bettina-dark-blue-suede-flat-pumps",
+    "https://www.malonesouliers.com/products/bloom-70-black-leather-sandals",
+    "https://www.malonesouliers.com/products/bond-70-dotted-embossed-leather-slingbacks",
+    "https://www.malonesouliers.com/products/bond-70-red-patent-slingbacks",
     "https://www.malonesouliers.com/products/carolyn-45-black-leather-ankle-boots",
     "https://www.malonesouliers.com/products/carolyn-45-dark-brown-suede-ankle-boots",
     "https://www.malonesouliers.com/products/cecile-70-leopard-suede-mules",
+    "https://www.malonesouliers.com/products/cecile-70-pink-satin-mules",
     "https://www.malonesouliers.com/products/cecile-70-white-satin-heeled-mules",
     "https://www.malonesouliers.com/products/cora-70mm-black-leather-pointed-boot",
     "https://www.malonesouliers.com/products/cora-85mm-black-leather-pointed-booties",
@@ -9308,6 +10549,7 @@
     "https://www.malonesouliers.com/products/dora-dark-blue-suede-loafers",
     "https://www.malonesouliers.com/products/dora-red-suede-loafers",
     "https://www.malonesouliers.com/products/dora-taupe-embossed-leather-loafers",
+    "https://www.malonesouliers.com/products/fiordaliso-125-buff-satin-platform-sandals",
     "https://www.malonesouliers.com/products/fiordaliso-70-black-satin-mules",
     "https://www.malonesouliers.com/products/fiordaliso-70-silver-leather-mules",
     "https://www.malonesouliers.com/products/fiordaliso-70-white-satin-mules",
@@ -9329,9 +10571,11 @@
     "https://www.malonesouliers.com/products/jean-taupe-leather-lace-up-flats",
     "https://www.malonesouliers.com/products/jennifer-90-olive-patent-heeled-mules",
     "https://www.malonesouliers.com/products/jennifer-90-white-leather-heeled-mules",
+    "https://www.malonesouliers.com/products/judd-70-red-pink-satin-sandals",
     "https://www.malonesouliers.com/products/kali-100-gold-leather-sandals",
     "https://www.malonesouliers.com/products/kali-70-black-suede-pumps",
     "https://www.malonesouliers.com/products/keaton-125-black-suede-platform-sandals",
+    "https://www.malonesouliers.com/products/keaton-125-pink-satin-platform-sandals",
     "https://www.malonesouliers.com/products/keaton-125-white-satin-platform-sandals",
     "https://www.malonesouliers.com/products/kimberly-70-dark-brown-raffia-sandals",
     "https://www.malonesouliers.com/products/kimmy-45-beige-raffia-block-heel-sandals",
@@ -9349,6 +10593,9 @@
     "https://www.malonesouliers.com/products/lena-70-caramel-brown-beaded-patent-leather-sandals",
     "https://www.malonesouliers.com/products/lena-70-white-beaded-leather-sandals",
     "https://www.malonesouliers.com/products/lena-red-beaded-patent-leather-flat-sandals",
+    "https://www.malonesouliers.com/products/leonor-90-ivory-lace-mesh-mules",
+    "https://www.malonesouliers.com/products/leonor-90-red-lace-mesh-mules",
+    "https://www.malonesouliers.com/products/leonor-brown-lace-mesh-flat-mules",
     "https://www.malonesouliers.com/products/loulou-45-black-pvc-block-heel-sandals",
     "https://www.malonesouliers.com/products/loulou-45-caramel-brown-pvc-block-heel-sandals",
     "https://www.malonesouliers.com/products/lourdes-85-brown-green-satin-wedge-sandals",
@@ -9371,11 +10618,14 @@
     "https://www.malonesouliers.com/products/maureen-100mm-gold-silver-leather-stiletto-mules",
     "https://www.malonesouliers.com/products/maureen-100mm-platino-silver-leather-stiletto-heels",
     "https://www.malonesouliers.com/products/maureen-100-orange-embossed-leather-heeled-sandals",
+    "https://www.malonesouliers.com/products/maureen-100-red-lace-mesh-mules",
     "https://www.malonesouliers.com/products/maureen-100mm-silver-gold-leather-stiletto-mules",
     "https://www.malonesouliers.com/products/maureen-100-white-satin-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-45-beige-leather-kitten-mules",
+    "https://www.malonesouliers.com/products/maureen-45-black-embossed-leather-mules",
     "https://www.malonesouliers.com/products/maureen-45-black-mesh-kitten-heel-mules",
     "https://www.malonesouliers.com/products/maureen-45-blush-leather-kitten-heels",
+    "https://www.malonesouliers.com/products/maureen-45-brown-lace-mesh-mules",
     "https://www.malonesouliers.com/products/maureen-45-dark-brown-embossed-leather-mules",
     "https://www.malonesouliers.com/products/maureen-45-dark-brown-leather-kitten-heels",
     "https://www.malonesouliers.com/products/maureen-45-gold-embossed-leather-mules",
@@ -9389,6 +10639,7 @@
     "https://www.malonesouliers.com/products/maureen-70-buff-satin-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-70-burgundy-satin-mules",
     "https://www.malonesouliers.com/products/maureen-70-caramel-brown-croc-embossed-leather-mules",
+    "https://www.malonesouliers.com/products/maureen-70-dark-brown-croc-embossed-leather-mules",
     "https://www.malonesouliers.com/products/maureen-70-dark-brown-leather-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-70-dark-brown-satin-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-70-ebony-leather-heeled-mules",
@@ -9404,10 +10655,13 @@
     "https://www.malonesouliers.com/products/maureen-85-black-mesh-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-85-blue-floral-denim-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-85-buff-embossed-leather-mules",
+    "https://www.malonesouliers.com/products/maureen-85-gold-mesh-mules",
     "https://www.malonesouliers.com/products/maureen-85-red-tulip-print-canvas-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-85-white-lace-mesh-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-85-white-stripe-raffia-heeled-mules",
     "https://www.malonesouliers.com/products/maureen-arc-45-burgundy-leather-mules",
+    "https://www.malonesouliers.com/products/maureen-arc-45-red-lace-mesh-mules",
+    "https://www.malonesouliers.com/products/maureen-arc-70-black-leather-mules",
     "https://www.malonesouliers.com/products/maureen-arc-70-black-suede-mules",
     "https://www.malonesouliers.com/products/maureen-arc-70-gold-leather-mules",
     "https://www.malonesouliers.com/products/maureen-arc-85-black-leather-mules",
@@ -9426,6 +10680,7 @@
     "https://www.malonesouliers.com/products/maureen-dark-brown-embossed-leather-flat-mules",
     "https://www.malonesouliers.com/products/maureen-flat-dark-brown-leather-flat-mules",
     "https://www.malonesouliers.com/products/maureen-gold-silver-metallic-leather-pointed-flats",
+    "https://www.malonesouliers.com/products/maureen-gold-mesh-flat-mules",
     "https://www.malonesouliers.com/products/maureen-red-leather-flat-pumps",
     "https://www.malonesouliers.com/products/maureen-silver-gold-leather-pointed-flats",
     "https://www.malonesouliers.com/products/maureen-flat-taupe-leather-flat-mules",
@@ -9435,10 +10690,13 @@
     "https://www.malonesouliers.com/products/missy-70-red-tulip-print-canvas-heeled-mules",
     "https://www.malonesouliers.com/products/mona-70-beige-polka-dot-raffia-mules",
     "https://www.malonesouliers.com/products/mona-70-white-satin-embellished-mules",
+    "https://www.malonesouliers.com/products/noah-70-brown-lace-mesh-sandals",
     "https://www.malonesouliers.com/products/noah-70-gold-metallic-leather-sandals",
+    "https://www.malonesouliers.com/products/noah-70-silver-mesh-sandals",
     "https://www.malonesouliers.com/products/noah-70-white-lace-mesh-heeled-sandals",
     "https://www.malonesouliers.com/products/noah-90-black-lace-mesh-heeled-sandals",
     "https://www.malonesouliers.com/products/noah-90-dark-green-croc-embossed-leather-sandals",
+    "https://www.malonesouliers.com/products/noah-90-dotted-embossed-leather-sandals",
     "https://www.malonesouliers.com/products/noah-90-pink-crystal-embellished-satin-heeled-sandals",
     "https://www.malonesouliers.com/products/noah-90-red-tulip-print-canvas-heeled-sandals",
     "https://www.malonesouliers.com/products/noah-90-silver-metallic-leather-sandals",
@@ -9450,7 +10708,10 @@
     "https://www.malonesouliers.com/products/nomi-90-gold-leather-sandals",
     "https://www.malonesouliers.com/products/norah-45-black-leather-sandals",
     "https://www.malonesouliers.com/products/norah-45-buff-leather-sandals",
+    "https://www.malonesouliers.com/products/norah-45-dark-brown-embossed-leather-sandals",
     "https://www.malonesouliers.com/products/norah-45-dark-green-croc-embossed-leather-sandals",
+    "https://www.malonesouliers.com/products/norah-45-gold-mesh-sandals",
+    "https://www.malonesouliers.com/products/norah-45-red-lace-mesh-sandals",
     "https://www.malonesouliers.com/products/norah-45-silver-gold-leather-sandals",
     "https://www.malonesouliers.com/products/norah-70-multi-polka-dot-raffia-sandals",
     "https://www.malonesouliers.com/products/norah-70-black-leather-block-heel-sandals",
@@ -9460,6 +10721,7 @@
     "https://www.malonesouliers.com/products/norah-70mm-nude-leather-block-heel-mule",
     "https://www.malonesouliers.com/products/norah-70-buff-embossed-leather-sandals",
     "https://www.malonesouliers.com/products/norah-70-dark-brown-patent-embossed-leather-sandals",
+    "https://www.malonesouliers.com/products/norah-70-off-white-leather-sandals",
     "https://www.malonesouliers.com/products/norah-70-champagne-satin-heeled-sandal",
     "https://www.malonesouliers.com/products/norah-70-red-tulip-print-canvas-heeled-sandals",
     "https://www.malonesouliers.com/products/norah-70-white-lace-heeled-sandals",
@@ -9480,13 +10742,17 @@
     "https://www.malonesouliers.com/products/penn-90-black-suede-mules",
     "https://www.malonesouliers.com/products/perla-70-multi-polka-dot-raffia-sandals",
     "https://www.malonesouliers.com/products/perla-70-black-sequin-mesh-sandals",
+    "https://www.malonesouliers.com/products/perla-70-bronze-mesh-sandals",
     "https://www.malonesouliers.com/products/perla-70-dark-green-croc-embossed-leather-sandals",
     "https://www.malonesouliers.com/products/perla-gold-glitter-mesh-heeled-sandals",
     "https://www.malonesouliers.com/products/perla-70-gold-mesh-heeled-sandals",
+    "https://www.malonesouliers.com/products/perla-70-silver-mesh-sandals",
     "https://www.malonesouliers.com/products/perla-70-silver-mirror-leather-sandals",
     "https://www.malonesouliers.com/products/perla-black-mesh-flat-sandals",
     "https://www.malonesouliers.com/products/perla-blue-floral-denim-flat-sandals",
+    "https://www.malonesouliers.com/products/perla-bronze-mesh-flat-sandals",
     "https://www.malonesouliers.com/products/perla-caramel-brown-croc-embossed-leather-flat-sandals",
+    "https://www.malonesouliers.com/products/perla-dotted-embossed-leather-flat-sandals",
     "https://www.malonesouliers.com/products/rania-70-blush-leather-block-heel-sandals",
     "https://www.malonesouliers.com/products/rania-70-white-leather-block-heel-sandals",
     "https://www.malonesouliers.com/products/rania-90-red-patent-leather-block-heel-sandals",
@@ -9503,6 +10769,7 @@
     "https://www.malonesouliers.com/products/roxanne-90-white-leather-flower-embellishments-sandals",
     "https://www.malonesouliers.com/products/roxanne-90-white-patent-leather-sandals",
     "https://www.malonesouliers.com/products/roxanne-90-white-satin-pearl-embellished-heeled-sandals",
+    "https://www.malonesouliers.com/products/roxanne-black-leather-flat-sandals",
     "https://www.malonesouliers.com/products/rudi-125-brown-leather-platform-sandals",
     "https://www.malonesouliers.com/products/rudi-125-champagne-platform-sandals",
     "https://www.malonesouliers.com/products/sarah-90-buff-raffia-heeled-slingbacks",
@@ -9519,7 +10786,9 @@
     "https://www.malonesouliers.com/products/suze-45-black-white-patent-slingback-pumps",
     "https://www.malonesouliers.com/products/sylvie-125-black-mesh-platform-sandals",
     "https://www.malonesouliers.com/products/sylvie-125-black-sequin-mesh-platform-sandals",
+    "https://www.malonesouliers.com/products/sylvie-125-brown-lace-mesh-platform-sandals",
     "https://www.malonesouliers.com/products/sylvie-125-gold-embossed-leather-platform-sandals",
+    "https://www.malonesouliers.com/products/sylvie-125-ivory-lace-mesh-platform-sandals",
     "https://www.malonesouliers.com/products/sylvie-125-silver-metallic-mesh-platform-sandals",
     "https://www.malonesouliers.com/products/sylvie-125-white-floral-mesh-platform-sandals",
     "https://www.malonesouliers.com/products/sylvie-125-white-stripe-raffia-platform-sandals",
