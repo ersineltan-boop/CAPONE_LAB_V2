@@ -58,11 +58,11 @@ export function useResearchStateMap(): Map<string, ModelFamilyResearchState> {
 
   if (!memberId) return map;
   const merged = new Map<string, ModelFamilyResearchState>();
-  for (const [id, state] of map) merged.set(id, { ...state, savedAt: null });
+  for (const [id, state] of map) merged.set(id, { ...state, savedAt: null, note: null });
   for (const row of rows) {
     if (row.user_id !== memberId) continue;
     const previous = merged.get(row.model_family_id) ?? repo.get(row.model_family_id);
-    merged.set(row.model_family_id, { ...previous, savedAt: row.created_at });
+    merged.set(row.model_family_id, { ...previous, savedAt: row.created_at, note: row.note });
   }
   return merged;
 }

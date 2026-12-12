@@ -55,6 +55,7 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
   const saveProduct = useSaveProduct();
   const teamSaves = useTeamSavedProducts();
   const [importMessage, setImportMessage] = useState("");
+  const [moderationError, setModerationError] = useState("");
   const saversByModel = useMemo(() => {
     const grouped = new Map<string, typeof teamSaves.rows>();
     for (const row of teamSaves.rows) {
@@ -66,12 +67,17 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
   const visibleStates = useMemo(() => {
     if (!teamSaves.memberId) return researchStates;
     const states = new Map(researchStates);
+    const notes = new Map<string, string[]>();
     for (const row of teamSaves.rows) {
       const current = states.get(row.model_family_id) ?? researchRepo.get(row.model_family_id);
-      if (!current.savedAt || row.created_at > current.savedAt) {
-        states.set(row.model_family_id, { ...current, savedAt: row.created_at });
-      }
+      if (row.note) notes.set(row.model_family_id, [...(notes.get(row.model_family_id) ?? []), row.note]);
+      states.set(row.model_family_id, {
+        ...current,
+        savedAt: !current.savedAt || row.created_at > current.savedAt ? row.created_at : current.savedAt,
+        note: null,
+      });
     }
+    for (const [id, parts] of notes) states.set(id, { ...states.get(id)!, note: parts.join(" ") });
     return states;
   }, [researchStates, researchRepo, teamSaves.memberId, teamSaves.rows]);
   const unimportedCount = teamSaves.memberId ? [...researchRepo.getAll().values()].filter((state) =>
@@ -198,7 +204,7 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
   const { visibleItems, hasMore, loadMore } = useProgressiveBatch(gridItems);
   const teamNotes = useTeamNotes(visibleItems.map((item) => item.modelFamilyId));
   const productSearchLabel = teamNotes.enabled
-    ? "Marka, model veya kişisel not ara"
+    ? "Marka, model veya kaydetme notu ara"
     : "Marka, model veya not ara";
 
   const selectedFamily = selectedFamilyId
@@ -321,7 +327,7 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
                     checked={withNotes}
                     onChange={(event) => setWithNotes(event.target.checked)}
                   />
-                  {teamNotes.enabled ? "Kişisel notu olanlar" : "Notu olanlar"}
+                  {teamNotes.enabled ? "Kaydetme notu olanlar" : "Notu olanlar"}
                 </label>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -345,7 +351,7 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
               onSelectItem={setSelectedFamilyId}
               onToggleReviewed={(id, reviewed) => researchRepo.setReviewed(id, reviewed)}
               onToggleSaved={saveProduct}
-              onSaveNote={(id, note) => researchRepo.setNote(id, note)}
+              onSaveNote={teamSaves.memberId ? undefined : (id, note) => researchRepo.setNote(id, note)}
               renderTeamNotes={teamNotes.enabled ? (id) => (
                 <TeamProductNotes
                   key={id}
@@ -353,12 +359,34 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
                   loading={teamNotes.loading}
                   error={teamNotes.error}
                   onAddNote={(body) => teamNotes.addNote(id, body)}
+                  onDeleteNote={teamSaves.role === "owner" ? teamNotes.deleteNote : undefined}
                 />
               ) : undefined}
               renderSavedBy={teamSaves.memberId ? (id) => (
-                <div className="border-t border-line pt-2 text-xs text-ink-muted">
-                  <span className="font-medium text-ink">Kaydeden: </span>
-                  {(saversByModel.get(id) ?? []).map((row) => `${row.saver_username} (${row.saver_name}, ${TEAM_ROLE_LABELS[row.saver_role]})`).join(", ")}
+                <div className="space-y-2 border-t border-line pt-2 text-xs text-ink-muted">
+                  {(saversByModel.get(id) ?? []).map((row) => (
+                    <div key={row.user_id} className="space-y-1">
+                      <p><span className="font-medium text-ink">Kaydeden: {row.saver_username}</span> · {row.saver_name} · {TEAM_ROLE_LABELS[row.saver_role]}</p>
+                      {row.note && <p className="whitespace-pre-wrap text-ink [overflow-wrap:anywhere]"><span className="font-medium">Notu:</span> {row.note}</p>}
+                      {teamSaves.role === "owner" && (
+                        <div className="flex flex-wrap gap-3">
+                          {row.note && <button type="button" className="underline" onClick={() => {
+                            if (!window.confirm(`${row.saver_username} kullanıcısının notu silinsin mi?`)) return;
+                            setModerationError("");
+                            void teamSaves.clearNote(id, row.user_id).catch((cause) =>
+                              setModerationError(cause instanceof Error ? cause.message : "Not silinemedi."));
+                          }}>Notu sil</button>}
+                          {row.user_id !== teamSaves.memberId && <button type="button" className="underline" onClick={() => {
+                            if (!window.confirm(`${row.saver_username} kullanıcısının ürün kaydı silinsin mi?`)) return;
+                            setModerationError("");
+                            void teamSaves.deleteSave(id, row.user_id).catch((cause) =>
+                              setModerationError(cause instanceof Error ? cause.message : "Kayıt silinemedi."));
+                          }}>Kaydı sil</button>}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  {moderationError && <p role="alert" className="text-red-700">{moderationError}</p>}
                 </div>
               ) : undefined}
               loadMoreSlot={

@@ -153,11 +153,22 @@ export function useTeamNotes(modelFamilyIds: readonly string[]) {
     await addTeamNote(modelFamilyId, body);
   }
 
+  async function deleteNote(noteId: string) {
+    if (!memberId || member?.role !== "owner" || !teamClient) throw new Error("Bu notu silme yetkin yok.");
+    const token = await getMemberAccessToken(memberId);
+    const { error } = await teamClient.from("capone_team_notes").delete().eq("id", noteId)
+      .setHeader("Authorization", `Bearer ${token}`);
+    if (error) throw new Error("Ekip notu silinemedi. Yeniden dene.");
+    notesVersion += 1;
+    listeners.forEach((listener) => listener());
+  }
+
   return {
     enabled: Boolean(addTeamNote),
     loading,
     error: loading ? null : current?.error ?? null,
     notesByModel: current?.notesByModel ?? EMPTY_NOTES,
     addNote,
+    deleteNote,
   };
 }

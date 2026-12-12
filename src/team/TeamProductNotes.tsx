@@ -12,6 +12,7 @@ interface TeamProductNotesProps {
   loading: boolean;
   error: string | null;
   onAddNote: (body: string) => Promise<void>;
+  onDeleteNote?: (id: string) => Promise<void>;
 }
 
 export function TeamProductNotes(props: TeamProductNotesProps) {
@@ -19,11 +20,12 @@ export function TeamProductNotes(props: TeamProductNotesProps) {
   return member ? <TeamNotesContent key={member.user_id} {...props} /> : null;
 }
 
-function TeamNotesContent({ notes = [], loading, error, onAddNote }: TeamProductNotesProps) {
+function TeamNotesContent({ notes = [], loading, error, onAddNote, onDeleteNote }: TeamProductNotesProps) {
   const inputId = useId();
   const [draft, setDraft] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function submitNote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,6 +57,19 @@ function TeamNotesContent({ notes = [], loading, error, onAddNote }: TeamProduct
                   {note.author_name} · {TEAM_ROLE_LABELS[note.author_role]} ·{" "}
                   <time dateTime={note.created_at}>{formatDateTurkishShort(note.created_at)}</time>
                 </p>
+                {onDeleteNote && (
+                  <button type="button" disabled={Boolean(deletingId)} className="mt-1 text-xs text-ink underline disabled:opacity-50"
+                    onClick={() => {
+                      if (!window.confirm("Bu ekip notu silinsin mi?")) return;
+                      setDeletingId(note.id);
+                      setSubmitError(null);
+                      void onDeleteNote(note.id).catch((cause) => {
+                        setSubmitError(cause instanceof Error ? cause.message : "Not silinemedi.");
+                      }).finally(() => setDeletingId(null));
+                    }}>
+                    {deletingId === note.id ? "Siliniyor…" : "Notu sil"}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -64,6 +79,7 @@ function TeamNotesContent({ notes = [], loading, error, onAddNote }: TeamProduct
         <p role="status" className="text-xs text-ink-muted">Ekip notları yükleniyor…</p>
       ) : null}
       {error ? <p role="status" className="text-xs text-ink-muted">{error}</p> : null}
+      {submitError && draft === null ? <p role="alert" className="text-xs text-ink">{submitError}</p> : null}
 
       {draft === null ? (
         <button

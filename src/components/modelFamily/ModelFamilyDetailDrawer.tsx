@@ -21,6 +21,7 @@ import { getResearchStateRepository } from "../../research/researchStateReposito
 import { useResearchState } from "../../research/useResearchState";
 import { TeamProductNotes } from "../../team/TeamProductNotes";
 import { useTeamNotes } from "../../team/useTeamNotes";
+import { useTeamAccount } from "../../team/TeamAccountProvider";
 import VisualWallImageCarousel from "../visualWall/VisualWallImageCarousel";
 import { useDetailDialog } from "./useDetailDialog";
 import ProductSaveControl from "./ProductSaveControl";
@@ -63,6 +64,7 @@ export default function ModelFamilyDetailDrawer({
   const { dialogRef, closeButtonRef } = useDetailDialog(open && family !== null, onClose);
   const { state, setReviewed, setSaved } = useResearchState(familyId);
   const teamNotes = useTeamNotes(open && familyId ? [familyId] : []);
+  const { member } = useTeamAccount();
   const [composingSaveNote, setComposingSaveNote] = useState(false);
   const [noteState, setNoteState] = useState<NoteDraftState>(() => idleNoteDraft(familyId));
   const noteStateRef = useRef(noteState);
@@ -271,7 +273,7 @@ export default function ModelFamilyDetailDrawer({
             <ProductSaveControl
               modelFamilyId={familyId}
               saved={Boolean(state.savedAt)}
-              note={getResearchStateRepository().get(familyId).note}
+              note={member ? state.note : getResearchStateRepository().get(familyId).note}
               onSave={setSaved}
               onComposeChange={setComposingSaveNote}
               className={`touch-target border px-2 py-1 text-[10px] ${
@@ -280,7 +282,7 @@ export default function ModelFamilyDetailDrawer({
             />
           </div>
 
-          {!composingSaveNote && (
+          {!member && !composingSaveNote && (
             <div>
               <label className="mb-1 block text-[9px] tracking-[0.16em] text-ink-muted">
                 {UI_COPY.productNote}
@@ -317,6 +319,7 @@ export default function ModelFamilyDetailDrawer({
               loading={teamNotes.loading}
               error={teamNotes.error}
               onAddNote={(body) => teamNotes.addNote(familyId, body)}
+              onDeleteNote={member?.role === "owner" ? teamNotes.deleteNote : undefined}
             />
           )}
 
