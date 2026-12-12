@@ -10,7 +10,7 @@ import {
 } from "../../source/sourceProductQuery";
 import { filterFamiliesBySearch } from "../../categories/categoryResearch";
 import { modelFamiliesToGridItems } from "../../categories/modelFamilyGrid";
-import { useResearchStateMap, useResearchStateRepository } from "../../research/useResearchState";
+import { useResearchStateMap, useSaveProduct } from "../../research/useResearchState";
 import { useProgressiveBatch } from "../../ui/useProgressiveBatch";
 import { UI_COPY } from "../../presentation/turkishLabels";
 import ModelFamilyDetailDrawer from "../modelFamily/ModelFamilyDetailDrawer";
@@ -61,7 +61,7 @@ export default function SourceProductBrowse({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFamilyId, setSelectedFamilyId] = useState<string | null>(null);
   const researchStates = useResearchStateMap();
-  const researchRepo = useResearchStateRepository();
+  const saveProduct = useSaveProduct();
 
   const categories = useMemo(
     () => extractSourceCategories(baseFamilies, sourceId),
@@ -154,7 +154,7 @@ export default function SourceProductBrowse({
           density="visual"
           researchStates={researchStates}
           onSelectItem={setSelectedFamilyId}
-          onToggleSaved={(id, saved, note) => researchRepo.setSaved(id, saved, note)}
+          onToggleSaved={saveProduct}
           hideBrand={hideBrandName}
           hideTaxonomy
           showPrice={showPrice}
