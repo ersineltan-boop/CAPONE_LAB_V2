@@ -11,6 +11,7 @@ import type { FootwearCategory, PilotProduct, PilotSourceConfig } from "./types"
  * merchandising labels such as "New in" are not verified New Arrivals.
  */
 export const VAGABOND_SLUG = "vagabond-shoemakers";
+export const VAGABOND_CATALOG_BRAND = "VAGABOND SHOEMAKERS";
 export const VAGABOND_ORIGIN = "https://www.vagabond.com";
 export const VAGABOND_LOCALE = "us";
 export const VAGABOND_WOMENS_FOOTWEAR_PATH = "/us/women/footwear/";
@@ -236,7 +237,9 @@ export async function collectVagabond(
     pagesTraversed += 1;
     let listing: ListingPage;
     try {
-      listing = parseListing(firstHtml, config.brand, now);
+      // The onboarding queue calls this brand "VAGABOND", while the active
+      // catalog registry uses "VAGABOND SHOEMAKERS" for its brand shard.
+      listing = parseListing(firstHtml, VAGABOND_CATALOG_BRAND, now);
     } catch (error) {
       hitCollectionCrawlCap = error instanceof Error && error.message.startsWith("VAGABOND_PAGE_CAP:");
       throw error;
@@ -255,7 +258,7 @@ export async function collectVagabond(
       });
       discovered.add(product.productUrl);
     }
-    const repeated = parseListing(await fetchOfficial(COLLECTION_URL, http, VAGABOND_CRAWL_DELAY_MS), config.brand, now);
+    const repeated = parseListing(await fetchOfficial(COLLECTION_URL, http, VAGABOND_CRAWL_DELAY_MS), VAGABOND_CATALOG_BRAND, now);
     pagesTraversed += 1;
     if (repeated.reported !== listing.reported || repeated.ids.join("\n") !== listing.ids.join("\n")) {
       throw new Error("VAGABOND_STOREFRONT_CHANGED");
