@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T12:10:07.167Z",
+  "generatedAt": "2026-12-12T16:16:54.026Z",
   "brands": [
     {
       "id": "schutz",
@@ -2196,7 +2196,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=154. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=186. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -2204,7 +2204,7 @@
       "collectionPaths": [
         "/en/collections/shoes-all"
       ],
-      "productLimit": 154,
+      "productLimit": 186,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -2218,7 +2218,7 @@
         "shoes-all"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 154
+      "backfillLimit": 186
     },
     {
       "id": "ganni",
@@ -2701,7 +2701,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=755. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=735. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3259,7 +3259,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Verified PARTIAL official catalog: 504 products. Dedicated priority-source collector; full coverage not confirmed.",
+      "notes": "Verified PARTIAL official catalog: 518 products. Dedicated priority-source collector; full coverage not confirmed.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3511,7 +3511,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=268. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=276. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3519,7 +3519,7 @@
       "collectionPaths": [
         "/collections/catalogue-femme-chaussures"
       ],
-      "productLimit": 268,
+      "productLimit": 276,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -3533,7 +3533,7 @@
         "catalogue-femme-chaussures"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 268
+      "backfillLimit": 276
     },
     {
       "id": "nomasei",
@@ -3703,7 +3703,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=309. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=311. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3978,23 +3978,29 @@
       "segment": "UNCLASSIFIED",
       "influenceRole": "UNCLASSIFIED",
       "trackingPriority": "P2",
-      "isActive": false,
-      "collectorType": "UNSUPPORTED",
-      "collectionStatus": "NEEDS_CUSTOM_ADAPTER",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Wave 1 — NEEDS_CUSTOM_ADAPTER: Shopify products JSON erişilemedi",
+      "notes": "Onboarding FULL: html-listing locale=us",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
       "collectionUrl": null,
-      "collectionPaths": [],
-      "productLimit": 20,
-      "supportsMultipleImages": false,
+      "collectionPaths": [
+        "/us/women/footwear/"
+      ],
+      "productLimit": 80,
+      "supportsMultipleImages": true,
       "discoverySources": [],
       "classificationStatus": "UNREVIEWED",
-      "radarEligible": false
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "AUTO_DISCOVERED",
+      "footwearCollectionHandles": [
+        "/us/women/footwear/"
+      ]
     },
     {
       "id": "atp-atelier",
@@ -4565,7 +4571,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=1002. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=992. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -5142,7 +5148,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Verified PARTIAL official catalog: 371 products. Dedicated priority-source collector; full coverage not confirmed.",
+      "notes": "Verified PARTIAL official catalog: 372 products. Dedicated priority-source collector; full coverage not confirmed.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -5168,7 +5174,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Verified PARTIAL official catalog: 297 products. Dedicated priority-source collector; full coverage not confirmed.",
+      "notes": "Verified PARTIAL official catalog: 298 products. Dedicated priority-source collector; full coverage not confirmed.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,

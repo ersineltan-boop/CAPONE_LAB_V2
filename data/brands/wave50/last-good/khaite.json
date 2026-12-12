@@ -2,8 +2,8 @@
   "slug": "khaite",
   "brand": "KHAITE",
   "officialUrl": "https://khaite.com",
-  "snapshotId": "khaite:2026-12-06T11:23:24.353Z",
-  "collectedAt": "2026-12-06T11:23:24.353Z",
+  "snapshotId": "khaite:2026-12-12T15:30:14.345Z",
+  "collectedAt": "2026-12-12T15:30:14.345Z",
   "catalogPaths": [
     "/collections/shoes",
     "/collections/sale-shoes"
@@ -12,18 +12,18 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 160,
-    "collected": 160,
+    "sourceTotal": 163,
+    "collected": 163,
     "missing": 0,
     "coverage": 100,
     "excluded": 48,
     "paginationExhausted": true,
-    "galleryComplete": 160,
+    "galleryComplete": 163,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 14,
+  "newArrivalsFootwear": 15,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -163,12 +163,12 @@
           ],
           "category": "OTHER_FOOTWEAR",
           "productType": "Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -269,9 +269,9 @@
           ],
           "category": "OTHER_FOOTWEAR",
           "productType": "Shoes",
-          "inNewArrivals": false,
+          "inNewArrivals": true,
           "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -352,6 +352,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "khaite--jane-flat-dusty",
+      "brand": "KHAITE",
+      "canonicalName": "Jane Flat Dusty",
+      "category": "OTHER_FOOTWEAR",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_A.jpg?v=1769622934",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_B.jpg?v=1769622934",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_D.jpg?v=1769622934",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_F.jpg?v=1769622934",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.08.30PM.png?v=1769622934"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/jane-flat-in-dusty-pink-suede",
+          "handle": "jane-flat-in-dusty-pink-suede",
+          "title": "Jane Flat in Dusty Pink Suede",
+          "color": "DUSTY PINK",
+          "sku": "F4058-964-541",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_A.jpg?v=1769622934",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_B.jpg?v=1769622934",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_D.jpg?v=1769622934",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_F.jpg?v=1769622934",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.08.30PM.png?v=1769622934"
+          ],
+          "category": "OTHER_FOOTWEAR",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "khaite--arizona-stretch-ankle-boot",
       "brand": "KHAITE",
       "canonicalName": "Arizona Stretch Ankle Boot",
@@ -381,9 +417,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Shoes",
-          "inNewArrivals": true,
+          "inNewArrivals": false,
           "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
       "isNew": true,
@@ -428,65 +464,63 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--arizona-stretch-ankle-boot--arizona-ankle-boot-40-in-bordeaux",
+      "modelFamilyId": "khaite--marla-flatform-boot",
       "brand": "KHAITE",
-      "canonicalName": "Arizona Stretch Ankle Boot",
-      "category": "ANKLE_BOOT",
+      "canonicalName": "Marla Flatform Boot",
+      "category": "BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_A_365f2121-27ce-499e-ada4-b1bc4c6cd22b.jpg?v=1795472598",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_B_3610e5aa-278b-4aba-82ba-0b99e66a16a4.jpg?v=1795472598",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_C_7ae9fa43-f541-461a-8cf5-f38de01db8d5.jpg?v=1795472599",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_E_3eb96ba7-7e98-44dc-9ff6-aecd33715076.jpg?v=1795472598",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.30.47PM.png?v=1792467074",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_A_7f3e3e66-4c5c-427d-aac1-2e0b8920db58.jpg?v=1794255478",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_B_c9bf6d65-f0a8-4946-813c-79f088c4b6ea.jpg?v=1794255478",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_C_1ffb625e-cc66-462a-a95e-edcb61bc80ca.jpg?v=1794255478",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_E_52c62715-6777-4765-bac0-6e6b49d5956b.jpg?v=1795472629",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.29.58PM.png?v=1792467015"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
-          "handle": "arizona-ankle-boot-40-in-bordeaux",
-          "title": "Arizona Stretch Ankle Boot in Bordeaux",
-          "color": "BORDEAUX",
-          "sku": "F1122-994-531",
+          "productUrl": "https://khaite.com/products/marla-flatform-boot-in-chocolate-leather",
+          "handle": "marla-flatform-boot-in-chocolate-leather",
+          "title": "Marla Flatform Boot in Chocolate Leather",
+          "color": "CHOCOLATE",
+          "sku": "F1135-994-943",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_A_365f2121-27ce-499e-ada4-b1bc4c6cd22b.jpg?v=1795472598",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_B_3610e5aa-278b-4aba-82ba-0b99e66a16a4.jpg?v=1795472598",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_C_7ae9fa43-f541-461a-8cf5-f38de01db8d5.jpg?v=1795472599",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_E_3eb96ba7-7e98-44dc-9ff6-aecd33715076.jpg?v=1795472598",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.30.47PM.png?v=1792467074"
           ],
-          "category": "ANKLE_BOOT",
+          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         },
         {
-          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-black",
-          "handle": "arizona-ankle-boot-40-in-black",
-          "title": "Arizona Stretch Ankle Boot in Black Leather",
+          "productUrl": "https://khaite.com/products/marla-flatform-boot-in-black-leather",
+          "handle": "marla-flatform-boot-in-black-leather",
+          "title": "Marla Flatform Boot in Black Leather",
           "color": "BLACK",
-          "sku": "F1122-994-200",
+          "sku": "F1135-994-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_A_7f3e3e66-4c5c-427d-aac1-2e0b8920db58.jpg?v=1794255478",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_B_c9bf6d65-f0a8-4946-813c-79f088c4b6ea.jpg?v=1794255478",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_C_1ffb625e-cc66-462a-a95e-edcb61bc80ca.jpg?v=1794255478",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_E_52c62715-6777-4765-bac0-6e6b49d5956b.jpg?v=1795472629",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.29.58PM.png?v=1792467015"
           ],
-          "category": "ANKLE_BOOT",
+          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "handle-family"
     },
     {
@@ -519,9 +553,9 @@
           ],
           "category": "LOAFER",
           "productType": "Shoes",
-          "inNewArrivals": true,
+          "inNewArrivals": false,
           "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
       "isNew": true,
@@ -783,9 +817,9 @@
           ],
           "category": "BOOT",
           "productType": "Shoes",
-          "inNewArrivals": false,
+          "inNewArrivals": true,
           "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -893,9 +927,9 @@
           ],
           "category": "LOAFER",
           "productType": "Shoes",
-          "inNewArrivals": false,
+          "inNewArrivals": true,
           "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -1073,9 +1107,9 @@
           ],
           "category": "PUMP",
           "productType": "Shoes",
-          "inNewArrivals": true,
+          "inNewArrivals": false,
           "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
       "isNew": true,
@@ -1111,93 +1145,73 @@
           ],
           "category": "PUMP",
           "productType": "Shoes",
-          "inNewArrivals": true,
+          "inNewArrivals": false,
           "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
       "isNew": true,
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--valerie-low-pump-glazed",
+      "modelFamilyId": "khaite--mila-kitten-heel-sandal",
       "brand": "KHAITE",
-      "canonicalName": "Valerie Low Pump Glazed",
-      "category": "PUMP",
+      "canonicalName": "Mila Kitten Heel Sandal",
+      "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_A.jpg?v=1792607871",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_D.jpg?v=1792607871",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_C.jpg?v=1792607871",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_E.jpg?v=1792607871",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-21at2.37.54PM.png?v=1792607879",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_A.jpg?v=1792607117",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_B.jpg?v=1792607117",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_C.jpg?v=1792607117",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_D.jpg?v=1792607117",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/black_e6e55d53-542f-4fdb-9a1a-3021faa42ecf.png?v=1792607125"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
-          "handle": "valerie-low-pump-in-black-glazed-leather",
-          "title": "Valerie Low Pump in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F2058-1027-200",
+          "productUrl": "https://khaite.com/products/mila-sandal-35-in-bordeaux",
+          "handle": "mila-sandal-35-in-bordeaux",
+          "title": "Mila Kitten Heel Sandal in Bordeaux Leather",
+          "color": "BORDEAUX",
+          "sku": "F3098-987-531",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_A.jpg?v=1792607871",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_D.jpg?v=1792607871",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_C.jpg?v=1792607871",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_E.jpg?v=1792607871",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-21at2.37.54PM.png?v=1792607879"
           ],
-          "category": "PUMP",
+          "category": "SANDAL",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marlene-low-pump-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Marlene Low Pump Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A-ALT.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B-ALT.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_C.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_D.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_E.jpg?v=1777501326",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.20PM.png?v=1778442745"
-      ],
-      "variants": [
+        },
         {
-          "productUrl": "https://khaite.com/products/marlene-pump-50-in-black",
-          "handle": "marlene-pump-50-in-black",
-          "title": "Marlene Low Pump in Black Glazed Leather",
+          "productUrl": "https://khaite.com/products/mila-sandal-35-in-black",
+          "handle": "mila-sandal-35-in-black",
+          "title": "Mila Kitten Heel Sandal in Black Leather",
           "color": "BLACK",
-          "sku": "F2055-1027-200",
+          "sku": "F3098-987-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A-ALT.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B-ALT.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_C.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_D.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_E.jpg?v=1777501326",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.20PM.png?v=1778442745"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_A.jpg?v=1792607117",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_B.jpg?v=1792607117",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_C.jpg?v=1792607117",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_D.jpg?v=1792607117",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/black_e6e55d53-542f-4fdb-9a1a-3021faa42ecf.png?v=1792607125"
           ],
-          "category": "PUMP",
+          "category": "SANDAL",
           "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
-      "groupingReason": "single-product"
+      "isNew": true,
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "khaite--vivien-pump-cigar",
@@ -1267,9 +1281,9 @@
           ],
           "category": "SLINGBACK",
           "productType": "Shoes",
-          "inNewArrivals": false,
+          "inNewArrivals": true,
           "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -1306,11 +1320,11 @@
           "category": "SLINGBACK",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -1343,9 +1357,9 @@
           ],
           "category": "SANDAL",
           "productType": "Shoes",
-          "inNewArrivals": true,
+          "inNewArrivals": false,
           "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
       "isNew": true,
@@ -1483,13 +1497,199 @@
           ],
           "category": "SANDAL",
           "productType": "Shoes",
-          "inNewArrivals": false,
+          "inNewArrivals": true,
           "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "khaite--colt-slip-on-loafer",
+      "brand": "KHAITE",
+      "canonicalName": "Colt Slip On Loafer",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_A.jpg?v=1777501237",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_B.jpg?v=1777501237",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_C.jpg?v=1777501237",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_D.jpg?v=1777501237",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_E.jpg?v=1777501237",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.51.24PM.png?v=1778277090",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_A.jpg?v=1777501245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_B.jpg?v=1777501245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_C.jpg?v=1777501245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_D.jpg?v=1777501245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_E.jpg?v=1777501245",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.54.24PM.png?v=1778277269"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/colt-slip-on-loafer-in-black",
+          "handle": "colt-slip-on-loafer-in-black",
+          "title": "Colt Slip-On Loafer in Black",
+          "color": "BLACK",
+          "sku": "F1130-943-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_A.jpg?v=1777501237",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_B.jpg?v=1777501237",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_C.jpg?v=1777501237",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_D.jpg?v=1777501237",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_E.jpg?v=1777501237",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.51.24PM.png?v=1778277090"
+          ],
+          "category": "LOAFER",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://khaite.com/products/colt-slip-on-loafer-in-bordeaux",
+          "handle": "colt-slip-on-loafer-in-bordeaux",
+          "title": "Colt Slip-On Loafer in Bordeaux",
+          "color": "BORDEAUX",
+          "sku": "F1130-943-531",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_A.jpg?v=1777501245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_B.jpg?v=1777501245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_C.jpg?v=1777501245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_D.jpg?v=1777501245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_E.jpg?v=1777501245",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.54.24PM.png?v=1778277269"
+          ],
+          "category": "LOAFER",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "khaite--colt-low-mule",
+      "brand": "KHAITE",
+      "canonicalName": "Colt Low Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_A.jpg?v=1777991470",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_B.jpg?v=1777991478",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_C.jpg?v=1777991484",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_D.jpg?v=1777991491",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_E.jpg?v=1777991498",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-11at1.21.23AM.png?v=1778476887"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/colt-mule-50-in-black",
+          "handle": "colt-mule-50-in-black",
+          "title": "Colt Low Mule in Black",
+          "color": "BLACK",
+          "sku": "F6029-943-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_A.jpg?v=1777991470",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_B.jpg?v=1777991478",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_C.jpg?v=1777991484",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_D.jpg?v=1777991491",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_E.jpg?v=1777991498",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-11at1.21.23AM.png?v=1778476887"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlene-ballerina-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Marlene Ballerina Glazed",
+      "category": "BALLERINA",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-A.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-B.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B_Alt.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_D.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_E.jpg?v=1777501529",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.46.59PM.png?v=1778442425"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlene-ballerina-in-black",
+          "handle": "marlene-ballerina-in-black",
+          "title": "Marlene Ballerina in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F4065-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-A.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-B.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B_Alt.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_D.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_E.jpg?v=1777501529",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.46.59PM.png?v=1778442425"
+          ],
+          "category": "BALLERINA",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlene-pump-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Marlene Pump Glazed",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A-ALT.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B-ALT.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_C.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_D.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_E.jpg?v=1784753850",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_SWATCH_292a74e9-70b2-43d2-8868-36a4fe2807df.png?v=1786717806"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlene-pump-in-black-glazed-leather",
+          "handle": "marlene-pump-in-black-glazed-leather",
+          "title": "Marlene Pump in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F2054-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A-ALT.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B-ALT.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_C.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_D.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_E.jpg?v=1784753850",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_SWATCH_292a74e9-70b2-43d2-8868-36a4fe2807df.png?v=1786717806"
+          ],
+          "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--corinne-flat-paisley",
@@ -1528,42 +1728,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--corinne-flat",
-      "brand": "KHAITE",
-      "canonicalName": "Corinne Flat",
-      "category": "OTHER_FOOTWEAR",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_A.jpg?v=1790264902",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_B.jpg?v=1790264902",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_D.jpg?v=1790264902",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_E.jpg?v=1790264902",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_70bf4778-4488-4e6a-ba1a-38d9010ea6a1.png?v=1792454458"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/corinne-flat-in-black-leather",
-          "handle": "corinne-flat-in-black-leather",
-          "title": "Corinne Flat in Black Leather",
-          "color": "BLACK",
-          "sku": "F4068-1090-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_A.jpg?v=1790264902",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_B.jpg?v=1790264902",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_D.jpg?v=1790264902",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_E.jpg?v=1790264902",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_70bf4778-4488-4e6a-ba1a-38d9010ea6a1.png?v=1792454458"
-          ],
-          "category": "OTHER_FOOTWEAR",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--corinne-flat-paisley--corinne-flat-in-bordeaux-paisley",
       "brand": "KHAITE",
       "canonicalName": "Corinne Flat Paisley",
@@ -1588,6 +1752,42 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BORDEAUX_F4068-3050-531_D_e8a25cd3-a2f0-4d29-ab6b-53b473ab57f6.jpg?v=1793211947",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BORDEAUX_F4068-3050-531_E.jpg?v=1790264928",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at8.01.47PM.png?v=1792454513"
+          ],
+          "category": "OTHER_FOOTWEAR",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--corinne-flat",
+      "brand": "KHAITE",
+      "canonicalName": "Corinne Flat",
+      "category": "OTHER_FOOTWEAR",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_A.jpg?v=1790264902",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_B.jpg?v=1790264902",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_D.jpg?v=1790264902",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_E.jpg?v=1790264902",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_70bf4778-4488-4e6a-ba1a-38d9010ea6a1.png?v=1792454458"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/corinne-flat-in-black-leather",
+          "handle": "corinne-flat-in-black-leather",
+          "title": "Corinne Flat in Black Leather",
+          "color": "BLACK",
+          "sku": "F4068-1090-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_A.jpg?v=1790264902",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_B.jpg?v=1790264902",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_D.jpg?v=1790264902",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CORINNE-FLAT_BLACK_F4068-1090-200_E.jpg?v=1790264902",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_70bf4778-4488-4e6a-ba1a-38d9010ea6a1.png?v=1792454458"
           ],
           "category": "OTHER_FOOTWEAR",
           "productType": "Shoes",
@@ -1778,11 +1978,11 @@
           "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -2053,9 +2253,9 @@
           ],
           "category": "PUMP",
           "productType": "Shoes",
-          "inNewArrivals": false,
+          "inNewArrivals": true,
           "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -2334,8 +2534,8 @@
           "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://khaite.com/products/ona-ankle-boot-55-in-camel-black",
@@ -2378,7 +2578,7 @@
           "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -2676,60 +2876,34 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "khaite--colt-slip-on-loafer",
+      "modelFamilyId": "khaite--valerie-low-pump-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Colt Slip On Loafer",
-      "category": "LOAFER",
+      "canonicalName": "Valerie Low Pump Glazed",
+      "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_A.jpg?v=1777501245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_B.jpg?v=1777501245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_C.jpg?v=1777501245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_D.jpg?v=1777501245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_E.jpg?v=1777501245",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.54.24PM.png?v=1778277269",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_A.jpg?v=1777501237",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_B.jpg?v=1777501237",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_C.jpg?v=1777501237",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_D.jpg?v=1777501237",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_E.jpg?v=1777501237",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.51.24PM.png?v=1778277090"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/colt-slip-on-loafer-in-bordeaux",
-          "handle": "colt-slip-on-loafer-in-bordeaux",
-          "title": "Colt Slip-On Loafer in Bordeaux",
-          "color": "BORDEAUX",
-          "sku": "F1130-943-531",
+          "productUrl": "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
+          "handle": "valerie-low-pump-in-butter-glazed-leather",
+          "title": "Valerie Low Pump in Butter Glazed Leather",
+          "color": "BUTTER",
+          "sku": "F2058-1027-102",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_A.jpg?v=1777501245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_B.jpg?v=1777501245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_C.jpg?v=1777501245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_D.jpg?v=1777501245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BORDEAUX_F1130-943-531_E.jpg?v=1777501245",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.54.24PM.png?v=1778277269"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
           ],
-          "category": "LOAFER",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/colt-slip-on-loafer-in-black",
-          "handle": "colt-slip-on-loafer-in-black",
-          "title": "Colt Slip-On Loafer in Black",
-          "color": "BLACK",
-          "sku": "F1130-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_A.jpg?v=1777501237",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_B.jpg?v=1777501237",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_C.jpg?v=1777501237",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_D.jpg?v=1777501237",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-SLIP-ON-LOAFER_BLACK_F1130-943-200_E.jpg?v=1777501237",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at5.51.24PM.png?v=1778277090"
-          ],
-          "category": "LOAFER",
+          "category": "PUMP",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -2737,7 +2911,125 @@
         }
       ],
       "isNew": false,
-      "groupingReason": "handle-family"
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--valerie-low-pump-golden-haircalf",
+      "brand": "KHAITE",
+      "canonicalName": "Valerie Low Pump Golden Haircalf",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
+          "handle": "valerie-pump-55-in-golden-olive-haircalf",
+          "title": "Valerie Low Pump in Golden Olive Haircalf",
+          "color": "GOLDEN OLIVE",
+          "sku": "F2058-760-794",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--valerie-low-pump-glazed--valerie-low-pump-in-black-glazed-leather",
+      "brand": "KHAITE",
+      "canonicalName": "Valerie Low Pump Glazed",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
+          "handle": "valerie-low-pump-in-black-glazed-leather",
+          "title": "Valerie Low Pump in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F2058-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlene-low-pump-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Marlene Low Pump Glazed",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A-ALT.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B-ALT.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_C.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_D.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_E.jpg?v=1777501326",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.20PM.png?v=1778442745"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlene-pump-50-in-black",
+          "handle": "marlene-pump-50-in-black",
+          "title": "Marlene Low Pump in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F2055-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A-ALT.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_A.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_B-ALT.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_C.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_D.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_BLACK_F2055-1027-200_E.jpg?v=1777501326",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.20PM.png?v=1778442745"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--jane-flat-haircalf-glazed",
@@ -2836,152 +3128,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at3.17.02PM.png?v=1778181428"
           ],
           "category": "MULE",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--colt-low-mule",
-      "brand": "KHAITE",
-      "canonicalName": "Colt Low Mule",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_A.jpg?v=1777991470",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_B.jpg?v=1777991478",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_C.jpg?v=1777991484",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_D.jpg?v=1777991491",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_E.jpg?v=1777991498",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-11at1.21.23AM.png?v=1778476887"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/colt-mule-50-in-black",
-          "handle": "colt-mule-50-in-black",
-          "title": "Colt Low Mule in Black",
-          "color": "BLACK",
-          "sku": "F6029-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_A.jpg?v=1777991470",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_B.jpg?v=1777991478",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_C.jpg?v=1777991484",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_D.jpg?v=1777991491",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-MULE-50_BLACK_F6029-943-200_E.jpg?v=1777991498",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-11at1.21.23AM.png?v=1778476887"
-          ],
-          "category": "MULE",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--miriam-ballerina-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Miriam Ballerina Glazed",
-      "category": "BALLERINA",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A.jpg?v=1777501486",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A-Alt.jpg?v=1777501486",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_B.jpg?v=1777501487",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D.jpg?v=1777501486",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D-Alt.jpg?v=1777501487",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_E.jpg?v=1777501486",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.20.47PM.png?v=1778188852",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A.jpg?v=1777501508",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A-Alt.jpg?v=1777501508",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_B.jpg?v=1777501508",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D.jpg?v=1777501508",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D-Alt.jpg?v=1777501508",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_E.jpg?v=1777501508",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.22.23PM.png?v=1778188949"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miriam-ballerina-in-black",
-          "handle": "miriam-ballerina-in-black",
-          "title": "Miriam Ballerina in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F4064-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A.jpg?v=1777501486",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A-Alt.jpg?v=1777501486",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_B.jpg?v=1777501487",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D.jpg?v=1777501486",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D-Alt.jpg?v=1777501487",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_E.jpg?v=1777501486",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.20.47PM.png?v=1778188852"
-          ],
-          "category": "BALLERINA",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/miriam-ballerina-in-nude",
-          "handle": "miriam-ballerina-in-nude",
-          "title": "Miriam Ballerina in Nude Glazed Leather",
-          "color": "NUDE",
-          "sku": "F4064-1027-106",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A.jpg?v=1777501508",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A-Alt.jpg?v=1777501508",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_B.jpg?v=1777501508",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D.jpg?v=1777501508",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D-Alt.jpg?v=1777501508",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_E.jpg?v=1777501508",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.22.23PM.png?v=1778188949"
-          ],
-          "category": "BALLERINA",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--miriam-ballerina-cacao-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Miriam Ballerina Cacao Glazed",
-      "category": "BALLERINA",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A.jpg?v=1777501497",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A-Alt.jpg?v=1777501497",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_B.jpg?v=1777501497",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D.jpg?v=1777501497",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D-Alt.jpg?v=1777501497",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_E.jpg?v=1777501497",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.21.50PM.png?v=1778188916"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miriam-ballerina-in-cacao",
-          "handle": "miriam-ballerina-in-cacao",
-          "title": "Miriam Ballerina in Cacao Glazed Leather",
-          "color": "CACAO",
-          "sku": "F4064-1027-738",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A.jpg?v=1777501497",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A-Alt.jpg?v=1777501497",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_B.jpg?v=1777501497",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D.jpg?v=1777501497",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D-Alt.jpg?v=1777501497",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_E.jpg?v=1777501497",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.21.50PM.png?v=1778188916"
-          ],
-          "category": "BALLERINA",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -3412,36 +3558,62 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marlene-ballerina-glazed",
+      "modelFamilyId": "khaite--miriam-ballerina-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Marlene Ballerina Glazed",
+      "canonicalName": "Miriam Ballerina Glazed",
       "category": "BALLERINA",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-A.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-B.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B_Alt.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_D.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_E.jpg?v=1777501529",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.46.59PM.png?v=1778442425"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A.jpg?v=1777501508",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A-Alt.jpg?v=1777501508",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_B.jpg?v=1777501508",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D.jpg?v=1777501508",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D-Alt.jpg?v=1777501508",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_E.jpg?v=1777501508",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.22.23PM.png?v=1778188949",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A.jpg?v=1777501486",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A-Alt.jpg?v=1777501486",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_B.jpg?v=1777501487",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D.jpg?v=1777501486",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D-Alt.jpg?v=1777501487",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_E.jpg?v=1777501486",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.20.47PM.png?v=1778188852"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/marlene-ballerina-in-black",
-          "handle": "marlene-ballerina-in-black",
-          "title": "Marlene Ballerina in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F4065-1027-200",
+          "productUrl": "https://khaite.com/products/miriam-ballerina-in-nude",
+          "handle": "miriam-ballerina-in-nude",
+          "title": "Miriam Ballerina in Nude Glazed Leather",
+          "color": "NUDE",
+          "sku": "F4064-1027-106",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-A.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_A_Alt-B.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_B_Alt.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_D.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_BLACK_F4065-1027-200_E.jpg?v=1777501529",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.46.59PM.png?v=1778442425"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A.jpg?v=1777501508",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_A-Alt.jpg?v=1777501508",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_B.jpg?v=1777501508",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D.jpg?v=1777501508",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_D-Alt.jpg?v=1777501508",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_NUDE_F4064-1027-106_E.jpg?v=1777501508",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.22.23PM.png?v=1778188949"
+          ],
+          "category": "BALLERINA",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://khaite.com/products/miriam-ballerina-in-black",
+          "handle": "miriam-ballerina-in-black",
+          "title": "Miriam Ballerina in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F4064-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A.jpg?v=1777501486",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_A-Alt.jpg?v=1777501486",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_B.jpg?v=1777501487",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D.jpg?v=1777501486",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_D-Alt.jpg?v=1777501487",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_BLACK_F4064-1027-200_E.jpg?v=1777501486",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.20.47PM.png?v=1778188852"
           ],
           "category": "BALLERINA",
           "productType": "Shoes",
@@ -3451,49 +3623,7 @@
         }
       ],
       "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marlene-pump-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Marlene Pump Glazed",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A-ALT.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B-ALT.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_C.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_D.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_E.jpg?v=1784753850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_SWATCH_292a74e9-70b2-43d2-8868-36a4fe2807df.png?v=1786717806"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marlene-pump-in-black-glazed-leather",
-          "handle": "marlene-pump-in-black-glazed-leather",
-          "title": "Marlene Pump in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F2054-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_A-ALT.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_B-ALT.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_C.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_D.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_E.jpg?v=1784753850",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_SWATCH_292a74e9-70b2-43d2-8868-36a4fe2807df.png?v=1786717806"
-          ],
-          "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "khaite--miriam-pump-glazed",
@@ -3534,72 +3664,36 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--valerie-low-pump-golden-haircalf",
+      "modelFamilyId": "khaite--miriam-ballerina-cacao-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Valerie Low Pump Golden Haircalf",
-      "category": "PUMP",
+      "canonicalName": "Miriam Ballerina Cacao Glazed",
+      "category": "BALLERINA",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A.jpg?v=1777501497",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A-Alt.jpg?v=1777501497",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_B.jpg?v=1777501497",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D.jpg?v=1777501497",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D-Alt.jpg?v=1777501497",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_E.jpg?v=1777501497",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.21.50PM.png?v=1778188916"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
-          "handle": "valerie-pump-55-in-golden-olive-haircalf",
-          "title": "Valerie Low Pump in Golden Olive Haircalf",
-          "color": "GOLDEN OLIVE",
-          "sku": "F2058-760-794",
+          "productUrl": "https://khaite.com/products/miriam-ballerina-in-cacao",
+          "handle": "miriam-ballerina-in-cacao",
+          "title": "Miriam Ballerina in Cacao Glazed Leather",
+          "color": "CACAO",
+          "sku": "F4064-1027-738",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A.jpg?v=1777501497",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_A-Alt.jpg?v=1777501497",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_B.jpg?v=1777501497",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D.jpg?v=1777501497",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_D-Alt.jpg?v=1777501497",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MIRIAM-BALLERINA_CACAO_F4064-1027-738_E.jpg?v=1777501497",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.21.50PM.png?v=1778188916"
           ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--valerie-low-pump-glazed--valerie-low-pump-in-butter-glazed-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Valerie Low Pump Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
-          "handle": "valerie-low-pump-in-butter-glazed-leather",
-          "title": "Valerie Low Pump in Butter Glazed Leather",
-          "color": "BUTTER",
-          "sku": "F2058-1027-102",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
-          ],
-          "category": "PUMP",
+          "category": "BALLERINA",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -3657,7 +3751,6 @@
         "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_B_jpg.jpg?v=1752850690",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_D_jpg.jpg?v=1754328493",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_C_jpg.jpg?v=1754328493",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_E_jpg.jpg?v=1752850691",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.27.56PM.png?v=1754328481",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_A_jpg.jpg?v=1752850675",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_B_jpg.jpg?v=1752850675",
@@ -3677,7 +3770,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_B_jpg.jpg?v=1752850690",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_D_jpg.jpg?v=1754328493",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_C_jpg.jpg?v=1754328493",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_E_jpg.jpg?v=1752850691",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.27.56PM.png?v=1754328481"
           ],
           "category": "PUMP",
@@ -3690,7 +3782,7 @@
           "productUrl": "https://khaite.com/products/cecilia-pump-50-in-grey",
           "handle": "cecilia-pump-50-in-grey",
           "title": "Cecilia Pump in Grey Suede",
-          "color": "GREY",
+          "color": "DARK GREY",
           "sku": "F2044-964-191",
           "images": [
             "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_A_jpg.jpg?v=1752850675",
@@ -3786,88 +3878,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marlene-pump-mahogany-haircalf",
-      "brand": "KHAITE",
-      "canonicalName": "Marlene Pump Mahogany Haircalf",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A-ALT.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B-ALT.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_C.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_D.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_E.jpg?v=1785271429",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-15at5.01.03PM.png?v=1786827668"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marlene-pump-in-red-mahogany-haircalf",
-          "handle": "marlene-pump-in-red-mahogany-haircalf",
-          "title": "Marlene Pump in Red Mahogany Haircalf",
-          "color": "RED MAHOGANY",
-          "sku": "F2054-760-763",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A-ALT.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B-ALT.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_C.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_D.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_E.jpg?v=1785271429",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-15at5.01.03PM.png?v=1786827668"
-          ],
-          "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marcy-pump-ebano",
-      "brand": "KHAITE",
-      "canonicalName": "Marcy Pump Ebano",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marcy-pump-30-in-ebano",
-          "handle": "marcy-pump-30-in-ebano",
-          "title": "Marcy Pump in Ebano Suede",
-          "color": "EBANO",
-          "sku": "F2056-1046-893",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--marlene-boot",
       "brand": "KHAITE",
       "canonicalName": "Marlene Boot",
@@ -3948,56 +3958,58 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marla-flatform-boot",
+      "modelFamilyId": "khaite--arizona-stretch-ankle-boot--arizona-ankle-boot-40-in-bordeaux",
       "brand": "KHAITE",
-      "canonicalName": "Marla Flatform Boot",
-      "category": "BOOT",
+      "canonicalName": "Arizona Stretch Ankle Boot",
+      "category": "ANKLE_BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_A_365f2121-27ce-499e-ada4-b1bc4c6cd22b.jpg?v=1795472598",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_B_3610e5aa-278b-4aba-82ba-0b99e66a16a4.jpg?v=1795472598",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_C_7ae9fa43-f541-461a-8cf5-f38de01db8d5.jpg?v=1795472599",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_E_3eb96ba7-7e98-44dc-9ff6-aecd33715076.jpg?v=1795472598",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.30.47PM.png?v=1792467074",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_A_7f3e3e66-4c5c-427d-aac1-2e0b8920db58.jpg?v=1794255478",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_B_c9bf6d65-f0a8-4946-813c-79f088c4b6ea.jpg?v=1794255478",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_C_1ffb625e-cc66-462a-a95e-edcb61bc80ca.jpg?v=1794255478",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_E_52c62715-6777-4765-bac0-6e6b49d5956b.jpg?v=1795472629",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.29.58PM.png?v=1792467015"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/marla-flatform-boot-in-chocolate-leather",
-          "handle": "marla-flatform-boot-in-chocolate-leather",
-          "title": "Marla Flatform Boot in Chocolate Leather",
-          "color": "CHOCOLATE",
-          "sku": "F1135-994-943",
+          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
+          "handle": "arizona-ankle-boot-40-in-bordeaux",
+          "title": "Arizona Stretch Ankle Boot in Bordeaux",
+          "color": "BORDEAUX",
+          "sku": "F1122-994-531",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_A_365f2121-27ce-499e-ada4-b1bc4c6cd22b.jpg?v=1795472598",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_B_3610e5aa-278b-4aba-82ba-0b99e66a16a4.jpg?v=1795472598",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_C_7ae9fa43-f541-461a-8cf5-f38de01db8d5.jpg?v=1795472599",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_CHOCOLATE_F1135-994-943_E_3eb96ba7-7e98-44dc-9ff6-aecd33715076.jpg?v=1795472598",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.30.47PM.png?v=1792467074"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_A.jpg?v=1777501203",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_B.jpg?v=1777501203",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_C.jpg?v=1777501204",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BORDEAUX_F1122-994-531_D.jpg?v=1777501203",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at4.24.43PM.png?v=1778444688"
           ],
-          "category": "BOOT",
+          "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
         },
         {
-          "productUrl": "https://khaite.com/products/marla-flatform-boot-in-black-leather",
-          "handle": "marla-flatform-boot-in-black-leather",
-          "title": "Marla Flatform Boot in Black Leather",
+          "productUrl": "https://khaite.com/products/arizona-ankle-boot-40-in-black",
+          "handle": "arizona-ankle-boot-40-in-black",
+          "title": "Arizona Stretch Ankle Boot in Black Leather",
           "color": "BLACK",
-          "sku": "F1135-994-200",
+          "sku": "F1122-994-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_A_7f3e3e66-4c5c-427d-aac1-2e0b8920db58.jpg?v=1794255478",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_B_c9bf6d65-f0a8-4946-813c-79f088c4b6ea.jpg?v=1794255478",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_C_1ffb625e-cc66-462a-a95e-edcb61bc80ca.jpg?v=1794255478",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLA-FLATFORM-BOOT_BLACK_F1135-994-200_E_52c62715-6777-4765-bac0-6e6b49d5956b.jpg?v=1795472629",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.29.58PM.png?v=1792467015"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_A.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_B_jpg.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_D.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_C.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/ARIZONA-ANKLE-BOOT-40_BLACK_F1122-994-200_E_jpg.jpg?v=1765229572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at11.59.36AM.png?v=1765229572"
           ],
-          "category": "BOOT",
+          "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -4186,6 +4198,102 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "khaite--colt-ankle-boot-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Colt Ankle Boot Glazed",
+      "category": "ANKLE_BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_3.jpg?v=1747936694",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_2.jpg?v=1747936695",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_1.jpg?v=1747936695",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_On-Figure.jpg?v=1747936695",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.58.39PM.png?v=1747936695",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_1.jpg?v=1747936736",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_3.jpg?v=1747936736",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_2_1.jpg?v=1747936736",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_On-Figure.jpg?v=1747936736",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.57.19PM.png?v=1747936736"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/colt-ankle-boot-in-bordeaux",
+          "handle": "colt-ankle-boot-in-bordeaux",
+          "title": "Colt Ankle Boot in Bordeaux Glazed Leather",
+          "color": "BORDEAUX",
+          "sku": "F1106-943-531",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_3.jpg?v=1747936694",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_2.jpg?v=1747936695",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_1.jpg?v=1747936695",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_On-Figure.jpg?v=1747936695",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.58.39PM.png?v=1747936695"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://khaite.com/products/colt-ankle-boot-in-black",
+          "handle": "colt-ankle-boot-in-black",
+          "title": "Colt Ankle Boot in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F1106-943-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_1.jpg?v=1747936736",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_3.jpg?v=1747936736",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_2_1.jpg?v=1747936736",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_On-Figure.jpg?v=1747936736",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.57.19PM.png?v=1747936736"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "khaite--colt-ankle-boot",
+      "brand": "KHAITE",
+      "canonicalName": "Colt Ankle Boot",
+      "category": "ANKLE_BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_A_jpg.jpg?v=1757969679",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_B_jpg.jpg?v=1757969679",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_C_jpg.jpg?v=1757969679",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_E_jpg.jpg?v=1757969679",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at3.49.53PM.png?v=1758829799"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/colt-ankle-boot-in-vintage-brown-leather",
+          "handle": "colt-ankle-boot-in-vintage-brown-leather",
+          "title": "Colt Ankle Boot in Vintage Brown Leather",
+          "color": "VINTAGE BROWN",
+          "sku": "F1106-992-646",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_A_jpg.jpg?v=1757969679",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_B_jpg.jpg?v=1757969679",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_C_jpg.jpg?v=1757969679",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_E_jpg.jpg?v=1757969679",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at3.49.53PM.png?v=1758829799"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "khaite--andee-ankle-boot-glazed",
       "brand": "KHAITE",
       "canonicalName": "Andee Ankle Boot Glazed",
@@ -4214,104 +4322,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2024-10-06at5.14.11PM.png?v=1747859974"
           ],
           "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--colt-ankle-boot-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Colt Ankle Boot Glazed",
-      "category": "ANKLE_BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_1.jpg?v=1747936736",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_3.jpg?v=1747936736",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_2_1.jpg?v=1747936736",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_On-Figure.jpg?v=1747936736",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.57.19PM.png?v=1747936736",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_3.jpg?v=1747936694",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_2.jpg?v=1747936695",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_1.jpg?v=1747936695",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_On-Figure.jpg?v=1747936695",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.58.39PM.png?v=1747936695"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/colt-ankle-boot-in-black",
-          "handle": "colt-ankle-boot-in-black",
-          "title": "Colt Ankle Boot in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F1106-943-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_1.jpg?v=1747936736",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_3.jpg?v=1747936736",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_2_1.jpg?v=1747936736",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BLACK_On-Figure.jpg?v=1747936736",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.57.19PM.png?v=1747936736"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/colt-ankle-boot-in-bordeaux",
-          "handle": "colt-ankle-boot-in-bordeaux",
-          "title": "Colt Ankle Boot in Bordeaux Glazed Leather",
-          "color": "BORDEAUX",
-          "sku": "F1106-943-531",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_3.jpg?v=1747936694",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_2.jpg?v=1747936695",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_1.jpg?v=1747936695",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT_ANKLE_BOOT_BORDEAUX_On-Figure.jpg?v=1747936695",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at3.58.39PM.png?v=1747936695"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--apollo-lace-up-boot",
-      "brand": "KHAITE",
-      "canonicalName": "Apollo Lace Up Boot",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_A.jpg?v=1790264845",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_B.jpg?v=1790264845",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_C.jpg?v=1790264845",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_D_c7e8df22-a42b-4323-aa67-fcfa684fb9ed.jpg?v=1793126131",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_E.jpg?v=1790264845",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_29858adc-e8ec-45c8-8509-531ab01a4d8b.png?v=1792376950"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/apollo-lace-up-boot-in-black",
-          "handle": "apollo-lace-up-boot-in-black",
-          "title": "Apollo Lace Up Boot in Black Leather",
-          "color": "BLACK",
-          "sku": "F1142-968-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_A.jpg?v=1790264845",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_B.jpg?v=1790264845",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_C.jpg?v=1790264845",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_D_c7e8df22-a42b-4323-aa67-fcfa684fb9ed.jpg?v=1793126131",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_E.jpg?v=1790264845",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_29858adc-e8ec-45c8-8509-531ab01a4d8b.png?v=1792376950"
-          ],
-          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -4610,64 +4620,124 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--mila-kitten-heel-sandal",
+      "modelFamilyId": "khaite--apollo-lace-up-boot",
       "brand": "KHAITE",
-      "canonicalName": "Mila Kitten Heel Sandal",
-      "category": "SANDAL",
+      "canonicalName": "Apollo Lace Up Boot",
+      "category": "BOOT",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_A.jpg?v=1792607871",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_D.jpg?v=1792607871",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_C.jpg?v=1792607871",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_E.jpg?v=1792607871",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-21at2.37.54PM.png?v=1792607879",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_A.jpg?v=1792607117",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_B.jpg?v=1792607117",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_C.jpg?v=1792607117",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_D.jpg?v=1792607117",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/black_e6e55d53-542f-4fdb-9a1a-3021faa42ecf.png?v=1792607125"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_A.jpg?v=1790264845",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_B.jpg?v=1790264845",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_C.jpg?v=1790264845",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_D_c7e8df22-a42b-4323-aa67-fcfa684fb9ed.jpg?v=1793126131",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_E.jpg?v=1790264845",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_29858adc-e8ec-45c8-8509-531ab01a4d8b.png?v=1792376950"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/mila-sandal-35-in-bordeaux",
-          "handle": "mila-sandal-35-in-bordeaux",
-          "title": "Mila Kitten Heel Sandal in Bordeaux Leather",
-          "color": "BORDEAUX",
-          "sku": "F3098-987-531",
+          "productUrl": "https://khaite.com/products/apollo-lace-up-boot-in-black",
+          "handle": "apollo-lace-up-boot-in-black",
+          "title": "Apollo Lace Up Boot in Black Leather",
+          "color": "BLACK",
+          "sku": "F1142-968-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_A.jpg?v=1792607871",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_D.jpg?v=1792607871",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_C.jpg?v=1792607871",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BORDEAUX_WHSL_F3098-987-531_E.jpg?v=1792607871",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-21at2.37.54PM.png?v=1792607879"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_A.jpg?v=1790264845",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_B.jpg?v=1790264845",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_C.jpg?v=1790264845",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_D_c7e8df22-a42b-4323-aa67-fcfa684fb9ed.jpg?v=1793126131",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/APOLLO-HIGHCALF-LACE-UP_BLACK_F1142-968-200_E.jpg?v=1790264845",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/blackleather_29858adc-e8ec-45c8-8509-531ab01a4d8b.png?v=1792376950"
           ],
-          "category": "SANDAL",
+          "category": "BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/mila-sandal-35-in-black",
-          "handle": "mila-sandal-35-in-black",
-          "title": "Mila Kitten Heel Sandal in Black Leather",
-          "color": "BLACK",
-          "sku": "F3098-987-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_A.jpg?v=1792607117",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_B.jpg?v=1792607117",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_C.jpg?v=1792607117",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILA-SANDAL-35_BLACK_F3098-987-200_D.jpg?v=1792607117",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/black_e6e55d53-542f-4fdb-9a1a-3021faa42ecf.png?v=1792607125"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": true,
-      "groupingReason": "handle-family"
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlene-pump-mahogany-haircalf",
+      "brand": "KHAITE",
+      "canonicalName": "Marlene Pump Mahogany Haircalf",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A-ALT.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B-ALT.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_C.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_D.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_E.jpg?v=1785271429",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-15at5.01.03PM.png?v=1786827668"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlene-pump-in-red-mahogany-haircalf",
+          "handle": "marlene-pump-in-red-mahogany-haircalf",
+          "title": "Marlene Pump in Red Mahogany Haircalf",
+          "color": "RED MAHOGANY",
+          "sku": "F2054-760-763",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_A-ALT.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_B-ALT.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_C.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_D.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_RED-MAHOGANY_F2054-760-763_E.jpg?v=1785271429",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-15at5.01.03PM.png?v=1786827668"
+          ],
+          "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marcy-pump-ebano",
+      "brand": "KHAITE",
+      "canonicalName": "Marcy Pump Ebano",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marcy-pump-30-in-ebano",
+          "handle": "marcy-pump-30-in-ebano",
+          "title": "Marcy Pump in Ebano Suede",
+          "color": "EBANO",
+          "sku": "F2056-1046-893",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--loop-kitten-heel-sandal",
@@ -4751,8 +4821,8 @@
           "productUrl": "https://khaite.com/products/loop-sandal-75-in-natural",
           "handle": "loop-sandal-75-in-natural",
           "title": "Loop Sandal in Python-Embossed Leather",
-          "color": "NATURAL",
-          "sku": "F3075-803-121",
+          "color": "in Python-Embossed Leather",
+          "sku": null,
           "images": [
             "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_75_PYTHON_0782_product.jpg?v=1747859970",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/LOOP_75_PYTHON_0745_product.jpg?v=1747859970",
@@ -4772,45 +4842,9 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "khaite--colt-ankle-boot",
+      "modelFamilyId": "khaite--jett-d-orsay-low-pump-glazed",
       "brand": "KHAITE",
-      "canonicalName": "Colt Ankle Boot",
-      "category": "ANKLE_BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_A_jpg.jpg?v=1757969679",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_B_jpg.jpg?v=1757969679",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_C_jpg.jpg?v=1757969679",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_E_jpg.jpg?v=1757969679",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at3.49.53PM.png?v=1758829799"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/colt-ankle-boot-in-vintage-brown-leather",
-          "handle": "colt-ankle-boot-in-vintage-brown-leather",
-          "title": "Colt Ankle Boot in Vintage Brown Leather",
-          "color": "VINTAGE BROWN",
-          "sku": "F1106-992-646",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_A_jpg.jpg?v=1757969679",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_B_jpg.jpg?v=1757969679",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_C_jpg.jpg?v=1757969679",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/COLT-ANKLE-BOOT_VINTAGE-BROWN_F1106-992-646_E_jpg.jpg?v=1757969679",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-09-25at3.49.53PM.png?v=1758829799"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--jett-d-orsay-low-pump-in-black-glazed-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Jett D'Orsay Low Pump in Black Glazed Leather",
+      "canonicalName": "Jett D Orsay Low Pump Glazed",
       "category": "PUMP",
       "images": [
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_A_jpg.jpg?v=1752850694",
@@ -4818,12 +4852,7 @@
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_D_jpg.jpg?v=1754333868",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_C_jpg.jpg?v=1754333868",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_BLACK_F2041-943-200_E_jpg.jpg?v=1752850694",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at2.57.24PM.png?v=1754333850"
       ],
       "variants": [
         {
@@ -4845,29 +4874,10 @@
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
-          "handle": "jett-dorsay-pump-45-in-taupe",
-          "title": "Jett D'Orsay Low Pump in Python-Embossed Taupe",
-          "color": "TAUPE",
-          "sku": "F2041-803-461",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_A.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_B.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_C.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JETT-DORSAY-PUMP-45_TAUPE_F2041-803-461_D.jpg?v=1777501271",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-08at6.24.29PM.png?v=1778279074"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
         }
       ],
       "isNew": false,
-      "groupingReason": "handle-family"
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "khaite--liria-ankle-strap-sandal-glazed",
@@ -4959,8 +4969,8 @@
           "productUrl": "https://khaite.com/products/mia-pump-45-in-natural-python-embossed-leather",
           "handle": "mia-pump-45-in-natural-python-embossed-leather",
           "title": "Mia Pump in Python-Embossed Leather",
-          "color": "NATURAL",
-          "sku": "F3085-803-121",
+          "color": "in Python-Embossed Leather",
+          "sku": null,
           "images": [
             "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0533_Product.jpg?v=1738104669",
             "https://cdn.shopify.com/s/files/1/1519/7996/files/MIA_PYTHON_0526_Product.jpg?v=1738104669",
@@ -5199,42 +5209,6 @@
       "canonicalName": "Miles Loafer",
       "category": "LOAFER",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_A_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_B_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_D_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_E_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.59.45PM.png?v=1754337591"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miles-loafer-35-in-black-leather",
-          "handle": "miles-loafer-35-in-black-leather",
-          "title": "Miles Loafer in Black Leather",
-          "color": "BLACK",
-          "sku": "F4060-965-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_A_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_B_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_D_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_E_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.59.45PM.png?v=1754337591"
-          ],
-          "category": "LOAFER",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--miles-loafer--miles-loafer-35-in-vintage-brown-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Miles Loafer",
-      "category": "LOAFER",
-      "images": [
         "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_A_jpg.jpg?v=1757969860",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_B_jpg.jpg?v=1757969860",
         "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_VINTAGE-BROWN_F4060-992-646_D_jpg.jpg?v=1757969860",
@@ -5256,6 +5230,50 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at2.09.43PM.png?v=1759342188"
           ],
           "category": "LOAFER",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlene-ballerina",
+      "brand": "KHAITE",
+      "canonicalName": "Marlene Ballerina",
+      "category": "BALLERINA",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-A.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-B.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A.jpg?v=1777501542",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B-ALT.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D-ALT.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_E.jpg?v=1777501543",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.48.08PM.png?v=1778442493"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlene-ballerina-in-pale-yellow",
+          "handle": "marlene-ballerina-in-pale-yellow",
+          "title": "Marlene Ballerina in Pale Yellow",
+          "color": "PALE YELLOW",
+          "sku": "F4065-1027-615",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-A.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-B.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A.jpg?v=1777501542",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B-ALT.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D-ALT.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_E.jpg?v=1777501543",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.48.08PM.png?v=1778442493"
+          ],
+          "category": "BALLERINA",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -5518,6 +5536,44 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "khaite--marlow-mule-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Marlow Mule Glazed",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlow-mule-in-chalk",
+          "handle": "marlow-mule-in-chalk",
+          "title": "Marlow Mule in Chalk Glazed Leather",
+          "color": "CHALK",
+          "sku": "F3108-1027-168",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "khaite--marlow-mule-cuoio-glazed",
       "brand": "KHAITE",
       "canonicalName": "Marlow Mule Cuoio Glazed",
@@ -5546,6 +5602,154 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.31.43PM.png?v=1768595508"
           ],
           "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--liria-kitten-heel-sandal-dattero",
+      "brand": "KHAITE",
+      "canonicalName": "Liria Kitten Heel Sandal Dattero",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_A.jpg?v=1777501420",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_B.jpg?v=1777501420",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_C.jpg?v=1777501421",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_D.jpg?v=1777501421",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.00.10PM.png?v=1778187615"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/liria-kitten-heel-sandal-35-in-dattero",
+          "handle": "liria-kitten-heel-sandal-35-in-dattero",
+          "title": "Liria Kitten Heel Sandal in Dattero Suede",
+          "color": "DATTERO",
+          "sku": "F3124-1046-775",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_A.jpg?v=1777501420",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_B.jpg?v=1777501420",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_C.jpg?v=1777501421",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/LIRIA-ANKLE-STRAP-SANDAL-35_DATTERO_F3124-1046-775_D.jpg?v=1777501421",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.00.10PM.png?v=1778187615"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marlow-mule-glazed--marlow-mule-55-in-black-leather",
+      "brand": "KHAITE",
+      "canonicalName": "Marlow Mule Glazed",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_A.jpg?v=1768488198",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_B.jpg?v=1768488198",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_C.jpg?v=1768488198",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_D.jpg?v=1768488198",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_E.jpg?v=1768488198",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.30.10PM.png?v=1773945245"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marlow-mule-55-in-black-leather",
+          "handle": "marlow-mule-55-in-black-leather",
+          "title": "Marlow Mule in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F3108-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_A.jpg?v=1768488198",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_B.jpg?v=1768488198",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_C.jpg?v=1768488198",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_D.jpg?v=1768488198",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_BLACK_F3108-1027-200_E.jpg?v=1768488198",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at4.30.10PM.png?v=1773945245"
+          ],
+          "category": "MULE",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--fallon-boot",
+      "brand": "KHAITE",
+      "canonicalName": "Fallon Boot",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_A_jpg.jpg?v=1757969598",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_B_jpg.jpg?v=1757969598",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_D_jpg.jpg?v=1759328628",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_C_jpg.jpg?v=1759328628",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_E_jpg.jpg?v=1757969598",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at10.23.31AM.png?v=1759328618"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/fallon-boot-35-in-black",
+          "handle": "fallon-boot-35-in-black",
+          "title": "Fallon Boot in Black Leather",
+          "color": "BLACK",
+          "sku": "F1121-994-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_A_jpg.jpg?v=1757969598",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_B_jpg.jpg?v=1757969598",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_D_jpg.jpg?v=1759328628",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_C_jpg.jpg?v=1759328628",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/FALLON-BOOT-35_BLACK_F1121-994-200_E_jpg.jpg?v=1757969598",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-10-01at10.23.31AM.png?v=1759328618"
+          ],
+          "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--miles-loafer--miles-loafer-35-in-black-leather",
+      "brand": "KHAITE",
+      "canonicalName": "Miles Loafer",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_A_jpg.jpg?v=1752850631",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_B_jpg.jpg?v=1752850631",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_D_jpg.jpg?v=1752850631",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_E_jpg.jpg?v=1752850631",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.59.45PM.png?v=1754337591"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/miles-loafer-35-in-black-leather",
+          "handle": "miles-loafer-35-in-black-leather",
+          "title": "Miles Loafer in Black Leather",
+          "color": "BLACK",
+          "sku": "F4060-965-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_A_jpg.jpg?v=1752850631",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_B_jpg.jpg?v=1752850631",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_D_jpg.jpg?v=1752850631",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_E_jpg.jpg?v=1752850631",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.59.45PM.png?v=1754337591"
+          ],
+          "category": "LOAFER",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -5594,112 +5798,38 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marfa-ankle-boot-coffee",
+      "modelFamilyId": "khaite--marlene-low-pump",
       "brand": "KHAITE",
-      "canonicalName": "Marfa Ankle Boot Coffee",
-      "category": "ANKLE_BOOT",
+      "canonicalName": "Marlene Low Pump",
+      "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A_Alt.jpg?v=1777501338",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A.jpg?v=1777501338",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B.jpg?v=1777501339",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B-ALT.jpg?v=1777501338",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_C.jpg?v=1777501339",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_D.jpg?v=1777501339",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_E.jpg?v=1777501338",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.43PM.png?v=1778442768"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
-          "handle": "marfa-classic-flat-ankle-boot-in-coffee",
-          "title": "Marfa Ankle Boot in Coffee Suede",
-          "color": "COFFEE",
-          "sku": "F1066-726-899",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1321_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1323_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARFA_COFFEE_1356_Product_1.jpg?v=1747859991",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/ScreenShot2023-05-15at2.23.24PM.png?v=1747859991"
-          ],
-          "category": "ANKLE_BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marlow-mule-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Marlow Mule Glazed",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marlow-mule-in-chalk",
-          "handle": "marlow-mule-in-chalk",
-          "title": "Marlow Mule in Chalk Glazed Leather",
-          "color": "CHALK",
-          "sku": "F3108-1027-168",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_A.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_B.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_C.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_D.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLOW-MULE-55_CHALK_F3108-1027-168_E.jpg?v=1768485316",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2026-03-24_at_11.17.51_AM.png?v=1774365480"
-          ],
-          "category": "MULE",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--marlene-ballerina",
-      "brand": "KHAITE",
-      "canonicalName": "Marlene Ballerina",
-      "category": "BALLERINA",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-A.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-B.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A.jpg?v=1777501542",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B-ALT.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D-ALT.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_E.jpg?v=1777501543",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.48.08PM.png?v=1778442493"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/marlene-ballerina-in-pale-yellow",
-          "handle": "marlene-ballerina-in-pale-yellow",
-          "title": "Marlene Ballerina in Pale Yellow",
+          "productUrl": "https://khaite.com/products/marlene-pump-50-in-pale-yellow",
+          "handle": "marlene-pump-50-in-pale-yellow",
+          "title": "Marlene Low Pump in Pale Yellow",
           "color": "PALE YELLOW",
-          "sku": "F4065-1027-615",
+          "sku": "F2055-1027-615",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-A.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A-ALT-B.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_A.jpg?v=1777501542",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_B-ALT.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_D-ALT.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-BALLERINA_PALE-YELLOW_F4065-1027-615_E.jpg?v=1777501543",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.48.08PM.png?v=1778442493"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A_Alt.jpg?v=1777501338",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_A.jpg?v=1777501338",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B.jpg?v=1777501339",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_B-ALT.jpg?v=1777501338",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_C.jpg?v=1777501339",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_D.jpg?v=1777501339",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-50_PALE-YELLOW_F2055-1027-615_E.jpg?v=1777501338",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-10at3.52.43PM.png?v=1778442768"
           ],
-          "category": "BALLERINA",
+          "category": "PUMP",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -5713,8 +5843,8 @@
   "productUrls": [
     "https://khaite.com/products/arizona-stretch-ankle-boot-in-dark-grey-suede",
     "https://khaite.com/products/arizona-stretch-ankle-boot-in-saddle-suede",
-    "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
-    "https://khaite.com/products/arizona-ankle-boot-40-in-black",
+    "https://khaite.com/products/marla-flatform-boot-in-chocolate-leather",
+    "https://khaite.com/products/marla-flatform-boot-in-black-leather",
     "https://khaite.com/products/anouk-fringe-loafer-in-black-and-white",
     "https://khaite.com/products/irene-pump-in-black-pebbled-leather",
     "https://khaite.com/products/vivien-pump-in-taupe",
@@ -5733,8 +5863,8 @@
     "https://khaite.com/products/knee-high-boot-in-black-leather",
     "https://khaite.com/products/vivien-low-pump-in-black-and-white-pinstripe",
     "https://khaite.com/products/vivien-low-pump-in-black-patent-leather",
-    "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
-    "https://khaite.com/products/marlene-pump-50-in-black",
+    "https://khaite.com/products/mila-sandal-35-in-bordeaux",
+    "https://khaite.com/products/mila-sandal-35-in-black",
     "https://khaite.com/products/vivien-pump-in-cigar",
     "https://khaite.com/products/vivien-pump-in-natural-python",
     "https://khaite.com/products/eve-slingback-pump-in-bordeaux",
@@ -5743,9 +5873,13 @@
     "https://khaite.com/products/sophie-kitten-heel-sandal-in-cigar",
     "https://khaite.com/products/sophie-kitten-heel-sandal-in-black-patent-leather",
     "https://khaite.com/products/sophie-sandal-in-black-patent-leather",
+    "https://khaite.com/products/colt-slip-on-loafer-in-black",
+    "https://khaite.com/products/colt-mule-50-in-black",
+    "https://khaite.com/products/marlene-ballerina-in-black",
+    "https://khaite.com/products/marlene-pump-in-black-glazed-leather",
     "https://khaite.com/products/corinne-flat-in-black-paisley",
-    "https://khaite.com/products/corinne-flat-in-black-leather",
     "https://khaite.com/products/corinne-flat-in-bordeaux-paisley",
+    "https://khaite.com/products/corinne-flat-in-black-leather",
     "https://khaite.com/products/corinne-flat-in-light-grey-wool",
     "https://khaite.com/products/jane-flat-in-black-white",
     "https://khaite.com/products/jane-flat-in-black",
@@ -5783,14 +5917,14 @@
     "https://khaite.com/products/nevada-ankle-stretch-boot-40-in-dark-brown",
     "https://khaite.com/products/nevada-ankle-stretch-boot-40-in-black-natural",
     "https://khaite.com/products/ankle-boot-in-black-leather",
+    "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
+    "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
+    "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
+    "https://khaite.com/products/marlene-pump-50-in-black",
     "https://khaite.com/products/colt-slip-on-loafer-in-bordeaux",
     "https://khaite.com/products/jane-flat-in-rouge-noir",
     "https://khaite.com/products/colt-mule-50-in-rouge-noir",
     "https://khaite.com/products/colt-mule-50-in-cacao",
-    "https://khaite.com/products/colt-slip-on-loafer-in-black",
-    "https://khaite.com/products/colt-mule-50-in-black",
-    "https://khaite.com/products/miriam-ballerina-in-black",
-    "https://khaite.com/products/miriam-ballerina-in-cacao",
     "https://khaite.com/products/sybil-ankle-boot-40-in-cacao",
     "https://khaite.com/products/sybil-ankle-boot-40-in-rouge-noir",
     "https://khaite.com/products/sybil-ankle-boot-40-in-black",
@@ -5803,30 +5937,26 @@
     "https://khaite.com/products/jane-flat-w-studs-in-black",
     "https://khaite.com/products/jane-flat-in-sable",
     "https://khaite.com/products/jane-flat-in-black-1",
-    "https://khaite.com/products/marlene-ballerina-in-black",
-    "https://khaite.com/products/marlene-pump-in-black-glazed-leather",
     "https://khaite.com/products/miriam-ballerina-in-nude",
     "https://khaite.com/products/miriam-pump-85-in-nude",
-    "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
-    "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
+    "https://khaite.com/products/miriam-ballerina-in-black",
+    "https://khaite.com/products/miriam-ballerina-in-cacao",
     "https://khaite.com/products/cecilia-pump-50-in-sable",
     "https://khaite.com/products/cecilia-pump-50-in-black",
     "https://khaite.com/products/colt-pump-in-black-glazed-leather",
     "https://khaite.com/products/colt-pump-in-olive-ostrich",
-    "https://khaite.com/products/marlene-pump-in-red-mahogany-haircalf",
-    "https://khaite.com/products/marcy-pump-30-in-ebano",
     "https://khaite.com/products/marlene-boot-in-black",
     "https://khaite.com/products/marlene-boot-in-rouge-noir",
-    "https://khaite.com/products/marla-flatform-boot-in-chocolate-leather",
-    "https://khaite.com/products/marla-flatform-boot-in-black-leather",
+    "https://khaite.com/products/arizona-ankle-boot-40-in-bordeaux",
+    "https://khaite.com/products/arizona-ankle-boot-40-in-black",
     "https://khaite.com/products/clive-boot-35-in-vintage-black",
     "https://khaite.com/products/clive-boot-35-in-dark-brown",
     "https://khaite.com/products/clive-boot-35-in-umber",
     "https://khaite.com/products/clive-boot-35-in-sigaro",
-    "https://khaite.com/products/andee-ankle-boot-40-in-black",
-    "https://khaite.com/products/clive-boot-35-in-black",
+    "https://khaite.com/products/colt-ankle-boot-in-bordeaux",
+    "https://khaite.com/products/colt-ankle-boot-in-vintage-brown-leather",
     "https://khaite.com/products/colt-ankle-boot-in-black",
-    "https://khaite.com/products/apollo-lace-up-boot-in-black",
+    "https://khaite.com/products/andee-ankle-boot-40-in-black",
     "https://khaite.com/products/andee-ankle-boot-40-in-ebano",
     "https://khaite.com/products/andee-knee-high-boot-40-in-ebano",
     "https://khaite.com/products/ona-ankle-boot-55-in-ebano",
@@ -5835,17 +5965,17 @@
     "https://khaite.com/products/colt-knee-high-boot-in-black",
     "https://khaite.com/products/colt-knee-high-boot-in-vintage-brown-leather",
     "https://khaite.com/products/colt-knee-high-boot-in-bordeaux",
-    "https://khaite.com/products/mila-sandal-35-in-bordeaux",
-    "https://khaite.com/products/mila-sandal-35-in-black",
+    "https://khaite.com/products/clive-boot-35-in-black",
+    "https://khaite.com/products/apollo-lace-up-boot-in-black",
+    "https://khaite.com/products/marlene-pump-in-red-mahogany-haircalf",
+    "https://khaite.com/products/marcy-pump-30-in-ebano",
     "https://khaite.com/products/loop-kitten-heel-sandal-35-in-black",
     "https://khaite.com/products/loop-sandal-75-in-black",
-    "https://khaite.com/products/colt-ankle-boot-in-vintage-brown-leather",
-    "https://khaite.com/products/colt-ankle-boot-in-bordeaux",
     "https://khaite.com/products/jett-dorsay-pump-45-in-black",
+    "https://khaite.com/products/cecilia-pump-50-in-grey",
     "https://khaite.com/products/loop-sandal-75-in-natural",
     "https://khaite.com/products/liria-ankle-strap-sandal-75-in-black-leather",
     "https://khaite.com/products/liria-ankle-strap-flat-sandal-in-taupe",
-    "https://khaite.com/products/jett-dorsay-pump-45-in-taupe",
     "https://khaite.com/products/mia-pump-45-in-natural-python-embossed-leather",
     "https://khaite.com/products/ona-ankle-boot-55-in-camel-black",
     "https://khaite.com/products/bella-knee-high-boot-100-in-black",
@@ -5855,8 +5985,8 @@
     "https://khaite.com/products/colt-otk-boot-in-black",
     "https://khaite.com/products/harvey-otk-boot-85-in-morning-dove-taupe",
     "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
-    "https://khaite.com/products/miles-loafer-35-in-black-leather",
     "https://khaite.com/products/miles-loafer-35-in-vintage-brown-leather",
+    "https://khaite.com/products/marlene-ballerina-in-pale-yellow",
     "https://khaite.com/products/archer-sandal-55-in-black-leather",
     "https://khaite.com/products/archer-sandal-in-black-natural",
     "https://khaite.com/products/liria-sandal-55-in-black-leather",
@@ -5864,12 +5994,15 @@
     "https://khaite.com/products/liria-sandal-55-in-butter-leather",
     "https://khaite.com/products/liria-flat-sandal-in-cuoio",
     "https://khaite.com/products/liria-sandal-in-cuoio",
-    "https://khaite.com/products/marlow-mule-55-in-cuoio-leather",
-    "https://khaite.com/products/bella-pump-55-in-cuoio-leather",
-    "https://khaite.com/products/marfa-classic-flat-ankle-boot-in-coffee",
-    "https://khaite.com/products/ona-ankle-boot-55-in-black-suede",
-    "https://khaite.com/products/cecilia-pump-50-in-grey",
     "https://khaite.com/products/marlow-mule-in-chalk",
-    "https://khaite.com/products/marlene-ballerina-in-pale-yellow"
+    "https://khaite.com/products/marlow-mule-55-in-cuoio-leather",
+    "https://khaite.com/products/ona-ankle-boot-55-in-black-suede",
+    "https://khaite.com/products/liria-kitten-heel-sandal-35-in-dattero",
+    "https://khaite.com/products/marlow-mule-55-in-black-leather",
+    "https://khaite.com/products/fallon-boot-35-in-black",
+    "https://khaite.com/products/miles-loafer-35-in-black-leather",
+    "https://khaite.com/products/bella-pump-55-in-cuoio-leather",
+    "https://khaite.com/products/marlene-pump-50-in-pale-yellow",
+    "https://khaite.com/products/jane-flat-in-dusty-pink-suede"
   ]
 }
