@@ -14,7 +14,9 @@ import {
 import { useCatalogResource } from "../../catalog/useCatalogResource";
 import { ALL_COUNTRIES_ID } from "../../brands/countryGrouping";
 import { filterSavedFamilies } from "../../categories/categoryResearch";
-import { useResearchStateMap, useResearchStateRepository } from "../../research/useResearchState";
+import { useResearchStateMap, useResearchStateRepository, useSaveProduct } from "../../research/useResearchState";
+import { useTeamSavedProducts } from "../../team/TeamSavedProductsProvider";
+import { TEAM_ROLE_LABELS } from "../../team/teamClient";
 import { useBrandFavorites } from "../../research/useBrandFavorites";
 import { getBrandFavoriteRepository } from "../../research/brandFavoritesRepository";
 import { createPortableBackup, importPortableBackup, parsePortableBackup } from "../../research/portableBackup";
@@ -50,6 +52,31 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
 
   const researchStates = useResearchStateMap();
   const researchRepo = useResearchStateRepository();
+  const saveProduct = useSaveProduct();
+  const teamSaves = useTeamSavedProducts();
+  const [importMessage, setImportMessage] = useState("");
+  const saversByModel = useMemo(() => {
+    const grouped = new Map<string, typeof teamSaves.rows>();
+    for (const row of teamSaves.rows) {
+      const group = grouped.get(row.model_family_id) ?? [];
+      grouped.set(row.model_family_id, [...group, row]);
+    }
+    return grouped;
+  }, [teamSaves.rows]);
+  const visibleStates = useMemo(() => {
+    if (!teamSaves.memberId) return researchStates;
+    const states = new Map(researchStates);
+    for (const row of teamSaves.rows) {
+      const current = states.get(row.model_family_id) ?? researchRepo.get(row.model_family_id);
+      if (!current.savedAt || row.created_at > current.savedAt) {
+        states.set(row.model_family_id, { ...current, savedAt: row.created_at });
+      }
+    }
+    return states;
+  }, [researchStates, researchRepo, teamSaves.memberId, teamSaves.rows]);
+  const unimportedCount = teamSaves.memberId ? [...researchRepo.getAll().values()].filter((state) =>
+    state.savedAt && !teamSaves.rows.some((row) => row.user_id === teamSaves.memberId && row.model_family_id === state.modelFamilyId),
+  ).length : 0;
   const { isSaved, setSaved } = useBrandFavorites();
 
   function downloadBackup() {
@@ -79,10 +106,10 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
   }
   const savedIds = useMemo(
     () =>
-      [...researchStates.values()]
+      [...visibleStates.values()]
         .filter((state) => state.savedAt)
         .map((state) => state.modelFamilyId),
-    [researchStates],
+    [visibleStates],
   );
   const savedKey = savedIds.slice().sort().join("|");
 
@@ -116,8 +143,8 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
   );
 
   const allSavedFamilies = useMemo(
-    () => state.status === "ready" ? filterSavedFamilies(state.data.families, researchStates) : [],
-    [state, researchStates],
+    () => state.status === "ready" ? filterSavedFamilies(state.data.families, visibleStates) : [],
+    [state, visibleStates],
   );
   const brandOptions = useMemo(() => {
     if (state.status !== "ready") return [];
@@ -140,13 +167,13 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
   }, [state]);
 
   const savedFamilies = useMemo(
-    () => filterSavedProducts(allSavedFamilies, researchStates, {
+    () => filterSavedProducts(allSavedFamilies, visibleStates, {
       query: searchQuery,
       brand: brandFilter,
       source: sourceFilter,
       withNotes,
     }),
-    [allSavedFamilies, researchStates, brandFilter, sourceFilter, searchQuery, withNotes],
+    [allSavedFamilies, visibleStates, brandFilter, sourceFilter, searchQuery, withNotes],
   );
   const hasProductFilters = Boolean(searchQuery.trim()) ||
     brandFilter !== "ALL" || sourceFilter !== "ALL" || withNotes;
@@ -191,7 +218,7 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
             </summary>
             <div className="absolute right-0 top-full z-20 mt-1 w-[min(20rem,calc(100vw-2rem))] space-y-3 border border-line bg-cream p-4 text-sm shadow-lg">
               <p className="leading-relaxed text-ink-muted">
-                Kayıtlar bu tarayıcıda saklanır. Başka bir cihazda görmek için yedeği o cihazda içe aktar.
+                Bu yedek, bu tarayıcıdaki eski ürün kayıtlarını, kişisel notları ve marka kayıtlarını içerir. Ekip ürün kayıtları hesapla eşitlenir.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={downloadBackup} className="touch-target border border-line px-3 py-2 hover:border-ink">
@@ -206,6 +233,18 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
             </div>
           </details>
         </div>
+
+        {teamSaves.memberId && unimportedCount > 0 && !teamSaves.loading && (
+          <div className="space-y-2 border border-line bg-cream-dark/60 p-3 text-sm">
+            <p>Bu tarayıcıda {unimportedCount} eski ürün kaydı var. Bu kayıtları yalnızca doğru hesapla giriş yaptıysan kendi adına ekibe aktar.</p>
+            <button type="button" className="touch-target border border-ink px-3 py-2" onClick={() => {
+              void teamSaves.importLocal().then((count) => setImportMessage(`${count} kayıt hesabına aktarıldı.`))
+                .catch((cause) => setImportMessage(cause instanceof Error ? cause.message : "Aktarım başarısız."));
+            }}>Eski kayıtlarımı bu hesaba aktar</button>
+          </div>
+        )}
+        {importMessage && <p role="status" className="text-sm">{importMessage}</p>}
+        {teamSaves.loading && <p role="status" className="text-sm">Ekip kayıtları yükleniyor…</p>}
 
         <div className="flex gap-2 border-b border-line pb-2" role="group" aria-label="Kayıt türü">
           <button
@@ -305,7 +344,7 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
               researchStates={researchStates}
               onSelectItem={setSelectedFamilyId}
               onToggleReviewed={(id, reviewed) => researchRepo.setReviewed(id, reviewed)}
-              onToggleSaved={(id, saved, note) => researchRepo.setSaved(id, saved, note)}
+              onToggleSaved={saveProduct}
               onSaveNote={(id, note) => researchRepo.setNote(id, note)}
               renderTeamNotes={teamNotes.enabled ? (id) => (
                 <TeamProductNotes
@@ -315,6 +354,12 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
                   error={teamNotes.error}
                   onAddNote={(body) => teamNotes.addNote(id, body)}
                 />
+              ) : undefined}
+              renderSavedBy={teamSaves.memberId ? (id) => (
+                <div className="border-t border-line pt-2 text-xs text-ink-muted">
+                  <span className="font-medium text-ink">Kaydeden: </span>
+                  {(saversByModel.get(id) ?? []).map((row) => `${row.saver_username} (${row.saver_name}, ${TEAM_ROLE_LABELS[row.saver_role]})`).join(", ")}
+                </div>
               ) : undefined}
               loadMoreSlot={
                 hasMore ? (

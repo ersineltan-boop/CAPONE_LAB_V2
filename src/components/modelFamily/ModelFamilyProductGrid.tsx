@@ -21,6 +21,7 @@ interface ModelFamilyProductGridProps {
   onToggleSaved?: (modelFamilyId: string, saved: boolean, note?: string) => void;
   onSaveNote?: (modelFamilyId: string, note: string) => void;
   renderTeamNotes?: (modelFamilyId: string) => ReactNode;
+  renderSavedBy?: (modelFamilyId: string) => ReactNode;
   verifiedNewIds?: Set<string>;
   loadMoreSlot?: React.ReactNode;
   hideBrand?: boolean;
@@ -166,6 +167,7 @@ function ProductCard({
   onToggleSaved,
   onSaveNote,
   teamNotes,
+  savedBy,
   isVerifiedNew,
   hideBrand,
   hideTaxonomy,
@@ -179,6 +181,7 @@ function ProductCard({
   onToggleSaved?: (modelFamilyId: string, saved: boolean, note?: string) => void;
   onSaveNote?: (modelFamilyId: string, note: string) => void;
   teamNotes?: ReactNode;
+  savedBy?: ReactNode;
   isVerifiedNew: boolean;
   hideBrand: boolean;
   hideTaxonomy: boolean;
@@ -331,6 +334,7 @@ function ProductCard({
           />
         ) : null}
         {teamNotes}
+        {savedBy}
       </div>
     </article>
   );
@@ -346,6 +350,7 @@ export default function ModelFamilyProductGrid({
   onToggleSaved,
   onSaveNote,
   renderTeamNotes,
+  renderSavedBy,
   verifiedNewIds,
   loadMoreSlot,
   hideBrand = false,
@@ -372,6 +377,7 @@ export default function ModelFamilyProductGrid({
             onToggleSaved={onToggleSaved}
             onSaveNote={onSaveNote}
             teamNotes={renderTeamNotes?.(item.modelFamilyId)}
+            savedBy={renderSavedBy?.(item.modelFamilyId)}
             isVerifiedNew={verifiedNewIds?.has(item.modelFamilyId) ?? false}
             hideBrand={hideBrand}
             hideTaxonomy={hideTaxonomy}

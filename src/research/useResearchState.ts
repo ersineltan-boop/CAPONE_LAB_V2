@@ -5,6 +5,19 @@ import {
   type ResearchStateRepository,
 } from "./researchStateRepository";
 import type { ModelFamilyResearchState } from "./types";
+import { useTeamSavedProducts } from "../team/TeamSavedProductsProvider";
+
+export function useSaveProduct() {
+  const repo = getResearchStateRepository();
+  const team = useTeamSavedProducts();
+  return useCallback((id: string, saved: boolean, note?: string) => {
+    if (team.memberId) {
+      void team.setSaved(id, saved, note).catch(() => {});
+    } else {
+      repo.setSaved(id, saved, note);
+    }
+  }, [repo, team]);
+}
 
 export function useResearchState(modelFamilyId: string): {
   state: ModelFamilyResearchState;
@@ -13,23 +26,20 @@ export function useResearchState(modelFamilyId: string): {
   setNote: (note: string) => void;
 } {
   const repo = getResearchStateRepository();
-  const [state, setState] = useState(() => repo.get(modelFamilyId));
-
-  useEffect(() => {
-    setState(repo.get(modelFamilyId));
-    return repo.subscribe(() => setState(repo.get(modelFamilyId)));
-  }, [modelFamilyId, repo]);
+  const states = useResearchStateMap();
+  const state = states.get(modelFamilyId) ?? repo.get(modelFamilyId);
+  const saveProduct = useSaveProduct();
 
   const setReviewed = useCallback(
-    (reviewed: boolean) => setState(repo.setReviewed(modelFamilyId, reviewed)),
+    (reviewed: boolean) => { repo.setReviewed(modelFamilyId, reviewed); },
     [modelFamilyId, repo],
   );
   const setSaved = useCallback(
-    (saved: boolean, note?: string) => setState(repo.setSaved(modelFamilyId, saved, note)),
-    [modelFamilyId, repo],
+    (saved: boolean, note?: string) => saveProduct(modelFamilyId, saved, note),
+    [modelFamilyId, saveProduct],
   );
   const setNote = useCallback(
-    (note: string) => setState(repo.setNote(modelFamilyId, note)),
+    (note: string) => { repo.setNote(modelFamilyId, note); },
     [modelFamilyId, repo],
   );
 
@@ -38,6 +48,7 @@ export function useResearchState(modelFamilyId: string): {
 
 export function useResearchStateMap(): Map<string, ModelFamilyResearchState> {
   const repo = getResearchStateRepository();
+  const { memberId, rows } = useTeamSavedProducts();
   const [map, setMap] = useState(() => repo.getAll());
 
   useEffect(() => {
@@ -45,7 +56,15 @@ export function useResearchStateMap(): Map<string, ModelFamilyResearchState> {
     return repo.subscribe(() => setMap(repo.getAll()));
   }, [repo]);
 
-  return map;
+  if (!memberId) return map;
+  const merged = new Map<string, ModelFamilyResearchState>();
+  for (const [id, state] of map) merged.set(id, { ...state, savedAt: null });
+  for (const row of rows) {
+    if (row.user_id !== memberId) continue;
+    const previous = merged.get(row.model_family_id) ?? repo.get(row.model_family_id);
+    merged.set(row.model_family_id, { ...previous, savedAt: row.created_at });
+  }
+  return merged;
 }
 
 export function useResearchStateRepository(): ResearchStateRepository {
