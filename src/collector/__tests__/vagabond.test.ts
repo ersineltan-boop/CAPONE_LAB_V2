@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { OnboardingHttp } from "../../onboarding/http";
+import { loadBrandRegistry } from "../../registry/data";
 import { selectQueueCandidates } from "../../onboarding/selection";
 import type { BrandOnboardingQueueEntry, BrandOnboardingQueueFile } from "../../onboarding/types";
 import { auditFootwearLeakage, auditModelFamilySafety, evaluateOfficialSourceCoverage } from "../../onboarding/validate";
@@ -76,6 +77,7 @@ describe("Vagabond official US women's footwear", () => {
     expect(result.paginationExhausted).toBe(true);
     expect(result.sourceReportedProductCount).toBe(2);
     expect(result.rawProductUrlsDiscovered).toBe(2);
+    expect(VAGABOND_CATALOG_BRAND).toBe(loadBrandRegistry().get(VAGABOND_SLUG)?.brand);
     expect(result.products.map((product) => product.brand)).toEqual([
       VAGABOND_CATALOG_BRAND,
       VAGABOND_CATALOG_BRAND,
