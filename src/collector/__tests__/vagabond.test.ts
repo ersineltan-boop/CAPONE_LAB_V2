@@ -5,6 +5,7 @@ import type { BrandOnboardingQueueEntry, BrandOnboardingQueueFile } from "../../
 import { auditFootwearLeakage, auditModelFamilySafety, evaluateOfficialSourceCoverage } from "../../onboarding/validate";
 import {
   VAGABOND_ORIGIN,
+  VAGABOND_CATALOG_BRAND,
   VAGABOND_PRODUCT_CAP,
   VAGABOND_SLUG,
   VAGABOND_WOMENS_FOOTWEAR_PATH,
@@ -75,6 +76,10 @@ describe("Vagabond official US women's footwear", () => {
     expect(result.paginationExhausted).toBe(true);
     expect(result.sourceReportedProductCount).toBe(2);
     expect(result.rawProductUrlsDiscovered).toBe(2);
+    expect(result.products.map((product) => product.brand)).toEqual([
+      VAGABOND_CATALOG_BRAND,
+      VAGABOND_CATALOG_BRAND,
+    ]);
     expect(result.products.map((product) => [product.category, product.color, product.material, product.hasNewBadge, product.isNewArrivalsCollection])).toEqual([
       ["ANKLE_BOOT", "Beige", "Suede", false, false],
       ["SLINGBACK", "Red", "Leather", false, false],
