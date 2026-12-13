@@ -2,8 +2,8 @@
   "slug": "exe",
   "brand": "EXÉ",
   "officialUrl": "https://exe.pt",
-  "snapshotId": "exe:2026-12-12T15:30:14.345Z",
-  "collectedAt": "2026-12-12T15:30:14.345Z",
+  "snapshotId": "exe:2026-12-13T17:01:16.095Z",
+  "collectedAt": "2026-12-13T17:01:16.095Z",
   "catalogPaths": [
     "/collections/fw26-sapatilhas-e-tenis",
     "/collections/sapatos",
@@ -13,13 +13,13 @@
   ],
   "newArrivalsPaths": [],
   "coverage": {
-    "sourceTotal": 338,
-    "collected": 338,
+    "sourceTotal": 337,
+    "collected": 337,
     "missing": 0,
     "coverage": 100,
     "excluded": 1,
     "paginationExhausted": true,
-    "galleryComplete": 338,
+    "galleryComplete": 337,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
@@ -459,6 +459,38 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "exe--sapatilhas-exe-d190608-17i--sapatilhas-exe-190608-17i-black",
+      "brand": "EXÉ",
+      "canonicalName": "Sapatilhas Exe D190608 17i",
+      "category": "SNEAKER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17I-BLACK-PU-6.webp?v=1788798655",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-1.jpg?v=1784902870",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-2.jpg?v=1784902870"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://exe.pt/products/sapatilhas-exe-190608-17i-black",
+          "handle": "sapatilhas-exe-190608-17i-black",
+          "title": "SAPATILHAS EXE D190608-17I BLACK",
+          "color": "SAPATILHAS EXE D190608-17I BLACK",
+          "sku": null,
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17I-BLACK-PU-6.webp?v=1788798655",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-1.jpg?v=1784902870",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-2.jpg?v=1784902870"
+          ],
+          "category": "SNEAKER",
+          "productType": "Sapatilhas e Ténis",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "exe--sapatilhas-exe-134-209",
       "brand": "EXÉ",
       "canonicalName": "Sapatilhas Exe 134 209",
@@ -489,38 +521,6 @@
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-209-RED-LEATHER-8.webp?v=1789125828",
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-209REDLEATHER-1.jpg?v=1784908588",
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-209REDLEATHER-2.jpg?v=1784908588"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "exe--sapatilhas-exe-d190608-17i--sapatilhas-exe-190608-17i-black",
-      "brand": "EXÉ",
-      "canonicalName": "Sapatilhas Exe D190608 17i",
-      "category": "SNEAKER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17I-BLACK-PU-6.webp?v=1788798655",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-1.jpg?v=1784902870",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-2.jpg?v=1784902870"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://exe.pt/products/sapatilhas-exe-190608-17i-black",
-          "handle": "sapatilhas-exe-190608-17i-black",
-          "title": "SAPATILHAS EXE D190608-17I BLACK",
-          "color": "SAPATILHAS EXE D190608-17I BLACK",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17I-BLACK-PU-6.webp?v=1788798655",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-1.jpg?v=1784902870",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-17IBLACKPU-2.jpg?v=1784902870"
           ],
           "category": "SNEAKER",
           "productType": "Sapatilhas e Ténis",
@@ -1491,28 +1491,78 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "exe--sapatilhas-d190608-13c",
+      "modelFamilyId": "exe--sapatilhas-exe-928-16",
       "brand": "EXÉ",
-      "canonicalName": "Sapatilhas D190608 13c",
+      "canonicalName": "Sapatilhas Exe 928 16",
       "category": "SNEAKER",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-6.webp?v=1793635628",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-8.webp?v=1793635625",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-1.jpg?v=1784906295",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-2.jpg?v=1784906295"
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-1.jpg?v=1784909963",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-2.jpg?v=1784909963",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-1.jpg?v=1784042349",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-2.jpg?v=1784042349",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-1.jpg?v=1784042119",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-2.jpg?v=1784042119",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-1.jpg?v=1784042227",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-2.jpg?v=1784042227"
       ],
       "variants": [
         {
-          "productUrl": "https://exe.pt/products/sapatilhas-d190608-13c-pewter-grey",
-          "handle": "sapatilhas-d190608-13c-pewter-grey",
-          "title": "SAPATILHAS D190608-13C PEWTER/GREY",
-          "color": "SAPATILHAS D190608-13C PEWTER/GREY",
+          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-black-blush",
+          "handle": "sapatilhas-exe-928-16-black-blush",
+          "title": "SAPATILHAS EXE 928-16 BLACK/BLUSH",
+          "color": "SAPATILHAS EXE 928-16 BLACK/BLUSH",
           "sku": null,
           "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-6.webp?v=1793635628",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-8.webp?v=1793635625",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-1.jpg?v=1784906295",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-2.jpg?v=1784906295"
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-1.jpg?v=1784909963",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-2.jpg?v=1784909963"
+          ],
+          "category": "SNEAKER",
+          "productType": "Sapatilhas e Ténis",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-black-silver",
+          "handle": "sapatilhas-exe-928-16-black-silver",
+          "title": "SAPATILHAS EXE 928-16 BLACK/SILVER",
+          "color": "SAPATILHAS EXE 928-16 BLACK/SILVER",
+          "sku": null,
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-1.jpg?v=1784042349",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-2.jpg?v=1784042349"
+          ],
+          "category": "SNEAKER",
+          "productType": "Sapatilhas e Ténis",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-beige-gold",
+          "handle": "sapatilhas-exe-928-16-beige-gold",
+          "title": "SAPATILHAS EXE 928-16 BEIGE/GOLD",
+          "color": "SAPATILHAS EXE 928-16 BEIGE/GOLD",
+          "sku": null,
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-1.jpg?v=1784042119",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-2.jpg?v=1784042119"
+          ],
+          "category": "SNEAKER",
+          "productType": "Sapatilhas e Ténis",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-silver-black",
+          "handle": "sapatilhas-exe-928-16-silver-black",
+          "title": "SAPATILHAS EXE 928-16 SILVER/BLACK",
+          "color": "SAPATILHAS EXE 928-16 SILVER/BLACK",
+          "sku": null,
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-1.jpg?v=1784042227",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-2.jpg?v=1784042227"
           ],
           "category": "SNEAKER",
           "productType": "Sapatilhas e Ténis",
@@ -1522,7 +1572,7 @@
         }
       ],
       "isNew": false,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "exe--sapatilha-exe-928-15",
@@ -1553,6 +1603,40 @@
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-15-SILVER-GREY-LEATHER-9.webp?v=1789126179",
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-15SILVERGREYLEATHER-1.jpg?v=1784039624",
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-15SILVERGREYLEATHER-2.jpg?v=1784039624"
+          ],
+          "category": "SNEAKER",
+          "productType": "Sapatilhas e Ténis",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "exe--sapatilhas-d190608-13c",
+      "brand": "EXÉ",
+      "canonicalName": "Sapatilhas D190608 13c",
+      "category": "SNEAKER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-6.webp?v=1793635628",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-8.webp?v=1793635625",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-1.jpg?v=1784906295",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-2.jpg?v=1784906295"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://exe.pt/products/sapatilhas-d190608-13c-pewter-grey",
+          "handle": "sapatilhas-d190608-13c-pewter-grey",
+          "title": "SAPATILHAS D190608-13C PEWTER/GREY",
+          "color": "SAPATILHAS D190608-13C PEWTER/GREY",
+          "sku": null,
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-6.webp?v=1793635628",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13C-PEWTER-GREY-PU-8.webp?v=1793635625",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-1.jpg?v=1784906295",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/D190608-13CPEWTERGREYPU-2.jpg?v=1784906295"
           ],
           "category": "SNEAKER",
           "productType": "Sapatilhas e Ténis",
@@ -1637,90 +1721,6 @@
           "images": [
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-10GREENPINKLEATHER-1.jpg?v=1767803527",
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-10_GREEN_PINK_LEATHER-2.jpg?v=1767803542"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "exe--sapatilhas-exe-928-16",
-      "brand": "EXÉ",
-      "canonicalName": "Sapatilhas Exe 928 16",
-      "category": "SNEAKER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-1.jpg?v=1784909963",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-2.jpg?v=1784909963",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-1.jpg?v=1784042349",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-2.jpg?v=1784042349",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-1.jpg?v=1784042119",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-2.jpg?v=1784042119",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-1.jpg?v=1784042227",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-2.jpg?v=1784042227"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-black-blush",
-          "handle": "sapatilhas-exe-928-16-black-blush",
-          "title": "SAPATILHAS EXE 928-16 BLACK/BLUSH",
-          "color": "SAPATILHAS EXE 928-16 BLACK/BLUSH",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-1.jpg?v=1784909963",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKBLUSHLEATHER-2.jpg?v=1784909963"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-black-silver",
-          "handle": "sapatilhas-exe-928-16-black-silver",
-          "title": "SAPATILHAS EXE 928-16 BLACK/SILVER",
-          "color": "SAPATILHAS EXE 928-16 BLACK/SILVER",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-1.jpg?v=1784042349",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BLACKSILVERLEATHER-2.jpg?v=1784042349"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-beige-gold",
-          "handle": "sapatilhas-exe-928-16-beige-gold",
-          "title": "SAPATILHAS EXE 928-16 BEIGE/GOLD",
-          "color": "SAPATILHAS EXE 928-16 BEIGE/GOLD",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-1.jpg?v=1784042119",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16BEIGEGOLDLEATHER-2.jpg?v=1784042119"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://exe.pt/products/sapatilhas-exe-928-16-silver-black",
-          "handle": "sapatilhas-exe-928-16-silver-black",
-          "title": "SAPATILHAS EXE 928-16 SILVER/BLACK",
-          "color": "SAPATILHAS EXE 928-16 SILVER/BLACK",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-1.jpg?v=1784042227",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/928-16SILVERBLACKLEATHER-2.jpg?v=1784042227"
           ],
           "category": "SNEAKER",
           "productType": "Sapatilhas e Ténis",
@@ -1953,6 +1953,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "exe--sapatilhas-134-160",
+      "brand": "EXÉ",
+      "canonicalName": "Sapatilhas 134 160",
+      "category": "SNEAKER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-6.webp?v=1793635844",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-7.webp?v=1793635840",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-1.jpg?v=1784043351",
+        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-2.jpg?v=1784043350"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://exe.pt/products/sapatilhas-134-160-black-bronze",
+          "handle": "sapatilhas-134-160-black-bronze",
+          "title": "SAPATILHAS 134-160 BLACK/BRONZE",
+          "color": "SAPATILHAS 134-160 BLACK/BRONZE",
+          "sku": null,
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-6.webp?v=1793635844",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-7.webp?v=1793635840",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-1.jpg?v=1784043351",
+            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-2.jpg?v=1784043350"
+          ],
+          "category": "SNEAKER",
+          "productType": "Sapatilhas e Ténis",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "exe--sapatilhas-exe-134-28p",
       "brand": "EXÉ",
       "canonicalName": "Sapatilhas Exe 134 28p",
@@ -2019,40 +2053,6 @@
           "images": [
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/EXE-134-210P-Camel-1-900x900.jpg?v=1786385622",
             "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/EXE-134-210P-Camel-2-900x900.jpg?v=1786385623"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "exe--sapatilhas-134-160",
-      "brand": "EXÉ",
-      "canonicalName": "Sapatilhas 134 160",
-      "category": "SNEAKER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-6.webp?v=1793635844",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-7.webp?v=1793635840",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-1.jpg?v=1784043351",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-2.jpg?v=1784043350"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://exe.pt/products/sapatilhas-134-160-black-bronze",
-          "handle": "sapatilhas-134-160-black-bronze",
-          "title": "SAPATILHAS 134-160 BLACK/BRONZE",
-          "color": "SAPATILHAS 134-160 BLACK/BRONZE",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-6.webp?v=1793635844",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160-BLACK-BRONZE-LEATHER-7.webp?v=1793635840",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-1.jpg?v=1784043351",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-160BLACKBRONZELEATHER-2.jpg?v=1784043350"
           ],
           "category": "SNEAKER",
           "productType": "Sapatilhas e Ténis",
@@ -8149,36 +8149,6 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "exe--sapatilha-exe-134-28-aqua",
-      "brand": "EXÉ",
-      "canonicalName": "Sapatilha Exe 134 28 Aqua",
-      "category": "SNEAKER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-28_GOLD_AQUA_LEATHER-1.jpg?v=1773251100",
-        "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-28_GOLD_AQUA_LEATHER-2.jpg?v=1773251100"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://exe.pt/products/sapatilha-exe-134-28-gold-aqua",
-          "handle": "sapatilha-exe-134-28-gold-aqua",
-          "title": "SAPATILHA EXE 134-28 GOLD/AQUA",
-          "color": "SAPATILHA EXE 134-28 GOLD/AQUA",
-          "sku": null,
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-28_GOLD_AQUA_LEATHER-1.jpg?v=1773251100",
-            "https://cdn.shopify.com/s/files/1/0910/6191/1891/files/134-28_GOLD_AQUA_LEATHER-2.jpg?v=1773251100"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sapatilhas e Ténis",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "exe--sapatilha-exe-134-208-lime",
       "brand": "EXÉ",
       "canonicalName": "Sapatilha Exe 134 208 Lime",
@@ -10075,8 +10045,8 @@
     "https://exe.pt/products/sapatilhas-exe-d190608-17i-brown-bronze",
     "https://exe.pt/products/sapatilhas-exe-928-22-grey-pewter",
     "https://exe.pt/products/sapatilha-exe-d190608-13b-purple",
-    "https://exe.pt/products/sapatilhas-exe-134-209-red",
     "https://exe.pt/products/sapatilhas-exe-190608-17i-black",
+    "https://exe.pt/products/sapatilhas-exe-134-209-red",
     "https://exe.pt/products/sapatilhas-exe-d190608-17i-silver",
     "https://exe.pt/products/sapatilhas-exe-134-211-black-champagne",
     "https://exe.pt/products/sapatilhas-exe-928-20-black",
@@ -10085,9 +10055,9 @@
     "https://exe.pt/products/sapatilha-exe-19v03-6-silver",
     "https://exe.pt/products/sapatilhas-exe-134-29ps-black-orange",
     "https://exe.pt/products/sapatilhas-exe-134-10p-black-pewter",
+    "https://exe.pt/products/sapatilhas-exe-d190608-30-red-silver",
     "https://exe.pt/products/sapatilhas-exe-928-10-black",
     "https://exe.pt/products/sapatilhas-exe-134-208p-black-bronze",
-    "https://exe.pt/products/sapatilhas-exe-d190608-30-red-silver",
     "https://exe.pt/products/sapatilha-exe-d190608-13b-white-pink",
     "https://exe.pt/products/sapatilhas-exe-134-10p-camel-beige",
     "https://exe.pt/products/sapatilhas-d190608-22-beige-gold",
@@ -10107,18 +10077,18 @@
     "https://exe.pt/products/sapatilhas-abf-97-3973-6-leopard",
     "https://exe.pt/products/sapatilha-exe-d190608-13b-white-beige",
     "https://exe.pt/products/sapatilha-exe-999-20",
-    "https://exe.pt/products/sapatilhas-d190608-13c-pewter-grey",
+    "https://exe.pt/products/sapatilhas-exe-928-16-black-blush",
     "https://exe.pt/products/sapatilhas-exe-d190608-24-black-grey",
     "https://exe.pt/products/sapatilha-exe-928-15-silver-grey",
+    "https://exe.pt/products/sapatilhas-d190608-13c-pewter-grey",
     "https://exe.pt/products/sapatilha-exe-134-10-leopard-taupe",
-    "https://exe.pt/products/sapatilhas-exe-928-16-black-blush",
     "https://exe.pt/products/sapatilhas-abf-97-24049-51-brown",
     "https://exe.pt/products/sapatilhas-exe-d190608-22-grey-pink",
     "https://exe.pt/products/sapatilhas-befree-siena-332-wine",
     "https://exe.pt/products/sapatilha-exe-134-202a",
+    "https://exe.pt/products/sapatilhas-134-160-black-bronze",
     "https://exe.pt/products/sapatilhas-exe-134-28p-white-beige",
     "https://exe.pt/products/sapatilhas-exe-134-210p-camel",
-    "https://exe.pt/products/sapatilhas-134-160-black-bronze",
     "https://exe.pt/products/sapatilhas-exe-928-10-champagne",
     "https://exe.pt/products/sapatilhas-exe-134-210-grey-black",
     "https://exe.pt/products/sapatilhas-abf-97-24049-51-bordeaux",
@@ -10339,7 +10309,6 @@
     "https://exe.pt/products/sapatilhas-abf-97-celine-v211-03-beige-black",
     "https://exe.pt/products/sapatilhas-exe-928-3-grey-white",
     "https://exe.pt/products/sapatilhas-exe-928-3-green-white",
-    "https://exe.pt/products/sapatilha-exe-134-28-gold-aqua",
     "https://exe.pt/products/sapatilha-exe-134-10-green-pink-copia",
     "https://exe.pt/products/sapatilha-exe-66-61ex12-white-gold-copia",
     "https://exe.pt/products/sapatilha-exe-d190608-22a-white-gold-copia",
