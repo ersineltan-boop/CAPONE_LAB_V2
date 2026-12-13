@@ -16,6 +16,7 @@ export interface CollectionAttemptResult {
   sourceReportedProductCount?: number | null;
   hitCollectionCrawlCap?: boolean;
   collectionsCrawled?: string[];
+  excludedOutOfScopeCount?: number;
 }
 
 function mergeAttempt(

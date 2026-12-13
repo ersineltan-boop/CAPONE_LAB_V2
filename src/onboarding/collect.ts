@@ -82,6 +82,12 @@ export async function collectCandidateToStaging(input: {
     if (config) return collectVagabond(config, http);
   }
 
+  if (input.slug === "petite-jolie" && input.probe.strategy === "html-listing") {
+    const { PETITE_JOLIE_ORIGIN, collectPetiteJolie } = await import("../collector/petiteJolie");
+    if (new URL(input.sourceUrl).origin !== PETITE_JOLIE_ORIGIN) throw new Error("Unregistered Petite Jolie source");
+    return collectPetiteJolie(http);
+  }
+
   if ((input.slug === "casadei" || input.slug === "jil-sander") && input.probe.strategy === "salesforce-public") {
     const { collectOfficialSalesforce } = await import("../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce({ id: input.slug, brand: input.brand, baseUrl: input.sourceUrl, collectionPaths: input.probe.footwearPaths, maxProducts: 200, collectMode: "full" }, http);

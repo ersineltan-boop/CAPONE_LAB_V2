@@ -97,6 +97,12 @@ export async function probeBrandSource(input: {
     return probeVagabond(input.http);
   }
 
+  if (input.slug === "petite-jolie") {
+    const { PETITE_JOLIE_ORIGIN, probePetiteJolie } = await import("../collector/petiteJolie");
+    if (new URL(baseUrl).origin !== PETITE_JOLIE_ORIGIN) throw new Error("Unregistered Petite Jolie source");
+    return probePetiteJolie(input.http);
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");

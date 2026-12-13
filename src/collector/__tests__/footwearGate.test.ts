@@ -430,4 +430,46 @@ describe("localized footwear completeness", () => {
       }).decision,
     ).not.toBe("EXCLUDE_NON_FOOTWEAR");
   });
+
+  it("treats Jeans Blue as an official Petite Jolie footwear color, not clothing", () => {
+    for (const input of [
+      { title: "Chinelo Petite Jolie Fresh Up Jeans Blue PJ7835", productType: "THONG", path: "/Calçados/Chinelos/", url: "https://www.petitejolie.com.br/chinelo-petite-jolie-fresh-up-jeans-blue-pj7835/p" },
+      { title: "Tênis Petite Jolie Pump Jeans Blue/Limão PJ7535", productType: "SNEAKER", path: "/Calçados/Tênis/", url: "https://www.petitejolie.com.br/tenis-petite-jolie-pump-jeans-blue-limao-pj7535/p" },
+    ]) {
+      expect(evaluateFootwearProduct({
+        title: input.title,
+        productType: input.productType,
+        handle: input.url,
+        collectionPath: input.path,
+        fromVerifiedFootwearCollection: true,
+      }).decision).toBe("ACCEPT_FOOTWEAR");
+      expect(evaluateStoredPilotProduct({
+        productName: input.title,
+        productUrl: input.url,
+        category: input.productType as "THONG" | "SNEAKER",
+        sourceProductType: input.productType,
+        collectionPath: input.path,
+        sourceCategoryPath: input.path,
+      }).decision).toBe("ACCEPT_FOOTWEAR");
+    }
+
+    expect(evaluateFootwearProduct({
+      title: "Petite Jolie Jeans Blue Shirt",
+      productType: "SHIRT",
+      handle: "https://www.petitejolie.com.br/petite-jolie-jeans-blue-shirt/p",
+      collectionPath: "/Acessórios/Camisetas/",
+      fromVerifiedFootwearCollection: false,
+    }).decision).toBe("EXCLUDE_NON_FOOTWEAR");
+  });
+
+  it("recognizes Portuguese official footwear collection paths", () => {
+    for (const path of ["/Calçados/Tênis/", "/Calçados/Tamancos/", "/Calçados/Clogs/"]) {
+      expect(evaluateFootwearProduct({
+        title: "Modelo feminino",
+        productType: "SNEAKER",
+        collectionPath: path,
+        fromVerifiedFootwearCollection: true,
+      }).decision).toBe("ACCEPT_FOOTWEAR");
+    }
+  });
 });

@@ -223,6 +223,11 @@ export async function collectBrandByCollectorType(
     return collectVagabond(config);
   }
 
+  if (entry.id === "petite-jolie") {
+    const { collectPetiteJolie } = await import("../../collector/petiteJolie");
+    return collectPetiteJolie();
+  }
+
   if (entry.id === "casadei" || entry.id === "jil-sander") {
     const { collectOfficialSalesforce } = await import("../../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce(config);
