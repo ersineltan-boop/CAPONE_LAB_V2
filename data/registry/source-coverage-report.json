@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:33:28.763Z",
+  "generatedAt": "2026-12-13T17:59:23.162Z",
   "entries": [
     {
       "sourceId": "schutz",
@@ -928,7 +928,7 @@
       "pagesTraversed": null,
       "paginationStatus": "READY_AUTOMATIC",
       "newArrivalsSourceDiscovered": false,
-      "verifiedNewProductCount": 99,
+      "verifiedNewProductCount": 98,
       "verifiedNewCount": 269,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
@@ -5015,6 +5015,52 @@
       "warnings": []
     },
     {
+      "sourceId": "vagabond-shoemakers",
+      "sourceName": "VAGABOND SHOEMAKERS",
+      "sourceType": "BRAND_OFFICIAL",
+      "country": "Sweden",
+      "officialUrl": "https://www.vagabond.com",
+      "collectorType": "CUSTOM_ADAPTER",
+      "platform": "CUSTOM_ADAPTER",
+      "footwearRoots": [
+        "/us/women/footwear/"
+      ],
+      "footwearRootDiscovered": true,
+      "footwearCategoryCount": 1,
+      "categoryNames": [
+        "Ankle Boots"
+      ],
+      "sourceReportedProductCount": null,
+      "observedExpectedProductCount": null,
+      "collectedProductCount": 194,
+      "rawProductUrlsDiscovered": 194,
+      "productsDiscovered": 194,
+      "uniqueProductsAfterDedupe": 194,
+      "modelFamilyCount": 72,
+      "duplicateCount": 122,
+      "estimatedCoveragePercent": null,
+      "sourceCategoryCount": 1,
+      "productsWithCategoryMembership": 194,
+      "galleryCoverage": 100,
+      "pagesTraversed": null,
+      "paginationStatus": "READY_AUTOMATIC",
+      "newArrivalsSourceDiscovered": false,
+      "verifiedNewProductCount": 0,
+      "verifiedNewCount": 0,
+      "collectionStatus": "READY_AUTOMATIC",
+      "coverageStatus": "PARTIAL",
+      "evidence": [
+        "Pagination not proven exhausted",
+        "1 footwear collection path(s) crawled",
+        "194 / 194 products have source category membership"
+      ],
+      "limitations": [
+        "FULL requires exhausted pagination and agreement with the source women's footwear total"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
       "sourceId": "atp-atelier",
       "sourceName": "ATP ATELIER",
       "sourceType": "BRAND_OFFICIAL",
@@ -5272,7 +5318,7 @@
       "pagesTraversed": null,
       "paginationStatus": "NEEDS_CUSTOM_ADAPTER",
       "newArrivalsSourceDiscovered": false,
-      "verifiedNewProductCount": 445,
+      "verifiedNewProductCount": 444,
       "verifiedNewCount": 0,
       "collectionStatus": "NEEDS_CUSTOM_ADAPTER",
       "coverageStatus": "NEEDS_CUSTOM_ADAPTER",
@@ -6123,7 +6169,7 @@
       "pagesTraversed": 13,
       "paginationStatus": "success",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 20,
+      "verifiedNewProductCount": 15,
       "verifiedNewCount": 53,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
