@@ -350,6 +350,8 @@ function proveType(name: string, membership: readonly SubcategoryId[]): { catego
   if (noun && real.length > 0) {
     const matches = real.filter((id) => NOUN_COMPATIBILITY[noun].includes(SUBCATEGORY_BY_ID[id].kind));
     if (matches.length === 1) return NOUN_RESULT[noun];
+    // Flats is a broad listing bucket. It does not disprove an explicit mule name.
+    if (noun === "MULE" && real.length === 1 && real[0] === "flats") return NOUN_RESULT.MULE;
   }
   return null;
 }
