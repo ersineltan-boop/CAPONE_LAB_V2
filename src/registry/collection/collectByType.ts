@@ -243,6 +243,11 @@ export async function collectBrandByCollectorType(
     return collectGianvitoRossi();
   }
 
+  if (entry.id === "aquazzura") {
+    const { collectAquazzuraOfficial } = await import("../../collector/aquazzuraOfficial");
+    return collectAquazzuraOfficial();
+  }
+
   if (entry.id === "casadei" || entry.id === "jil-sander") {
     const { collectOfficialSalesforce } = await import("../../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce(config);

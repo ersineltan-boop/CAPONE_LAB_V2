@@ -1,0 +1,187 @@
+{
+  "generatedAt": "2026-12-15T07:56:47.076Z",
+  "gitHead": "7ac556adae945587c082aee3eb0b05923745705c",
+  "mainSha": "54b2e6959323d0a725930aba8441b9fdfa228e6c",
+  "catalogDigest": "fea5a2e517a8a26d376a346074ee66308dd13c756e0c1fc91e5ebf14fea08b49",
+  "scope": {
+    "brand": "AQUAZZURA",
+    "slug": "aquazzura",
+    "storefront": "eu_en",
+    "origin": "https://www.aquazzura.com",
+    "shoesCategoryId": "3",
+    "shoesPath": "/eu_en/shoes",
+    "shoesUrl": "https://www.aquazzura.com/eu_en/shoes",
+    "listingPath": "/magento/eu_en/filters",
+    "mediaRoot": "https://media.aquazzura.com/media/catalog/product"
+  },
+  "activated": false,
+  "productionCatalogWritten": false,
+  "status": "FULL",
+  "blocker": null,
+  "publish": {
+    "publish": true,
+    "retainPrevious": false,
+    "blocker": null
+  },
+  "sourceReportedTotalAtStart": 345,
+  "sourceReportedTotalAtEnd": 345,
+  "pagesVisited": 8,
+  "paginationExhausted": true,
+  "listed": 345,
+  "accepted": 345,
+  "excluded": 0,
+  "reconciled": true,
+  "exclusionReasons": {},
+  "families": 204,
+  "verifiedNew": 0,
+  "listedInNewArrivalsShoes": 76,
+  "newArrivalsTreatedAsNew": 0,
+  "categoryCounts": {
+    "PUMP": 76,
+    "SANDAL": 130,
+    "MULE": 40,
+    "SLINGBACK": 17,
+    "BOOT": 22,
+    "ANKLE_BOOT": 31,
+    "OTHER_FOOTWEAR": 11,
+    "LOAFER": 7,
+    "BALLERINA": 5,
+    "WEDGE": 6
+  },
+  "uniqueUrls": 345,
+  "identityComplete": 345,
+  "galleryOwn": 345,
+  "galleryPercent": 100,
+  "sizeOwn": 345,
+  "siblingImageLeaks": 0,
+  "departmentLeakage": 0,
+  "departments": [
+    {
+      "id": "77",
+      "name": "Bags",
+      "path": "/eu_en/bags",
+      "reason": "bag",
+      "sourceTotal": 47,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "88",
+      "name": "New Arrivals bags",
+      "path": "/eu_en/new-arrivals/bags",
+      "reason": "bag",
+      "sourceTotal": 18,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "94",
+      "name": "Bridal bags and jewelry",
+      "path": "/eu_en/bridal/bags-jewelry",
+      "reason": "bag",
+      "sourceTotal": 22,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "48",
+      "name": "Jewelry",
+      "path": "/eu_en/jewelry",
+      "reason": "jewelry",
+      "sourceTotal": 6,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "74",
+      "name": "New Arrivals jewelry",
+      "path": "/eu_en/new-arrivals/jewelry",
+      "reason": "jewelry",
+      "sourceTotal": 5,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "58",
+      "name": "Home",
+      "path": "/eu_en/home",
+      "reason": "home",
+      "sourceTotal": 197,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "75",
+      "name": "New Arrivals home",
+      "path": "/eu_en/new-arrivals/home",
+      "reason": "home",
+      "sourceTotal": 56,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "132",
+      "name": "Sunglasses",
+      "path": "/eu_en/accessories/sunglasses",
+      "reason": "accessory",
+      "sourceTotal": 23,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "133",
+      "name": "New Arrivals sunglasses",
+      "path": "/eu_en/new-arrivals/sunglasses",
+      "reason": "accessory",
+      "sourceTotal": 23,
+      "acceptedOverlap": 0,
+      "status": 200
+    },
+    {
+      "id": "5",
+      "name": "Accessories",
+      "path": "/eu_en/accessories",
+      "reason": "accessory",
+      "sourceTotal": 39,
+      "acceptedOverlap": 0,
+      "status": 200
+    }
+  ],
+  "productPages": [
+    {
+      "url": "https://www.aquazzura.com/eu_en/sugar-pump-105-light-lagoon-sgrhigp0-eys-llo",
+      "sku": "SGRHIGP0-EYS-LLO",
+      "status": 200,
+      "disagreements": []
+    },
+    {
+      "url": "https://www.aquazzura.com/eu_en/tequila-sandal-85-silver-tqlmids0-npl-ccc",
+      "sku": "TQLMIDS0-NPL-CCC",
+      "status": 200,
+      "disagreements": []
+    },
+    {
+      "url": "https://www.aquazzura.com/eu_en/seafarer-mesh-mocassin-black-sfmflam0-ned-000",
+      "sku": "SFMFLAM0-NED-000",
+      "status": 200,
+      "disagreements": []
+    }
+  ],
+  "imageCheck": {
+    "url": "https://media.aquazzura.com/media/catalog/product/S/G/SGRHIGP0-EYS-LLO_01.jpg",
+    "status": 200,
+    "contentType": "image/jpeg"
+  },
+  "errors": [],
+  "gates": {
+    "full": true,
+    "reconciliation": true,
+    "paginationExhausted": true,
+    "ownGallery100": true,
+    "zeroLeakage": true,
+    "baselineNewZero": true,
+    "identityAndSizeSkus": true
+  },
+  "deliveryAllowed": true,
+  "blockers": []
+}
