@@ -176,6 +176,39 @@ describe("footwear gate", () => {
       }).decision,
     ).toBe("EXCLUDE_UNCERTAIN_PRODUCT_TYPE");
   });
+
+  it("accepts an official Gianvito Rossi women's shoe with an unclassified silhouette", () => {
+    const productUrl = "https://www.gianvitorossi.com/mt_en/woman/shoes/sandals-and-mules/pasha/G15450.85CUO.CLNCUOI.html";
+    expect(evaluateStoredPilotProduct({
+      productName: "PASHA",
+      productUrl,
+      category: "OTHER_FOOTWEAR",
+      sourceProductType: "OTHER FOOTWEAR",
+      collectionPath: "/mt_en/woman/shoes/",
+    })).toMatchObject({
+      decision: "ACCEPT_FOOTWEAR",
+      category: "OTHER_FOOTWEAR",
+      matchedSignals: ["official-gianvito-rossi-womens-shoes"],
+    });
+    expect(evaluateStoredPilotProduct({
+      productName: "PASHA",
+      productUrl,
+      category: "OTHER_FOOTWEAR",
+      collectionPath: "/collections/shoes",
+    }).decision).toBe("EXCLUDE_UNCERTAIN_PRODUCT_TYPE");
+    expect(evaluateStoredPilotProduct({
+      productName: "PASHA",
+      productUrl: "https://www.gianvitorossi.com/mt_en/bags/sienna-22/B00051.RIBBK.VP1CUNT.html",
+      category: "OTHER_FOOTWEAR",
+      collectionPath: "/mt_en/woman/shoes/",
+    }).decision).toBe("EXCLUDE_UNCERTAIN_PRODUCT_TYPE");
+    expect(evaluateStoredPilotProduct({
+      productName: "Lipstick duo",
+      productUrl,
+      category: "OTHER_FOOTWEAR",
+      collectionPath: "/mt_en/woman/shoes/",
+    }).decision).toBe("EXCLUDE_NON_FOOTWEAR");
+  });
   it("accepts OTHER only when an exact product-detail footwear category is stored", () => {
     expect(evaluateStoredPilotProduct({productName:'Awar lace up',productUrl:'https://www.24s.com/p',category:'OTHER_FOOTWEAR',
       sourceCategoryPath:'/en-us/women/shoes/oxfords-derbies'})).toMatchObject({decision:'ACCEPT_FOOTWEAR',matchedSignals:['exact-source-product-category']});
