@@ -1,0 +1,214 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  MANOLO_ORIGIN,
+  MANOLO_STYLE_URL,
+  collectManoloBlahnik,
+  decideManoloPublish,
+  manoloFootwearCategory,
+  type ManoloHttp,
+  type ManoloHttpResult,
+} from "../manoloBlahnik";
+
+const SHOE = {
+  id: "110444",
+  slug: "amalfa",
+  model: "AMALFA",
+  colorway: "Cream Satin Pleat Detail Pumps",
+  sku: "426-2463-0001",
+};
+
+function productUrl(slug: string, id: string): string {
+  return `${MANOLO_ORIGIN}/us/${slug}-${id}.html`;
+}
+
+function image(slug: string, shot: string): string {
+  return `${MANOLO_ORIGIN}/media/catalog/product/cache/abc/1/b/${shot}_designer-women-${slug}_${shot}.jpg`;
+}
+
+function tile(input: { slug: string; id: string; model: string; colorway: string }): string {
+  const label = `${input.model}, ${input.colorway} - US$1,285.00 - click here to open this product page`;
+  return `<a href="${productUrl(input.slug, input.id)}" aria-label="${label}" class="product photo product-item-photo">`;
+}
+
+function counters(total: number): string {
+  return `<input type="hidden" name="products-counter" value="${total}">
+    <input type="hidden" name="products-filtered-counter" value="${total}">`;
+}
+
+function listing(tiles: string, total: number, nextUrl?: string): string {
+  const next = nextUrl ? `<button data-url="${nextUrl}">Load more</button>` : "";
+  return `<html><body>${counters(total)}${tiles}${next}</body></html>`;
+}
+
+function pageJson(tiles: string, total: number, nextUrl?: string): string {
+  return JSON.stringify({ productsHtml: listing(tiles, total, nextUrl) });
+}
+
+function productPage(input: typeof SHOE, extras = ""): string {
+  const jpg = image(input.slug, "50");
+  const webp = jpg.replace(/\.jpg$/, ".webp");
+  return `<html><head>
+    <link rel="canonical" href="${productUrl(input.slug, input.id)}">
+    <script type="application/ld+json">{"@type":"Product","name":"${input.model}","sku":"${input.sku}"}</script>
+  </head><body>
+    <img src="${jpg}">
+    <img src="${webp}">
+    <img src="${MANOLO_ORIGIN}/media/catalog/product/cache/abc/other-bag.jpg">
+    <script>function initConfigurableSwatchOptions_${input.id}() { const jsonConfig = {"attributes":{"217":{"id":"217","code":"size","label":"Size","options":[
+      {"id":"65","label":"39","products":["110458"],"saleable":{"110458":true}},
+      {"id":"66","label":"39.5","products":["110459"],"saleable":{"110459":false}}
+    ]}}}; }</script>
+    ${extras}
+  </body></html>`;
+}
+
+function mockHttp(routes: Record<string, Partial<ManoloHttpResult>>): ManoloHttp {
+  return {
+    async fetchText(url) {
+      const route = routes[url];
+      if (!route) return { ok: false, status: 404, text: "", url, location: null };
+      return {
+        ok: route.ok ?? (route.status ?? 200) < 400,
+        status: route.status ?? 200,
+        text: route.text ?? "",
+        url: route.url ?? url,
+        location: route.location ?? null,
+        error: route.error,
+      };
+    },
+  };
+}
+
+const NEXT = `${MANOLO_ORIGIN}/us/category/index/index?p=2&id=17`;
+
+describe("Manolo Blahnik official US women's style", () => {
+  it("reconciles one colorway with its own gallery, sizes and a baseline that is not NEW", async () => {
+    const result = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 1) },
+      [productUrl(SHOE.slug, SHOE.id)]: { text: productPage(SHOE) },
+    }));
+
+    expect(result.errors).toEqual([]);
+    expect(result.paginationExhausted).toBe(true);
+    expect(result.listingSourceTotal).toBe(1);
+    expect(result.products).toHaveLength(1);
+    expect(result.products[0]).toMatchObject({
+      brand: "MANOLO BLAHNIK",
+      productName: "AMALFA Cream Satin Pleat Detail Pumps",
+      color: "Cream Satin Pleat Detail Pumps",
+      category: "PUMP",
+      sourceModelCode: SHOE.sku,
+      sourceCategoryId: "style",
+      hasNewBadge: false,
+      isNewArrivalsCollection: false,
+      imageUrl: image(SHOE.slug, "50"),
+    });
+    expect(result.products[0]?.images).toEqual([image(SHOE.slug, "50")]);
+    expect(result.products[0]?.sourceSizes).toEqual([
+      { size: "39", displaySize: "39", sku: "110458", selectable: true },
+      { size: "39.5", displaySize: "39.5", sku: "110459", selectable: false },
+    ]);
+    expect(result.products[0]?.productName).not.toMatch(/US\$/);
+  });
+
+  it("paginates until the official total and excludes a leather good", async () => {
+    const clutch = {
+      id: "200",
+      slug: "clutch-mini",
+      model: "MINI",
+      colorway: "Black Satin Clutch",
+    };
+    const result = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: {
+        text: `${listing(tile(SHOE), 2, NEXT)}
+          <a data-url="${MANOLO_ORIGIN}/us/category/index/index?id=17"></a>
+          <a data-url="${MANOLO_ORIGIN}/us/category/index/index/mbf/category/accessories?id=17"></a>`,
+      },
+      [NEXT]: { text: pageJson(tile(clutch), 2) },
+      [productUrl(SHOE.slug, SHOE.id)]: { text: productPage(SHOE) },
+    }));
+
+    expect(result.errors).toEqual([]);
+    expect(result.listingSourceTotal).toBe(2);
+    expect(result.rawProductUrlsDiscovered).toBe(2);
+    expect(result.products.map((product) => product.productUrl)).toEqual([productUrl(SHOE.slug, SHOE.id)]);
+    expect(result.exclusions).toEqual([{
+      productUrl: productUrl(clutch.slug, clutch.id),
+      modelCode: clutch.id,
+      name: clutch.colorway,
+      reason: "non-footwear",
+    }]);
+    expect(result.products.length + result.exclusions.length).toBe(result.listingSourceTotal);
+  });
+
+  it("classifies official style names", () => {
+    expect(manoloFootwearCategory("Black Suede Knee High Boots")).toBe("BOOT");
+    expect(manoloFootwearCategory("Black Calf Leather Crystal Buckle Ankle Boots")).toBe("ANKLE_BOOT");
+    expect(manoloFootwearCategory("Cream Satin Pleat Detail Pumps")).toBe("PUMP");
+  });
+
+  it("fails closed when the style total changes or a page repeats", async () => {
+    const changed = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 2, NEXT) },
+      [NEXT]: { text: pageJson(tile({ ...SHOE, id: "110999", slug: "other" }), 3) },
+    }));
+    expect(changed.errors).toEqual(["MANOLO_STOREFRONT_CHANGED"]);
+    expect(changed.paginationExhausted).toBe(false);
+    expect(changed.products).toEqual([]);
+
+    const repeated = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 2, NEXT) },
+      [NEXT]: { text: pageJson(tile(SHOE), 2) },
+    }));
+    expect(repeated.errors).toEqual([`MANOLO_REPEATED_PAGE:${NEXT}`]);
+  });
+
+  it("fails closed on access denial, a foreign gallery and an unproven type", async () => {
+    const denied = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { status: 403, ok: false, text: "access denied" },
+    }));
+    expect(denied.errors).toEqual(["MANOLO_ACCESS_DENIED:403"]);
+    expect(decideManoloPublish({
+      errors: denied.errors,
+      paginationExhausted: denied.paginationExhausted ?? false,
+      accepted: denied.products.length,
+      previousAccepted: 10,
+    })).toEqual({ publish: false, retainPrevious: true, blocker: "MANOLO_ACCESS_DENIED:403" });
+
+    const foreign = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 1) },
+      [productUrl(SHOE.slug, SHOE.id)]: {
+        text: productPage(SHOE).replaceAll(`-${SHOE.slug}_`, "-other_"),
+      },
+    }));
+    expect(foreign.errors).toEqual([`MANOLO_GALLERY_MISSING:${SHOE.slug}`]);
+
+    const unproven = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: {
+        text: listing(tile({ ...SHOE, colorway: "Cream Satin Pleat Detail" }), 1),
+      },
+    }));
+    expect(unproven.errors).toEqual([`MANOLO_UNPROVEN_TYPE:${SHOE.id}:Cream Satin Pleat Detail`]);
+  });
+
+  it("fails closed when the official next page is missing", async () => {
+    const result = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 2, NEXT) },
+      [NEXT]: { status: 404, ok: false, text: "not found" },
+    }));
+    expect(result.errors).toEqual([`MANOLO_HTTP:404:${NEXT}`]);
+    expect(result.paginationExhausted).toBe(false);
+    expect(result.products).toEqual([]);
+    expect(result.listingSourceTotal).toBe(2);
+  });
+
+  it("fails closed when the product page leaves the official storefront", async () => {
+    const result = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 1) },
+      [productUrl(SHOE.slug, SHOE.id)]: { status: 302, ok: false, location: "https://example.com/us/amalfa-110444.html" },
+    }));
+    expect(result.errors).toEqual(["MANOLO_SCOPE_REDIRECT:https://example.com/us/amalfa-110444.html"]);
+    expect(result.products).toEqual([]);
+  });
+});
