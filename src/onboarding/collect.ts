@@ -94,6 +94,12 @@ export async function collectCandidateToStaging(input: {
     return collectGanni();
   }
 
+  if (input.slug === "reike-nen" && input.probe.strategy === "html-listing") {
+    const { REIKE_NEN_ORIGIN, collectReikeNen } = await import("../collector/reikeNen");
+    if (new URL(input.sourceUrl).origin !== REIKE_NEN_ORIGIN) throw new Error("Unregistered REIKE NEN source");
+    return collectReikeNen(http);
+  }
+
   if (input.slug === "gianvito-rossi" && input.probe.strategy === "salesforce-public") {
     const { GIANVITO_ROSSI_ORIGIN, collectGianvitoRossi } = await import("../collector/gianvitoRossi");
     if (new URL(input.sourceUrl).origin !== GIANVITO_ROSSI_ORIGIN) throw new Error("Unregistered Gianvito Rossi source");

@@ -109,6 +109,12 @@ export async function probeBrandSource(input: {
     return probeGanni();
   }
 
+  if (input.slug === "reike-nen") {
+    const { REIKE_NEN_ORIGIN, probeReikeNen } = await import("../collector/reikeNen");
+    if (new URL(baseUrl).origin !== REIKE_NEN_ORIGIN) throw new Error("Unregistered REIKE NEN source");
+    return probeReikeNen(input.http);
+  }
+
   if (input.slug === "gianvito-rossi") {
     const { GIANVITO_ROSSI_ORIGIN, probeGianvitoRossi } = await import("../collector/gianvitoRossi");
     if (new URL(baseUrl).origin !== GIANVITO_ROSSI_ORIGIN) throw new Error("Unregistered Gianvito Rossi source");
