@@ -159,6 +159,18 @@ function imageFile(url: string): string {
   }
 }
 
+/** Listing identity is WOMAN_SHOES. The canonical PDP may live under a woman collection. */
+function officialColorwayUrl(url: string, productId: string): boolean {
+  try {
+    const parsed = new URL(url);
+    if (parsed.origin !== GIANVITO_ROSSI_ORIGIN || gianvitoRossiProductId(url) !== productId) return false;
+    if (!/\/mt_en\/woman\//i.test(parsed.pathname)) return false;
+    return !/\/(?:bags|accessories|jewelry|jewellery|home|lifestyle|man|kids|children|girl|boy)(?:\/|$)/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
 function officialImage(url: string, productId: string): boolean {
   try {
     const parsed = new URL(url);
@@ -222,13 +234,7 @@ export function evaluateGianvitoRossiGates(catalog: GianvitoRossiCatalog): Gianv
     urls.add(product.productUrl);
     const model = product.sourceModelCode?.trim() ?? "";
     const color = product.color?.trim() ?? "";
-    let officialUrl = false;
-    try {
-      const url = new URL(product.productUrl);
-      officialUrl = url.origin === GIANVITO_ROSSI_ORIGIN && /\/woman\/shoes\//i.test(url.pathname);
-    } catch {
-      officialUrl = false;
-    }
+    const officialUrl = officialColorwayUrl(product.productUrl, productId);
     if (
       product.source !== GIANVITO_ROSSI_SLUG
       || product.brand !== GIANVITO_ROSSI_BRAND

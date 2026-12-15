@@ -176,6 +176,14 @@ describe("Gianvito Rossi last-good delivery", () => {
     expect(gianvitoRossiDeliveryAllowed({ ...gates, baselineNewZero: false })).toBe(false);
     expect(gianvitoRossiDeliveryAllowed({ ...gates, unclassifiedWomenShoes: false })).toBe(false);
     expect(GIANVITO_ROSSI_UNCLASSIFIED_COLORWAYS).toHaveLength(7);
+    const highlight = acceptedCatalog();
+    const moved = highlight.products[0]!;
+    moved.productUrl = `https://www.gianvitorossi.com/mt_en/woman/collections/fashion-fw26/eden-boot/${GIANVITO_ROSSI_UNCLASSIFIED_COLORWAYS[0]}.html`;
+    expect(evaluateGianvitoRossiGates(highlight).identity).toBe(true);
+    moved.productUrl = `https://www.gianvitorossi.com/mt_en/bags/sienna/${GIANVITO_ROSSI_UNCLASSIFIED_COLORWAYS[0]}.html`;
+    expect(evaluateGianvitoRossiGates(highlight).identity).toBe(false);
+    moved.productUrl = `https://www.farfetch.com/uk/shopping/${GIANVITO_ROSSI_UNCLASSIFIED_COLORWAYS[0]}.html`;
+    expect(evaluateGianvitoRossiGates(highlight).identity).toBe(false);
   });
 
   it("publishes a FULL refresh and leaves every other shard byte-identical", async () => {
