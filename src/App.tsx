@@ -21,6 +21,7 @@ const BrandOnboardingDashboard = lazy(
 );
 const MarketplaceDetail = lazy(() => import("./components/marketplaces/MarketplaceDetail"));
 const VisualWall = lazy(() => import("./components/visualWall/VisualWall"));
+const WeeklySamples = lazy(() => import("./components/weeklySamples/WeeklySamples"));
 const MarketResearchPage = lazy(() => import("./marketResearch/ui/MarketResearchPage"));
 const RomaniaBrandDetail = lazy(() => import("./marketResearch/ui/RomaniaBrandDetail"));
 
@@ -132,6 +133,8 @@ function App() {
         <Suspense fallback={<CatalogLoadingState message={UI_COPY.appLoading} />}>
           {view === "visual-wall" ? (
             <VisualWall />
+          ) : view === "weekly-samples" ? (
+            <WeeklySamples />
           ) : view === "brand-automation" ? (
             <BrandOnboardingDashboard />
           ) : view === "saved" ? (

@@ -410,6 +410,7 @@ describe("startup architecture", () => {
       "PAZARYERLERİ",
       "All Styles",
       "KAYDETTİKLERİM",
+      "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);
     expect(UI_COPY.appLoading).toBe("CAPONE yükleniyor…");
