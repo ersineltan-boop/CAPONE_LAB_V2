@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-13T17:58:46.270Z",
-  "totalFamilies": 21594,
-  "shardCount": 69,
+  "generatedAt": "2026-12-15T08:03:35.253Z",
+  "totalFamilies": 21629,
+  "shardCount": 70,
   "shards": [
     {
       "file": "part-000.json",
@@ -269,6 +269,11 @@
       "file": "brands/pretty-ballerinas.json",
       "familyCount": 258,
       "bytes": 965455
+    },
+    {
+      "file": "brands/reike-nen.json",
+      "familyCount": 35,
+      "bytes": 119163
     },
     {
       "file": "brands/repetto.json",

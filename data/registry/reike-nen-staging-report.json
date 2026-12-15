@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-15T08:04:25.364Z",
+  "gitHead": "e45dcb9d4a4610dae241df7055f8fbb60f396eb1",
+  "mainSha": "54b2e6959323d0a725930aba8441b9fdfa228e6c",
+  "catalogDigest": "a418eeb8b39f7b6083e1b6fabbb53f1d1333f987ba5dbadc3ec4c5160ee29a3a",
+  "activated": false,
+  "productionCatalogWritten": false,
+  "status": "FULL",
+  "blocker": null,
+  "sourceReportedTotalAtStart": 35,
+  "sourceReportedTotalAtEnd": 35,
+  "viewAllTotalAtStart": 35,
+  "viewAllTotalAtEnd": 35,
+  "shoesCardsAtStart": 35,
+  "shoesPage2Cards": 0,
+  "viewAllPage2Cards": 0,
+  "pagesVisited": 56,
+  "paginationExhausted": true,
+  "listed": 35,
+  "accepted": 35,
+  "excluded": 0,
+  "reconciliation": "35/35",
+  "activationReconciliation": "35/35",
+  "uniqueUrls": 35,
+  "uniqueModelCodes": 35,
+  "galleryPercent": 100,
+  "verifiedNew": 0,
+  "listingNewBadges": 0,
+  "soldOut": [
+    {
+      "name": "OPEN SIDED SHIRRING FLATS-MC",
+      "url": "https://en.reikenen.com/product/open-sided-shirring-flats-mc/412/",
+      "modelCode": "P00000PW000A",
+      "selectable": [
+        false
+      ]
+    },
+    {
+      "name": "BIT MULES_MINT SEQUIN",
+      "url": "https://en.reikenen.com/product/bit-mulesmint-sequin/122/",
+      "modelCode": "P00000ES000A",
+      "selectable": [
+        false
+      ]
+    }
+  ],
+  "categories": {
+    "BALLERINA": 6,
+    "ANKLE_BOOT": 7,
+    "LOAFER": 4,
+    "BOOT": 3,
+    "MARY_JANE": 6,
+    "PUMP": 3,
+    "MULE": 4,
+    "SLINGBACK": 1,
+    "SANDAL": 1
+  },
+  "errors": [],
+  "gates": {
+    "full": true,
+    "reconciliation": true,
+    "paginationExhausted": true,
+    "ownGallery100": true,
+    "zeroLeakage": true,
+    "baselineNewZero": true,
+    "identityAndSizeSkus": true,
+    "soldOutRetained": true
+  },
+  "deliveryAllowed": true,
+  "blockers": []
+}
