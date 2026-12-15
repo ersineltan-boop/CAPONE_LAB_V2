@@ -5,8 +5,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { aquazzuraDeliveryAllowed, evaluateAquazzuraGates } from "../../brands/aquazzura/delivery";
+import { AQUAZZURA_EXCLUDED_DEPARTMENTS } from "../../brands/aquazzura/scope";
 import type { AquazzuraCatalog, AquazzuraColorway } from "../../brands/aquazzura/types";
-import { applyAquazzuraDelivery } from "../aquazzuraDelivery";
+import { applyAquazzuraDelivery, aquazzuraCatalogDigest, assertAquazzuraStagingEvidence } from "../aquazzuraDelivery";
 
 const departments = [{ acceptedOverlap: 0, sourceTotal: 47 }];
 
@@ -174,5 +175,82 @@ describe("AQUAZZURA last-good delivery", () => {
     expect(await readFile(join(root, "data/multibrand/model-families/manifest.json"), "utf8")).toBe(manifestBefore);
     const retained = JSON.parse(shardBefore);
     expect(retained[0].representativeImages).toEqual(["https://media.aquazzura.com/previous.jpg"]);
+  });
+});
+
+describe("manual AQUAZZURA staging evidence", () => {
+  const head = "5e84c36c6f0cc9262d5be5e9a867ad059de938cf";
+  const main = "54b2e6959323d0a725930aba8441b9fdfa228e6c";
+
+  function evidenceFor(products: AquazzuraColorway[], overrides: Record<string, unknown> = {}) {
+    const staged = catalog("FULL", products);
+    return {
+      staged,
+      report: {
+        catalogDigest: aquazzuraCatalogDigest(staged),
+        gitHead: head,
+        mainSha: main,
+        departments: AQUAZZURA_EXCLUDED_DEPARTMENTS.map((department) => ({
+          id: department.id,
+          acceptedOverlap: products.filter((product) => product.categoryIds.includes(department.id)).length,
+          sourceTotal: 10,
+        })),
+        gates: {
+          full: true,
+          reconciliation: true,
+          paginationExhausted: true,
+          ownGallery100: true,
+          zeroLeakage: true,
+          baselineNewZero: true,
+          identityAndSizeSkus: true,
+          substituted: true,
+        },
+        ...overrides,
+      },
+    };
+  }
+
+  it("recomputes named gates and ignores a substituted boolean bag", () => {
+    const { staged, report } = evidenceFor([colorway("SGRHIGP0-EYS-LLO")]);
+    const evidence = assertAquazzuraStagingEvidence({
+      catalog: staged,
+      report,
+      gitHead: head,
+      mainSha: main,
+    });
+    expect(evidence.gates.baselineNewZero).toBe(true);
+    expect(evidence.gates.ownGallery100).toBe(true);
+    expect(evidence.gates.zeroLeakage).toBe(true);
+  });
+
+  it("rejects a catalog, commit, or main that does not match the staged evidence", () => {
+    const { staged, report } = evidenceFor([colorway("SGRHIGP0-EYS-LLO")]);
+    expect(() => assertAquazzuraStagingEvidence({
+      catalog: staged,
+      report: { ...report, catalogDigest: "0".repeat(64), gates: report.gates },
+      gitHead: head,
+      mainSha: main,
+    })).toThrow("AQUAZZURA_CATALOG_DIGEST_MISMATCH");
+    expect(() => assertAquazzuraStagingEvidence({
+      catalog: staged,
+      report,
+      gitHead: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      mainSha: main,
+    })).toThrow("AQUAZZURA_GIT_HEAD_MISMATCH");
+    expect(() => assertAquazzuraStagingEvidence({
+      catalog: staged,
+      report,
+      gitHead: head,
+      mainSha: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    })).toThrow("AQUAZZURA_MAIN_SHA_MISMATCH");
+    const leaked = colorway("SGRHIGP0-EYS-LLO");
+    leaked.categoryIds = ["3", "14", "77"];
+    const swapped = catalog("FULL", [leaked]);
+    expect(() => assertAquazzuraStagingEvidence({
+      catalog: swapped,
+      report: { ...report, catalogDigest: aquazzuraCatalogDigest(swapped) },
+      gitHead: head,
+      mainSha: main,
+    })).toThrow("AQUAZZURA_DEPARTMENT_EVIDENCE_MISMATCH:77");
   });
 });

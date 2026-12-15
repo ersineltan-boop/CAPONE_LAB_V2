@@ -9,6 +9,7 @@ import {
   type AquazzuraDepartmentProof,
   type AquazzuraGateReport,
 } from "../brands/aquazzura/delivery";
+import { AQUAZZURA_EXCLUDED_DEPARTMENTS } from "../brands/aquazzura/scope";
 import type { AquazzuraCatalog } from "../brands/aquazzura/types";
 import { isVerifiedNew } from "../newArrivals/newness";
 import type { ModelFamilyDatasetManifest } from "../modelFamily/dataset";
@@ -27,6 +28,61 @@ export interface AquazzuraRefreshResult {
 
 function sha256(body: string | Buffer): string {
   return createHash("sha256").update(body).digest("hex");
+}
+
+export interface AquazzuraStagingEvidence {
+  catalogDigest?: string;
+  gitHead?: string;
+  mainSha?: string;
+  departments?: ReadonlyArray<AquazzuraDepartmentProof & { id?: string; acceptedOverlap?: number }>;
+  /** Ignored. Delivery is decided by evaluateAquazzuraGates, not this bag. */
+  gates?: unknown;
+}
+
+/**
+ * The manual publish path recomputes every named gate from the staged catalog.
+ * A report whose boolean bag says the gates passed cannot publish a different
+ * catalog, a different commit, or a different main.
+ */
+export function assertAquazzuraStagingEvidence(input: {
+  catalog: AquazzuraCatalog;
+  report: AquazzuraStagingEvidence;
+  gitHead: string;
+  mainSha: string;
+}): { gates: AquazzuraGateReport; departments: AquazzuraDepartmentProof[] } {
+  const digest = aquazzuraCatalogDigest(input.catalog);
+  if (!input.report.catalogDigest || input.report.catalogDigest !== digest) {
+    throw new Error("AQUAZZURA_CATALOG_DIGEST_MISMATCH");
+  }
+  if (!input.report.gitHead || input.report.gitHead !== input.gitHead) {
+    throw new Error("AQUAZZURA_GIT_HEAD_MISMATCH");
+  }
+  if (!input.report.mainSha || input.report.mainSha !== input.mainSha) {
+    throw new Error("AQUAZZURA_MAIN_SHA_MISMATCH");
+  }
+  const departments: AquazzuraDepartmentProof[] = [];
+  for (const expected of AQUAZZURA_EXCLUDED_DEPARTMENTS) {
+    const reported = input.report.departments?.find((department) => department.id === expected.id);
+    const acceptedOverlap = input.catalog.accepted.filter((product) => product.categoryIds.includes(expected.id)).length;
+    if (!reported || reported.acceptedOverlap !== acceptedOverlap) {
+      throw new Error(`AQUAZZURA_DEPARTMENT_EVIDENCE_MISMATCH:${expected.id}`);
+    }
+    departments.push({ acceptedOverlap, sourceTotal: reported.sourceTotal });
+  }
+  const gates = evaluateAquazzuraGates({ catalog: input.catalog, departments });
+  if (!aquazzuraDeliveryAllowed(gates)) {
+    const failed = [
+      gates.full ? "" : "full",
+      gates.reconciliation ? "" : "reconciliation",
+      gates.paginationExhausted ? "" : "paginationExhausted",
+      gates.ownGallery100 ? "" : "ownGallery100",
+      gates.zeroLeakage ? "" : "zeroLeakage",
+      gates.baselineNewZero ? "" : "baselineNewZero",
+      gates.identityAndSizeSkus ? "" : "identityAndSizeSkus",
+    ].filter(Boolean);
+    throw new Error(`AQUAZZURA_GATES_FAILED:${failed.join(",")}`);
+  }
+  return { gates, departments };
 }
 
 export function aquazzuraCatalogDigest(catalog: AquazzuraCatalog): string {
