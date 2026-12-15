@@ -305,6 +305,48 @@ function materialFromAlts(html: string): string | null {
   }
 }
 
+const FOOTWEAR_CONSTRUCTION = /\b(?:cleated soles?|elastic panels?|toe caps?|pull tabs?|pointed toes?|angled heels?)\b/i;
+const APPAREL_PRODUCT = /\b(?:shorts|trousers|pants|jeans|skirts?|dresses?|shirts?|tops?)\b/i;
+
+function descriptionProvesBootConstruction(description: string): boolean {
+  return FOOTWEAR_CONSTRUCTION.test(description) && !APPAREL_PRODUCT.test(description);
+}
+
+function shoeSizeChart(html: string): Map<string, { us: string; uk: string; kr: string }> {
+  const decoded = decode(html);
+  const chart = new Map<string, { us: string; uk: string; kr: string }>();
+  const pattern = /\{"GANNI size \(EU\)":"(\d+)","value":"\d+","US":"([^"]+)","IT":"[^"]+","AU":"[^"]+","UK":"([^"]+)","KR":"([^"]+)"\}/g;
+  for (const match of decoded.matchAll(pattern)) {
+    chart.set(match[1] ?? "", { us: match[2] ?? "", uk: match[3] ?? "", kr: match[4] ?? "" });
+  }
+  return chart;
+}
+
+function shoeChartRowMatches(chart: Map<string, { us: string; uk: string; kr: string }>, size: string): boolean {
+  const row = chart.get(size);
+  const eu = Number(size);
+  return row !== undefined
+    && row.us === String(eu - 30)
+    && row.uk === String(eu - 33)
+    && row.kr === String(eu * 10 - 130);
+}
+
+function provenShoeSizes(html: string, sizes: readonly string[]): boolean {
+  const chart = shoeSizeChart(html);
+  if (!shoeChartRowMatches(chart, "35") || sizes.length < 1) return false;
+  let matched = 0;
+  for (const size of sizes) {
+    if (!/^(3[5-9]|4[0-5])$/.test(size)) return false;
+    if (chart.has(size)) {
+      if (!shoeChartRowMatches(chart, size)) return false;
+      matched += 1;
+      continue;
+    }
+    if (size !== "45" || !shoeChartRowMatches(chart, "44")) return false;
+  }
+  return matched >= Math.min(8, sizes.length) && matched >= sizes.length - 1;
+}
+
 function exclusionReason(name: string): GanniExclusion["reason"] | "uncertain" | null {
   const text = name.toLowerCase();
   if (/\b(kids?|children|child|baby|toddler|girls?|boys?|junior|infant)\b/.test(text)) return "kids";
@@ -555,15 +597,26 @@ function mapTile(tile: GanniTile, html: string, now: string): PilotProduct {
   const description = typeof group.description === "string" ? group.description : "";
   if (model !== tile.modelCode || name !== tile.name) throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}`);
   const crumbText = crumbs.join(" > ");
-  const crumbReason = exclusionReason(`${tile.name} ${crumbText}`);
-  if (crumbReason === "uncertain") throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}:${crumbText}`);
-  if (crumbReason) throw new Error(`GANNI_PRODUCT_OFF_SCOPE:${tile.variantId}:${crumbReason}`);
-  if (!crumbs.some((crumb) => crumb.trim().toLowerCase() === "shoes")) {
+  const shoesCrumb = crumbs.some((crumb) => crumb.trim().toLowerCase() === "shoes");
+  const apparelCrumb = !shoesCrumb && /\b(?:shorts|trousers|pants)\b/i.test(crumbText);
+  if (!shoesCrumb && !apparelCrumb) {
     throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}:${crumbText || "missing"}`);
+  }
+  const nameReason = exclusionReason(tile.name);
+  if (nameReason === "uncertain") throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}`);
+  if (nameReason) throw new Error(`GANNI_PRODUCT_OFF_SCOPE:${tile.variantId}:${nameReason}`);
+  if (apparelCrumb && !descriptionProvesBootConstruction(description)) {
+    throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}:${crumbText}`);
   }
   const images = confirmedGallery(html, tile);
   const sizes = sizesForColor(group, tile.color, tile.modelCode, tile.colorCode);
+  if (apparelCrumb && !provenShoeSizes(html, sizes.map((size) => size.size))) {
+    throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}:${crumbText}`);
+  }
   const category = ganniFootwearCategory(tile.name, description);
+  const breadcrumbNote = apparelCrumb
+    ? `Official breadcrumb ${crumbText} is a source metadata error. The women's shoes listing, shoe size chart, construction description, and own packshots identify this as footwear.`
+    : null;
   const collaboration = /\bx\s+/i.test(tile.name);
   return {
     source: GANNI_SLUG,
@@ -583,7 +636,7 @@ function mapTile(tile: GanniTile, html: string, now: string): PilotProduct {
     toeShape: null,
     heelType: null,
     heelHeight: null,
-    details: null,
+    details: breadcrumbNote,
     discoveredAt: now,
     collectionPath: GANNI_SHOES_PATH,
     collectionLabel: "Shoes",

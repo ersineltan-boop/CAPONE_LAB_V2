@@ -91,6 +91,7 @@ function productPage(input: {
   crumb?: string;
   imageModel?: string;
   description?: string;
+  shoeChart?: string;
 }): string {
   const colorCode = input.colorCode ?? "099";
   const imageModel = input.imageModel ?? input.model;
@@ -128,6 +129,7 @@ function productPage(input: {
     <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
   </head><body>
     <a id="${input.color}" class="btn selected js-variation--color"></a>
+    ${input.shoeChart ?? ""}
     <div data-images-switcher-list-desktop="${JSON.stringify(images).replaceAll("\"", "&quot;")}"></div>
     <div class="b-badge">${input.badge ?? "Web Only"}</div>
   </body></html>`;
@@ -181,6 +183,19 @@ function mockHttp(options: {
     },
   };
 }
+
+function shoeChart(rows: Array<[eu: string, us: string, uk: string, kr: string]>): string {
+  const objects = rows.map(([eu, us, uk, kr]) =>
+    `{"GANNI size (EU)":"${eu}","value":"${eu}","US":"${us}","IT":"${eu}","AU":"4","UK":"${uk}","KR":"${kr}"}`);
+  return `<script type="application/json">${objects.join(",")}</script>`;
+}
+
+const SHOE_CHART = shoeChart([
+  ["35", "5", "2", "220"],
+  ["36", "6", "3", "230"],
+]);
+
+const BOOT_CONSTRUCTION = "These boots feature elastic panels, toe cap details, pull tabs and chunky cleated soles.";
 
 describe("GANNI official Germany English shoes", () => {
   it("reconciles one official colorway with gallery, sizes and a baseline that is not NEW", async () => {
@@ -264,6 +279,104 @@ describe("GANNI official Germany English shoes", () => {
     expect(result.errors).toEqual([]);
     expect(result.exclusions).toEqual([]);
     expect(result.products[0]).toMatchObject({ category: "SNEAKER", hasNewBadge: false });
+  });
+
+  it("treats a shorts breadcrumb as metadata when the shoes listing, size chart, construction and own images agree", async () => {
+    const result = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({
+            ...SHOE,
+            crumb: "Trousers & Shorts",
+            description: BOOT_CONSTRUCTION,
+            shoeChart: SHOE_CHART,
+          }),
+        },
+      },
+    }));
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]).toMatchObject({
+      category: "ANKLE_BOOT",
+      hasNewBadge: false,
+      productUrl: productUrl(SHOE.model, SHOE.slug),
+    });
+    expect(result.products[0]!.details).toContain("Trousers & Shorts");
+    expect(result.products[0]!.details).toContain("source metadata error");
+    expect(result.endListingTotal).toBe(1);
+  });
+
+  it("does not accept a shorts breadcrumb from the title alone, from a shorts description, from apparel sizes, or from a foreign image", async () => {
+    const titleOnly = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({
+            ...SHOE,
+            crumb: "Shorts",
+            description: "These boots are black.",
+            shoeChart: SHOE_CHART,
+          }),
+        },
+      },
+    }));
+    expect(titleOnly.errors).toEqual(["GANNI_UNPROVEN_TYPE:S270509937:Shorts"]);
+    expect(titleOnly.products).toEqual([]);
+
+    const shorts = tile({
+      id: "T1",
+      model: "T1",
+      name: "Tailored Shorts in Black",
+      color: "Black",
+      slug: "tailored-shorts-in-black",
+    });
+    const realShorts = await collectGanni(mockHttp({ listing: listing(shorts, 1) }));
+    expect(realShorts.errors).toEqual([]);
+    expect(realShorts.products).toEqual([]);
+    expect(realShorts.exclusions[0]?.reason).toBe("non-footwear");
+
+    const apparelDescription = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({
+            ...SHOE,
+            crumb: "Shorts",
+            description: "These shorts have a relaxed fit and an elastic waist.",
+            shoeChart: SHOE_CHART,
+          }),
+        },
+      },
+    }));
+    expect(apparelDescription.errors).toEqual(["GANNI_UNPROVEN_TYPE:S270509937:Shorts"]);
+
+    const apparelSizes = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({
+            ...SHOE,
+            crumb: "Shorts",
+            description: BOOT_CONSTRUCTION,
+            shoeChart: SHOE_CHART,
+            sizes: ["32", "34"],
+          }),
+        },
+      },
+    }));
+    expect(apparelSizes.errors).toEqual(["GANNI_UNPROVEN_TYPE:S270509937:Shorts"]);
+
+    const foreign = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({
+            ...SHOE,
+            crumb: "Shorts",
+            description: BOOT_CONSTRUCTION,
+            shoeChart: SHOE_CHART,
+            imageModel: "S9999",
+          }),
+        },
+      },
+    }));
+    expect(foreign.errors[0]).toContain("GANNI_GALLERY_FOREIGN");
+    expect(foreign.products).toEqual([]);
   });
 
   it("fails closed when a shoes listing and the product breadcrumb disagree", async () => {
