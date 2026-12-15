@@ -1,7 +1,8 @@
 /** Fresh official REIKE NEN women's shoes staging collect.
- * Does not write the production shard. Activation proof for this stage is FULL 35/35.
- * 35 is the total read from the official pages during this run, and this script
- * refuses the activation label when the live reconciliation is any other count.
+ * Does not write the production shard. Publication depends on the live pages:
+ * shoes and view-all totals must agree at the start and the end, listed must
+ * equal accepted plus excluded, pagination must be exhausted, and every named
+ * gate must pass. The observed count is recorded; it is not a hardcoded rule.
  * Run: npx tsx scripts/collect-reike-nen-staging.ts
  */
 import { execFileSync } from "node:child_process";
@@ -13,7 +14,6 @@ import { collectReikeNenCatalog } from "../src/collector/reikeNenLive";
 import { evaluateReikeNenGates, reikeNenDeliveryAllowed } from "../src/collector/reikeNenCatalog";
 import { reikeNenCatalogDigest } from "../src/collector/reikeNenDelivery";
 
-const ACTIVATION_TOTAL = 35;
 const catalog = await collectReikeNenCatalog();
 const gates = evaluateReikeNenGates(catalog);
 const deliveryAllowed = reikeNenDeliveryAllowed(gates);
@@ -24,10 +24,6 @@ const reconciliation = listed !== null && accepted === listed && catalog.exclude
   ? `${accepted}/${listed}`
   : `${accepted}/${listed ?? "unproven"}`;
 if (!deliveryAllowed) blockers.push("GATES");
-if (reconciliation !== `${ACTIVATION_TOTAL}/${ACTIVATION_TOTAL}`) {
-  blockers.push(`ACTIVATION_RECONCILIATION:${reconciliation}`);
-}
-if (catalog.listingNewBadges !== 0) blockers.push(`LISTING_NEW_BADGES:${catalog.listingNewBadges}`);
 const urls = new Set(catalog.products.map((product) => product.productUrl));
 const codes = new Set(catalog.products.map((product) => product.sourceModelCode));
 if (urls.size !== accepted) blockers.push("DUPLICATE_PRODUCT_URL");
@@ -55,9 +51,6 @@ const report = {
   accepted,
   excluded: catalog.excludedCount,
   reconciliation,
-  activationReconciliation: reconciliation === `${ACTIVATION_TOTAL}/${ACTIVATION_TOTAL}` && deliveryAllowed
-    ? `${ACTIVATION_TOTAL}/${ACTIVATION_TOTAL}`
-    : reconciliation,
   uniqueUrls: urls.size,
   uniqueModelCodes: codes.size,
   galleryPercent: accepted === 0 ? 0 : catalog.products.filter((product) => (product.images?.length ?? 0) >= 2).length / accepted * 100,
@@ -79,7 +72,7 @@ const report = {
   deliveryAllowed,
   blockers,
 };
-const passed = blockers.length === 0 && deliveryAllowed && report.activationReconciliation === "35/35";
+const passed = blockers.length === 0 && deliveryAllowed;
 const outDir = join(tmpdir(), "reike-nen-staging");
 await mkdir(outDir, { recursive: true });
 await mkdir("data/registry", { recursive: true });

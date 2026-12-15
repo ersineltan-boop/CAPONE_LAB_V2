@@ -86,6 +86,72 @@ async function snapshotOtherShards(dir: string, manifest: ModelFamilyDatasetMani
   return hashes;
 }
 
+export interface ReikeNenStagingEvidence {
+  catalogDigest?: string;
+  gitHead?: string;
+  mainSha?: string;
+  /** Ignored. Delivery is decided by evaluateReikeNenGates, not this bag. */
+  gates?: unknown;
+}
+
+/**
+ * The manual publish path recomputes every named gate from the staged catalog.
+ * A report whose boolean bag says the gates passed cannot publish a different
+ * catalog, a different commit, or a different main. This throws before any shard write.
+ */
+export function assertReikeNenStagingEvidence(input: {
+  catalog: ReikeNenCatalog;
+  report: ReikeNenStagingEvidence;
+  gitHead: string;
+  mainSha: string;
+}): ReikeNenGateReport {
+  const digest = reikeNenCatalogDigest(input.catalog);
+  if (!input.report.catalogDigest || input.report.catalogDigest !== digest) {
+    throw new Error("REIKE_NEN_CATALOG_DIGEST_MISMATCH");
+  }
+  if (!input.report.gitHead || input.report.gitHead !== input.gitHead) {
+    throw new Error("REIKE_NEN_GIT_HEAD_MISMATCH");
+  }
+  if (!input.report.mainSha || input.report.mainSha !== input.mainSha) {
+    throw new Error("REIKE_NEN_MAIN_SHA_MISMATCH");
+  }
+  const gates = evaluateReikeNenGates(input.catalog);
+  if (!reikeNenDeliveryAllowed(gates)) {
+    const failed = (Object.entries(gates) as Array<[keyof ReikeNenGateReport, boolean]>)
+      .filter(([, passed]) => !passed)
+      .map(([name]) => name);
+    throw new Error(`REIKE_NEN_GATES_FAILED:${failed.join(",")}`);
+  }
+  const listed = input.catalog.listedCount;
+  const totals = [
+    input.catalog.shoesAtStart.total,
+    input.catalog.shoesAtEnd.total,
+    input.catalog.viewAllAtStart.total,
+    input.catalog.viewAllAtEnd.total,
+  ];
+  if (
+    listed === null
+    || totals.some((value) => value !== listed)
+    || input.catalog.products.length + input.catalog.excludedCount !== listed
+    || !input.catalog.paginationExhausted
+  ) {
+    throw new Error("REIKE_NEN_RECONCILIATION_MISMATCH");
+  }
+  return gates;
+}
+
+/** Evidence is checked before the scheduled last-good writer runs. A rejection leaves every shard untouched. */
+export async function publishReikeNenStaging(input: {
+  root: string;
+  catalog: ReikeNenCatalog;
+  report: ReikeNenStagingEvidence;
+  gitHead: string;
+  mainSha: string;
+}): Promise<ReikeNenRefreshResult> {
+  assertReikeNenStagingEvidence(input);
+  return applyReikeNenDelivery({ root: input.root, catalog: input.catalog });
+}
+
 async function assertOtherShardsUnchanged(dir: string, before: ReadonlyMap<string, string>): Promise<void> {
   for (const [file, hash] of before) {
     const body = await readFile(join(dir, file));

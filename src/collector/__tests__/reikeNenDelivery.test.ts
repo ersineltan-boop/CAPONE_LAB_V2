@@ -13,7 +13,7 @@ import {
   type ReikeNenCollectStatus,
   type ReikeNenPageCensus,
 } from "../reikeNenCatalog";
-import { applyReikeNenDelivery } from "../reikeNenDelivery";
+import { applyReikeNenDelivery, publishReikeNenStaging, reikeNenCatalogDigest } from "../reikeNenDelivery";
 import type { PilotProduct } from "../types";
 
 function image(seed: string, extra = false): string {
@@ -233,5 +233,101 @@ describe("REIKE NEN last-good delivery", () => {
     expect(catalogResult.status).toBe("ACCESS_DENIED");
     expect(catalogResult.products).toEqual([]);
     expect(reikeNenDeliveryAllowed(evaluateReikeNenGates(catalogResult))).toBe(false);
+  });
+});
+
+describe("manual REIKE NEN staging evidence", () => {
+  const head = "e45dcb9d4a4610dae241df7055f8fbb60f396eb1";
+  const main = "b1377e01dbea39aaf22c12671e923498ed0634dd";
+
+  function evidenceFor(products: PilotProduct[]) {
+    const staged = catalog("FULL", products);
+    return {
+      staged,
+      report: {
+        catalogDigest: reikeNenCatalogDigest(staged),
+        gitHead: head,
+        mainSha: main,
+        gates: { full: true, substituted: true },
+      },
+    };
+  }
+
+  async function unchanged(root: string, before: Record<string, Buffer>): Promise<void> {
+    for (const [file, body] of Object.entries(before)) {
+      expect(await readFile(join(root, file))).toEqual(body);
+    }
+  }
+
+  it("rejects a substituted catalog, stale head, stale main, changed total, or blocked collect before any write", async () => {
+    const root = await fixtureRoot();
+    const paths = [
+      "data/multibrand/model-families/brands/reike-nen.json",
+      "data/multibrand/model-families/brands/other.json",
+      "data/multibrand/model-families/brands/zzzz.json",
+      "data/multibrand/model-families/marketplaces/farfetch.json",
+      "data/multibrand/model-families/manifest.json",
+    ];
+    const before = Object.fromEntries(await Promise.all(paths.map(async (file) => [file, await readFile(join(root, file))]))) as Record<string, Buffer>;
+    const { staged, report } = evidenceFor([shoe(1), shoe(2)]);
+
+    await expect(publishReikeNenStaging({
+      root,
+      catalog: catalog("FULL", [shoe(3)]),
+      report,
+      gitHead: head,
+      mainSha: main,
+    })).rejects.toThrow("REIKE_NEN_CATALOG_DIGEST_MISMATCH");
+    await expect(publishReikeNenStaging({
+      root,
+      catalog: staged,
+      report: { ...report, catalogDigest: "0".repeat(64) },
+      gitHead: head,
+      mainSha: main,
+    })).rejects.toThrow("REIKE_NEN_CATALOG_DIGEST_MISMATCH");
+    await expect(publishReikeNenStaging({
+      root,
+      catalog: staged,
+      report,
+      gitHead: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      mainSha: main,
+    })).rejects.toThrow("REIKE_NEN_GIT_HEAD_MISMATCH");
+    await expect(publishReikeNenStaging({
+      root,
+      catalog: staged,
+      report,
+      gitHead: head,
+      mainSha: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    })).rejects.toThrow("REIKE_NEN_MAIN_SHA_MISMATCH");
+
+    const changed = catalog("FULL", [shoe(1), shoe(2)]);
+    changed.shoesAtEnd = { ...changed.shoesAtEnd, total: (changed.shoesAtEnd.total ?? 0) + 1 };
+    await expect(publishReikeNenStaging({
+      root,
+      catalog: changed,
+      report: { ...report, catalogDigest: reikeNenCatalogDigest(changed) },
+      gitHead: head,
+      mainSha: main,
+    })).rejects.toThrow("REIKE_NEN_GATES_FAILED:reconciliation");
+
+    for (const status of ["PARTIAL", "BLOCKED", "ACCESS_DENIED"] as const) {
+      const incoming = catalog(status, [shoe(1)]);
+      await expect(publishReikeNenStaging({
+        root,
+        catalog: incoming,
+        report: {
+          catalogDigest: reikeNenCatalogDigest(incoming),
+          gitHead: head,
+          mainSha: main,
+          gates: { full: true, reconciliation: true, paginationExhausted: true },
+        },
+        gitHead: head,
+        mainSha: main,
+      })).rejects.toThrow("REIKE_NEN_GATES_FAILED");
+    }
+
+    await unchanged(root, before);
+    const retained = JSON.parse((await readFile(join(root, paths[0]!))).toString("utf8"));
+    expect(retained[0].representativeImages).toEqual(["https://ecimg.cafe24img.com/previous.jpg"]);
   });
 });

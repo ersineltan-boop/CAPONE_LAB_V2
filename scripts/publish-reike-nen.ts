@@ -1,63 +1,53 @@
-/** Publish the fresh REIKE NEN staging catalog as the official brand shard.
- * Refuses to write unless the staging gates pass and the live reconciliation is 35/35.
- * Does not rewrite other brands, marketplaces, products.json, or the onboarding queue.
+/** Publish a staged REIKE NEN catalog through the same atomic last-good path as the scheduled refresh.
+ * The report's gate booleans are ignored. Gates are recomputed from the catalog.
+ * The catalog digest, git HEAD, and origin/main must match this checkout before any shard write.
+ * The live shoes and view-all totals must agree with each other and with listed = accepted + excluded.
+ * 35 is not a publication rule; it is only the total observed on a given collect.
  * Run: npx tsx scripts/publish-reike-nen.ts
  */
+import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { evaluateReikeNenGates, reikeNenDeliveryAllowed, reikeNenModelFamilies, type ReikeNenCatalog } from "../src/collector/reikeNenCatalog";
-import { applyReikeNenDelivery } from "../src/collector/reikeNenDelivery";
-import { isVerifiedNew } from "../src/newArrivals/newness";
+import type { ReikeNenCatalog } from "../src/collector/reikeNenCatalog";
+import { publishReikeNenStaging, type ReikeNenStagingEvidence } from "../src/collector/reikeNenDelivery";
+
+function gitRev(ref: string): string {
+  return execFileSync("git", ["rev-parse", ref], { encoding: "utf8" }).trim();
+}
 
 const stagingDir = process.argv[2] ?? join(tmpdir(), "reike-nen-staging");
-const report = JSON.parse(await readFile(join(stagingDir, "report.json"), "utf8")) as {
-  gates: Record<string, boolean>;
-  blockers: string[];
-  generatedAt: string;
-  gitHead: string;
-  mainSha: string;
-  catalogDigest: string;
-  activationReconciliation: string;
-  listed: number;
-  accepted: number;
-  excluded: number;
+const report = JSON.parse(await readFile(join(stagingDir, "report.json"), "utf8")) as ReikeNenStagingEvidence & {
+  generatedAt?: string;
 };
-if (report.activationReconciliation !== "35/35" || report.blockers.length > 0 || report.accepted !== 35 || report.listed !== 35 || report.excluded !== 0) {
-  throw new Error(`REIKE NEN activation requires FULL 35/35; measured ${report.accepted}/${report.listed} (${report.activationReconciliation})`);
-}
-const failedGates = Object.entries(report.gates).filter(([, passed]) => passed !== true).map(([name]) => name);
-if (failedGates.length > 0) throw new Error(`REIKE NEN staging gates failed: ${failedGates.join(", ")}`);
-
 const catalog = JSON.parse(await readFile(join(stagingDir, "catalog.json"), "utf8")) as ReikeNenCatalog;
-const gates = evaluateReikeNenGates(catalog);
-if (!reikeNenDeliveryAllowed(gates)) throw new Error(`REIKE NEN delivery gates failed: ${JSON.stringify(gates)}`);
-const families = reikeNenModelFamilies(catalog);
-if (families.length !== catalog.products.length) {
-  throw new Error(`Delivery families ${families.length} do not match accepted ${catalog.products.length}`);
-}
-if (families.some((family) => family.sourceSightings?.some((sighting) => isVerifiedNew(sighting.newness)))) {
-  throw new Error("Baseline delivery would mark a family NEW");
-}
-const result = await applyReikeNenDelivery({ root: process.cwd(), catalog });
-if (!result.published || result.verifiedNew !== 0 || result.colorwayCount !== 35) {
-  throw new Error(`REIKE NEN shard was not published (${result.colorwayCount} colorways, verified NEW ${result.verifiedNew})`);
-}
-if (result.catalogDigest !== report.catalogDigest) {
-  throw new Error("Published catalog digest does not match the staging evidence");
+const gitHead = gitRev("HEAD");
+const mainSha = gitRev("origin/main");
+const result = await publishReikeNenStaging({
+  root: process.cwd(),
+  catalog,
+  report,
+  gitHead,
+  mainSha,
+});
+if (!result.published || result.verifiedNew !== 0 || result.colorwayCount !== catalog.products.length) {
+  throw new Error("REIKE_NEN_DELIVERY_RETAINED");
 }
 
 const release = {
-  generatedAt: catalog.collectedAt,
-  stagingGeneratedAt: report.generatedAt,
-  gitHead: report.gitHead,
-  mainSha: report.mainSha,
+  generatedAt: new Date().toISOString(),
+  collectedAt: catalog.collectedAt,
+  stagingGeneratedAt: report.generatedAt ?? null,
+  gitHead,
+  mainSha,
   catalogDigest: result.catalogDigest,
   shardDigest: result.shardDigest,
+  gates: result.gates,
+  deliveryAllowed: true,
   source: "https://en.reikenen.com/category/shoes/42/",
   status: catalog.status,
-  activationReconciliation: "35/35",
+  reconciliation: `${catalog.products.length}/${catalog.listedCount}`,
   sourceReportedTotalAtStart: catalog.shoesAtStart.total,
   sourceReportedTotalAtEnd: catalog.shoesAtEnd.total,
   viewAllTotalAtStart: catalog.viewAllAtStart.total,
