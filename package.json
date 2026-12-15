@@ -84,6 +84,7 @@
     "collect:vagabond-staging": "tsx scripts/collect-vagabond-staging.ts",
     "verify:petite-jolie-adapter": "node --import tsx scripts/verify-petite-jolie-adapter.ts",
     "verify:ganni-adapter": "node --import tsx scripts/verify-ganni-live.ts",
+    "verify:gianvito-rossi-adapter": "node --import tsx scripts/verify-gianvito-rossi-adapter.ts",
     "postinstall": "node scripts/hydrate-existing-brand-delivery.mjs"
   },
   "dependencies": {

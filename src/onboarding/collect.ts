@@ -94,6 +94,12 @@ export async function collectCandidateToStaging(input: {
     return collectGanni();
   }
 
+  if (input.slug === "gianvito-rossi" && input.probe.strategy === "salesforce-public") {
+    const { GIANVITO_ROSSI_ORIGIN, collectGianvitoRossi } = await import("../collector/gianvitoRossi");
+    if (new URL(input.sourceUrl).origin !== GIANVITO_ROSSI_ORIGIN) throw new Error("Unregistered Gianvito Rossi source");
+    return collectGianvitoRossi(http);
+  }
+
   if ((input.slug === "casadei" || input.slug === "jil-sander") && input.probe.strategy === "salesforce-public") {
     const { collectOfficialSalesforce } = await import("../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce({ id: input.slug, brand: input.brand, baseUrl: input.sourceUrl, collectionPaths: input.probe.footwearPaths, maxProducts: 200, collectMode: "full" }, http);
