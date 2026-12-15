@@ -216,7 +216,10 @@ const report = {
 const passed = blockers.length === 0 && Object.values(report.gates).every(Boolean);
 const outDir = join(tmpdir(), "aquazzura-staging");
 await mkdir(outDir, { recursive: true });
-await writeFile(join(outDir, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
+await mkdir("data/registry", { recursive: true });
+const reportBody = `${JSON.stringify(report, null, 2)}\n`;
+await writeFile(join(outDir, "report.json"), reportBody);
+await writeFile("data/registry/aquazzura-staging-report.json", reportBody);
 await writeFile(join(outDir, "catalog.json"), JSON.stringify(catalog));
 console.log(JSON.stringify({ passed, outDir, gates: report.gates, blockers, summary: {
   status: catalog.status,
