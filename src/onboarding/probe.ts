@@ -103,6 +103,12 @@ export async function probeBrandSource(input: {
     return probePetiteJolie(input.http);
   }
 
+  if (input.slug === "reike-nen") {
+    const { REIKE_NEN_ORIGIN, probeReikeNen } = await import("../collector/reikeNen");
+    if (new URL(baseUrl).origin !== REIKE_NEN_ORIGIN) throw new Error("Unregistered REIKE NEN source");
+    return probeReikeNen(input.http);
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");

@@ -228,6 +228,11 @@ export async function collectBrandByCollectorType(
     return collectPetiteJolie();
   }
 
+  if (entry.id === "reike-nen") {
+    const { collectReikeNen } = await import("../../collector/reikeNen");
+    return collectReikeNen();
+  }
+
   if (entry.id === "casadei" || entry.id === "jil-sander") {
     const { collectOfficialSalesforce } = await import("../../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce(config);
