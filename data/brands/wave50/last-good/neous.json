@@ -2,8 +2,8 @@
   "slug": "neous",
   "brand": "NEOUS",
   "officialUrl": "https://www.neous.co.uk",
-  "snapshotId": "neous:2026-12-12T15:30:14.345Z",
-  "collectedAt": "2026-12-12T15:30:14.345Z",
+  "snapshotId": "neous:2026-12-15T08:54:16.511Z",
+  "collectedAt": "2026-12-15T08:54:16.511Z",
   "catalogPaths": [
     "/collections/pre-order-aw24-shoes",
     "/collections/autumn-winter-26-shoes",
@@ -28,18 +28,18 @@
     "/collections/shoes-new-in"
   ],
   "coverage": {
-    "sourceTotal": 63,
-    "collected": 63,
+    "sourceTotal": 65,
+    "collected": 65,
     "missing": 0,
     "coverage": 100,
     "excluded": 0,
     "paginationExhausted": true,
-    "galleryComplete": 63,
+    "galleryComplete": 65,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 47,
+  "newArrivalsFootwear": 49,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -704,7 +704,11 @@
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-024.jpg?v=1767787997",
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-062.jpg?v=1767787997",
         "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-060.jpg?v=1767787997",
-        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-026.jpg?v=1767787997"
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/23Dec25-026.jpg?v=1767787997",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDSIDE.jpg?v=1797271164",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDABOVE.jpg?v=1797271164",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDDETAIL.jpg?v=1797271164",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDBACK.jpg?v=1797271164"
       ],
       "variants": [
         {
@@ -724,10 +728,28 @@
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.neous.co.uk/products/berenices-suede-leather-sneakers-sand-cream",
+          "handle": "berenices-suede-leather-sneakers-sand-cream",
+          "title": "BERENICES SNEAKER",
+          "color": "SAND/CREAM",
+          "sku": "00001BN55A10-36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDSIDE.jpg?v=1797271164",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDABOVE.jpg?v=1797271164",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDDETAIL.jpg?v=1797271164",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSANDBACK.jpg?v=1797271164"
+          ],
+          "category": "SNEAKER",
+          "productType": "SNEAKERS",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "neous--beid",
@@ -1148,6 +1170,40 @@
           ],
           "category": "SLINGBACK",
           "productType": "55MM SLINGBACK",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "neous--berenices-sneaker--berenices-python-print-leather-sneakers-snake-black",
+      "brand": "NEOUS",
+      "canonicalName": "Berenices Sneaker",
+      "category": "SNEAKER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKESIDE.jpg?v=1794833220",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKEABOVE.jpg?v=1797271164",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKEDETAIL.jpg?v=1797271164",
+        "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKEBACK.jpg?v=1797271164"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.neous.co.uk/products/berenices-python-print-leather-sneakers-snake-black",
+          "handle": "berenices-python-print-leather-sneakers-snake-black",
+          "title": "BERENICES SNEAKER",
+          "color": "SNAKE",
+          "sku": "00001AP51A01-36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKESIDE.jpg?v=1794833220",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKEABOVE.jpg?v=1797271164",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKEDETAIL.jpg?v=1797271164",
+            "https://cdn.shopify.com/s/files/1/0022/5856/7228/files/BERENICESSNEAKERSNAKEBACK.jpg?v=1797271164"
+          ],
+          "category": "SNEAKER",
+          "productType": "SNEAKERS",
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
@@ -1908,6 +1964,8 @@
     "https://www.neous.co.uk/products/ibor-nappa-leather-slingback-dark-chocolate",
     "https://www.neous.co.uk/products/ibor-grosgrain-slingback-black",
     "https://www.neous.co.uk/products/ibor-nappa-leather-slingback-cream",
+    "https://www.neous.co.uk/products/berenices-python-print-leather-sneakers-snake-black",
+    "https://www.neous.co.uk/products/berenices-suede-leather-sneakers-sand-cream",
     "https://www.neous.co.uk/products/ibor-nappa-leather-slingback-gold",
     "https://www.neous.co.uk/products/pherg-satin-sandals-cream",
     "https://www.neous.co.uk/products/chamu-leather-sandals-gold",

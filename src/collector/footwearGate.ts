@@ -700,6 +700,20 @@ export function evaluateStoredPilotProduct(input: {
     };
   }
 
+  // Gianvito Rossi women's shoes whose own text names no single silhouette.
+  // The official PDP path is the evidence; another host or department is not.
+  const gianvitoOpaque = input.category === "OTHER_FOOTWEAR" &&
+    input.collectionPath === "/mt_en/woman/shoes/" &&
+    /^https:\/\/www\.gianvitorossi\.com\/mt_en\/woman\/shoes\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9.]+\.html$/i.test(input.productUrl);
+  if (gianvitoOpaque) {
+    return {
+      decision: "ACCEPT_FOOTWEAR",
+      category: "OTHER_FOOTWEAR",
+      validationMethod: "STORED_PRODUCT_REVIEW",
+      matchedSignals: ["official-gianvito-rossi-womens-shoes"],
+    };
+  }
+
   const titleSupport = hasTitleHandleFootwearSupport({
     title: input.productName,
     handle,
