@@ -1,4 +1,5 @@
 export { assessAquazzuraCatalog, decideAquazzuraPublish } from "./coverage";
+export { aquazzuraModelFamilies, aquazzuraPilotProducts } from "./delivery";
 export { collectAquazzuraWomensShoes, fetchAquazzuraCategoryTotal } from "./collect";
 export { mapAquazzuraListingItem, officialProductPageAgrees, parseAquazzuraListing } from "./parse";
 export {

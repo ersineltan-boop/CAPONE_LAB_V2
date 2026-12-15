@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { decideAquazzuraPublish } from "../coverage";
 import { collectAquazzuraWomensShoes } from "../collect";
+import { aquazzuraModelFamilies, aquazzuraPilotProducts } from "../delivery";
 import { mapAquazzuraListingItem, officialProductPageAgrees, parseAquazzuraListing } from "../parse";
 import { aquazzuraListingUrl } from "../scope";
 import type { AquazzuraHttp } from "../types";
@@ -308,6 +309,30 @@ describe("Aquazzura official EU women's shoes", () => {
     }), { pageSize: 2 });
     expect(oneNew.status).toBe("FULL");
     expect(oneNew.newProducts).toBe(1);
+  });
+
+  it("delivers a baseline family without treating new-arrivals membership as NEW", async () => {
+    const catalog = await collectAquazzuraWomensShoes(transport({
+      1: {
+        items: [
+          shoe(1, { name: "Sugar Pump 105" }),
+          shoe(2, { name: "Sugar Pump 105" }),
+        ],
+        total: 2,
+      },
+    }), { pageSize: 2 });
+    expect(catalog.status).toBe("FULL");
+    expect(catalog.listedInNewArrivalsShoes).toBe(2);
+    expect(catalog.newProducts).toBe(0);
+    const families = aquazzuraModelFamilies(catalog);
+    expect(families.map((family) => family.modelFamilyId)).toEqual(["aquazzura--sgrhigp0"]);
+    expect(families[0]?.variantCount).toBe(2);
+    expect(families[0]?.sourceSightings?.[0]?.newness?.status).toBe("NOT_VERIFIED");
+    for (const variant of families[0]?.variants ?? []) {
+      expect(variant.images.every((image) => image.includes(`${variant.sku}_`))).toBe(true);
+    }
+    const products = aquazzuraPilotProducts(catalog);
+    expect(products.every((product) => product.hasNewBadge === false && product.isNewArrivalsCollection === false)).toBe(true);
   });
 
   it("refuses a listing response that leaves the official EU shoes endpoint", async () => {
