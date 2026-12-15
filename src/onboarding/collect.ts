@@ -88,6 +88,12 @@ export async function collectCandidateToStaging(input: {
     return collectPetiteJolie(http);
   }
 
+  if (input.slug === "ganni" && input.probe.strategy === "html-listing") {
+    const { GANNI_ORIGIN, collectGanni } = await import("../collector/ganni");
+    if (new URL(input.sourceUrl).origin !== GANNI_ORIGIN) throw new Error("Unregistered GANNI source");
+    return collectGanni();
+  }
+
   if ((input.slug === "casadei" || input.slug === "jil-sander") && input.probe.strategy === "salesforce-public") {
     const { collectOfficialSalesforce } = await import("../collector/salesforceCommerce/integration");
     return collectOfficialSalesforce({ id: input.slug, brand: input.brand, baseUrl: input.sourceUrl, collectionPaths: input.probe.footwearPaths, maxProducts: 200, collectMode: "full" }, http);

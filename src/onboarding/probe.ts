@@ -103,6 +103,12 @@ export async function probeBrandSource(input: {
     return probePetiteJolie(input.http);
   }
 
+  if (input.slug === "ganni") {
+    const { GANNI_ORIGIN, probeGanni } = await import("../collector/ganni");
+    if (new URL(baseUrl).origin !== GANNI_ORIGIN) throw new Error("Unregistered GANNI source");
+    return probeGanni();
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");
