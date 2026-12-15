@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-15T09:57:29.895Z",
-  "totalFamilies": 21811,
-  "shardCount": 70,
+  "generatedAt": "2026-12-15T14:06:29.645Z",
+  "totalFamilies": 21885,
+  "shardCount": 71,
   "shards": [
     {
       "file": "part-000.json",
@@ -52,8 +52,8 @@
     },
     {
       "file": "brands/alohas.json",
-      "familyCount": 253,
-      "bytes": 1730920
+      "familyCount": 268,
+      "bytes": 1795244
     },
     {
       "file": "brands/amina-muaddi.json",
@@ -62,8 +62,8 @@
     },
     {
       "file": "brands/ancient-greek-sandals.json",
-      "familyCount": 445,
-      "bytes": 3083272
+      "familyCount": 468,
+      "bytes": 3145193
     },
     {
       "file": "brands/aquazzura.json",
@@ -107,8 +107,8 @@
     },
     {
       "file": "brands/dolce-vita.json",
-      "familyCount": 763,
-      "bytes": 8025088
+      "familyCount": 764,
+      "bytes": 8031235
     },
     {
       "file": "brands/emme-parsons.json",
@@ -118,7 +118,7 @@
     {
       "file": "brands/exe.json",
       "familyCount": 304,
-      "bytes": 1418316
+      "bytes": 1418325
     },
     {
       "file": "brands/flabelus.json",
@@ -183,7 +183,7 @@
     {
       "file": "brands/le-silla.json",
       "familyCount": 140,
-      "bytes": 1894362
+      "bytes": 1894378
     },
     {
       "file": "brands/lemaire.json",
@@ -273,7 +273,12 @@
     {
       "file": "brands/pretty-ballerinas.json",
       "familyCount": 258,
-      "bytes": 965428
+      "bytes": 967118
+    },
+    {
+      "file": "brands/reike-nen.json",
+      "familyCount": 35,
+      "bytes": 119163
     },
     {
       "file": "brands/repetto.json",

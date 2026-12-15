@@ -2,8 +2,8 @@
   "slug": "pretty-ballerinas",
   "brand": "PRETTY BALLERINAS",
   "officialUrl": "https://www.prettyballerinas.com",
-  "snapshotId": "pretty-ballerinas:2026-12-15T09:40:56.644Z",
-  "collectedAt": "2026-12-15T09:40:56.644Z",
+  "snapshotId": "pretty-ballerinas:2026-12-15T13:50:20.420Z",
+  "collectedAt": "2026-12-15T13:50:20.420Z",
   "catalogPaths": [
     "/collections/collection"
   ],
@@ -11,19 +11,19 @@
     "/collections/new-in"
   ],
   "coverage": {
-    "sourceTotal": 311,
-    "collected": 311,
+    "sourceTotal": 312,
+    "collected": 312,
     "missing": 0,
     "coverage": 100,
     "excluded": 0,
     "paginationExhausted": true,
-    "galleryComplete": 311,
+    "galleryComplete": 312,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
   "newArrivalsFootwear": 48,
-  "referenceFootwearTotal": 311,
+  "referenceFootwearTotal": 312,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": true,
   "referenceNewArrivalsMatch": null,
@@ -2584,7 +2584,12 @@
         "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/51029_E_pers.jpg?v=1774938391",
         "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/51029_E_side.jpg?v=1774938391",
         "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/51029_E_back.jpg?v=1792665931",
-        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/51029_E_det.jpg?v=1774938391"
+        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/51029_E_det.jpg?v=1774938391",
+        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_top.jpg?v=1792680338",
+        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_pers.jpg?v=1792680338",
+        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_side.jpg?v=1792680338",
+        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_back.jpg?v=1792680338",
+        "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_det.jpg?v=1792680337"
       ],
       "variants": [
         {
@@ -2605,10 +2610,29 @@
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://www.prettyballerinas.com/products/loafers-ella-marrones-ante-5",
+          "handle": "loafers-ella-marrones-ante-5",
+          "title": "Loafers Ella Marrones Ante",
+          "color": "Loafers Ella Marrones Ante",
+          "sku": "43726_008_350",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_top.jpg?v=1792680338",
+            "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_pers.jpg?v=1792680338",
+            "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_side.jpg?v=1792680338",
+            "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_back.jpg?v=1792680338",
+            "https://cdn.shopify.com/s/files/1/0874/5870/9770/files/43726_008_det.jpg?v=1792680337"
+          ],
+          "category": "LOAFER",
+          "productType": "43726_008",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
       "isNew": false,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "pretty-ballerinas--loafer-ella-rojos-ante",
@@ -10737,6 +10761,7 @@
     "https://www.prettyballerinas.com/products/bailarinas-kristen-blancos-piel-2",
     "https://www.prettyballerinas.com/products/bailarinas-rosario-azules-ante-3",
     "https://www.prettyballerinas.com/products/bailarinas-odile-marrones-piel",
+    "https://www.prettyballerinas.com/products/loafers-ella-marrones-ante-5",
     "https://www.prettyballerinas.com/products/loafers-ella-negros-piel-6",
     "https://www.prettyballerinas.com/products/bailarinas-nicole-azules-piel-2",
     "https://www.prettyballerinas.com/products/bailarinas-nicole-rojos-piel-3",

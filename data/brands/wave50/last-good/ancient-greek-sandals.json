@@ -2,8 +2,8 @@
   "slug": "ancient-greek-sandals",
   "brand": "ANCIENT GREEK SANDALS",
   "officialUrl": "https://www.ancient-greek-sandals.com",
-  "snapshotId": "ancient-greek-sandals:2026-12-06T11:23:24.353Z",
-  "collectedAt": "2026-12-06T11:23:24.353Z",
+  "snapshotId": "ancient-greek-sandals:2026-12-15T13:03:19.864Z",
+  "collectedAt": "2026-12-15T13:03:19.864Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,18 +11,18 @@
     "/collections/womens-sandals-new-in"
   ],
   "coverage": {
-    "sourceTotal": 947,
-    "collected": 947,
+    "sourceTotal": 953,
+    "collected": 953,
     "missing": 0,
     "coverage": 100,
-    "excluded": 266,
+    "excluded": 251,
     "paginationExhausted": true,
-    "galleryComplete": 947,
+    "galleryComplete": 953,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 44,
+  "newArrivalsFootwear": 62,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -3725,6 +3725,78 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--aristea-stitch",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Aristea Stitch",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_1.webp?v=1795525842",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/aristea_stitch.webp?v=1795526003",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_2.webp?v=1795525842",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_3.webp?v=1795525842",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_4.webp?v=1795525842"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/aristea-stitch",
+          "handle": "aristea-stitch",
+          "title": "Aristea Stitch Black",
+          "color": "Black",
+          "sku": "12793_1047_00039",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_1.webp?v=1795525842",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/aristea_stitch.webp?v=1795526003",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_2.webp?v=1795525842",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_3.webp?v=1795525842",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00039_4.webp?v=1795525842"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--aristea-stitch--aristea-stitch-1",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Aristea Stitch",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_1.webp?v=1795775941",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_2.webp?v=1795775941",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/aristea_stitch.webp?v=1795526003",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_3.webp?v=1795775941",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_4.webp?v=1795775941"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/aristea-stitch-1",
+          "handle": "aristea-stitch-1",
+          "title": "Aristea Stitch Brown",
+          "color": "Brown",
+          "sku": "12793_1047_00113",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_1.webp?v=1795775941",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_2.webp?v=1795775941",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/aristea_stitch.webp?v=1795526003",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_3.webp?v=1795775941",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12793_1047_00113_4.webp?v=1795775941"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--arodo",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Arodo",
@@ -4178,42 +4250,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12578_1072_00077_2.webp?v=1765801751",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12578_1072_00077_3.webp?v=1765801751",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12578_1072_00077_4.webp?v=1765801751"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--astro",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Astro",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_10714_1047_00358_1.jpg?v=1737028757",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_10714_1047_00358_2.jpg?v=1737028757",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/ASTRO.png?v=1737028786",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0006_10714_1047_00358_3.jpg?v=1737028757",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_10714_1047_00358_4.jpg?v=1737637909"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/astro",
-          "handle": "astro",
-          "title": "Astro Natural/Platinum",
-          "color": "Natural/Platinum",
-          "sku": "10714_1047_00358",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_10714_1047_00358_1.jpg?v=1737028757",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_10714_1047_00358_2.jpg?v=1737028757",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/ASTRO.png?v=1737028786",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0006_10714_1047_00358_3.jpg?v=1737028757",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_10714_1047_00358_4.jpg?v=1737637909"
           ],
           "category": "SANDAL",
           "productType": "",
@@ -4700,6 +4736,152 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--charys-2flatform",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Charys 2flatform",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0017_12327_1051_00660_1.jpg?v=1737029002",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0018_12327_1051_00660_2.jpg?v=1737029002",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/charys_vachetta.png?v=1737029082",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0020_12327_1051_00660_4.jpg?v=1737029002",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0019_12327_1051_00660_3.jpg?v=1737637889"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/charys-2flatform-1",
+          "handle": "charys-2flatform-1",
+          "title": "Charys 2Flatform",
+          "color": null,
+          "sku": "12327_1051_00660",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0017_12327_1051_00660_1.jpg?v=1737029002",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0018_12327_1051_00660_2.jpg?v=1737029002",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/charys_vachetta.png?v=1737029082",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0020_12327_1051_00660_4.jpg?v=1737029002",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0019_12327_1051_00660_3.jpg?v=1737637889"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--charys-2flatform--charys-2flatform-6",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Charys 2flatform",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0021_12327_1052_00039_1.jpg?v=1737029143",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0022_12327_1052_00039_2.jpg?v=1737029143",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0023_12327_1052_00039_3.jpg?v=1737029143",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12327_1052_00039_4.jpg?v=1737029143"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/charys-2flatform-6",
+          "handle": "charys-2flatform-6",
+          "title": "Charys 2Flatform",
+          "color": null,
+          "sku": "12327_1052_00039",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0021_12327_1052_00039_1.jpg?v=1737029143",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0022_12327_1052_00039_2.jpg?v=1737029143",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0023_12327_1052_00039_3.jpg?v=1737029143",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12327_1052_00039_4.jpg?v=1737029143"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--charys-2flatform--charys-2flatform-9",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Charys 2flatform",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12327_1170_00239_1.jpg?v=1739802347",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3539.jpg?v=1744028755",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_12327_1170_00239_2.jpg?v=1744028755",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_12327_1170_00239_3.jpg?v=1744028755",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0007_12327_1170_00239_4.jpg?v=1744028755",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MConverter.eu_CHARYS2FLATFORMCANVAS_cbf30f4d-b1e1-4762-aff7-b9206d297a23.webp?v=1748335439"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/charys-2flatform-9",
+          "handle": "charys-2flatform-9",
+          "title": "Charys 2Flatform",
+          "color": null,
+          "sku": "12327_1170_00239",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12327_1170_00239_1.jpg?v=1739802347",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3539.jpg?v=1744028755",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_12327_1170_00239_2.jpg?v=1744028755",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_12327_1170_00239_3.jpg?v=1744028755",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0007_12327_1170_00239_4.jpg?v=1744028755",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MConverter.eu_CHARYS2FLATFORMCANVAS_cbf30f4d-b1e1-4762-aff7-b9206d297a23.webp?v=1748335439"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--charys-2flatform--charys-2flatform-10",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Charys 2flatform",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_1.jpg?v=1741082680",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_2.jpg?v=1741082680",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3539.jpg?v=1744028755",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_3.jpg?v=1744028746",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_4.jpg?v=1744028746",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MConverter.eu_CHARYS2FLATFORMCANVAS_26adc212-32f2-49aa-ad8a-a01b3895bc54.webp?v=1748335417"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/charys-2flatform-10",
+          "handle": "charys-2flatform-10",
+          "title": "Charys 2Flatform",
+          "color": null,
+          "sku": "12327_1170_00334",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_1.jpg?v=1741082680",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_2.jpg?v=1741082680",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3539.jpg?v=1744028755",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_3.jpg?v=1744028746",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12327_1170_00334_4.jpg?v=1744028746",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MConverter.eu_CHARYS2FLATFORMCANVAS_26adc212-32f2-49aa-ad8a-a01b3895bc54.webp?v=1748335417"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--charys-comfort-black",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Charys Comfort Black",
@@ -4964,40 +5146,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--charys-footbed-cotto",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Charys Footbed Cotto",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_1.jpg?v=1739971888",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_2.jpg?v=1739971888",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_3.jpg?v=1739971888",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_4.jpg?v=1739971888"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/charys-footbed-1",
-          "handle": "charys-footbed-1",
-          "title": "Charys Footbed Natural/Cotto",
-          "color": "Charys Footbed Natural/Cotto",
-          "sku": "12439_1170_00334",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_1.jpg?v=1739971888",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_2.jpg?v=1739971888",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_3.jpg?v=1739971888",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1170_00334_4.jpg?v=1739971888"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "ancient-greek-sandals--charys-footbed-off",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Charys Footbed Off",
@@ -5024,40 +5172,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12439_1051_00379_4.webp?v=1771508989"
           ],
           "category": "THONG",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--charys-footbed",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Charys Footbed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12439_1062_00010_1.jpg?v=1752046956",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_12439_1062_00010_2.jpg?v=1752046956",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_12439_1062_00010_3.jpg?v=1752046956",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0007_12439_1062_00010_4.jpg?v=1752046956"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/charys-footbed-4",
-          "handle": "charys-footbed-4",
-          "title": "Charys Footbed Red",
-          "color": "Red",
-          "sku": "12439_1062_00010",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12439_1062_00010_1.jpg?v=1752046956",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_12439_1062_00010_2.jpg?v=1752046956",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_12439_1062_00010_3.jpg?v=1752046956",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0007_12439_1062_00010_4.jpg?v=1752046956"
-          ],
-          "category": "SANDAL",
           "productType": "",
           "inNewArrivals": false,
           "isNew": false,
@@ -6778,6 +6892,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--daphnae-earthy",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Daphnae Earthy",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_1.webp?v=1795775998",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_2.webp?v=1795775998",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_3.webp?v=1795775998",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_4.webp?v=1795775998"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/daphnae-6",
+          "handle": "daphnae-6",
+          "title": "Daphnae Earthy",
+          "color": null,
+          "sku": "10158_1080_00832",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_1.webp?v=1795775998",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_2.webp?v=1795775998",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_3.webp?v=1795775998",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00832_4.webp?v=1795775998"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--daphnae--daphnae-4",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Daphnae",
@@ -6850,43 +6998,41 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--daria",
+      "modelFamilyId": "ancient-greek-sandals--daphnae--daphnae-5",
       "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Daria",
+      "canonicalName": "Daphnae",
       "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_1.webp?v=1765877201",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_2.webp?v=1765877201",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/darianatural.webp?v=1765877400",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_3.webp?v=1765877252",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_4.webp?v=1765877252"
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_1.webp?v=1795776023",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_2.webp?v=1795776024",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_3.webp?v=1795776024",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_4.webp?v=1795776024"
       ],
       "variants": [
         {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/daria-1",
-          "handle": "daria-1",
-          "title": "Daria Black",
-          "color": "Black",
-          "sku": "12573_1051_00039",
+          "productUrl": "https://www.ancient-greek-sandals.com/products/daphnae-5",
+          "handle": "daphnae-5",
+          "title": "Daphnae Pink",
+          "color": "Pink",
+          "sku": "10158_1080_00405",
           "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_1.webp?v=1765877201",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_2.webp?v=1765877201",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/darianatural.webp?v=1765877400",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_3.webp?v=1765877252",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12573_1051_00039_4.webp?v=1765877252"
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_1.webp?v=1795776023",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_2.webp?v=1795776024",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_3.webp?v=1795776024",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10158_1080_00405_4.webp?v=1795776024"
           ],
           "category": "SANDAL",
           "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--daria--daria-2",
+      "modelFamilyId": "ancient-greek-sandals--daria",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Daria",
       "category": "SANDAL",
@@ -7344,44 +7490,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--desmos-footbed-cotto",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Desmos Footbed Cotto",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0009_12346_1170_00334_1.jpg?v=1739800117",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3511.jpg?v=1744028714",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0010_12346_1170_00334_2.jpg?v=1744028714",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0011_12346_1170_00334_3.jpg?v=1744028695",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12346_1170_00334_4.jpg?v=1744028695",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MConverter.eu_DESMOSFOOTBEDCANVAS.webp?v=1750158623"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/desmos-footbed-4",
-          "handle": "desmos-footbed-4",
-          "title": "Desmos Footbed Natural/Cotto",
-          "color": "Desmos Footbed Natural/Cotto",
-          "sku": "12346_1170_00334",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0009_12346_1170_00334_1.jpg?v=1739800117",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3511.jpg?v=1744028714",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0010_12346_1170_00334_2.jpg?v=1744028714",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0011_12346_1170_00334_3.jpg?v=1744028695",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_12346_1170_00334_4.jpg?v=1744028695",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MConverter.eu_DESMOSFOOTBEDCANVAS.webp?v=1750158623"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "ancient-greek-sandals--desmos-footbed-prune",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Desmos Footbed Prune",
@@ -7419,6 +7527,34 @@
     },
     {
       "modelFamilyId": "ancient-greek-sandals--desmotis",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Desmotis",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/11772_1051_00202_2_9c4d11f0-4853-4f1b-910c-cad343ebe4c4.jpg?v=1727058851"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/desmotis-fluo-yellow",
+          "handle": "desmotis-fluo-yellow",
+          "title": "Desmotis",
+          "color": null,
+          "sku": "11772_1051_00202",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/11772_1051_00202_2_9c4d11f0-4853-4f1b-910c-cad343ebe4c4.jpg?v=1727058851"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--desmotis--desmotis-black",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Desmotis",
       "category": "SANDAL",
@@ -7702,6 +7838,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--doris-earthy",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Doris Earthy",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_1.webp?v=1795776049",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_2.webp?v=1795776049",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_3.webp?v=1795776049",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_4.webp?v=1795776049"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/doris-3",
+          "handle": "doris-3",
+          "title": "Doris Earthy",
+          "color": null,
+          "sku": "12662_1080_00832",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_1.webp?v=1795776049",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_2.webp?v=1795776049",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_3.webp?v=1795776049",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00832_4.webp?v=1795776049"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--doris",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Doris",
@@ -7724,6 +7894,40 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00216_2.webp?v=1793627448",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00216_3.webp?v=1793627448",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00216_4.webp?v=1793627448"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--doris-nautical",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Doris Nautical",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_1.webp?v=1795776292",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_2.webp?v=1795776292",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_3.webp?v=1795776292",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_4.webp?v=1795776292"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/doris-4",
+          "handle": "doris-4",
+          "title": "Doris Nautical",
+          "color": null,
+          "sku": "12662_1080_00910",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_1.webp?v=1795776292",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_2.webp?v=1795776292",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_3.webp?v=1795776292",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12662_1080_00910_4.webp?v=1795776292"
           ],
           "category": "SANDAL",
           "productType": "",
@@ -8676,42 +8880,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/eleftheriastitch.webp?v=1765876570",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00039_3.webp?v=1765876508",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00039_4.webp?v=1765876508"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--eleftheria-stitch--eleftheria-stitch-1",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Eleftheria Stitch",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_1.webp?v=1765876485",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/eleftheriastitch.webp?v=1765876570",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_2.webp?v=1765876485",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_3.webp?v=1765876485",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_4.webp?v=1765876485"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/eleftheria-stitch-1",
-          "handle": "eleftheria-stitch-1",
-          "title": "Eleftheria Stitch Brown",
-          "color": "Brown",
-          "sku": "12584_1047_00113",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_1.webp?v=1765876485",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/eleftheriastitch.webp?v=1765876570",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_2.webp?v=1765876485",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_3.webp?v=1765876485",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12584_1047_00113_4.webp?v=1765876485"
           ],
           "category": "SANDAL",
           "productType": "",
@@ -10010,6 +10178,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--etheria-raffia",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Etheria Raffia",
+      "category": "WEDGE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_1.webp?v=1770368269",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_2.webp?v=1770368269",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_3.webp?v=1770368269",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_4.webp?v=1770368269"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/etheria-raffia",
+          "handle": "etheria-raffia",
+          "title": "Etheria Raffia Natural",
+          "color": "Natural",
+          "sku": "12652_1114_00317",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_1.webp?v=1770368269",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_2.webp?v=1770368269",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_3.webp?v=1770368269",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12652_1114_00317_4.webp?v=1770368269"
+          ],
+          "category": "WEDGE",
+          "productType": "",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--etheria--etheria-6",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Etheria",
@@ -10036,42 +10238,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12517_1011_00452_4.webp?v=1774513065"
           ],
           "category": "THONG",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--evriali-footbed",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Evriali Footbed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_12345_1038_00827_1.jpg?v=1737029647",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/EVRIALI_FOOTBED.png?v=1737660197",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0006_12345_1038_00827_2.jpg?v=1737029647",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_12345_1038_00827_3.jpg?v=1737029647",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_12345_1038_00827_4.jpg?v=1737637721"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/evriali-footbed-1",
-          "handle": "evriali-footbed-1",
-          "title": "Evriali Footbed Rich Pink",
-          "color": "Rich Pink",
-          "sku": "12345_1038_00827",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_12345_1038_00827_1.jpg?v=1737029647",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/EVRIALI_FOOTBED.png?v=1737660197",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0006_12345_1038_00827_2.jpg?v=1737029647",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_12345_1038_00827_3.jpg?v=1737029647",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_12345_1038_00827_4.jpg?v=1737637721"
-          ],
-          "category": "SANDAL",
           "productType": "",
           "inNewArrivals": false,
           "isNew": false,
@@ -13725,6 +13891,40 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--irida-stich",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Irida Stich",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_1.webp?v=1795776667",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_2.webp?v=1795776667",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_3.webp?v=1795776667",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_4.webp?v=1795776667"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/irida-stitch-3",
+          "handle": "irida-stitch-3",
+          "title": "Irida Stich Brown",
+          "color": "Brown",
+          "sku": "12579_1047_00113",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_1.webp?v=1795776667",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_2.webp?v=1795776667",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_3.webp?v=1795776667",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00113_4.webp?v=1795776667"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--irida-stitch-off",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Irida Stitch Off",
@@ -13794,6 +13994,40 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--irida-stitch--irida-stitch-2",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Irida Stitch",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_1.webp?v=1795433386",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_2.webp?v=1795433387",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_3.webp?v=1795433387",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_4.webp?v=1795433387"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/irida-stitch-2",
+          "handle": "irida-stitch-2",
+          "title": "Irida Stitch Tan",
+          "color": "Tan",
+          "sku": "12579_1047_00659",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_1.webp?v=1795433386",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_2.webp?v=1795433387",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_3.webp?v=1795433387",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12579_1047_00659_4.webp?v=1795433387"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -15430,6 +15664,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--kaliki",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Kaliki",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_1.webp?v=1795776735",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_2.webp?v=1795776735",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_3.webp?v=1795776735",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_4.webp?v=1795776735"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/kaliki",
+          "handle": "kaliki",
+          "title": "Kaliki Tan",
+          "color": "Tan",
+          "sku": "12790_1047_00659",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_1.webp?v=1795776735",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_2.webp?v=1795776735",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_3.webp?v=1795776735",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12790_1047_00659_4.webp?v=1795776735"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--kallisti",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Kallisti",
@@ -16134,78 +16402,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/KARINA.webp?v=1772193897",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1051_00379_3.webp?v=1772193935",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1051_00379_4.webp?v=1772193944"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--karina-shells-sahara",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Karina Shells Sahara",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_1.webp?v=1770367707",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/00370792_0015_27336.webp?v=1772534721",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_2.webp?v=1772534713",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_3.webp?v=1772534713",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_4.webp?v=1772534713"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/karina-7",
-          "handle": "karina-7",
-          "title": "Karina Shells Sahara",
-          "color": null,
-          "sku": "12333_1180_00884",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_1.webp?v=1770367707",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/00370792_0015_27336.webp?v=1772534721",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_2.webp?v=1772534713",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_3.webp?v=1772534713",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12333_1180_00884_4.webp?v=1772534713"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--kasteli",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Kasteli",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_1.webp?v=1774514766",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_2.webp?v=1774514766",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/00370792_0015_27030.webp?v=1774514766",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_3.webp?v=1774513378",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_4.webp?v=1774513378"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/kasteli",
-          "handle": "kasteli",
-          "title": "Kasteli Khaki",
-          "color": "Khaki",
-          "sku": "12660_1004_00235",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_1.webp?v=1774514766",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_2.webp?v=1774514766",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/00370792_0015_27030.webp?v=1774514766",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_3.webp?v=1774513378",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12660_1004_00235_4.webp?v=1774513378"
           ],
           "category": "SANDAL",
           "productType": "",
@@ -17500,6 +17696,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--leftheri",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Leftheri",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_1.webp?v=1795776760",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_2.webp?v=1795776760",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_3.webp?v=1795776760",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_4.webp?v=1795776760"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/leftheri",
+          "handle": "leftheri",
+          "title": "Leftheri Black",
+          "color": "Black",
+          "sku": "12791_1047_00039",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_1.webp?v=1795776760",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_2.webp?v=1795776760",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_3.webp?v=1795776760",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00039_4.webp?v=1795776760"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--leftheri-comfort",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Leftheri Comfort",
@@ -17533,6 +17763,40 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--leftheri--leftheri-1",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Leftheri",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_1.webp?v=1795776818",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_2.webp?v=1795776818",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_3.webp?v=1795776818",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_4.webp?v=1795776818"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/leftheri-1",
+          "handle": "leftheri-1",
+          "title": "Leftheri Tan",
+          "color": "Tan",
+          "sku": "12791_1047_00659",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_1.webp?v=1795776818",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_2.webp?v=1795776818",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_3.webp?v=1795776818",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12791_1047_00659_4.webp?v=1795776818"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -18068,42 +18332,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/LYNX.png?v=1737030846",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_12329_1047_00670_3.jpg?v=1737030846",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_12329_1047_00670_4.jpg?v=1737637633"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--lynx--lynx",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Lynx",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0011_12329_1047_00358_1.jpg?v=1737030815",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/LYNX.png?v=1737030846",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0010_12329_1047_00358_2.jpg?v=1737030815",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0009_12329_1047_00358_3.jpg?v=1737030815",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0008_12329_1047_00358_4.jpg?v=1737637647"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/lynx",
-          "handle": "lynx",
-          "title": "Lynx Natural/Platinum",
-          "color": "Natural/Platinum",
-          "sku": "12329_1047_00358",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0011_12329_1047_00358_1.jpg?v=1737030815",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/LYNX.png?v=1737030846",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0010_12329_1047_00358_2.jpg?v=1737030815",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0009_12329_1047_00358_3.jpg?v=1737030815",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0008_12329_1047_00358_4.jpg?v=1737637647"
           ],
           "category": "SANDAL",
           "productType": "",
@@ -18658,42 +18886,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_10434_1062_00813_2.jpg?v=1740583127",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_10434_1062_00813_3.jpg?v=1740583127",
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_10434_1062_00813_4.jpg?v=1740583127"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--marilyn",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Marilyn",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0012_12343_1160_00421_1.jpg?v=1737031008",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0013_12343_1160_00421_2.jpg?v=1737660247",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MARILYN.png?v=1737660258",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0014_12343_1160_00421_3.jpg?v=1737031008",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0015_12343_1160_00421_4.jpg?v=1737637613"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/marilyn-2",
-          "handle": "marilyn-2",
-          "title": "Marilyn Platinum",
-          "color": "Platinum",
-          "sku": "12343_1160_00421",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0012_12343_1160_00421_1.jpg?v=1737031008",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0013_12343_1160_00421_2.jpg?v=1737660247",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/MARILYN.png?v=1737660258",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0014_12343_1160_00421_3.jpg?v=1737031008",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0015_12343_1160_00421_4.jpg?v=1737637613"
           ],
           "category": "SANDAL",
           "productType": "",
@@ -19690,6 +19882,74 @@
       ],
       "isNew": false,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--nara",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Nara",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_1.webp?v=1797322215",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_2.webp?v=1797322215",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_3.webp?v=1797322215",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_4.webp?v=1797322215"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/nara-2",
+          "handle": "nara-2",
+          "title": "Nara Brown",
+          "color": "Brown",
+          "sku": "12792_1047_00113",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_1.webp?v=1797322215",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_2.webp?v=1797322215",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_3.webp?v=1797322215",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00113_4.webp?v=1797322215"
+          ],
+          "category": "THONG",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--nara--nara-1",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Nara",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_1.webp?v=1797320382",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_2.webp?v=1797320383",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_3.webp?v=1797320382",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_4.webp?v=1797320383"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/nara-1",
+          "handle": "nara-1",
+          "title": "Nara Tan",
+          "color": "Tan",
+          "sku": "12792_1047_00659",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_1.webp?v=1797320382",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_2.webp?v=1797320383",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_3.webp?v=1797320382",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12792_1047_00659_4.webp?v=1797320383"
+          ],
+          "category": "THONG",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "ancient-greek-sandals--natali-sabot",
@@ -22472,42 +22732,6 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--polistra-footbed",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Polistra Footbed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_1.jpg?v=1743083683",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3305.jpg?v=1744028393",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_2.jpg?v=1744028331",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_3.jpg?v=1744028331",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_4.jpg?v=1744028331"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/polistra-footbed-1",
-          "handle": "polistra-footbed-1",
-          "title": "Polistra Footbed Platinum",
-          "color": "Platinum",
-          "sku": "12480_1047_00421",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_1.jpg?v=1743083683",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3305.jpg?v=1744028393",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_2.jpg?v=1744028331",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_3.jpg?v=1744028331",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12480_1047_00421_4.jpg?v=1744028331"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "ancient-greek-sandals--politia",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Politia",
@@ -23132,6 +23356,40 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--saionara-banana-cotto",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Saionara Banana Cotto",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_1.webp?v=1795777028",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_2.webp?v=1795777028",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_3.webp?v=1795777028",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_4.webp?v=1795777027"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-12",
+          "handle": "saionara-12",
+          "title": "Saionara Banana/Cotto",
+          "color": "Saionara Banana/Cotto",
+          "sku": "10930_1025_00913",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_1.webp?v=1795777028",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_2.webp?v=1795777028",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_3.webp?v=1795777028",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00913_4.webp?v=1795777027"
+          ],
+          "category": "THONG",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--saionara-beads",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Saionara Beads",
@@ -23436,6 +23694,40 @@
       "canonicalName": "Saionara Cotto",
       "category": "THONG",
       "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_1.webp?v=1795777047",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_2.webp?v=1795777047",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_3.webp?v=1795777047",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_4.webp?v=1795777047"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-10",
+          "handle": "saionara-10",
+          "title": "Saionara Cotto/Orange",
+          "color": "Orange",
+          "sku": "10930_1025_00911",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_1.webp?v=1795777047",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_2.webp?v=1795777047",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_3.webp?v=1795777047",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00911_4.webp?v=1795777047"
+          ],
+          "category": "THONG",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--saionara-cotto--saionara-8",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Saionara Cotto",
+      "category": "THONG",
+      "images": [
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00889_1.webp?v=1771570540",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/saionara.webp?v=1778748745",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00889_2.webp?v=1771570540",
@@ -23535,9 +23827,9 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--saionara-jelly-black",
+      "modelFamilyId": "ancient-greek-sandals--saionara-jelly",
       "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Saionara Jelly Black",
+      "canonicalName": "Saionara Jelly",
       "category": "THONG",
       "images": [
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0023_12245_1148_00039_1.webp?v=1766144057",
@@ -23545,11 +23837,6 @@
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0022_12245_1148_00039_3.webp?v=1766144057",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0021_12245_1148_00039_4.webp?v=1766144057",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0020_12245_1148_00039_5.webp?v=1766144057",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_AGS_1465.jpg?v=1742465370",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3467.jpg?v=1744028626",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0007_AGS_1467.jpg?v=1744028626",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_AGS_1464.jpg?v=1744028626",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_AGS_1466.jpg?v=1744028626",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0015_12245_1148_00374_1.webp?v=1766144652",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12245_1148_00374_2.webp?v=1766144652",
         "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0014_12245_1148_00374_3.webp?v=1766144652",
@@ -23561,7 +23848,7 @@
           "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-jelly-black",
           "handle": "saionara-jelly-black",
           "title": "Saionara Jelly Black",
-          "color": null,
+          "color": "Black",
           "sku": "12245_1148_00039",
           "images": [
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0023_12245_1148_00039_1.webp?v=1766144057",
@@ -23577,29 +23864,10 @@
           "newnessEvidence": null
         },
         {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-jelly",
-          "handle": "saionara-jelly",
-          "title": "Saionara Jelly Clear",
-          "color": "Saionara Jelly Clear",
-          "sku": "12245_1172_00145",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0005_AGS_1465.jpg?v=1742465370",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3467.jpg?v=1744028626",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0007_AGS_1467.jpg?v=1744028626",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0004_AGS_1464.jpg?v=1744028626",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0006_AGS_1466.jpg?v=1744028626"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
           "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-jelly-nude",
           "handle": "saionara-jelly-nude",
           "title": "Saionara Jelly Nude",
-          "color": "Saionara Jelly Nude",
+          "color": "Nude",
           "sku": "12245_1148_00374",
           "images": [
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0015_12245_1148_00374_1.webp?v=1766144652",
@@ -23953,6 +24221,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "ancient-greek-sandals--saionara-off",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Saionara Off",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_1.webp?v=1795777328",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_2.webp?v=1795777328",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_3.webp?v=1795777328",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_4.webp?v=1795777328"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-9",
+          "handle": "saionara-9",
+          "title": "Saionara Off White/Blue",
+          "color": "White/Blue",
+          "sku": "10930_1025_00623",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_1.webp?v=1795777328",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_2.webp?v=1795777328",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_3.webp?v=1795777328",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00623_4.webp?v=1795777328"
+          ],
+          "category": "THONG",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "ancient-greek-sandals--saionara-off-cotto",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Saionara Off Cotto",
@@ -23986,6 +24288,40 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "ancient-greek-sandals--saionara--saionara-11",
+      "brand": "ANCIENT GREEK SANDALS",
+      "canonicalName": "Saionara",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_1.webp?v=1795777353",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_2.webp?v=1795777353",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_3.webp?v=1795777353",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_4.webp?v=1795777353"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-11",
+          "handle": "saionara-11",
+          "title": "Saionara Pink/Wine",
+          "color": "Pink/Wine",
+          "sku": "10930_1025_00912",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_1.webp?v=1795777353",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_2.webp?v=1795777353",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_3.webp?v=1795777353",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/10930_1025_00912_4.webp?v=1795777353"
+          ],
+          "category": "THONG",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -24061,43 +24397,41 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--saionara-rope",
+      "modelFamilyId": "ancient-greek-sandals--saionara-raffia--saionara-raffia-2",
       "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Saionara Rope",
-      "category": "THONG",
+      "canonicalName": "Saionara Raffia",
+      "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_1.webp?v=1769158849",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_2.webp?v=1769158849",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3666.webp?v=1769158849",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_3.webp?v=1769158849",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_4.webp?v=1769158849"
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_1.webp?v=1795777383",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_2.webp?v=1795777383",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_3.webp?v=1795777383",
+        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_4.webp?v=1795777383"
       ],
       "variants": [
         {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-rope",
-          "handle": "saionara-rope",
-          "title": "Saionara Rope Beige",
-          "color": "Beige",
-          "sku": "12452_1164_00034",
+          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-raffia-2",
+          "handle": "saionara-raffia-2",
+          "title": "Saionara Raffia Pink",
+          "color": "Pink",
+          "sku": "12650_1114_00405",
           "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_1.webp?v=1769158849",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_2.webp?v=1769158849",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3666.webp?v=1769158849",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_3.webp?v=1769158849",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00034_4.webp?v=1769158849"
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_1.webp?v=1795777383",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_2.webp?v=1795777383",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_3.webp?v=1795777383",
+            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12650_1114_00405_4.webp?v=1795777383"
           ],
-          "category": "THONG",
+          "category": "SANDAL",
           "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--saionara-rope--saionara-rope-1",
+      "modelFamilyId": "ancient-greek-sandals--saionara-rope",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Saionara Rope",
       "category": "THONG",
@@ -24231,42 +24565,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00405_4.webp?v=1765873730"
           ],
           "category": "THONG",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--saionara-rope--saionara-rope-3",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Saionara Rope",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_1.webp?v=1769158574",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_2.webp?v=1769158574",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3666.webp?v=1769158849",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_3.webp?v=1769158638",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_4.webp?v=1769158638"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/saionara-rope-3",
-          "handle": "saionara-rope-3",
-          "title": "Saionara Rope Red",
-          "color": "Red",
-          "sku": "12452_1164_00452",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_1.webp?v=1769158574",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_2.webp?v=1769158574",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/agc3666.webp?v=1769158849",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_3.webp?v=1769158638",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12452_1164_00452_4.webp?v=1769158638"
-          ],
-          "category": "SANDAL",
           "productType": "",
           "inNewArrivals": false,
           "isNew": false,
@@ -27839,42 +28137,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--the-slipper-black--the-slipper-31",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "The Slipper Black",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_1.webp?v=1771508756",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_2.webp?v=1771508756",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/slipperpolivachetta.webp?v=1771508756",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_3.webp?v=1771508748",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_4.webp?v=1771508748"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/the-slipper-31",
-          "handle": "the-slipper-31",
-          "title": "The Slipper Black",
-          "color": null,
-          "sku": "12302_1177_00039",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_1.webp?v=1771508756",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_2.webp?v=1771508756",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/slipperpolivachetta.webp?v=1771508756",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_3.webp?v=1771508748",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/12302_1177_00039_4.webp?v=1771508748"
-          ],
-          "category": "LOAFER",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "ancient-greek-sandals--the-slipper-brown",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "The Slipper Brown",
@@ -29209,40 +29471,6 @@
             "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_10652_1051_00317_3.jpg?v=1738597371"
           ],
           "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "ancient-greek-sandals--thong-jelly-all",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Thong Jelly All",
-      "category": "THONG",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0006_thong_jelly_total_blue_side_view_LOW.jpg?v=1752055162",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_thong_jelly_total_blue_top_view_LOW.jpg?v=1752055162",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_thong_jelly_total_blue_3_4_view_LOW.jpg?v=1752055162",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_thong_jelly_total_blue_back_view_LOW.jpg?v=1752055162"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/thong-jelly",
-          "handle": "thong-jelly",
-          "title": "Thong Jelly All Blue",
-          "color": "Blue",
-          "sku": "12514_1011_00002",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0006_thong_jelly_total_blue_side_view_LOW.jpg?v=1752055162",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0007_thong_jelly_total_blue_top_view_LOW.jpg?v=1752055162",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0004_thong_jelly_total_blue_3_4_view_LOW.jpg?v=1752055162",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/crop_new_0005_thong_jelly_total_blue_back_view_LOW.jpg?v=1752055162"
-          ],
-          "category": "THONG",
           "productType": "",
           "inNewArrivals": false,
           "isNew": false,
@@ -30901,40 +31129,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "ancient-greek-sandals--zoi-crystals",
-      "brand": "ANCIENT GREEK SANDALS",
-      "canonicalName": "Zoi Crystals",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0010_zoi_crystals_blue_green_side_view_LOW.jpg?v=1747913800",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0011_zoi_crystals_blue_green_top_view_LOW.jpg?v=1747913800",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0008_zoi_crystals_blue_green_3_4_view_LOW.jpg?v=1747913800",
-        "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0009_zoi_crystals_blue_green_back_view_LOW.jpg?v=1747913800"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://www.ancient-greek-sandals.com/products/zoi-crystals-2",
-          "handle": "zoi-crystals-2",
-          "title": "Zoi Crystals Blue/Green",
-          "color": "Blue/Green",
-          "sku": "12518_1166_00851",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0010_zoi_crystals_blue_green_side_view_LOW.jpg?v=1747913800",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0011_zoi_crystals_blue_green_top_view_LOW.jpg?v=1747913800",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0008_zoi_crystals_blue_green_3_4_view_LOW.jpg?v=1747913800",
-            "https://cdn.shopify.com/s/files/1/0603/6573/3958/files/cropnew_0009_zoi_crystals_blue_green_back_view_LOW.jpg?v=1747913800"
-          ],
-          "category": "SANDAL",
-          "productType": "",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "ancient-greek-sandals--zoi-crystals-clear-cotto",
       "brand": "ANCIENT GREEK SANDALS",
       "canonicalName": "Zoi Crystals Clear Cotto",
@@ -31247,6 +31441,8 @@
     "https://www.ancient-greek-sandals.com/products/aristea-black",
     "https://www.ancient-greek-sandals.com/products/aristea-natural",
     "https://www.ancient-greek-sandals.com/products/aristea-off-white",
+    "https://www.ancient-greek-sandals.com/products/aristea-stitch",
+    "https://www.ancient-greek-sandals.com/products/aristea-stitch-1",
     "https://www.ancient-greek-sandals.com/products/arodo",
     "https://www.ancient-greek-sandals.com/products/aroula-black",
     "https://www.ancient-greek-sandals.com/products/aroula-chestnut",
@@ -31262,7 +31458,6 @@
     "https://www.ancient-greek-sandals.com/products/asteras-1",
     "https://www.ancient-greek-sandals.com/products/asteras-silver",
     "https://www.ancient-greek-sandals.com/products/astriti-stitch",
-    "https://www.ancient-greek-sandals.com/products/astro",
     "https://www.ancient-greek-sandals.com/products/atheras-1",
     "https://www.ancient-greek-sandals.com/products/audrey",
     "https://www.ancient-greek-sandals.com/products/bomba",
@@ -31277,6 +31472,10 @@
     "https://www.ancient-greek-sandals.com/products/celia-natural",
     "https://www.ancient-greek-sandals.com/products/celia-platinum",
     "https://www.ancient-greek-sandals.com/products/cerastes-glove-off-white",
+    "https://www.ancient-greek-sandals.com/products/charys-2flatform-1",
+    "https://www.ancient-greek-sandals.com/products/charys-2flatform-6",
+    "https://www.ancient-greek-sandals.com/products/charys-2flatform-9",
+    "https://www.ancient-greek-sandals.com/products/charys-2flatform-10",
     "https://www.ancient-greek-sandals.com/products/charys-comfort",
     "https://www.ancient-greek-sandals.com/products/charys-comfort-natural-vachetta",
     "https://www.ancient-greek-sandals.com/products/charys-comfort-off-white",
@@ -31285,9 +31484,7 @@
     "https://www.ancient-greek-sandals.com/products/charys-footbed-3",
     "https://www.ancient-greek-sandals.com/products/charys-footbed-5",
     "https://www.ancient-greek-sandals.com/products/charys-footbed-6",
-    "https://www.ancient-greek-sandals.com/products/charys-footbed-1",
     "https://www.ancient-greek-sandals.com/products/charys-footbed-7",
-    "https://www.ancient-greek-sandals.com/products/charys-footbed-4",
     "https://www.ancient-greek-sandals.com/products/charys-low-wedge-3",
     "https://www.ancient-greek-sandals.com/products/charys-low-wedge",
     "https://www.ancient-greek-sandals.com/products/charys-low-wedge-4",
@@ -31350,14 +31547,15 @@
     "https://www.ancient-greek-sandals.com/products/daphnae-black-vachetta",
     "https://www.ancient-greek-sandals.com/products/daphnae-2",
     "https://www.ancient-greek-sandals.com/products/daphnae-cotto",
+    "https://www.ancient-greek-sandals.com/products/daphnae-6",
     "https://www.ancient-greek-sandals.com/products/daphnae",
     "https://www.ancient-greek-sandals.com/products/daphnae-4",
     "https://www.ancient-greek-sandals.com/products/daphnae-natural",
     "https://www.ancient-greek-sandals.com/products/daphnae-3",
     "https://www.ancient-greek-sandals.com/products/daphnae-off-white",
+    "https://www.ancient-greek-sandals.com/products/daphnae-5",
     "https://www.ancient-greek-sandals.com/products/daphnae-platinum",
     "https://www.ancient-greek-sandals.com/products/daphnae-silver",
-    "https://www.ancient-greek-sandals.com/products/daria-1",
     "https://www.ancient-greek-sandals.com/products/daria-2",
     "https://www.ancient-greek-sandals.com/products/daria",
     "https://www.ancient-greek-sandals.com/products/daryl",
@@ -31368,13 +31566,13 @@
     "https://www.ancient-greek-sandals.com/products/delos-217-platinum",
     "https://www.ancient-greek-sandals.com/products/desmos-black",
     "https://www.ancient-greek-sandals.com/products/desmos-footbed-1",
-    "https://www.ancient-greek-sandals.com/products/desmos-footbed-4",
     "https://www.ancient-greek-sandals.com/products/desmos-footbed-2",
     "https://www.ancient-greek-sandals.com/products/desmos-natural",
     "https://www.ancient-greek-sandals.com/products/desmos-off-white",
     "https://www.ancient-greek-sandals.com/products/desmos-platinum",
     "https://www.ancient-greek-sandals.com/products/desmos-silver",
     "https://www.ancient-greek-sandals.com/products/desmos-white",
+    "https://www.ancient-greek-sandals.com/products/desmotis-fluo-yellow",
     "https://www.ancient-greek-sandals.com/products/desmotis-black",
     "https://www.ancient-greek-sandals.com/products/dimitra-coral",
     "https://www.ancient-greek-sandals.com/products/dimitra-eco-paprika",
@@ -31383,7 +31581,9 @@
     "https://www.ancient-greek-sandals.com/products/dionysia-off-white",
     "https://www.ancient-greek-sandals.com/products/dirki-studs",
     "https://www.ancient-greek-sandals.com/products/dokos-red",
+    "https://www.ancient-greek-sandals.com/products/doris-3",
     "https://www.ancient-greek-sandals.com/products/doris-2",
+    "https://www.ancient-greek-sandals.com/products/doris-4",
     "https://www.ancient-greek-sandals.com/products/drama-new-cotto",
     "https://www.ancient-greek-sandals.com/products/drama-new-natural",
     "https://www.ancient-greek-sandals.com/products/dryad-black",
@@ -31412,7 +31612,6 @@
     "https://www.ancient-greek-sandals.com/products/eleftheria-onda-blue-mix",
     "https://www.ancient-greek-sandals.com/products/eleftheria-1",
     "https://www.ancient-greek-sandals.com/products/eleftheria-stitch",
-    "https://www.ancient-greek-sandals.com/products/eleftheria-stitch-1",
     "https://www.ancient-greek-sandals.com/products/eleftheria-stitch-2",
     "https://www.ancient-greek-sandals.com/products/eleftheria-tube-2",
     "https://www.ancient-greek-sandals.com/products/eleftheria-tube",
@@ -31452,8 +31651,8 @@
     "https://www.ancient-greek-sandals.com/products/etheria-5",
     "https://www.ancient-greek-sandals.com/products/etheria-low-wedge-1",
     "https://www.ancient-greek-sandals.com/products/etheria-2",
+    "https://www.ancient-greek-sandals.com/products/etheria-raffia",
     "https://www.ancient-greek-sandals.com/products/etheria-6",
-    "https://www.ancient-greek-sandals.com/products/evriali-footbed-1",
     "https://www.ancient-greek-sandals.com/products/eygenia-clear-yellow",
     "https://www.ancient-greek-sandals.com/products/fay-mid-wedge-platinum",
     "https://www.ancient-greek-sandals.com/products/fedra",
@@ -31567,8 +31766,10 @@
     "https://www.ancient-greek-sandals.com/products/irida-black",
     "https://www.ancient-greek-sandals.com/products/irida-natural",
     "https://www.ancient-greek-sandals.com/products/irida-off-white",
+    "https://www.ancient-greek-sandals.com/products/irida-stitch-3",
     "https://www.ancient-greek-sandals.com/products/irida-stitch-1",
     "https://www.ancient-greek-sandals.com/products/irida-stitch",
+    "https://www.ancient-greek-sandals.com/products/irida-stitch-2",
     "https://www.ancient-greek-sandals.com/products/irini-clog",
     "https://www.ancient-greek-sandals.com/products/irini-clog-1",
     "https://www.ancient-greek-sandals.com/products/irini-jelly",
@@ -31616,6 +31817,7 @@
     "https://www.ancient-greek-sandals.com/products/kalada-1",
     "https://www.ancient-greek-sandals.com/products/kalamida",
     "https://www.ancient-greek-sandals.com/products/kalamida-1",
+    "https://www.ancient-greek-sandals.com/products/kaliki",
     "https://www.ancient-greek-sandals.com/products/kallisti",
     "https://www.ancient-greek-sandals.com/products/kallisti-1",
     "https://www.ancient-greek-sandals.com/products/kallisti-2",
@@ -31637,8 +31839,6 @@
     "https://www.ancient-greek-sandals.com/products/karina-5",
     "https://www.ancient-greek-sandals.com/products/karina-3",
     "https://www.ancient-greek-sandals.com/products/karina-4",
-    "https://www.ancient-greek-sandals.com/products/karina-7",
-    "https://www.ancient-greek-sandals.com/products/kasteli",
     "https://www.ancient-greek-sandals.com/products/kasteli-1",
     "https://www.ancient-greek-sandals.com/products/katerina-sandal-all-platinum",
     "https://www.ancient-greek-sandals.com/products/katerina-sandal-black",
@@ -31676,7 +31876,9 @@
     "https://www.ancient-greek-sandals.com/products/latria-5",
     "https://www.ancient-greek-sandals.com/products/latria-off-white",
     "https://www.ancient-greek-sandals.com/products/leda",
+    "https://www.ancient-greek-sandals.com/products/leftheri",
     "https://www.ancient-greek-sandals.com/products/leftheri-comfort-black",
+    "https://www.ancient-greek-sandals.com/products/leftheri-1",
     "https://www.ancient-greek-sandals.com/products/lesvos-210-black",
     "https://www.ancient-greek-sandals.com/products/lilea",
     "https://www.ancient-greek-sandals.com/products/lira-black",
@@ -31695,7 +31897,6 @@
     "https://www.ancient-greek-sandals.com/products/lito-platinum",
     "https://www.ancient-greek-sandals.com/products/lito-silver",
     "https://www.ancient-greek-sandals.com/products/lynx-1",
-    "https://www.ancient-greek-sandals.com/products/lynx",
     "https://www.ancient-greek-sandals.com/products/lysistrate-natural-platinum",
     "https://www.ancient-greek-sandals.com/products/madison",
     "https://www.ancient-greek-sandals.com/products/maria-black",
@@ -31714,7 +31915,6 @@
     "https://www.ancient-greek-sandals.com/products/marilisa-sabot",
     "https://www.ancient-greek-sandals.com/products/marilisa-sabot-2",
     "https://www.ancient-greek-sandals.com/products/marilisa-sabot-1",
-    "https://www.ancient-greek-sandals.com/products/marilyn-2",
     "https://www.ancient-greek-sandals.com/products/marios-schwab-black",
     "https://www.ancient-greek-sandals.com/products/marios-schwab-natural",
     "https://www.ancient-greek-sandals.com/products/maska",
@@ -31751,6 +31951,8 @@
     "https://www.ancient-greek-sandals.com/products/flip-flop-chestnut",
     "https://www.ancient-greek-sandals.com/products/flip-flop-natural",
     "https://www.ancient-greek-sandals.com/products/flip-flop-platinum",
+    "https://www.ancient-greek-sandals.com/products/nara-2",
+    "https://www.ancient-greek-sandals.com/products/nara-1",
     "https://www.ancient-greek-sandals.com/products/natali-sabot",
     "https://www.ancient-greek-sandals.com/products/natali-sabot-2",
     "https://www.ancient-greek-sandals.com/products/natali-sabot-1",
@@ -31838,7 +32040,6 @@
     "https://www.ancient-greek-sandals.com/products/polis-black",
     "https://www.ancient-greek-sandals.com/products/polis-natural",
     "https://www.ancient-greek-sandals.com/products/polis-platinum",
-    "https://www.ancient-greek-sandals.com/products/polistra-footbed-1",
     "https://www.ancient-greek-sandals.com/products/politia-1",
     "https://www.ancient-greek-sandals.com/products/politia",
     "https://www.ancient-greek-sandals.com/products/polytimi-black",
@@ -31857,6 +32058,7 @@
     "https://www.ancient-greek-sandals.com/products/saionara-all-off-white",
     "https://www.ancient-greek-sandals.com/products/saionara-all-platinum",
     "https://www.ancient-greek-sandals.com/products/saionara-all-red",
+    "https://www.ancient-greek-sandals.com/products/saionara-12",
     "https://www.ancient-greek-sandals.com/products/saionara-beads",
     "https://www.ancient-greek-sandals.com/products/saionara-beads-1",
     "https://www.ancient-greek-sandals.com/products/saionara-beads-2",
@@ -31865,12 +32067,12 @@
     "https://www.ancient-greek-sandals.com/products/saionara",
     "https://www.ancient-greek-sandals.com/products/saionara-2",
     "https://www.ancient-greek-sandals.com/products/saionara-5",
+    "https://www.ancient-greek-sandals.com/products/saionara-10",
     "https://www.ancient-greek-sandals.com/products/saionara-8",
     "https://www.ancient-greek-sandals.com/products/saionara-crystals-2",
     "https://www.ancient-greek-sandals.com/products/saionara-crystals-3",
     "https://www.ancient-greek-sandals.com/products/saionara-jelly-black",
     "https://www.ancient-greek-sandals.com/products/saionara-jelly-clear",
-    "https://www.ancient-greek-sandals.com/products/saionara-jelly",
     "https://www.ancient-greek-sandals.com/products/saionara-jelly-1",
     "https://www.ancient-greek-sandals.com/products/saionara-jelly-clear-caramel",
     "https://www.ancient-greek-sandals.com/products/saionara-jelly-3",
@@ -31882,15 +32084,16 @@
     "https://www.ancient-greek-sandals.com/products/saionara-low-wedge-1",
     "https://www.ancient-greek-sandals.com/products/saionara-natural",
     "https://www.ancient-greek-sandals.com/products/saionara-6",
+    "https://www.ancient-greek-sandals.com/products/saionara-9",
     "https://www.ancient-greek-sandals.com/products/saionara-7",
+    "https://www.ancient-greek-sandals.com/products/saionara-11",
     "https://www.ancient-greek-sandals.com/products/saionara-raffia",
     "https://www.ancient-greek-sandals.com/products/saionara-raffia-1",
-    "https://www.ancient-greek-sandals.com/products/saionara-rope",
+    "https://www.ancient-greek-sandals.com/products/saionara-raffia-2",
     "https://www.ancient-greek-sandals.com/products/saionara-rope-1",
     "https://www.ancient-greek-sandals.com/products/saionara-rope-2",
     "https://www.ancient-greek-sandals.com/products/saionara-rope-5",
     "https://www.ancient-greek-sandals.com/products/saionara-rope-6",
-    "https://www.ancient-greek-sandals.com/products/saionara-rope-3",
     "https://www.ancient-greek-sandals.com/products/saionara-rope-4",
     "https://www.ancient-greek-sandals.com/products/saionara-4",
     "https://www.ancient-greek-sandals.com/products/saionara-stitch",
@@ -32003,7 +32206,6 @@
     "https://www.ancient-greek-sandals.com/products/the-slipper-9",
     "https://www.ancient-greek-sandals.com/products/the-slipper-20",
     "https://www.ancient-greek-sandals.com/products/the-slipper-23",
-    "https://www.ancient-greek-sandals.com/products/the-slipper-31",
     "https://www.ancient-greek-sandals.com/products/the-slipper-5",
     "https://www.ancient-greek-sandals.com/products/the-slipper-30",
     "https://www.ancient-greek-sandals.com/products/the-slipper-19",
@@ -32042,7 +32244,6 @@
     "https://www.ancient-greek-sandals.com/products/thelma-fringe",
     "https://www.ancient-greek-sandals.com/products/themis-low-lago",
     "https://www.ancient-greek-sandals.com/products/themis-natural",
-    "https://www.ancient-greek-sandals.com/products/thong-jelly",
     "https://www.ancient-greek-sandals.com/products/thyone",
     "https://www.ancient-greek-sandals.com/products/thyone-1",
     "https://www.ancient-greek-sandals.com/products/titania-1",
@@ -32090,7 +32291,6 @@
     "https://www.ancient-greek-sandals.com/products/zerelia-dark-brown",
     "https://www.ancient-greek-sandals.com/products/zoe-natural",
     "https://www.ancient-greek-sandals.com/products/zoi-crystals-1",
-    "https://www.ancient-greek-sandals.com/products/zoi-crystals-2",
     "https://www.ancient-greek-sandals.com/products/zoi-crystals",
     "https://www.ancient-greek-sandals.com/products/zoi-5",
     "https://www.ancient-greek-sandals.com/products/zoi",
