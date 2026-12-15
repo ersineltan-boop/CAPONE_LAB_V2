@@ -224,7 +224,7 @@ const NON_FOOTWEAR_PATTERNS = [
 ];
 
 const FOOTWEAR_COLLECTION_HINT =
-  /shoe|footwear|heel|sandal|boot|flat|pump|mule|loafer|sneaker|sapato|sapatos|soca|socas|salto|bota|botas|sapatilha|rasteira|chinelo|mocassim|escarpin|chaussure|bottine|ballerine/i;
+  /shoe|footwear|heel|sandal|boot|flat|pump|mule|loafer|sneaker|sapato|sapatos|soca|socas|salto|bota|botas|sapatilha|rasteira|chinelo|mocassim|t[eêé]nis|tamanco|clog|escarpin|chaussure|bottine|ballerine/i;
 
 const MENS_ONLY_HINT = /\bmen\b|\bmen'?s\b|\bmens\b|\bhomme\b|\bman\b|\bboy?s\b/i;
 const WOMENS_HINT = /\bwomen\b|\bwomen'?s\b|\bwomens\b|\bfemme\b|\bladies\b|\bwoman\b|\bgirl?s\b/i;
@@ -330,6 +330,13 @@ export function hasStrongNonFootwearSignal(input: FootwearGateInput): string | n
   const officialBoots = explicitShoeType && input.fromVerifiedFootwearCollection === true &&
     /^(?:https:\/\/www\.farfetch\.com)?\/uk\/shopping\/women\/boots-1\/items\.aspx$/.test(input.collectionPath ?? '');
   let constructionSignals = rawSignals;
+  const officialPetiteJolieFootwear = input.fromVerifiedFootwearCollection === true &&
+    /^https:\/\/(?:www\.)?petitejolie\.com\.br\/[a-z0-9-]+\/p(?:[?#]|$)/i.test(input.officialProductUrl || input.handle || "") &&
+    /^(?:BOOT|ANKLE BOOT|PUMP|SLINGBACK|BALLERINA|MARY JANE|LOAFER|MULE|SANDAL|THONG|WEDGE|SNEAKER|OTHER FOOTWEAR)$/i.test(input.productType?.trim() ?? "") &&
+    /^(?:Chinelo|Sandália|Bota|Tamanco|Tênis|Sapatilha|Mocassim)\b/i.test(input.title.trim());
+  if (officialPetiteJolieFootwear && /\bjeans blue\b/i.test(input.title)) {
+    constructionSignals = constructionSignals.replace(/\bjeans[ -]+blue\b/gi, "denim-blue");
+  }
   if (officialBoots && /\b(?:boots?|booties) with pouch\s*$/i.test(input.title))
     constructionSignals = constructionSignals.replace(/\b(boots?|booties)[ -]+with[ -]+pouch\b/gi,'$1');
   if (officialBoots && /\b\d+(?:\.\d+)?mm pouch boots?\s*$/i.test(input.title))
@@ -631,15 +638,20 @@ export function evaluateStoredPilotProduct(input: {
   const handle = officialRingBallerina ? input.productUrl : extractHandleFromProductUrl(input.productUrl);
   const verifiedFarfetchCollection = /^https:\/\/www\.farfetch\.com\/uk\/shopping\/women\/[^/?#]+-item-\d+\.aspx$/.test(input.productUrl) &&
     /^https:\/\/www\.farfetch\.com\/uk\/shopping\/women\/(?:trainers|boots|pumps|sandals|ballerinas|loafers|mules|espadrilles|derby-oxford-shoes|flip-flops-slides|slippers)-1\/items\.aspx$/.test(input.sourceCategoryUrl ?? '');
+  const verifiedPetiteJolieCollection = input.category !== null && input.category !== "OTHER_FOOTWEAR" &&
+    /^https:\/\/(?:www\.)?petitejolie\.com\.br\/[a-z0-9-]+\/p(?:[?#]|$)/i.test(input.productUrl) &&
+    /^\/Calçados\/[^/]+\//i.test(input.sourceCategoryPath ?? input.collectionPath ?? "");
 
   const nonFootwearGate = evaluateFootwearProduct({
     title: input.productName,
-    productType: officialRingBallerina ? "Ballerina" : verifiedFarfetchCollection ? "Shoes" : "",
-    tags: verifiedFarfetchCollection ? ['women'] : [],
+    productType: officialRingBallerina ? "Ballerina" : verifiedFarfetchCollection ? "Shoes" : verifiedPetiteJolieCollection ? input.category!.replaceAll("_", " ") : "",
+    tags: verifiedFarfetchCollection ? ['women'] : verifiedPetiteJolieCollection ? ["Feminino", "Calçados"] : [],
     handle,
     officialProductUrl: input.productUrl,
-    fromVerifiedFootwearCollection: verifiedFarfetchCollection,
-    collectionPath: verifiedFarfetchCollection ? input.sourceCategoryPath ?? input.sourceCategoryUrl ?? undefined : undefined,
+    fromVerifiedFootwearCollection: verifiedFarfetchCollection || verifiedPetiteJolieCollection,
+    collectionPath: verifiedFarfetchCollection
+      ? input.sourceCategoryPath ?? input.sourceCategoryUrl ?? undefined
+      : verifiedPetiteJolieCollection ? input.sourceCategoryPath ?? input.collectionPath ?? undefined : undefined,
   });
 
   if (nonFootwearGate.decision === "EXCLUDE_NON_FOOTWEAR") {
