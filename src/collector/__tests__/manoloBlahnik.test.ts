@@ -192,6 +192,21 @@ describe("Manolo Blahnik official US women's style", () => {
     expect(unproven.errors).toEqual([`MANOLO_UNPROVEN_TYPE:${SHOE.id}:Cream Satin Pleat Detail`]);
   });
 
+  it("fails closed instead of choosing between duplicate size SKUs or stock states", async () => {
+    const ambiguousPage = productPage(SHOE).replace(
+      '{"id":"65","label":"39","products":["110458"],"saleable":{"110458":true}}',
+      '{"id":"65","label":"39","products":["110458","110460"],"saleable":{"110458":true,"110460":false}}',
+    );
+    const result = await collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 1) },
+      [productUrl(SHOE.slug, SHOE.id)]: { text: ambiguousPage },
+    }));
+
+    expect(result.errors).toEqual([`MANOLO_SIZE_IDENTITY:${SHOE.id}`]);
+    expect(result.paginationExhausted).toBe(false);
+    expect(result.products).toEqual([]);
+  });
+
   it("fails closed when the official next page is missing", async () => {
     const result = await collectManoloBlahnik(mockHttp({
       [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 2, NEXT) },

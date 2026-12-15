@@ -354,9 +354,18 @@ function sizesFor(html: string, productId: string): PilotProduct["sourceSizes"] 
     const label = option.label?.trim() ?? "";
     if (!/^\d{2}(?:\.\d)?$/.test(label) || seen.has(label)) throw new Error(`MANOLO_SIZE_IDENTITY:${productId}`);
     seen.add(label);
-    const sku = option.products?.find((value) => value.trim())?.trim() ?? "";
-    if (!sku) throw new Error(`MANOLO_SIZE_IDENTITY:${productId}`);
-    const selectable = option.saleable ? Object.values(option.saleable).some(Boolean) : null;
+    const skus = [...new Set((option.products ?? []).map((value) => value.trim()).filter(Boolean))];
+    if (skus.length !== 1) throw new Error(`MANOLO_SIZE_IDENTITY:${productId}`);
+    const sku = skus[0]!;
+    const availability = Object.entries(option.saleable ?? {});
+    if (availability.length > 0 && (
+      availability.length !== 1 ||
+      availability[0]?.[0] !== sku ||
+      typeof availability[0]?.[1] !== "boolean"
+    )) {
+      throw new Error(`MANOLO_SIZE_IDENTITY:${productId}`);
+    }
+    const selectable = availability.length === 1 ? availability[0]![1] : null;
     sizes.push({ size: label, displaySize: label, sku, selectable });
   }
   return sizes;
