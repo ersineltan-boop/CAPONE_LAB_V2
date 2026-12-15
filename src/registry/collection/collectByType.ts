@@ -228,6 +228,11 @@ export async function collectBrandByCollectorType(
     return collectPetiteJolie();
   }
 
+  if (entry.id === "reike-nen") {
+    const { collectReikeNen } = await import("../../collector/reikeNen");
+    return collectReikeNen();
+  }
+
   if (entry.id === "gianvito-rossi") {
     const { collectGianvitoRossi } = await import("../../collector/gianvitoRossi");
     return collectGianvitoRossi();
