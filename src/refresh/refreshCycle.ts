@@ -70,6 +70,7 @@ export async function buildRefreshCyclePlan(root: string) {
     { id: "expansion", brands: active(EXPANSION_REFRESH_IDS), marketplaces: [], scripts: [["refresh-expansion-brands.ts"]], reports: ["data/onboarding/staging/expansion-refresh/report.json"] },
     { id: "priority", brands: active(["massimo-dutti", "ala-a", "maison-margiela"]), marketplaces: [], scripts: [["refresh-priority-sources.ts"]], reports: ["data/onboarding/staging/priority-refresh/report.json"] },
     { id: "hispanitas", brands: active(["hispanitas"]), marketplaces: [], scripts: [["collect-hispanitas-staging.ts"]], reports: ["data/registry/hispanitas-staging-report.json"] },
+    { id: "aquazzura", brands: active(["aquazzura"]), marketplaces: [], scripts: [["refresh-aquazzura.ts"]], reports: ["data/registry/aquazzura-staging-report.json"] },
     { id: "reike-nen", brands: active(["reike-nen"]), marketplaces: [], scripts: [["refresh-reike-nen.ts"]], reports: ["data/registry/reike-nen-staging-report.json"] },
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
     {

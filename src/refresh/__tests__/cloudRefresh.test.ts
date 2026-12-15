@@ -153,6 +153,7 @@ describe("cloud refresh sequence", () => {
     expect(getCloudRefreshBrands(brands).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(getCloudRefreshBrands([
       ...brands,
+      brand({ id: "aquazzura", brand: "AQUAZZURA", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "reike-nen", brand: "REIKE NEN", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
     ]).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(getMembershipRefreshBrands(brands).map((entry) => entry.id)).toEqual(["legacy"]);

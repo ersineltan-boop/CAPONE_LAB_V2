@@ -2,8 +2,8 @@
   "schema": "capone.model-families.shards.v1",
   "version": 1,
   "generatedAt": "2026-12-15T08:03:35.253Z",
-  "totalFamilies": 21629,
-  "shardCount": 70,
+  "totalFamilies": 21833,
+  "shardCount": 71,
   "shards": [
     {
       "file": "part-000.json",
@@ -64,6 +64,11 @@
       "file": "brands/ancient-greek-sandals.json",
       "familyCount": 445,
       "bytes": 3083272
+    },
+    {
+      "file": "brands/aquazzura.json",
+      "familyCount": 204,
+      "bytes": 1034973
     },
     {
       "file": "brands/atp-atelier.json",
