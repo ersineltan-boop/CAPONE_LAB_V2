@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { OnboardingHttp, OnboardingHttpResult } from "../../onboarding/http";
 import { collectCandidateToStaging } from "../../onboarding/collect";
 import { probeBrandSource } from "../../onboarding/probe";
+import { auditFootwearLeakage } from "../../onboarding/validate";
 import {
   GIANVITO_ROSSI_ORIGIN,
   GIANVITO_ROSSI_SHOES_URL,
@@ -25,6 +26,7 @@ interface Card {
   badges?: unknown;
   longExtra?: string;
   variationId?: string;
+  sizeChartId?: string | null;
 }
 
 function card(overrides: Partial<Card> = {}): Card {
@@ -43,6 +45,7 @@ function card(overrides: Partial<Card> = {}): Card {
     badges: overrides.badges,
     longExtra: overrides.longExtra,
     variationId: overrides.variationId,
+    sizeChartId: overrides.sizeChartId,
   };
 }
 
@@ -72,7 +75,7 @@ function variation(item: Card): string {
       shortDescription: item.short,
       longDescription: `<ul><li>Composition: 100% CALF</li><li>Heel Height: ${height}</li><li>Model Code: ${item.model}</li></ul>`,
       badges: item.badges ?? [],
-      sizeChartId: "sizechart-women",
+      sizeChartId: item.sizeChartId === undefined ? "sizechart-women" : item.sizeChartId,
       gtmInfo: { id: item.model, name: item.name, category: item.category, variant: item.color },
       images: { large: images.map((url) => ({ url, alt: item.name })) },
       variationAttributes: [
@@ -97,12 +100,19 @@ function mockHttp(cards: Card[], options: {
   repeatPage?: boolean;
   status?: number;
   gatewayFailures?: number;
+  calls?: string[];
+  denyPid?: string;
+  denyStatus?: number;
 } = {}): OnboardingHttp {
   const total = options.total ?? cards.length;
   let listings = 0;
   let gateways = 0;
   return {
     async fetchText(url) {
+      options.calls?.push(url);
+      if (options.denyPid && url.includes("Product-Variation") && new URL(url).searchParams.get("pid") === options.denyPid) {
+        return response(url, "access denied", options.denyStatus ?? 403);
+      }
       if ((options.gatewayFailures ?? 0) > gateways && url.includes("Search-ShowAjax")) {
         gateways += 1;
         return response(url, "bad gateway", 502);
@@ -240,8 +250,10 @@ describe("Gianvito Rossi official women's shoes", () => {
     expect(repeated.errors[0]).toBe("GIANVITO_ROSSI_REPEATED_PAGE:24");
     expect(repeated.paginationExhausted).toBe(false);
 
-    const blocked = await collectGianvitoRossi(mockHttp([card()], { status: 403 }));
+    const calls: string[] = [];
+    const blocked = await collectGianvitoRossi(mockHttp([card()], { status: 403, calls }));
     expect(blocked.errors).toEqual(["GIANVITO_ROSSI_ACCESS_DENIED:403"]);
+    expect(calls).toHaveLength(1);
     expect(gianvitoRossiRefreshDecision(blocked)).toBe("retain-last-good");
 
     const retried = await collectGianvitoRossi(mockHttp([card()], { gatewayFailures: 1 }));
@@ -264,11 +276,17 @@ describe("Gianvito Rossi official women's shoes", () => {
     const sizes = await collectGianvitoRossi(mockHttp([heel]));
     expect(sizes.errors).toEqual([`GIANVITO_ROSSI_HEEL_MISREAD_AS_SIZE:${heel.pid}:85`]);
 
+    const own = card().pid;
     const foreign = card({
-      images: [1, 2].map((index) => `https://www.gianvitorossi.com/on/demandware.static/-/Sites-ggr-master-catalog/default/dw/images/large/G00000.85RIC.OTHER_${index}.jpg`),
+      images: [
+        `https://www.gianvitorossi.com/on/demandware.static/-/Sites-ggr-master-catalog/default/dw/images/large/${own}_1.jpg`,
+        `https://www.gianvitorossi.com/on/demandware.static/-/Sites-ggr-master-catalog/default/dw/images/large/${own}_2.jpg`,
+        `https://www.gianvitorossi.com/on/demandware.static/-/Sites-ggr-master-catalog/default/dw/images/large/G00000.85RIC.OTHER_1.jpg`,
+      ],
     });
     const otherImage = await collectGianvitoRossi(mockHttp([foreign]));
-    expect(otherImage.errors[0]).toContain("GIANVITO_ROSSI_GALLERY_MISSING");
+    expect(otherImage.errors).toEqual([`GIANVITO_ROSSI_GALLERY_FOREIGN:${foreign.pid}`]);
+    expect(otherImage.products).toEqual([]);
 
     const unproven = card({
       pid: "G15450.85CUO.CLNCUOI",
@@ -278,22 +296,110 @@ describe("Gianvito Rossi official women's shoes", () => {
       category: "WOMAN_SHOES_SANDALS_AND_MULES",
       path: "/mt_en/woman/shoes/sandals-and-mules/pasha/G15450.85CUO.CLNCUOI.html",
       short: "Pasha is a round toe style with an 85mm block heel.",
+      sizeChartId: null,
     });
-    const hybrid = card({
-      pid: "G25321.05GOM.NPSARGE",
-      model: "G25321.05GOM",
-      color: "NPSARGE",
-      name: "VAULT",
-      category: "WOMAN_SHOES_LOAFERS_ AND_BALLERINAS",
-      path: "/mt_en/woman/shoes/loafers-and-ballerinas/vault/G25321.05GOM.NPSARGE.html",
-      short: "Vault is a round toe flat sneaker ballerina style.",
-    });
-    const closed = await collectGianvitoRossi(mockHttp([card(), unproven, hybrid]));
+    const closed = await collectGianvitoRossi(mockHttp([card(), unproven]));
     expect(closed.products).toEqual([]);
     expect(closed.provenBeforeClose).toBe(1);
-    expect(closed.unproven.map((item) => item.productId)).toEqual([unproven.pid, hybrid.pid]);
+    expect(closed.unproven.map((item) => item.productId)).toEqual([unproven.pid]);
     expect(closed.sourceReportedProductCount).toBeNull();
     expect(gianvitoRossiRefreshDecision(closed)).toBe("retain-last-good");
+  });
+
+  it("classifies ambiguous official women's shoes as unclassified footwear", async () => {
+    const rows = [
+      card({
+        pid: "G32733.05CUO.XNCMOBO",
+        model: "G32733.05CUO",
+        color: "XNCMOBO",
+        name: "ZAIRA GLADIATOR",
+        category: "WOMAN_SHOES_FLATS",
+        path: "/mt_en/woman/shoes/flats/zaira-gladiator/G32733.05CUO.XNCMOBO.html",
+        short: "Zaira Gladiator is a flat round toe knee-high style with a 10mm stacked leather heel.",
+        longExtra: "0.2 inches / 5 mm",
+      }),
+      card({
+        pid: "G15450.85CUO.CLNCUOI",
+        model: "G15450.85CUO",
+        color: "CLNCUOI",
+        name: "PASHA",
+        category: "WOMAN_SHOES_SANDALS_AND_MULES",
+        path: "/mt_en/woman/shoes/sandals-and-mules/pasha/G15450.85CUO.CLNCUOI.html",
+        short: "Pasha is a round toe style with an 85mm block heel.",
+        longExtra: "3.3 inches / 85 mm",
+      }),
+      card({
+        pid: "G93094.95RIC.NAPBABY",
+        model: "G93094.95RIC",
+        color: "NAPBABY",
+        name: "RUBAN",
+        category: "WOMAN_SHOES_SANDALS_AND_MULES",
+        path: "/mt_en/woman/shoes/sandals-and-mules/ruban/G93094.95RIC.NAPBABY.html",
+        short: "Ruban is a square-toe silhouette set on a 95mm stiletto heel.",
+        longExtra: "3.8 inches / 95 mm",
+      }),
+      card({
+        pid: "G10222.45RIC.NAPPRAL",
+        model: "G10222.45RIC",
+        color: "NAPPRAL",
+        name: "RHEA",
+        category: "WOMAN_SHOES_SANDALS_AND_MULES",
+        path: "/mt_en/woman/shoes/sandals-and-mules/rhea/G10222.45RIC.NAPPRAL.html",
+        short: "",
+        longExtra: "1.8 inches / 45 mm",
+      }),
+      ...["NPSARGE", "NFCPRLP", "NXFBIAN"].map((color) => card({
+        pid: `G25321.05GOM.${color}`,
+        model: "G25321.05GOM",
+        color,
+        name: "VAULT",
+        category: "WOMAN_SHOES_LOAFERS_ AND_BALLERINAS",
+        path: `/mt_en/woman/shoes/loafers-and-ballerinas/vault/G25321.05GOM.${color}.html`,
+        short: "Vault is a round toe flat sneaker ballerina style with tonal laces and a rubber sole.",
+        longExtra: "0.2 inches / 5 mm",
+      })),
+    ];
+    const result = await collectGianvitoRossi(mockHttp(rows));
+    expect(result.errors).toEqual([]);
+    expect(result.products).toHaveLength(7);
+    expect(result.products.every((product) => product.category === "OTHER_FOOTWEAR")).toBe(true);
+    expect(result.products.every((product) => product.hasNewBadge === false && product.isNewArrivalsCollection === false)).toBe(true);
+    expect(result.products.map((product) => product.sourceModelCode)).toEqual([
+      "G32733.05CUO", "G15450.85CUO", "G93094.95RIC", "G10222.45RIC", "G25321.05GOM", "G25321.05GOM", "G25321.05GOM",
+    ]);
+    expect(result.products[0]!.heelHeight).toBe("0.2 inches / 5 mm");
+    expect(result.products[0]!.sourceSizes?.some((size) => size.size === "34.5")).toBe(true);
+    expect(result.products.every((product) => product.images?.every((image) => image.includes(`${product.productUrl.split("/").pop()?.replace(".html", "")}_`)))).toBe(true);
+    expect(auditFootwearLeakage(result.products)).toEqual([]);
+    expect(gianvitoRossiRefreshDecision(result)).toBe("accept");
+  });
+
+  it("stops the remaining catalog requests after an access denial", async () => {
+    const rows = Array.from({ length: 8 }, (_, index) => card({
+      pid: `G22344.85RIC.C${index}`,
+      color: `C${index}`,
+      path: `/mt_en/woman/shoes/pumps/claudia/G22344.85RIC.C${index}.html`,
+    }));
+    const calls: string[] = [];
+    const denied = await collectGianvitoRossi(mockHttp(rows, { calls, denyPid: rows[0]!.pid, denyStatus: 429 }));
+    const variations = calls.filter((url) => url.includes("Product-Variation"));
+    expect(denied.errors).toEqual(["GIANVITO_ROSSI_ACCESS_DENIED:429"]);
+    expect(variations.length).toBeLessThanOrEqual(4);
+    expect(variations.filter((url) => url.includes(rows[0]!.pid))).toHaveLength(1);
+    expect(denied.products).toEqual([]);
+    expect(denied.paginationExhausted).toBe(false);
+    expect(gianvitoRossiRefreshDecision(denied)).toBe("retain-last-good");
+
+    const timedCalls: string[] = [];
+    const timed = await collectGianvitoRossi({
+      async fetchText(url) {
+        timedCalls.push(url);
+        return { ok: false, status: 0, url, text: "", error: "The operation was aborted due to timeout" };
+      },
+    });
+    expect(timed.errors).toEqual(["GIANVITO_ROSSI_TIMEOUT:listing"]);
+    expect(timedCalls).toHaveLength(4);
+    expect(timed.products).toEqual([]);
   });
 
   it("routes probe and collection only through the official origin", async () => {
