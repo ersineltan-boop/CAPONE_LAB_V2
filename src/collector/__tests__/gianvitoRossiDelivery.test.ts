@@ -210,6 +210,12 @@ describe("Gianvito Rossi last-good delivery", () => {
     expect(unclassified).toHaveLength(5);
     expect(unclassified.every((family: { primaryCategory: string }) => family.primaryCategory === "UNCLASSIFIED")).toBe(true);
     expect(shard.find((family: { canonicalName: string }) => family.canonicalName === "VAULT").variantCount).toBe(3);
+    const sizes = shard.flatMap((family: { variants: Array<{ sourceSizes?: Array<{ size: string; sku: string | null; selectable: boolean | null }> }> }) =>
+      family.variants.flatMap((variant) => variant.sourceSizes ?? []),
+    );
+    expect(sizes.map((size: { size: string }) => size.size)).toContain("34.5");
+    expect(sizes.every((size: { sku: string | null }) => size.sku === null)).toBe(true);
+    expect(sizes.every((size: { selectable: boolean | null }) => size.selectable === true)).toBe(true);
     expect(shard.every((family: { sourceSightings: Array<{ newness: { status: string } }> }) =>
       family.sourceSightings[0]?.newness.status === "NOT_VERIFIED",
     )).toBe(true);
@@ -283,6 +289,100 @@ describe("Gianvito Rossi last-good delivery", () => {
       expect(result.retainedPrevious).toBe(true);
     }
     expect(await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8")).toBe(shardBefore);
+  });
+});
+
+describe("Gianvito Rossi catalog change and substituted evidence", () => {
+  function withoutColorway(catalog: GianvitoRossiCatalog, productId: string): GianvitoRossiCatalog {
+    const products = catalog.products.filter((product) => !product.productUrl.includes(productId));
+    return {
+      ...catalog,
+      products,
+      categoryTotal: products.length + catalog.exclusions.length + catalog.unproven.length,
+      sourceReportedProductCount: products.length,
+    };
+  }
+
+  it("publishes a FULL catalog after a historic unclassified colorway leaves the official grid", async () => {
+    const root = await fixtureRoot();
+    const previous = await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8");
+    const otherBefore = await readFile(join(root, "data/multibrand/model-families/brands/other.json"));
+    const catalog = withoutColorway(acceptedCatalog(), "G10222.45RIC.NAPPRAL");
+    const result = await applyGianvitoRossiDelivery({
+      root,
+      catalog,
+      evidence: evidenceFor(catalog),
+      gitHead: HEAD,
+      mainSha: MAIN,
+    });
+    expect(result.gates.unclassifiedWomenShoes).toBe(true);
+    expect(result.published).toBe(true);
+    expect(result.colorwayCount).toBe(7);
+    const shard = JSON.parse(await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8"));
+    const urls = shard.flatMap((family: { variants: Array<{ url: string }> }) => family.variants.map((variant) => variant.url));
+    expect(urls.some((url: string) => url.includes("G10222.45RIC.NAPPRAL"))).toBe(false);
+    expect(urls.some((url: string) => url.includes("G32733.05CUO.XNCMOBO"))).toBe(true);
+    expect(shard.find((family: { canonicalName: string }) => family.canonicalName === "ZAIRA GLADIATOR").primaryCategory).toBe("UNCLASSIFIED");
+    expect(await readFile(join(root, "data/multibrand/model-families/brands/other.json"))).toEqual(otherBefore);
+    expect(previous).toContain("previous.jpg");
+  });
+
+  it("keeps the prior gallery when a still-listed ambiguous shoe is narrowed", async () => {
+    const root = await fixtureRoot();
+    const shardBefore = await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8");
+    const catalog = acceptedCatalog();
+    const rhea = catalog.products.find((product) => product.productUrl.includes("G10222.45RIC.NAPPRAL"))!;
+    rhea.category = "PUMP";
+    const result = await applyGianvitoRossiDelivery({
+      root,
+      catalog,
+      evidence: { ...evidenceFor(catalog), gates: { unclassifiedWomenShoes: true, full: true, substituted: true } },
+      gitHead: HEAD,
+      mainSha: MAIN,
+    });
+    expect(result.published).toBe(false);
+    expect(result.gates.unclassifiedWomenShoes).toBe(false);
+    expect(result.retainedPrevious).toBe(true);
+    expect(await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8")).toBe(shardBefore);
+  });
+
+  it("changes the digest when size stock or the reported total is substituted", async () => {
+    const root = await fixtureRoot();
+    const shardBefore = await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8");
+    const catalog = acceptedCatalog();
+    const stocked = structuredClone(catalog);
+    stocked.products[0]!.sourceSizes![0]!.selectable = false;
+    stocked.products[0]!.sourceSizes![0]!.sku = "OFFICIAL-34";
+    expect(gianvitoRossiCatalogDigest(stocked)).not.toBe(gianvitoRossiCatalogDigest(catalog));
+    const totaled = { ...catalog, categoryTotal: (catalog.categoryTotal ?? 0) + 1 };
+    expect(gianvitoRossiCatalogDigest(totaled)).not.toBe(gianvitoRossiCatalogDigest(catalog));
+    const retained = await applyGianvitoRossiDelivery({
+      root,
+      catalog: stocked,
+      evidence: evidenceFor(catalog),
+      gitHead: HEAD,
+      mainSha: MAIN,
+    });
+    expect(retained.published).toBe(false);
+    expect(retained.evidenceBound).toBe(false);
+    expect(retained.blockedReason).toBe("evidence");
+    expect(await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8")).toBe(shardBefore);
+
+    const published = await applyGianvitoRossiDelivery({
+      root,
+      catalog: stocked,
+      evidence: evidenceFor(stocked),
+      gitHead: HEAD,
+      mainSha: MAIN,
+    });
+    expect(published.published).toBe(true);
+    const shard = JSON.parse(await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8"));
+    const stored = shard.flatMap((family: { variants: Array<{ sourceSizes?: Array<{ size: string; sku: string | null; selectable: boolean | null }> }> }) =>
+      family.variants.flatMap((variant) => variant.sourceSizes ?? []),
+    );
+    expect(stored).toContainEqual({ size: "34", displaySize: "34", sku: "OFFICIAL-34", selectable: false });
+    expect(stored.filter((size: { sku: string | null }) => size.sku === null).length).toBeGreaterThan(0);
+    expect(stored.some((size: { sku: string | null }) => size.sku === "34-OFFICIAL" || size.sku === "34.5")).toBe(false);
   });
 });
 

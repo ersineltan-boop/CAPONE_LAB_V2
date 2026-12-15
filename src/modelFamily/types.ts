@@ -10,6 +10,14 @@ import type { VisualMappedCategoryId } from "../visual/basicCategories";
 
 export type GroupingConfidence = "HIGH" | "MEDIUM";
 
+/** Official size row. `sku` is the source value, or null when the source did not send one. */
+export interface ModelFamilySourceSize {
+  size: string;
+  displaySize: string | null;
+  sku: string | null;
+  selectable: boolean | null;
+}
+
 export interface ModelFamilyVariant {
   productId: string;
   title: string;
@@ -20,6 +28,8 @@ export interface ModelFamilyVariant {
   sku?: string;
   styleCode?: string;
   modelCode?: string;
+  /** Present when the official collect proved a size run. Omitted by older shards. */
+  sourceSizes?: ModelFamilySourceSize[];
 }
 
 export interface ModelFamily {

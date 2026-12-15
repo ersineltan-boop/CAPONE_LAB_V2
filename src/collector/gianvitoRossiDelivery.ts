@@ -28,7 +28,11 @@ import {
 
 export const GIANVITO_ROSSI_SHARD_FILE = "brands/gianvito-rossi.json";
 
-/** Official women's shoes whose own text does not name one silhouette. */
+/**
+ * Official women's shoes whose own text did not name one silhouette.
+ * A later collect classifies a row only when that row is still present.
+ * Removal from WOMAN_SHOES is a catalog change, not a missing historic member.
+ */
 export const GIANVITO_ROSSI_UNCLASSIFIED_COLORWAYS = [
   "G32733.05CUO.XNCMOBO",
   "G15450.85CUO.CLNCUOI",
@@ -194,23 +198,57 @@ function explicitExclusion(exclusion: GianvitoRossiExclusion): boolean {
   }
 }
 
+function canonicalSize(size: NonNullable<PilotProduct["sourceSizes"]>[number]) {
+  return {
+    size: size.size,
+    displaySize: size.displaySize,
+    sku: size.sku,
+    selectable: size.selectable,
+  };
+}
+
+/** Digest of the staged catalog, not a reduced identity projection. */
 export function gianvitoRossiCatalogDigest(catalog: GianvitoRossiCatalog): string {
-  const rows = catalog.products.map((product) => [
-    gianvitoRossiProductId(product.productUrl),
-    product.productUrl,
-    product.sourceModelCode ?? "",
-    product.color ?? "",
-    product.category ?? "",
-    product.heelHeight ?? "",
-    ...(product.sourceSizes ?? []).map((size) => size.size),
-    ...(product.images ?? []),
-  ].join("|"));
-  const excluded = catalog.exclusions.map((exclusion) =>
-    [exclusion.productId, exclusion.url, exclusion.reason].join("|"),
-  );
-  rows.sort();
-  excluded.sort();
-  return sha256(`${rows.join("\n")}\n--\n${excluded.join("\n")}`);
+  const products = catalog.products.map((product) => ({
+    productId: gianvitoRossiProductId(product.productUrl),
+    productUrl: product.productUrl,
+    productName: product.productName,
+    sourceModelCode: product.sourceModelCode ?? null,
+    color: product.color,
+    category: product.category,
+    material: product.material,
+    heelType: product.heelType,
+    heelHeight: product.heelHeight,
+    collectionPath: product.collectionPath ?? null,
+    sourceCategoryId: product.sourceCategoryId ?? null,
+    sourceCategoryName: product.sourceCategoryName ?? null,
+    hasNewBadge: product.hasNewBadge === true,
+    isNewArrivalsCollection: product.isNewArrivalsCollection === true,
+    sizes: [...(product.sourceSizes ?? [])].map(canonicalSize).sort((left, right) => left.size.localeCompare(right.size, "en")),
+    images: [...(product.images ?? [])],
+  })).sort((left, right) => left.productId.localeCompare(right.productId, "en"));
+  const exclusions = [...catalog.exclusions].map((exclusion) => ({
+    productId: exclusion.productId,
+    url: exclusion.url,
+    reason: exclusion.reason,
+  })).sort((left, right) => left.productId.localeCompare(right.productId, "en"));
+  const unproven = [...catalog.unproven].map((item) => ({
+    productId: item.productId,
+    name: item.name,
+    reason: item.reason,
+  })).sort((left, right) => left.productId.localeCompare(right.productId, "en"));
+  return sha256(JSON.stringify({
+    categoryTotal: catalog.categoryTotal,
+    sourceReportedProductCount: catalog.sourceReportedProductCount,
+    pagesTraversed: catalog.pagesTraversed,
+    paginationExhausted: catalog.paginationExhausted,
+    listingCompleted: catalog.listingCompleted,
+    hitCollectionCrawlCap: catalog.hitCollectionCrawlCap,
+    errors: [...catalog.errors],
+    exclusions,
+    unproven,
+    products,
+  }));
 }
 
 /**
@@ -291,7 +329,7 @@ export function evaluateGianvitoRossiGates(catalog: GianvitoRossiCatalog): Gianv
     && catalog.products.length + catalog.exclusions.length + catalog.unproven.length === catalog.categoryTotal;
   const unclassified = GIANVITO_ROSSI_UNCLASSIFIED_COLORWAYS.every((productId) => {
     const product = catalog.products.find((item) => gianvitoRossiProductId(item.productUrl) === productId);
-    return product?.category === "OTHER_FOOTWEAR";
+    return product === undefined || product.category === "OTHER_FOOTWEAR";
   });
   let leakage: string[] = [];
   if (catalog.products.length > 0) {
@@ -421,6 +459,12 @@ export function gianvitoRossiModelFamilies(catalog: GianvitoRossiCatalog): Model
         images,
         sku: productId,
         modelCode,
+        sourceSizes: (product.sourceSizes ?? []).map((size) => ({
+          size: size.size,
+          displaySize: size.displaySize,
+          sku: size.sku,
+          selectable: size.selectable,
+        })),
       };
     });
     const images = uniqueImages(variants.map((variant) => variant.images));
