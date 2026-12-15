@@ -13,6 +13,8 @@ export const REIKE_NEN_PRODUCT_CAP = 400;
 
 const SHOES_TITLE = "SHOES - - REIKE NEN";
 const VIEW_ALL_TITLE = "SHOES - VIEW ALL - REIKE NEN";
+export const REIKE_NEN_SHOES_TITLE = SHOES_TITLE;
+export const REIKE_NEN_VIEW_ALL_TITLE = VIEW_ALL_TITLE;
 const IMAGE_URL =
   /^https:\/\/ecimg\.cafe24img\.com\/pg1152b99573041068\/reikenen001\/web\/product\/(?:big|extra\/(?:big|small))\/\d{8}\/([a-f0-9]{32})\.jpg$/i;
 const PAGE_LIMIT = 40;
@@ -269,6 +271,12 @@ function parseCards(html: string): ListingCard[] {
       || /<span[^>]*>\s*NEW\s*<\/span>/i.test(card);
     return { id: ids[0]!, name: names[0]!, images, soldOut: badges[0] === "SOLD OUT", hasNewBadge };
   });
+}
+
+/** Official listing census. The same parser the collector uses for the shoes total and cards. */
+export function readReikeNenListingPage(html: string, expectedTitle: string): { total: number; cards: number } {
+  if (pageTitle(html) !== expectedTitle) throw new Error(`REIKE_NEN_TITLE:${expectedTitle}`);
+  return { total: reportedTotal(html), cards: parseCards(html).length };
 }
 
 async function fetchOfficial(http: OnboardingHttp, url: string, context: string, delayMs: number): Promise<string> {
