@@ -263,7 +263,7 @@ function ownSizes(value: unknown, colorwayCode: string): AquazzuraSize[] {
     const record = asRecord(child);
     if (!record) continue;
     const childColorway = asString(record.model_color_sku);
-    if (childColorway && childColorway !== colorwayCode) continue;
+    if (childColorway !== colorwayCode) continue;
     const label = attributeLabel(record.sizeData);
     const sku = asString(record.sku);
     if (!label || !sku || seen.has(label)) continue;

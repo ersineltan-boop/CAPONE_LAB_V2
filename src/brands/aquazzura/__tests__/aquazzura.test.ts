@@ -94,6 +94,36 @@ describe("Aquazzura official EU women's shoes", () => {
       "https://media.aquazzura.com/media/catalog/product/S/G/SGRHIGP0-EYS-LLO1_01.jpg",
     ]);
     expect(mapped.colorway.sizes.map((size) => size.size)).toEqual(["38"]);
+    const unprovenSize = mapAquazzuraListingItem(shoe(7, {
+      childProducts: [
+        {
+          sku: "SGRHIGP0-EYS-LLO7380",
+          model_color_sku: "SGRHIGP0-EYS-LLO7",
+          sizeData: { platformAttributeLabel: "38" },
+        },
+        {
+          sku: "SGRHIGP0-EYS-LLO7390",
+          sizeData: { platformAttributeLabel: "39" },
+        },
+      ],
+    }));
+    expect(unprovenSize.kind).toBe("accepted");
+    if (unprovenSize.kind === "accepted") {
+      expect(unprovenSize.colorway.sizes.map((size) => size.sku)).toEqual(["SGRHIGP0-EYS-LLO7380"]);
+    }
+    const missingColorCode = mapAquazzuraListingItem(shoe(13, {
+      childProducts: [
+        {
+          sku: "SGRHIGP0-EYS-LLO13380",
+          model_color_sku: "",
+          sizeData: { platformAttributeLabel: "38" },
+        },
+      ],
+    }));
+    expect(missingColorCode.kind).toBe("excluded");
+    if (missingColorCode.kind === "excluded") {
+      expect(missingColorCode.exclusion.reason).toBe("missing-size");
+    }
     expect(mapped.colorway.relatedColorways.map((colorway) => colorway.sku)).toEqual(["SGRHIGP0-EYS-WND"]);
     expect(mapped.colorway.isNew).toBe(false);
     expect(mapped.colorway.hasNewBadge).toBe(false);
