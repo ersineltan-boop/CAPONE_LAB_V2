@@ -2449,23 +2449,29 @@
       "segment": "UNCLASSIFIED",
       "influenceRole": "UNCLASSIFIED",
       "trackingPriority": "P2",
-      "isActive": false,
-      "collectorType": "UNSUPPORTED",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
       "collectionStatus": "NEEDS_CUSTOM_ADAPTER",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Wave 1 — NEEDS_CUSTOM_ADAPTER: Shopify products JSON erişilemedi",
+      "notes": "Official eu_en women's shoes. Baseline FULL; verified new 0. New-arrivals membership is not a badge.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
       "collectionUrl": null,
-      "collectionPaths": [],
-      "productLimit": 20,
-      "supportsMultipleImages": false,
+      "collectionPaths": [
+        "/eu_en/shoes"
+      ],
+      "productLimit": 400,
+      "supportsMultipleImages": true,
       "discoverySources": [],
       "classificationStatus": "UNREVIEWED",
-      "radarEligible": false
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "/eu_en/shoes"
+      ]
     },
     {
       "id": "gianvito-rossi",
