@@ -2,8 +2,109 @@ import { createNotVerifiedNewness } from "../../newArrivals/newness";
 import type { ModelFamily, ModelFamilyVariant } from "../../modelFamily/types";
 import type { PrimaryFootwearCategory } from "../../taxonomy/types";
 import type { FootwearCategory, PilotProduct } from "../../collector/types";
-import { AQUAZZURA_SCOPE } from "./scope";
+import { AQUAZZURA_EXCLUDED_DEPARTMENTS, AQUAZZURA_SCOPE } from "./scope";
 import type { AquazzuraCatalog, AquazzuraColorway } from "./types";
+
+export interface AquazzuraDepartmentProof {
+  acceptedOverlap: number;
+  sourceTotal: number | null;
+}
+
+export interface AquazzuraGateReport {
+  full: boolean;
+  reconciliation: boolean;
+  paginationExhausted: boolean;
+  ownGallery100: boolean;
+  zeroLeakage: boolean;
+  baselineNewZero: boolean;
+  identityAndSizeSkus: boolean;
+}
+
+function imageFile(url: string): string {
+  try {
+    return decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "");
+  } catch {
+    return "";
+  }
+}
+
+function imageBelongsToSku(url: string, sku: string): boolean {
+  const file = imageFile(url);
+  return file.startsWith(`${sku}_`) || file.startsWith(`${sku}.`);
+}
+
+/**
+ * Each required gate is named. Callers must check these fields directly.
+ * A true `gates` object with an extra unused key cannot make delivery succeed.
+ */
+export function evaluateAquazzuraGates(input: {
+  catalog: AquazzuraCatalog;
+  departments: readonly AquazzuraDepartmentProof[];
+}): AquazzuraGateReport {
+  const { catalog } = input;
+  const excludedIds = new Set(AQUAZZURA_EXCLUDED_DEPARTMENTS.map((department) => department.id));
+  const urls = new Set<string>();
+  const skus = new Set<string>();
+  let identity = catalog.accepted.length > 0;
+  let galleries = catalog.accepted.length > 0;
+  let sizes = catalog.accepted.length > 0;
+  let siblingImages = 0;
+  let verifiedNew = 0;
+  let newArrivalsTreatedAsNew = 0;
+  let departmentCategoryLeak = 0;
+  for (const product of catalog.accepted) {
+    if (urls.has(product.productUrl) || skus.has(product.sku)) identity = false;
+    urls.add(product.productUrl);
+    skus.add(product.sku);
+    const officialUrl = product.productUrl.startsWith(`${AQUAZZURA_SCOPE.origin}/${AQUAZZURA_SCOPE.storefront}/`);
+    if (!officialUrl || !product.modelCode || !product.color || !product.colorwayCode || product.colorwayCode !== product.sku) {
+      identity = false;
+    }
+    if (product.images.length === 0 || product.images.some((image) => !imageBelongsToSku(image, product.sku))) {
+      galleries = false;
+    }
+    const related = new Set(product.relatedColorways.map((colorway) => colorway.sku));
+    for (const image of product.images) {
+      const file = imageFile(image);
+      for (const sibling of related) {
+        if (sibling !== product.sku && (file.startsWith(`${sibling}_`) || file.startsWith(`${sibling}.`))) {
+          siblingImages += 1;
+        }
+      }
+    }
+    if (product.sizes.length === 0 || product.sizes.some((size) => !size.sku.startsWith(product.colorwayCode) || size.size.trim().length === 0)) {
+      sizes = false;
+    }
+    if (product.isNew || product.hasNewBadge) verifiedNew += 1;
+    if (product.listedInNewArrivalsShoes && (product.isNew || product.hasNewBadge)) newArrivalsTreatedAsNew += 1;
+    if (product.categoryIds.some((id) => excludedIds.has(id))) departmentCategoryLeak += 1;
+  }
+  const reconciled = catalog.sourceReportedTotal !== null
+    && catalog.sourceReportedTotal === catalog.sourceReportedTotalAtEnd
+    && catalog.listedCount === catalog.sourceReportedTotal
+    && catalog.accepted.length + catalog.excluded.length === catalog.listedCount;
+  const departmentsClean = input.departments.length > 0
+    && input.departments.every((department) => department.acceptedOverlap === 0 && department.sourceTotal !== null);
+  return {
+    full: catalog.status === "FULL" && catalog.blocker === null && catalog.errors.length === 0,
+    reconciliation: reconciled,
+    paginationExhausted: catalog.paginationExhausted && !catalog.hitPageCap && catalog.errors.length === 0,
+    ownGallery100: galleries && siblingImages === 0,
+    zeroLeakage: departmentCategoryLeak === 0 && siblingImages === 0 && departmentsClean,
+    baselineNewZero: verifiedNew === 0 && newArrivalsTreatedAsNew === 0 && catalog.accepted.length > 0,
+    identityAndSizeSkus: identity && sizes,
+  };
+}
+
+export function aquazzuraDeliveryAllowed(gates: AquazzuraGateReport): boolean {
+  return gates.full
+    && gates.reconciliation
+    && gates.paginationExhausted
+    && gates.ownGallery100
+    && gates.zeroLeakage
+    && gates.baselineNewZero
+    && gates.identityAndSizeSkus;
+}
 
 const PRIMARY_BY_CATEGORY: Record<FootwearCategory, PrimaryFootwearCategory> = {
   BOOT: "BOOT",

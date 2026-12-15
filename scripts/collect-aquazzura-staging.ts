@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { defaultOnboardingHttp } from "../src/onboarding/http";
+import { execFileSync } from "node:child_process";
+
 import {
   AQUAZZURA_EXCLUDED_DEPARTMENTS,
   AQUAZZURA_SCOPE,
@@ -15,6 +17,8 @@ import {
   fetchAquazzuraCategoryTotal,
   officialProductPageAgrees,
 } from "../src/brands/aquazzura/index";
+import { aquazzuraDeliveryAllowed, evaluateAquazzuraGates } from "../src/brands/aquazzura/delivery";
+import { aquazzuraCatalogDigest } from "../src/collector/aquazzuraDelivery";
 import type { AquazzuraColorway } from "../src/brands/aquazzura/types";
 
 const JUSTIFIED = new Set(["bag", "jewelry", "home", "accessory", "mens", "kids", "non-footwear", "not-visible"]);
@@ -167,9 +171,20 @@ if (image) {
 }
 
 const galleryPercent = catalog.accepted.length === 0 ? 0 : Math.round((galleryOwn / catalog.accepted.length) * 10000) / 100;
+const gates = evaluateAquazzuraGates({ catalog, departments });
+const deliveryAllowed = gates.full
+  && gates.reconciliation
+  && gates.paginationExhausted
+  && gates.ownGallery100
+  && gates.zeroLeakage
+  && gates.baselineNewZero
+  && gates.identityAndSizeSkus
+  && aquazzuraDeliveryAllowed(gates);
 const report = {
   generatedAt: new Date().toISOString(),
-  head: "d86f4f6d41152f904c3aedb56b15b71c53a02c84",
+  gitHead: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+  mainSha: execFileSync("git", ["rev-parse", "origin/main"], { encoding: "utf8" }).trim(),
+  catalogDigest: aquazzuraCatalogDigest(catalog),
   scope: AQUAZZURA_SCOPE,
   activated: false,
   productionCatalogWritten: false,
@@ -201,19 +216,20 @@ const report = {
   productPages,
   imageCheck,
   errors: catalog.errors,
-  gates: {
-    full: catalog.status === "FULL" && catalog.blocker === null,
-    reconciliation: reconciled,
-    paginationExhausted: catalog.paginationExhausted && catalog.errors.length === 0,
-    ownGallery100: galleryOwn === catalog.accepted.length && catalog.accepted.length > 0,
-    zeroLeakage: acceptedDepartmentOverlap.length === 0 && siblingImageLeaks.length === 0 && departments.every((department) => department.acceptedOverlap === 0 && department.sourceTotal !== null),
-    baselineNewZero: verifiedNew === 0 && newArrivalsTreatedAsNew === 0,
-    identityAndSizeSkus: identityComplete === catalog.accepted.length && sizeOwn === catalog.accepted.length,
-  },
+  gates,
+  deliveryAllowed,
   blockers,
 };
 
-const passed = blockers.length === 0 && Object.values(report.gates).every(Boolean);
+const passed = deliveryAllowed
+  && gates.full
+  && gates.reconciliation
+  && gates.paginationExhausted
+  && gates.ownGallery100
+  && gates.zeroLeakage
+  && gates.baselineNewZero
+  && gates.identityAndSizeSkus
+  && blockers.length === 0;
 const outDir = join(tmpdir(), "aquazzura-staging");
 await mkdir(outDir, { recursive: true });
 await mkdir("data/registry", { recursive: true });
