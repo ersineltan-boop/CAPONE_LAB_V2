@@ -103,6 +103,12 @@ export async function probeBrandSource(input: {
     return probePetiteJolie(input.http);
   }
 
+  if (input.slug === "gianvito-rossi") {
+    const { GIANVITO_ROSSI_ORIGIN, probeGianvitoRossi } = await import("../collector/gianvitoRossi");
+    if (new URL(baseUrl).origin !== GIANVITO_ROSSI_ORIGIN) throw new Error("Unregistered Gianvito Rossi source");
+    return probeGianvitoRossi(input.http);
+  }
+
   const wave = officialWaveScope(input.slug);
   if (wave) {
     if (!sameOfficialWaveScope(wave.origin, new URL(baseUrl).origin)) throw new Error("Unregistered official wave source");
