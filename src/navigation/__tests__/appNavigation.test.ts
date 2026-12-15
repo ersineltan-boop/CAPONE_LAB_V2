@@ -64,6 +64,7 @@ describe("primary navigation", () => {
     ]);
     expect(SECONDARY_NAV_ITEMS.map((item) => item.label)).toEqual([
       "KAYDETTİKLERİM",
+      "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);
     expect(PRIMARY_NAV_ITEMS.some((item) => item.id === "market-research")).toBe(false);
@@ -74,6 +75,11 @@ describe("primary navigation", () => {
 
   it("keeps the visual-wall route parseable", () => {
     expect(parseNavigationFromSearch("?view=visual-wall").view).toBe("visual-wall");
+  });
+
+  it("keeps the weekly sample route parseable", () => {
+    expect(parseNavigationFromSearch("?view=weekly-samples").view).toBe("weekly-samples");
+    expect(isPrimaryNavView("weekly-samples")).toBe(true);
   });
 
   it("keeps the automatic brand loading route parseable", () => {

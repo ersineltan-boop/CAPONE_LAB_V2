@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+
+import { parseWeeklySelections, weeklySelections } from "../selections";
+
+describe("weekly sample selections", () => {
+  it("keeps each weekly delivery complete and traceable", () => {
+    expect(weeklySelections.length).toBeGreaterThan(0);
+
+    for (const selection of weeklySelections) {
+      expect(selection.ideas).toHaveLength(10);
+      expect(new Set(selection.ideas.map((idea) => idea.sourceUrl)).size).toBe(10);
+      expect(selection.ideas.filter((idea) => idea.priority)).toHaveLength(3);
+      expect(selection.ideas.map((idea) => idea.priority).filter(Boolean).sort()).toEqual([1, 2, 3]);
+      expect(selection.ideas.every((idea) => idea.colors.length === 2)).toBe(true);
+      expect(selection.ideas.every((idea) => idea.sourceUrl.startsWith("https://"))).toBe(true);
+      expect(selection.ideas.every((idea) => idea.imageUrl.startsWith("https://"))).toBe(true);
+    }
+  });
+
+  it("shows the latest week first", () => {
+    const parsed = parseWeeklySelections([
+      { ...weeklySelections[0], date: "2026-12-02" },
+      { ...weeklySelections[0], date: "2026-12-09", title: "9 Aralık 2026" },
+    ]);
+
+    expect(parsed.map((selection) => selection.date)).toEqual(["2026-12-09", "2026-12-02"]);
+  });
+
+  it("fails closed when a weekly delivery is incomplete", () => {
+    expect(() =>
+      parseWeeklySelections([{ ...weeklySelections[0], ideas: weeklySelections[0]!.ideas.slice(0, 9) }]),
+    ).toThrow("Haftalık numune seçkisi verisi geçersiz.");
+  });
+});

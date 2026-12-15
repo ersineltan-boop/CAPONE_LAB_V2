@@ -18,6 +18,7 @@ const VALID_VIEWS: AppView[] = [
   "visual-wall",
   "radar",
   "market-research",
+  "weekly-samples",
 ];
 
 export function emptyNavigation(view: AppView = "brands"): AppNavigationState {
