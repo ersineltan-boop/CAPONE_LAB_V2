@@ -48,6 +48,7 @@ interface FixtureProduct {
   sizes: FixtureSize[];
   soldOut?: boolean;
   newBadge?: boolean;
+  detailsHtml?: string;
 }
 
 function image(seed: number, extra = false): string {
@@ -124,7 +125,7 @@ function pdp(product: FixtureProduct, dropSecondImage = false): string {
     `var option_stock_data = '${JSON.stringify(options).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}';`,
     `<script type="application/ld+json">${JSON.stringify(linked)}</script>`,
     images.map((url) => `<img src="${url}" class="ThumbImage">`).join(""),
-    `<div class="detail_tab_button_contents active"><p>Material<br>100% COW LEATHER<br>Product Information: Official women's shoe</p></div><div class="detail_tab_button_contents">Size</div>`,
+    `<div class="detail_tab_button_contents active"><p>${product.detailsHtml ?? "Material<br>100% COW LEATHER<br>Product Information: Official women's shoe"}</p></div><div class="detail_tab_button_contents">Size</div>`,
   ].join("");
 }
 
@@ -260,22 +261,63 @@ describe("REIKE NEN official Cafe24 women's shoes", () => {
     expect(new Set(result.products.map((product) => product.productUrl)).size).toBe(result.products.length);
   });
 
-  it("fails closed when the official type signals disagree", async () => {
-    const conflict: FixtureProduct = {
+  it("classifies an explicit mule listed only under broad flats as a mule", async () => {
+    const mule: FixtureProduct = {
       id: "217",
       name: "FRINGE MULES_RED",
       code: codeFor(17),
       categories: ["flats"],
       images: [image(17), image(117, true)],
       sizes: [{ sku: skuFor(17, "000B"), label: "240 (IT SIZE 37 / EU SIZE 38)", inStock: true }],
+      detailsHtml: "Material<br>100% COW LEATHER<br>Product Information: Pointed toe-shaped slingback flats with fringe detail",
     };
-    const result = await collectReikeNen(mockHttp({ products: [conflict] }));
-    expect(result.errors).toEqual([
-      "REIKE_NEN_UNPROVEN_FOOTWEAR:217:FRINGE MULES_RED:name=MULE:categories=flats:shoes=1:excluded=0",
+    const result = await collectReikeNen(mockHttp({ products: [mule] }));
+    expect(result.errors).toEqual([]);
+    expect(result.paginationExhausted).toBe(true);
+    expect(result.sourceReportedProductCount).toBe(1);
+    expect(result.excludedOutOfScopeCount).toBe(0);
+    expect(result.products).toHaveLength(1);
+    expect(result.products[0]).toMatchObject({
+      productName: "FRINGE MULES_RED",
+      category: "MULE",
+      color: "RED",
+      sourceProductType: "Mules",
+      sourceModelCode: codeFor(17),
+      hasNewBadge: false,
+      isNewArrivalsCollection: false,
+    });
+    expect(result.products[0]?.sourceCategories?.map((category) => category.categoryId)).toEqual(["flats"]);
+    expect(result.products[0]?.productUrl).toBe(`${REIKE_NEN_ORIGIN}/product/fringe-mules-red/217/`);
+    expect(prepareFirstBrandBaseline(result.products).every((product) => product.hasNewBadge === false && product.isNewArrivalsCollection === false)).toBe(true);
+  });
+
+  it("fails closed when a mule name conflicts with a specific subcategory or a second noun", async () => {
+    const boots: FixtureProduct = {
+      id: "217",
+      name: "FRINGE MULES_RED",
+      code: codeFor(17),
+      categories: ["boots"],
+      images: [image(17), image(117, true)],
+      sizes: [{ sku: skuFor(17, "000B"), label: "240 (IT SIZE 37 / EU SIZE 38)", inStock: true }],
+    };
+    const bootResult = await collectReikeNen(mockHttp({ products: [boots] }));
+    expect(bootResult.errors).toEqual([
+      "REIKE_NEN_UNPROVEN_FOOTWEAR:217:FRINGE MULES_RED:name=MULE:categories=boots:shoes=1:excluded=0",
     ]);
-    expect(result.products).toEqual([]);
-    expect(result.paginationExhausted).toBe(false);
-    expect(result.sourceReportedProductCount).toBeNull();
+    expect(bootResult.products).toEqual([]);
+    expect(bootResult.paginationExhausted).toBe(false);
+    expect(bootResult.sourceReportedProductCount).toBeNull();
+
+    const bothNouns: FixtureProduct = {
+      ...boots,
+      name: "FRINGE MULE FLATS_RED",
+      categories: ["flats"],
+    };
+    const mixed = await collectReikeNen(mockHttp({ products: [bothNouns] }));
+    expect(mixed.errors).toEqual([
+      "REIKE_NEN_UNPROVEN_FOOTWEAR:217:FRINGE MULE FLATS_RED:name=MULE+FLAT:categories=flats:shoes=1:excluded=0",
+    ]);
+    expect(mixed.products).toEqual([]);
   });
 
   it("fails closed when the catalog changes, a page repeats, access is blocked, or a gallery does not match", async () => {
