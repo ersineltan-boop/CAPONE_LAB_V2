@@ -330,4 +330,29 @@ describe("manual REIKE NEN staging evidence", () => {
     const retained = JSON.parse((await readFile(join(root, paths[0]!))).toString("utf8"));
     expect(retained[0].representativeImages).toEqual(["https://ecimg.cafe24img.com/previous.jpg"]);
   });
+
+  it("restores the original shard and manifest when post-write verification fails", async () => {
+    const root = await fixtureRoot();
+    const shardPath = join(root, "data/multibrand/model-families/brands/reike-nen.json");
+    const manifestPath = join(root, "data/multibrand/model-families/manifest.json");
+    const otherPath = join(root, "data/multibrand/model-families/brands/other.json");
+    const shardBefore = await readFile(shardPath);
+    const manifestBefore = await readFile(manifestPath);
+    const otherBefore = await readFile(otherPath);
+    const { staged, report } = evidenceFor([shoe(1), shoe(2)]);
+    await expect(publishReikeNenStaging({
+      root,
+      catalog: staged,
+      report,
+      gitHead: head,
+      mainSha: main,
+      afterWrite: async () => {
+        await writeFile(otherPath, `${otherBefore.toString("utf8")}{"injected":true}`);
+      },
+    })).rejects.toThrow("REIKE NEN delivery changed another shard: brands/other.json");
+    expect(await readFile(shardPath)).toEqual(shardBefore);
+    expect(await readFile(manifestPath)).toEqual(manifestBefore);
+    await writeFile(otherPath, otherBefore);
+    expect(await readFile(otherPath)).toEqual(otherBefore);
+  });
 });

@@ -147,9 +147,10 @@ export async function publishReikeNenStaging(input: {
   report: ReikeNenStagingEvidence;
   gitHead: string;
   mainSha: string;
+  afterWrite?: () => Promise<void>;
 }): Promise<ReikeNenRefreshResult> {
   assertReikeNenStagingEvidence(input);
-  return applyReikeNenDelivery({ root: input.root, catalog: input.catalog });
+  return applyReikeNenDelivery({ root: input.root, catalog: input.catalog, afterWrite: input.afterWrite });
 }
 
 async function assertOtherShardsUnchanged(dir: string, before: ReadonlyMap<string, string>): Promise<void> {
@@ -167,6 +168,8 @@ async function assertOtherShardsUnchanged(dir: string, before: ReadonlyMap<strin
 export async function applyReikeNenDelivery(input: {
   root: string;
   catalog: ReikeNenCatalog;
+  /** Test hook. Runs after both writes and before the other-shard check. */
+  afterWrite?: () => Promise<void>;
 }): Promise<ReikeNenRefreshResult> {
   const gates = evaluateReikeNenGates(input.catalog);
   const allowed = reikeNenDeliveryAllowed(gates);
@@ -220,10 +223,12 @@ export async function applyReikeNenDelivery(input: {
   await atomicReplace(shardPath, body);
   try {
     await atomicReplace(manifestPath, nextManifestText);
+    await input.afterWrite?.();
     await assertOtherShardsUnchanged(dir, otherHashes);
   } catch (error) {
     if (previousShard) await atomicReplace(shardPath, previousShard);
     else await rename(shardPath, `${shardPath}.rejected`).catch(() => undefined);
+    await atomicReplace(manifestPath, manifestText);
     throw error;
   }
 
