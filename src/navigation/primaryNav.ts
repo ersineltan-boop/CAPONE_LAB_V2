@@ -5,7 +5,8 @@ export type AppView =
   | "saved"
   | "marketplaces"
   | "brand-automation"
-  | "market-research";
+  | "market-research"
+  | "weekly-samples";
 
 export interface PrimaryNavItem {
   id: AppView;
@@ -16,6 +17,7 @@ export const CATALOG_NAV_ITEMS: readonly PrimaryNavItem[] = [
   { id: "brands", label: "MARKALAR" },
   { id: "marketplaces", label: "PAZARYERLERİ" },
   { id: "visual-wall", label: "All Styles" },
+  { id: "weekly-samples", label: "NUMUNE SEÇKİSİ" },
 ];
 
 export const SECONDARY_NAV_ITEMS: readonly PrimaryNavItem[] = [

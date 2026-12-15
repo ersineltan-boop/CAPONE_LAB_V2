@@ -23,6 +23,7 @@ const MarketplaceDetail = lazy(() => import("./components/marketplaces/Marketpla
 const VisualWall = lazy(() => import("./components/visualWall/VisualWall"));
 const MarketResearchPage = lazy(() => import("./marketResearch/ui/MarketResearchPage"));
 const RomaniaBrandDetail = lazy(() => import("./marketResearch/ui/RomaniaBrandDetail"));
+const WeeklySamples = lazy(() => import("./components/weeklySamples/WeeklySamples"));
 
 function App() {
   const initialNav = readNavigationFromLocation();
@@ -132,6 +133,8 @@ function App() {
         <Suspense fallback={<CatalogLoadingState message={UI_COPY.appLoading} />}>
           {view === "visual-wall" ? (
             <VisualWall />
+          ) : view === "weekly-samples" ? (
+            <WeeklySamples />
           ) : view === "brand-automation" ? (
             <BrandOnboardingDashboard />
           ) : view === "saved" ? (
