@@ -129,10 +129,15 @@ export function isBrandAutomationOwned(entry: BrandRegistryEntry): boolean {
   );
 }
 
+/** Official catalogs with their own last-good lane. The generic cloud crawl must not rebuild them. */
+const DEDICATED_OFFICIAL_REFRESH_IDS = new Set(["aquazzura"]);
+
 export function getCloudRefreshBrands(
   entries: readonly BrandRegistryEntry[],
 ): BrandRegistryEntry[] {
-  return getCollectableBrands(entries).filter((entry) => !isBrandAutomationOwned(entry));
+  return getCollectableBrands(entries).filter((entry) =>
+    !isBrandAutomationOwned(entry) && !DEDICATED_OFFICIAL_REFRESH_IDS.has(entry.id),
+  );
 }
 
 export function getCloudRefreshMarketplaces(
