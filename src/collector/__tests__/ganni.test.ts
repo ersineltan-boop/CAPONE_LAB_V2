@@ -22,8 +22,10 @@ const SHOE = {
   slug: "cleated-heeled-mid-chelsea-boots-in-black-naplack",
 };
 
+const LOCALE_MARKER = `<script type="application/json" id="ganni-locale">{"currentLocale":"en_DE","selectedCountry":{"country":{"selected":true,"countryCode":"DE"}}}</script>`;
+
 function productUrl(model: string, slug: string): string {
-  return `${GANNI_ORIGIN}/en/${slug}-${model}.html`;
+  return `${GANNI_ORIGIN}/en-de/${slug}-${model}.html`;
 }
 
 function image(model: string, colorCode: string, index: number): string {
@@ -33,7 +35,8 @@ function image(model: string, colorCode: string, index: number): string {
 function listing(tiles: string, total: number, extra = ""): string {
   return `<html><head>
     <link rel="canonical" href="${GANNI_SHOES_URL}">
-    <link rel="stylesheet" href="/on/demandware.static/Sites-ganni-Site/-/en/v1/css/global.css">
+    <link rel="stylesheet" href="/on/demandware.static/Sites-ganni-Site/-/en_DE/v1/css/global.css">
+    ${LOCALE_MARKER}
   </head><body>
     <div class="b-search-bar__count search-bar__count">${total} Products</div>
     <div class="b-search__counter">${Math.min(tiles.split("product-tile-").length - 1, total)} of ${total} products</div>
@@ -58,11 +61,11 @@ function tile(input: {
     url: image(imageModel, colorCode, index),
     title: `${input.name}, ${input.color}`,
   }));
-  const href = `/en/${input.slug}-${input.model}.html`;
+  const href = `/en-de/${input.slug}-${input.model}.html`;
   return `<article id="product-tile-${input.id}" class="b-tile">
     <div data-analytics='{"item_id":"${input.model}","item_name":"${input.name}","item_variant":"${input.color}","variant_id":"${input.id}"}'>
       <div data-images-switcher-list-desktop="${JSON.stringify(images).replaceAll("\"", "&quot;")}">
-        <a href="${href}">${input.name}</a>
+        <a class="b-tile__link js-tile-link" href="${href}">${input.name}</a>
       </div>
     </div>
   </article>`;
@@ -87,6 +90,7 @@ function productPage(input: {
   badge?: string;
   crumb?: string;
   imageModel?: string;
+  description?: string;
 }): string {
   const colorCode = input.colorCode ?? "099";
   const imageModel = input.imageModel ?? input.model;
@@ -107,6 +111,7 @@ function productPage(input: {
   const group = {
     "@type": "ProductGroup",
     name: input.name,
+    description: input.description ?? "",
     productGroupID: input.model,
     url: productUrl(input.model, input.slug),
     hasVariant: variants,
@@ -117,10 +122,12 @@ function productPage(input: {
   };
   return `<html><head>
     <link rel="canonical" href="${productUrl(input.model, input.slug)}">
-    <script src="/on/demandware.store/Sites-ganni-Site/en/Product-Show?pid=${input.model}"></script>
+    <script src="/on/demandware.store/Sites-ganni-Site/en_DE/Product-Show?pid=${input.model}"></script>
+    ${LOCALE_MARKER}
     <script type="application/ld+json">${JSON.stringify(group)}</script>
     <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
   </head><body>
+    <a id="${input.color}" class="btn selected js-variation--color"></a>
     <div data-images-switcher-list-desktop="${JSON.stringify(images).replaceAll("\"", "&quot;")}"></div>
     <div class="b-badge">${input.badge ?? "Web Only"}</div>
   </body></html>`;
@@ -155,7 +162,7 @@ function mockHttp(options: {
       if (url === GANNI_SESSION_URL) {
         return response(url, {
           status: 302,
-          location: options.sessionLocation ?? `${GANNI_ORIGIN}/en/home`,
+          location: options.sessionLocation ?? `${GANNI_ORIGIN}/en-de/home`,
           setCookie: ["dwsid=session; Path=/; Secure"],
         });
       }
@@ -175,7 +182,7 @@ function mockHttp(options: {
   };
 }
 
-describe("GANNI official English shoes", () => {
+describe("GANNI official Germany English shoes", () => {
   it("reconciles one official colorway with gallery, sizes and a baseline that is not NEW", async () => {
     const result = await collectGanni(mockHttp());
     expect(result.errors).toEqual([]);
@@ -238,7 +245,54 @@ describe("GANNI official English shoes", () => {
     expect(result.sourceReportedProductCount).toBe(1);
   });
 
-  it("fails closed when the shoes URL leaves the English storefront", async () => {
+  it("keeps a GANNI Babies sneaker when the product page calls it a sneaker", async () => {
+    const babies = {
+      id: "D104000209940",
+      model: "D1040002",
+      name: "Sue Double Babies in Black",
+      color: "Black",
+      slug: "sue-double-babies-in-black",
+    };
+    const result = await collectGanni(mockHttp({
+      listing: listing(tile(babies), 1),
+      products: {
+        [productUrl(babies.model, babies.slug)]: {
+          text: productPage({ ...babies, description: "These sneakers feature a round toe, two buckles and a stitched gum sole." }),
+        },
+      },
+    }));
+    expect(result.errors).toEqual([]);
+    expect(result.exclusions).toEqual([]);
+    expect(result.products[0]).toMatchObject({ category: "SNEAKER", hasNewBadge: false });
+  });
+
+  it("fails closed when a shoes listing and the product breadcrumb disagree", async () => {
+    const result = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({ ...SHOE, crumb: "Trousers & Shorts" }),
+        },
+      },
+    }));
+    expect(result.errors).toEqual(["GANNI_UNPROVEN_TYPE:S270509937:Trousers & Shorts"]);
+    expect(result.products).toEqual([]);
+    expect(result.paginationExhausted).toBe(false);
+  });
+
+  it("fails closed when the country selector does not land on Germany English", async () => {
+    const redirected = await collectGanni(mockHttp({ sessionLocation: `${GANNI_ORIGIN}/en/home` }));
+    expect(redirected.errors).toEqual([`GANNI_SCOPE_REDIRECT:${GANNI_ORIGIN}/en/home`]);
+    expect(redirected.products).toEqual([]);
+
+    const denmark = listing(tile(SHOE), 1)
+      .replaceAll("countryCode\":\"DE\"", "countryCode\":\"DK\"")
+      .replaceAll("en_DE", "en_DK");
+    const otherCountry = await collectGanni(mockHttp({ listing: denmark }));
+    expect(otherCountry.errors).toEqual(["GANNI_SCOPE_MISMATCH"]);
+    expect(otherCountry.products).toEqual([]);
+  });
+
+  it("fails closed when the shoes URL leaves the Germany English storefront", async () => {
     const result = await collectGanni(mockHttp({
       shoes: { status: 302, location: "https://www.ganni.com/us/shoes/" },
     }));

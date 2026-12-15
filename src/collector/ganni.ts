@@ -5,20 +5,24 @@ import type { FootwearCategory, PilotProduct } from "./types";
 import type { ProbeResult } from "../onboarding/types";
 
 /**
- * Official GANNI women's shoes on the x-default English storefront.
- * https://www.ganni.com/en/shoes/ is Sites-ganni-Site locale `en`.
- * A bare request from outside that locale is geo-redirected to the US site,
- * which is a different catalog. The Danish English session endpoint opens locale `en`;
- * every listing and product URL must still stay on /en/. US pages are not evidence.
+ * Official GANNI women's shoes on one European storefront: Germany, English.
+ * The public country selector on Sites-ganni-Site uses countryCode=DE and
+ * locale=en_DE, which opens https://www.ganni.com/en-de/home. Listing pages,
+ * pagination, product pages, galleries and sizes stay on /en-de/. The x-default
+ * /en/ catalog and en-dk are different storefronts and are not collected.
  * The first import is a baseline: nothing is marked NEW.
  */
 export const GANNI_SLUG = "ganni";
 export const GANNI_BRAND = "GANNI";
 export const GANNI_ORIGIN = "https://www.ganni.com";
-export const GANNI_SHOES_PATH = "/en/shoes/";
+export const GANNI_LOCALE = "en-de";
+export const GANNI_SITE_LOCALE = "en_DE";
+export const GANNI_COUNTRY = "DE";
+export const GANNI_SHOES_PATH = "/en-de/shoes/";
 export const GANNI_SHOES_URL = `${GANNI_ORIGIN}${GANNI_SHOES_PATH}`;
+export const GANNI_HOME_URL = `${GANNI_ORIGIN}/en-de/home`;
 export const GANNI_SESSION_URL =
-  `${GANNI_ORIGIN}/on/demandware.store/Sites-ganni-Site/en_DK/Home-SetSessionCountry?countryCode=DK&locale=en`;
+  `${GANNI_ORIGIN}/on/demandware.store/Sites-ganni-Site/en_DE/Home-SetSessionCountry?countryCode=DE&locale=en_DE`;
 export const GANNI_REQUEST_DELAY_MS = 200;
 export const GANNI_PRODUCT_CAP = 2_000;
 
@@ -55,6 +59,7 @@ export interface GanniExclusion {
 
 export interface GanniCollectResult extends CollectionAttemptResult {
   listingSourceTotal: number | null;
+  endListingTotal: number | null;
   exclusions: GanniExclusion[];
 }
 
@@ -140,12 +145,21 @@ function officialUrl(value: string): URL | null {
 
 function sameShoesUrl(value: string): boolean {
   const url = officialUrl(value);
-  return url !== null && url.pathname.replace(/\/$/, "") === "/en/shoes" && url.search === "";
+  return url !== null && url.pathname.replace(/\/$/, "") === "/en-de/shoes" && url.search === "";
 }
 
-function isEnglishHome(value: string): boolean {
+function isPinnedHome(value: string): boolean {
   const url = officialUrl(value);
-  return url !== null && url.pathname.replace(/\/$/, "") === "/en/home";
+  return url !== null && `${url.origin}${url.pathname.replace(/\/$/, "")}` === GANNI_HOME_URL && url.search === "";
+}
+
+function samePinnedProduct(canonical: string, productUrl: string): boolean {
+  const left = officialUrl(canonical);
+  const right = officialUrl(productUrl);
+  if (!left || !right) return false;
+  return left.pathname === right.pathname
+    && left.pathname.startsWith("/en-de/")
+    && left.search === "";
 }
 
 function assertReadable(response: GanniHttpResult, context: string): void {
@@ -184,9 +198,9 @@ function readTotal(html: string): number {
 function paginationStarts(html: string): { pageSize: number; starts: number[] } | null {
   let pageSize: number | null = null;
   const starts = new Set<number>();
-  for (const match of html.matchAll(/href="(https:\/\/www\.ganni\.com\/en\/shoes\/\?[^"]+)"/gi)) {
+  for (const match of html.matchAll(/href="(https:\/\/www\.ganni\.com\/en-de\/shoes\/\?[^"]+)"/gi)) {
     const url = officialUrl(decode(match[1] ?? ""));
-    if (!url || url.pathname !== "/en/shoes/") continue;
+    if (!url || url.pathname !== "/en-de/shoes/") continue;
     if ([...url.searchParams.keys()].some((key) => key !== "start" && key !== "sz")) continue;
     const start = Number(url.searchParams.get("start"));
     const size = Number(url.searchParams.get("sz"));
@@ -209,11 +223,19 @@ function currentPage(html: string): number | null {
   return unique[0] ?? null;
 }
 
-function requireEnglishStorefront(html: string): void {
-  if (!/\/on\/demandware\.store\/Sites-ganni-Site\/en\//.test(html) && !/Sites-ganni-Site\/-\/en\//.test(html)) {
-    throw new Error("GANNI_SCOPE_MISMATCH");
-  }
-  if (/Sites-ganni_us-Site/.test(html)) throw new Error("GANNI_SCOPE_MISMATCH");
+function requirePinnedStorefront(html: string): void {
+  const decoded = decode(html);
+  const onGermanEnglish = /Sites-ganni-Site\/en_DE\//.test(decoded) || /Sites-ganni-Site\/-\/en_DE\//.test(decoded);
+  if (!onGermanEnglish || /Sites-ganni_us-Site/.test(decoded)) throw new Error("GANNI_SCOPE_MISMATCH");
+  const country = decoded.match(/"selectedCountry":\{"country":\{"selected":true,"countryCode":"([A-Z]{2})"/)?.[1];
+  const locale = decoded.match(/"currentLocale":"([^"]+)"/)?.[1];
+  if (country !== GANNI_COUNTRY || locale !== GANNI_SITE_LOCALE) throw new Error("GANNI_SCOPE_MISMATCH");
+}
+
+function assertSelectedColor(html: string, color: string): void {
+  const escaped = color.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const tag = html.match(new RegExp(`<[a-z0-9]+\\b[^>]*\\bid=["']${escaped}["'][^>]*>`, "i"));
+  if (!tag || !/\bselected\b/.test(tag[0])) throw new Error(`GANNI_COLOR_UNPROVEN:${color}`);
 }
 
 function canonicalHref(html: string): string {
@@ -285,17 +307,17 @@ function materialFromAlts(html: string): string | null {
 
 function exclusionReason(name: string): GanniExclusion["reason"] | "uncertain" | null {
   const text = name.toLowerCase();
-  if (/\b(kids?|children|child|baby|babies|toddler|girls?|boys?|junior|infant)\b/.test(text)) return "kids";
+  if (/\b(kids?|children|child|baby|toddler|girls?|boys?|junior|infant)\b/.test(text)) return "kids";
   if (!/\b(women|womens|ladies|female)\b/.test(text) && /\b(men(?:'s|s)?|male)\b/.test(text)) return "mens";
-  const nonFootwear = /\b(bags?|handbags?|totes?|clutch|wallets?|belts?|scarves|scarf|hats?|caps?|jewell?ery|earrings?|necklaces?|bracelets?|sunglasses|eyewear|perfume|fragrance|candles?|dresses?|skirts?|trousers?|pants|jeans|shirts?|tops?|knits?|sweaters?|hoodies?|jackets?|coats?|blazers?|swimwear|socks?|keychains?|accessories|accessory|home|cushions?|vases?)\b/.test(text);
-  const footwear = /\b(shoes?|footwear|boots?|chelsea|ballerinas?|ballet|mules?|sandals?|sneakers?|trainers?|loafers?|moccasins?|pumps?|heels?|clogs?|flats?|slippers?|espadrilles?|mary janes?)\b/.test(text);
+  const nonFootwear = /\b(bags?|handbags?|totes?|clutch|wallets?|belts?|scarves|scarf|hats?|caps?|jewell?ery|earrings?|necklaces?|bracelets?|sunglasses|eyewear|perfume|fragrance|candles?|dresses?|skirts?|trousers?|shorts|pants|jeans|shirts?|tops?|knits?|sweaters?|hoodies?|jackets?|coats?|blazers?|swimwear|socks?|keychains?|accessories|accessory|home|cushions?|vases?)\b/.test(text);
+  const footwear = /\b(shoes?|footwear|boots?|chelsea|ballerinas?|ballet|babies|mules?|sandals?|sneakers?|trainers?|loafers?|moccasins?|pumps?|heels?|clogs?|flats?|slippers?|espadrilles?|mary janes?)\b/.test(text);
   if (nonFootwear && footwear) return "uncertain";
   if (nonFootwear) return /\bx\s+/.test(text) ? "non-shoe-collaboration" : "non-footwear";
   if (footwear) return null;
   return "uncertain";
 }
 
-export function ganniFootwearCategory(name: string): FootwearCategory {
+export function ganniFootwearCategory(name: string, description = ""): FootwearCategory {
   const text = name.toLowerCase();
   if (/\bchelsea\b|\bankle boot/.test(text)) return "ANKLE_BOOT";
   if (/\bboots?\b/.test(text)) return "BOOT";
@@ -309,7 +331,31 @@ export function ganniFootwearCategory(name: string): FootwearCategory {
   if (/\bwedges?\b/.test(text)) return "WEDGE";
   if (/\bpumps?\b|\bheels?\b/.test(text)) return "PUMP";
   if (/\bflats?\b|\bshoes?\b|\bfootwear\b/.test(text)) return "OTHER_FOOTWEAR";
+  if (/\bbabies\b/.test(text) && /\b(sneakers?|trainers?)\b/.test(description.toLowerCase())) return "SNEAKER";
   throw new Error(`GANNI_UNPROVEN_TYPE:${name}`);
+}
+
+function tileProductHrefs(body: string): string[] {
+  const found = new Set<string>();
+  for (const tag of body.matchAll(/<a\b[^>]*>/gi)) {
+    const open = tag[0];
+    if (!/\bjs-tile-link\b/.test(open)) continue;
+    const href = open.match(/\bhref="([^"]+)"/i)?.[1];
+    if (href) found.add(decode(href));
+  }
+  return [...found];
+}
+
+function pinnedProductUrl(href: string, model: string, color: string, variantId: string): string {
+  const url = officialUrl(href);
+  const colorKey = `dwvar_${model}_color`;
+  const keys = url ? [...url.searchParams.keys()] : [];
+  const colorValue = keys.length === 1 ? url?.searchParams.get(colorKey) ?? "" : "";
+  const pathOk = url !== null && url.pathname.startsWith("/en-de/") && url.pathname.endsWith(`-${model}.html`);
+  const queryOk = keys.length === 0 || (keys.length === 1 && keys[0] === colorKey && colorValue.toLowerCase() === color.toLowerCase());
+  if (!pathOk || !queryOk || !url) throw new Error(`GANNI_LISTING_IDENTITY:${variantId}`);
+  url.hash = "";
+  return url.toString();
 }
 
 function parseTiles(articleHtml: string): GanniTile[] {
@@ -338,11 +384,9 @@ function parseTiles(articleHtml: string): GanniTile[] {
     if (!modelCode || !name || !color || analytics.variant_id !== variantId) {
       throw new Error(`GANNI_LISTING_IDENTITY:${variantId || "missing"}`);
     }
-    const hrefs = [...new Set([...body.matchAll(/href="(\/en\/[^"]+\.html)"/gi)].map((item) => decode(item[1] ?? "")))];
-    const modelHrefs = hrefs.filter((href) => href.endsWith(`-${modelCode}.html`));
-    const productPath = modelHrefs[0];
-    if (!productPath || modelHrefs.length !== 1) throw new Error(`GANNI_LISTING_IDENTITY:${variantId}`);
-    const productUrl = `${GANNI_ORIGIN}${productPath}`;
+    const hrefs = tileProductHrefs(body);
+    if (hrefs.length !== 1) throw new Error(`GANNI_LISTING_IDENTITY:${variantId}`);
+    const productUrl = pinnedProductUrl(hrefs[0]!, modelCode, color, variantId);
     let images: string[] = [];
     let colorCode = "";
     try {
@@ -378,7 +422,7 @@ function parseTiles(articleHtml: string): GanniTile[] {
 }
 
 export function parseGanniListing(html: string, expectedStart: number): GanniListing {
-  requireEnglishStorefront(html);
+  requirePinnedStorefront(html);
   if (!sameShoesUrl(canonicalHref(html))) throw new Error("GANNI_SCOPE_MISMATCH");
   const total = readTotal(html);
   const tiles = parseTiles(html);
@@ -486,8 +530,12 @@ function confirmedGallery(html: string, tile: GanniTile): string[] {
   if (gallery.colorCode.toLowerCase() !== tile.colorCode.toLowerCase()) {
     throw new Error(`GANNI_GALLERY_COLOR:${tile.modelCode}`);
   }
-  if (tile.images.some((image) => !gallery.files.includes(image))) {
-    throw new Error(`GANNI_GALLERY_MISSING:${tile.modelCode}`);
+  const filesOnPage = new Set([...decode(html).matchAll(/\/packshots\/([^"'\\\s?&#]+)/gi)].map((match) => (match[1] ?? "").toLowerCase()));
+  for (const image of tile.images) {
+    const file = image.split("?")[0]?.match(/\/packshots\/([^/?#]+)$/i)?.[1]?.toLowerCase() ?? "";
+    if (!file || !filesOnPage.has(file) || !gallery.files.includes(image)) {
+      throw new Error(`GANNI_GALLERY_MISSING:${tile.modelCode}`);
+    }
   }
   return gallery.files;
 }
@@ -496,21 +544,26 @@ function mapTile(tile: GanniTile, html: string, now: string): PilotProduct {
   const blocks = jsonLdBlocks(html);
   const group = productGroup(blocks);
   const crumbs = breadcrumbNames(blocks);
-  if (!group || canonicalHref(html) !== tile.productUrl) throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}`);
-  requireEnglishStorefront(html);
+  const groupUrl = typeof group?.url === "string" ? group.url : "";
+  if (!group || !samePinnedProduct(canonicalHref(html), tile.productUrl) || !samePinnedProduct(groupUrl, tile.productUrl)) {
+    throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}`);
+  }
+  requirePinnedStorefront(html);
+  assertSelectedColor(html, tile.color);
   const model = typeof group.productGroupID === "string" ? group.productGroupID.trim() : "";
   const name = typeof group.name === "string" ? group.name.replace(/\s+/g, " ").trim() : "";
+  const description = typeof group.description === "string" ? group.description : "";
   if (model !== tile.modelCode || name !== tile.name) throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}`);
-  const crumbText = crumbs.join(" ");
+  const crumbText = crumbs.join(" > ");
   const crumbReason = exclusionReason(`${tile.name} ${crumbText}`);
-  if (crumbReason === "uncertain") throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}`);
+  if (crumbReason === "uncertain") throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}:${crumbText}`);
   if (crumbReason) throw new Error(`GANNI_PRODUCT_OFF_SCOPE:${tile.variantId}:${crumbReason}`);
   if (!crumbs.some((crumb) => crumb.trim().toLowerCase() === "shoes")) {
-    throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}`);
+    throw new Error(`GANNI_PRODUCT_IDENTITY:${tile.variantId}:${crumbText || "missing"}`);
   }
   const images = confirmedGallery(html, tile);
   const sizes = sizesForColor(group, tile.color, tile.modelCode, tile.colorCode);
-  const category = ganniFootwearCategory(tile.name);
+  const category = ganniFootwearCategory(tile.name, description);
   const collaboration = /\bx\s+/i.test(tile.name);
   return {
     source: GANNI_SLUG,
@@ -584,18 +637,19 @@ function failure(
     collectionsCrawled: [GANNI_SHOES_PATH],
     excludedOutOfScopeCount: exclusions.length,
     listingSourceTotal,
+    endListingTotal: null,
     exclusions,
   };
 }
 
-async function openEnglishSession(http: GanniHttp, jar: Map<string, string>): Promise<void> {
+async function openPinnedSession(http: GanniHttp, jar: Map<string, string>): Promise<void> {
   const response = await http.fetchText(GANNI_SESSION_URL, {
     headers: cookieHeader(jar) ? { Cookie: cookieHeader(jar) } : {},
   });
   assertReadable(response, "session");
   storeCookies(jar, response.setCookie);
   const location = response.location ? new URL(response.location, GANNI_ORIGIN).toString() : response.url;
-  if (!(response.status === 301 || response.status === 302 || response.status === 303) || !isEnglishHome(location)) {
+  if (!(response.status === 301 || response.status === 302 || response.status === 303) || !isPinnedHome(location)) {
     throw new Error(`GANNI_SCOPE_REDIRECT:${location}`);
   }
   if (!cookieHeader(jar)) throw new Error("GANNI_SESSION_COOKIE");
@@ -641,7 +695,7 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
   };
 
   try {
-    await openEnglishSession(http, jar);
+    await openPinnedSession(http, jar);
     pagesTraversed += 1;
     const first = await fetchOfficial(GANNI_SHOES_URL);
     if ((first.status === 301 || first.status === 302 || first.status === 303) || (redirectTarget(first) && !sameShoesUrl(first.url))) {
@@ -727,6 +781,7 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
       collectionsCrawled: [GANNI_SHOES_PATH],
       excludedOutOfScopeCount: exclusions.length,
       listingSourceTotal,
+      endListingTotal: repeatedListing.total,
       exclusions,
     };
   } catch (error) {
@@ -739,8 +794,8 @@ export async function probeGanni(http: GanniHttp = ganniLiveHttp): Promise<Probe
     platform: "SALESFORCE COMMERCE" as const,
     strategy: "html-listing" as const,
     sourceUrl: GANNI_ORIGIN,
-    locale: "en",
-    notes: "Official /en/shoes storefront only. US geo-redirects are a different catalog and are not collected. First import is a baseline.",
+    locale: GANNI_LOCALE,
+    notes: "Official Germany English /en-de/shoes storefront only. Listing, pagination, product pages, images and sizes stay on en-de. en-dk and x-default /en/ are different catalogs and are not collected. First import is a baseline.",
   };
   const result = await collectGanni(http);
   if (result.errors.length > 0 || result.products.length === 0) {
