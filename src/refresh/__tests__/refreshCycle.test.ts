@@ -39,6 +39,12 @@ describe("complete automatic refresh", () => {
     expect(plan.activeBrands).toContain("bata");
     expect(plan.activeMarketplaces).toEqual(pilot.activeMarketplaceIds);
     expect(plan.lanes.flatMap((lane) => lane.scripts).some((args) => args.includes("--refresh-only"))).toBe(true);
+    expect(plan.lanes.find((lane) => lane.id === "cloud-brands")?.brands).not.toContain("reike-nen");
+    expect(plan.lanes.find((lane) => lane.id === "reike-nen")).toMatchObject({
+      brands: ["reike-nen"],
+      scripts: [["refresh-reike-nen.ts"]],
+      reports: ["data/registry/reike-nen-staging-report.json"],
+    });
     expect(() => assertRefreshCoverage([...plan.activeBrands, "future-brand"], plan.activeMarketplaces, plan.lanes)).toThrow("brand:future-brand");
     expect(() => assertRefreshCoverage(plan.activeBrands, [...plan.activeMarketplaces, "future-marketplace"], plan.lanes)).toThrow("marketplace:future-marketplace");
   });

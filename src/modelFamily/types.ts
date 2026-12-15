@@ -20,6 +20,9 @@ export interface ModelFamilyVariant {
   sku?: string;
   styleCode?: string;
   modelCode?: string;
+  /** Official size rows. `selectable` is stock and is not catalog membership. */
+  sizes?: Array<{ size: string; sku: string; selectable: boolean }>;
+  soldOut?: boolean;
 }
 
 export interface ModelFamily {
