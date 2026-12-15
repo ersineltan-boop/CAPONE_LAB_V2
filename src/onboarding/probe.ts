@@ -103,6 +103,12 @@ export async function probeBrandSource(input: {
     return probePetiteJolie(input.http);
   }
 
+  if (input.slug === "ganni") {
+    const { GANNI_ORIGIN, probeGanni } = await import("../collector/ganni");
+    if (new URL(baseUrl).origin !== GANNI_ORIGIN) throw new Error("Unregistered GANNI source");
+    return probeGanni();
+  }
+
   if (input.slug === "reike-nen") {
     const { REIKE_NEN_ORIGIN, probeReikeNen } = await import("../collector/reikeNen");
     if (new URL(baseUrl).origin !== REIKE_NEN_ORIGIN) throw new Error("Unregistered REIKE NEN source");

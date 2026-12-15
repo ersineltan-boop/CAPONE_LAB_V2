@@ -88,6 +88,12 @@ export async function collectCandidateToStaging(input: {
     return collectPetiteJolie(http);
   }
 
+  if (input.slug === "ganni" && input.probe.strategy === "html-listing") {
+    const { GANNI_ORIGIN, collectGanni } = await import("../collector/ganni");
+    if (new URL(input.sourceUrl).origin !== GANNI_ORIGIN) throw new Error("Unregistered GANNI source");
+    return collectGanni();
+  }
+
   if (input.slug === "reike-nen" && input.probe.strategy === "html-listing") {
     const { REIKE_NEN_ORIGIN, collectReikeNen } = await import("../collector/reikeNen");
     if (new URL(input.sourceUrl).origin !== REIKE_NEN_ORIGIN) throw new Error("Unregistered REIKE NEN source");

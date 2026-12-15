@@ -1,0 +1,330 @@
+import { describe, expect, it } from "vitest";
+
+import { probeBrandSource } from "../../onboarding/probe";
+import type { OnboardingHttp } from "../../onboarding/http";
+import {
+  GANNI_ORIGIN,
+  GANNI_SESSION_URL,
+  GANNI_SHOES_URL,
+  collectGanni,
+  decideGanniPublish,
+  ganniFootwearCategory,
+  type GanniHttp,
+  type GanniHttpResult,
+} from "../ganni";
+
+const SHOE = {
+  id: "S270509937",
+  model: "S2705",
+  name: "Cleated Heeled Mid Chelsea Boots in Black Naplack",
+  color: "Black",
+  colorCode: "099",
+  slug: "cleated-heeled-mid-chelsea-boots-in-black-naplack",
+};
+
+function productUrl(model: string, slug: string): string {
+  return `${GANNI_ORIGIN}/en/${slug}-${model}.html`;
+}
+
+function image(model: string, colorCode: string, index: number): string {
+  return `https://www.ganni.com/dw/image/v2/AAWT_PRD/on/demandware.static/-/Sites-ganni-master-catalogue/default/dw1/images/images/packshots/${model}-${colorCode}-${index}.jpg`;
+}
+
+function listing(tiles: string, total: number, extra = ""): string {
+  return `<html><head>
+    <link rel="canonical" href="${GANNI_SHOES_URL}">
+    <link rel="stylesheet" href="/on/demandware.static/Sites-ganni-Site/-/en/v1/css/global.css">
+  </head><body>
+    <div class="b-search-bar__count search-bar__count">${total} Products</div>
+    <div class="b-search__counter">${Math.min(tiles.split("product-tile-").length - 1, total)} of ${total} products</div>
+    ${tiles}
+    ${extra}
+  </body></html>`;
+}
+
+function tile(input: {
+  id: string;
+  model: string;
+  name: string;
+  color: string;
+  slug: string;
+  colorCode?: string;
+  imageModel?: string;
+}): string {
+  const colorCode = input.colorCode ?? "099";
+  const imageModel = input.imageModel ?? input.model;
+  const images = [1, 2].map((index) => ({
+    alt: `${input.name}, Leather, in colour ${input.color} - ${index} - GANNI`,
+    url: image(imageModel, colorCode, index),
+    title: `${input.name}, ${input.color}`,
+  }));
+  const href = `/en/${input.slug}-${input.model}.html`;
+  return `<article id="product-tile-${input.id}" class="b-tile">
+    <div data-analytics='{"item_id":"${input.model}","item_name":"${input.name}","item_variant":"${input.color}","variant_id":"${input.id}"}'>
+      <div data-images-switcher-list-desktop="${JSON.stringify(images).replaceAll("\"", "&quot;")}">
+        <a href="${href}">${input.name}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function pagination(total: number, pageSize: number): string {
+  const links = [];
+  for (let start = pageSize; start < total; start += pageSize) {
+    links.push(`<a class="b-pagination__link" href="${GANNI_SHOES_URL}?start=${start}&amp;sz=${pageSize}"><span class="sr-only">page </span>${start / pageSize + 1}</a>`);
+  }
+  return `<nav class="b-pagination"><span class="b-pagination__link_current" aria-current="page">1</span>${links.join("")}</nav>`;
+}
+
+function productPage(input: {
+  id: string;
+  model: string;
+  name: string;
+  color: string;
+  slug: string;
+  colorCode?: string;
+  sizes?: string[];
+  badge?: string;
+  crumb?: string;
+  imageModel?: string;
+}): string {
+  const colorCode = input.colorCode ?? "099";
+  const imageModel = input.imageModel ?? input.model;
+  const sizes = input.sizes ?? ["35", "36"];
+  const images = [1, 2].map((index) => ({
+    alt: `${input.name}, Leather, in colour ${input.color} - ${index} - GANNI`,
+    url: image(imageModel, colorCode, index),
+  }));
+  const variants = sizes.map((size) => ({
+    "@type": "Product",
+    name: input.name,
+    sku: `${input.model}${colorCode}${size}`,
+    size,
+    color: input.color,
+    image: image(imageModel, colorCode, 1),
+    offers: { "@type": "Offer", availability: "https://schema.org/InStock", url: productUrl(input.model, input.slug) },
+  }));
+  const group = {
+    "@type": "ProductGroup",
+    name: input.name,
+    productGroupID: input.model,
+    url: productUrl(input.model, input.slug),
+    hasVariant: variants,
+  };
+  const crumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ "@type": "ListItem", name: input.crumb ?? "Shoes" }],
+  };
+  return `<html><head>
+    <link rel="canonical" href="${productUrl(input.model, input.slug)}">
+    <script src="/on/demandware.store/Sites-ganni-Site/en/Product-Show?pid=${input.model}"></script>
+    <script type="application/ld+json">${JSON.stringify(group)}</script>
+    <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
+  </head><body>
+    <div data-images-switcher-list-desktop="${JSON.stringify(images).replaceAll("\"", "&quot;")}"></div>
+    <div class="b-badge">${input.badge ?? "Web Only"}</div>
+  </body></html>`;
+}
+
+function response(url: string, input: Partial<GanniHttpResult> & { text?: string }): GanniHttpResult {
+  const status = input.status ?? 200;
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    text: input.text ?? "",
+    url,
+    location: input.location ?? null,
+    setCookie: input.setCookie ?? [],
+    error: input.error,
+  };
+}
+
+function mockHttp(options: {
+  listing?: string;
+  pages?: Record<string, string>;
+  products?: Record<string, Partial<GanniHttpResult> & { text?: string }>;
+  sessionLocation?: string;
+  shoes?: Partial<GanniHttpResult> & { text?: string };
+  repeatedListing?: string;
+} = {}): GanniHttp {
+  const shoe = tile(SHOE);
+  const listingHtml = options.listing ?? listing(shoe, 1);
+  let shoesCalls = 0;
+  return {
+    async fetchText(url) {
+      if (url === GANNI_SESSION_URL) {
+        return response(url, {
+          status: 302,
+          location: options.sessionLocation ?? `${GANNI_ORIGIN}/en/home`,
+          setCookie: ["dwsid=session; Path=/; Secure"],
+        });
+      }
+      if (url === GANNI_SHOES_URL) {
+        shoesCalls += 1;
+        if (options.shoes && shoesCalls === 1) return response(url, options.shoes);
+        const text = shoesCalls > 1 && options.repeatedListing ? options.repeatedListing : listingHtml;
+        return response(url, { text });
+      }
+      const page = options.pages?.[url];
+      if (page) return response(url, { text: page });
+      const product = options.products?.[url];
+      if (product) return response(url, product);
+      if (url.endsWith(`-${SHOE.model}.html`)) return response(url, { text: productPage(SHOE) });
+      return response(url, { status: 404, text: "" });
+    },
+  };
+}
+
+describe("GANNI official English shoes", () => {
+  it("reconciles one official colorway with gallery, sizes and a baseline that is not NEW", async () => {
+    const result = await collectGanni(mockHttp());
+    expect(result.errors).toEqual([]);
+    expect(result.listingSourceTotal).toBe(1);
+    expect(result.sourceReportedProductCount).toBe(1);
+    expect(result.paginationExhausted).toBe(true);
+    expect(result.products[0]).toMatchObject({
+      brand: "GANNI",
+      category: "ANKLE_BOOT",
+      color: "Black",
+      material: "Leather",
+      sourceModelCode: "S2705",
+      hasNewBadge: false,
+      isNewArrivalsCollection: false,
+      productUrl: productUrl(SHOE.model, SHOE.slug),
+    });
+    expect(result.products[0]!.images).toEqual([image("S2705", "099", 1), image("S2705", "099", 2)]);
+    expect(result.products[0]!.sourceSizes).toEqual([
+      { size: "35", displaySize: "35", sku: "S270509935", selectable: true },
+      { size: "36", displaySize: "36", sku: "S270509936", selectable: true },
+    ]);
+    expect(ganniFootwearCategory("GANNI x New Balance T500 Sneakers")).toBe("SNEAKER");
+  });
+
+  it("keeps an explicit New badge off the first baseline", async () => {
+    const result = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: { text: productPage({ ...SHOE, badge: "New" }) },
+      },
+    }));
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]!.hasNewBadge).toBe(false);
+    expect(result.products[0]!.isNewArrivalsCollection).toBe(false);
+  });
+
+  it("paginates until the official total and excludes a non-shoe collaboration", async () => {
+    const boot = tile(SHOE);
+    const bag = tile({
+      id: "A1001",
+      model: "A1001",
+      name: "GANNI x New Balance Studio Tote Bag",
+      color: "Black",
+      slug: "ganni-x-new-balance-studio-tote-bag",
+      colorCode: "099",
+    });
+    const pageTwo = listing(bag, 2, `<span class="b-pagination__link_current">2</span>`);
+    const result = await collectGanni(mockHttp({
+      listing: listing(boot, 2, pagination(2, 1)),
+      pages: { [`${GANNI_SHOES_URL}?start=1&sz=1`]: pageTwo },
+    }));
+    expect(result.errors).toEqual([]);
+    expect(result.listingSourceTotal).toBe(2);
+    expect(result.products).toHaveLength(1);
+    expect(result.exclusions).toEqual([{
+      productUrl: productUrl("A1001", "ganni-x-new-balance-studio-tote-bag"),
+      modelCode: "A1001",
+      name: "GANNI x New Balance Studio Tote Bag",
+      reason: "non-shoe-collaboration",
+    }]);
+    expect(result.sourceReportedProductCount).toBe(1);
+  });
+
+  it("fails closed when the shoes URL leaves the English storefront", async () => {
+    const result = await collectGanni(mockHttp({
+      shoes: { status: 302, location: "https://www.ganni.com/us/shoes/" },
+    }));
+    expect(result.errors).toEqual(["GANNI_SCOPE_REDIRECT:https://www.ganni.com/us/shoes/"]);
+    expect(result.products).toEqual([]);
+    expect(result.paginationExhausted).toBe(false);
+    expect(result.sourceReportedProductCount).toBeNull();
+  });
+
+  it("fails closed when the product page redirects to the US site", async () => {
+    const result = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          status: 302,
+          location: `https://www.ganni.com/us/${SHOE.slug}-${SHOE.model}.html`,
+        },
+      },
+    }));
+    expect(result.errors[0]).toContain("GANNI_PRODUCT_SCOPE_REDIRECT");
+    expect(result.products).toEqual([]);
+    expect(result.listingSourceTotal).toBe(1);
+    expect(decideGanniPublish({
+      errors: result.errors,
+      paginationExhausted: result.paginationExhausted === true,
+      accepted: result.products.length,
+      previousAccepted: 4,
+    })).toEqual({ publish: false, retainPrevious: true, blocker: result.errors[0] });
+  });
+
+  it("fails closed on a changed total, a repeated page, a foreign gallery and an unproven type", async () => {
+    const second = tile({
+      id: "S290013580",
+      model: "S2900",
+      name: "GANNI x New Balance T500 Sneakers",
+      color: "Egret",
+      slug: "ganni-x-new-balance-t500-sneakers",
+      colorCode: "135",
+    });
+    const changed = await collectGanni(mockHttp({ repeatedListing: listing(`${tile(SHOE)}${second}`, 2) }));
+    expect(changed.errors).toEqual(["GANNI_STOREFRONT_CHANGED"]);
+    expect(changed.products).toEqual([]);
+
+    const repeatedPage = listing(tile(SHOE), 2, `<span class="b-pagination__link_current">2</span>`);
+    const repeated = await collectGanni(mockHttp({
+      listing: listing(tile(SHOE), 2, pagination(2, 1)),
+      pages: { [`${GANNI_SHOES_URL}?start=1&sz=1`]: repeatedPage },
+    }));
+    expect(repeated.errors).toEqual(["GANNI_REPEATED_PAGE:1"]);
+
+    const foreign = await collectGanni(mockHttp({
+      products: {
+        [productUrl(SHOE.model, SHOE.slug)]: {
+          text: productPage({ ...SHOE, imageModel: "S9999" }),
+        },
+      },
+    }));
+    expect(foreign.errors[0]).toContain("GANNI_GALLERY_FOREIGN");
+
+    const uncertain = tile({
+      id: "X1",
+      model: "X1",
+      name: "Studio Object",
+      color: "Black",
+      slug: "studio-object",
+    });
+    const unproven = await collectGanni(mockHttp({ listing: listing(uncertain, 1) }));
+    expect(unproven.errors).toEqual(["GANNI_UNPROVEN_TYPE:X1"]);
+  });
+
+  it("fails closed on access denial and keeps a publish decision off an empty catalog", async () => {
+    const denied = await collectGanni(mockHttp({ shoes: { status: 403, text: "access denied" } }));
+    expect(denied.errors).toEqual(["GANNI_ACCESS_DENIED:403"]);
+    expect(decideGanniPublish({
+      errors: [],
+      paginationExhausted: true,
+      accepted: 1,
+      previousAccepted: 10,
+    }).blocker).toBe("GANNI_CATASTROPHIC_DROP");
+  });
+
+  it("rejects an origin that is not the official GANNI storefront", async () => {
+    await expect(probeBrandSource({
+      slug: "ganni",
+      brand: "GANNI",
+      sourceUrl: "https://example.com",
+      http: { async fetchText() { throw new Error("should not fetch"); } } as OnboardingHttp,
+    })).rejects.toThrow("Unregistered GANNI source");
+  });
+});
