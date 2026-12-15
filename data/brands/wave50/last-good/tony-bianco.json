@@ -2,8 +2,8 @@
   "slug": "tony-bianco",
   "brand": "TONY BIANCO",
   "officialUrl": "https://tonybianco.com.au",
-  "snapshotId": "tony-bianco:2026-12-12T15:30:14.345Z",
-  "collectedAt": "2026-12-12T15:30:14.345Z",
+  "snapshotId": "tony-bianco:2026-12-15T08:54:16.511Z",
+  "collectedAt": "2026-12-15T08:54:16.511Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,18 +11,18 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 313,
-    "collected": 313,
+    "sourceTotal": 314,
+    "collected": 314,
     "missing": 0,
     "coverage": 100,
-    "excluded": 877,
+    "excluded": 884,
     "paginationExhausted": true,
-    "galleryComplete": 313,
+    "galleryComplete": 314,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 91,
+  "newArrivalsFootwear": 92,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -3252,6 +3252,44 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "tony-bianco--comma--comma-chocolate-nappa-15309",
+      "brand": "TONY BIANCO",
+      "canonicalName": "Comma",
+      "category": "BALLERINA",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_720_1.jpg?v=1795062133",
+        "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_720_2.jpg?v=1795062138",
+        "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_1.jpg?v=1795062152",
+        "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_2.jpg?v=1795062157",
+        "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_3.jpg?v=1795062162",
+        "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_4.jpg?v=1795062167"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://tonybianco.com.au/products/comma-chocolate-nappa-15309",
+          "handle": "comma-chocolate-nappa-15309",
+          "title": "Comma Chocolate Nappa",
+          "color": "Chocolate Nappa",
+          "sku": "COMMA-CHOC-NAPPA-5",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_720_1.jpg?v=1795062133",
+            "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_720_2.jpg?v=1795062138",
+            "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_1.jpg?v=1795062152",
+            "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_2.jpg?v=1795062157",
+            "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_3.jpg?v=1795062162",
+            "https://cdn.shopify.com/s/files/1/2273/2141/files/Comma-chocolate-nappa-casual-shoes_1288_4.jpg?v=1795062167"
+          ],
+          "category": "BALLERINA",
+          "productType": "Casual Flat",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -12572,6 +12610,7 @@
     "https://tonybianco.com.au/products/comma-black-nappa-15309",
     "https://tonybianco.com.au/products/comma-black-patent-15309",
     "https://tonybianco.com.au/products/comma-blossom-suede-15309",
+    "https://tonybianco.com.au/products/comma-chocolate-nappa-15309",
     "https://tonybianco.com.au/products/comma-dove-nappa-15309",
     "https://tonybianco.com.au/products/comma-ecru-snake-15309",
     "https://tonybianco.com.au/products/comma-espresso-patent-15309",

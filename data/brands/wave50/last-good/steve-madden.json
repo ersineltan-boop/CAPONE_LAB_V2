@@ -2,8 +2,8 @@
   "slug": "steve-madden",
   "brand": "STEVE MADDEN",
   "officialUrl": "https://www.stevemadden.com",
-  "snapshotId": "steve-madden:2026-12-12T15:30:14.345Z",
-  "collectedAt": "2026-12-12T15:30:14.345Z",
+  "snapshotId": "steve-madden:2026-12-15T08:54:16.511Z",
+  "collectedAt": "2026-12-15T08:54:16.511Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -13,18 +13,18 @@
     "/collections/womens-new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 1165,
-    "collected": 1165,
+    "sourceTotal": 1176,
+    "collected": 1176,
     "missing": 0,
     "coverage": 100,
     "excluded": 1296,
     "paginationExhausted": true,
-    "galleryComplete": 1165,
+    "galleryComplete": 1176,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 311,
+  "newArrivalsFootwear": 247,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -900,12 +900,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -1886,12 +1886,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -2196,12 +2196,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -3262,12 +3262,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -3574,12 +3574,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -3840,6 +3840,44 @@
     },
     {
       "modelFamilyId": "steve-madden--bri-mesh",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Bri Mesh",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_01.jpg?v=1796918298",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_02.jpg?v=1796918298",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_05.jpg?v=1796918298",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_04.jpg?v=1796918298",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_03.jpg?v=1796918299",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLACK-SUEDE_0889.jpg?v=1777907581"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/bri-blush-mesh",
+          "handle": "bri-blush-mesh",
+          "title": "BRI BLUSH MESH",
+          "color": "BLUSH MESH",
+          "sku": "BRI",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_01.jpg?v=1796918298",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_02.jpg?v=1796918298",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_05.jpg?v=1796918298",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_04.jpg?v=1796918298",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLUSH-MESH_03.jpg?v=1796918299",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_BRI_BLACK-SUEDE_0889.jpg?v=1777907581"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--bri-mesh--bri-mesh-blush",
       "brand": "STEVE MADDEN",
       "canonicalName": "Bri Mesh",
       "category": "PUMP",
@@ -4658,12 +4696,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -5761,9 +5799,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/canter-w-burgundy-leather",
@@ -5780,12 +5818,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -5818,12 +5856,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -5891,9 +5929,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/caro-dark-cherry-patent",
@@ -5930,12 +5968,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -6020,7 +6058,7 @@
       "canonicalName": "Casella Studs",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK01.jpg?v=1796666584",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK01_8c63c19c-d3d5-4fa3-bb50-c3f2b658590b.jpg?v=1797261194",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_CASELLA_BLACK-STUD_01.jpg?v=1796666584",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK02.jpg?v=1796666584",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK05.jpg?v=1796666584",
@@ -6035,7 +6073,7 @@
           "color": "BLACK",
           "sku": "CASELLA-STUD",
           "images": [
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK01.jpg?v=1796666584",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK01_8c63c19c-d3d5-4fa3-bb50-c3f2b658590b.jpg?v=1797261194",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_CASELLA_BLACK-STUD_01.jpg?v=1796666584",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK02.jpg?v=1796666584",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-STUD_BLACK05.jpg?v=1796666584",
@@ -6058,7 +6096,7 @@
       "canonicalName": "Casella Lug Wheat",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER01.jpg?v=1781209740",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER01_f9024c82-175e-4056-9dbe-a51b06a799c9.jpg?v=1797261181",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT_0076.jpg?v=1787689787",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER02.jpg?v=1781209740",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER05.jpg?v=1781209740",
@@ -6073,7 +6111,7 @@
           "color": "WHEAT",
           "sku": "CASELLA-LUG",
           "images": [
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER01.jpg?v=1781209740",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER01_f9024c82-175e-4056-9dbe-a51b06a799c9.jpg?v=1797261181",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT_0076.jpg?v=1787689787",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER02.jpg?v=1781209740",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA-LUG_WHEAT-LEATHER05.jpg?v=1781209740",
@@ -6096,7 +6134,7 @@
       "canonicalName": "Casella",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_01_996cae2a-3b5f-4fe5-9bbe-fe67cf28774f.jpg?v=1781551976",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_01_a2e19925-048d-411b-a801-a7f3ae809ddd.jpg?v=1797261158",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_0710_1e62a057-8e75-49bc-a41f-78fac628130a.jpg?v=1770059754",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_02_bbc1f50e-0e6c-4970-b0fe-70281ff47edf.jpg?v=1781551976",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_05_255526da-5a40-47e0-8079-5384732cc15a.jpg?v=1781551976",
@@ -6111,7 +6149,7 @@
           "color": "OLIVE",
           "sku": "CASELLA",
           "images": [
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_01_996cae2a-3b5f-4fe5-9bbe-fe67cf28774f.jpg?v=1781551976",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_01_a2e19925-048d-411b-a801-a7f3ae809ddd.jpg?v=1797261158",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_0710_1e62a057-8e75-49bc-a41f-78fac628130a.jpg?v=1770059754",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_02_bbc1f50e-0e6c-4970-b0fe-70281ff47edf.jpg?v=1781551976",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_OLIVE_05_255526da-5a40-47e0-8079-5384732cc15a.jpg?v=1781551976",
@@ -6134,7 +6172,7 @@
       "canonicalName": "Casella",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM01.jpg?v=1782235092",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM01_e9aa9482-dec8-4513-aa6a-8e1a4280fd4b.jpg?v=1797261134",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM02.jpg?v=1782235091",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM05.jpg?v=1782235091",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM04.jpg?v=1782235091",
@@ -6149,7 +6187,7 @@
           "color": "PLUM",
           "sku": "CASELLA",
           "images": [
-            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM01.jpg?v=1782235092",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM01_e9aa9482-dec8-4513-aa6a-8e1a4280fd4b.jpg?v=1797261134",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM02.jpg?v=1782235091",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM05.jpg?v=1782235091",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_CASELLA_PLUM04.jpg?v=1782235091",
@@ -6556,12 +6594,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -6866,12 +6904,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -7878,12 +7916,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -7914,12 +7952,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -7986,6 +8024,44 @@
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DARELIS_LEOPARD-PATENT05.jpg?v=1790956486",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DARELIS_LEOPARD-PATENT04.jpg?v=1790956486",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DARELIS_LEOPARD-PATENT03.jpg?v=1790956487",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DARELIS_BLACK-BOX_0267_6d8cc8f1-ebc4-435f-a5ea-a3b602f547fe.jpg?v=1790956497"
+          ],
+          "category": "MULE",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--darelis-box--darelis-tan-box",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Darelis Box",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_SIDE2.jpg?v=1796841111",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_ANGLE3_PAIR.jpg?v=1796841111",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_BACK.jpg?v=1796841156",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_TOP_PAIR.jpg?v=1796841112",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_ANGLE2_PAIR.jpg?v=1796841111",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DARELIS_BLACK-BOX_0267_6d8cc8f1-ebc4-435f-a5ea-a3b602f547fe.jpg?v=1790956497"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/darelis-tan-box",
+          "handle": "darelis-tan-box",
+          "title": "DARELIS TAN BOX",
+          "color": "TAN BOX",
+          "sku": "DARELIS",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_SIDE2.jpg?v=1796841111",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_ANGLE3_PAIR.jpg?v=1796841111",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_BACK.jpg?v=1796841156",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_TOP_PAIR.jpg?v=1796841112",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVE_MADDEN_SHOES_DARELIS_TAN_ANGLE2_PAIR.jpg?v=1796841111",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DARELIS_BLACK-BOX_0267_6d8cc8f1-ebc4-435f-a5ea-a3b602f547fe.jpg?v=1790956497"
           ],
           "category": "MULE",
@@ -10246,6 +10322,16 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_BROWN-MESH_05.jpg?v=1794950044",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_BROWN-MESH_04.jpg?v=1794950044",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_BROWN-MESH_03.jpg?v=1794950044",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_01.jpg?v=1796846899",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_02.jpg?v=1796846899",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_03.jpg?v=1796846899",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_04.jpg?v=1796846899",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_05.jpg?v=1796846899",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_01.jpg?v=1797276473",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_02.jpg?v=1797276473",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_03.jpg?v=1797276473",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_04.jpg?v=1797276473",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_05.jpg?v=1797276473",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_TAUPE-MESH-SUEDE01.jpg?v=1784599288",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_TAUPE-MESH-SUEDE02.jpg?v=1784599288",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_TAUPE-MESH-SUEDE05.jpg?v=1784599288",
@@ -10284,6 +10370,44 @@
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_BROWN-MESH_05.jpg?v=1794950044",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_BROWN-MESH_04.jpg?v=1794950044",
             "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_BROWN-MESH_03.jpg?v=1794950044"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/drelia-gold",
+          "handle": "drelia-gold",
+          "title": "DRELIA GOLD",
+          "color": "GOLD",
+          "sku": "DRELIA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_01.jpg?v=1796846899",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_02.jpg?v=1796846899",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_03.jpg?v=1796846899",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_04.jpg?v=1796846899",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_GOLD_05.jpg?v=1796846899"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/drelia-pink",
+          "handle": "drelia-pink",
+          "title": "DRELIA PINK",
+          "color": "PINK",
+          "sku": "DRELIA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_01.jpg?v=1797276473",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_02.jpg?v=1797276473",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_03.jpg?v=1797276473",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_04.jpg?v=1797276473",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA_PINK-MESH-SUEDE_05.jpg?v=1797276473"
           ],
           "category": "LOAFER",
           "productType": "Women's Shoes",
@@ -10948,12 +11072,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -11517,9 +11641,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/evania-grey-suede",
@@ -11536,12 +11660,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -12434,12 +12558,12 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -14290,12 +14414,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -14500,12 +14624,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -14538,12 +14662,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -14576,12 +14700,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -16573,6 +16697,66 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "steve-madden--jitter",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Jitter",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_01.jpg?v=1797017877",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_02.jpg?v=1797017877",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_05.jpg?v=1797017877",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_04.jpg?v=1797017877",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_03.jpg?v=1797017877",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_01.jpg?v=1797017156",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_02.jpg?v=1797017156",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_05.jpg?v=1797017156",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_04.jpg?v=1797017156",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_03.jpg?v=1797017156"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/jitter-black-leather",
+          "handle": "jitter-black-leather",
+          "title": "JITTER BLACK LEATHER",
+          "color": "BLACK LEATHER",
+          "sku": "JITTER",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_01.jpg?v=1797017877",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_02.jpg?v=1797017877",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_05.jpg?v=1797017877",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_04.jpg?v=1797017877",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_BLACK-LEATHER_03.jpg?v=1797017877"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/jitter-white-leather",
+          "handle": "jitter-white-leather",
+          "title": "JITTER WHITE LEATHER",
+          "color": "WHITE LEATHER",
+          "sku": "JITTER",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_01.jpg?v=1797017156",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_02.jpg?v=1797017156",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_05.jpg?v=1797017156",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_04.jpg?v=1797017156",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_JITTER_WHITE-LEATHER_03.jpg?v=1797017156"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "steve-madden--joette",
       "brand": "STEVE MADDEN",
       "canonicalName": "Joette",
@@ -16628,12 +16812,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -16992,12 +17176,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -17877,9 +18061,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/karlson-burgundy-leather",
@@ -17897,12 +18081,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -19301,9 +19485,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/lakoma-taupe-multi",
@@ -19320,12 +19504,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -19664,6 +19848,78 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--larela-mesh",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Larela Mesh",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_01.jpg?v=1795547710",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_02.jpg?v=1795547710",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_05.jpg?v=1795547710",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_04.jpg?v=1795547710",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_03.jpg?v=1795547710"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/larela-black-mesh",
+          "handle": "larela-black-mesh",
+          "title": "LARELA BLACK MESH",
+          "color": "BLACK MESH",
+          "sku": "LARELA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_01.jpg?v=1795547710",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_02.jpg?v=1795547710",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_05.jpg?v=1795547710",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_04.jpg?v=1795547710",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_BLACK-MESH_03.jpg?v=1795547710"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--larela-mesh--larela-camel-mesh",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Larela Mesh",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_01.jpg?v=1795547750",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_02.jpg?v=1795547750",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_05.jpg?v=1795547750",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_04.jpg?v=1795547750",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_03.jpg?v=1795547750"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/larela-camel-mesh",
+          "handle": "larela-camel-mesh",
+          "title": "LARELA CAMEL MESH",
+          "color": "CAMEL MESH",
+          "sku": "LARELA",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_01.jpg?v=1795547750",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_02.jpg?v=1795547750",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_05.jpg?v=1795547750",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_04.jpg?v=1795547750",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_LARELA_CAMEL-MESH_03.jpg?v=1795547750"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -20950,9 +21206,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/lochlan-burgundy-leather",
@@ -20970,12 +21226,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -22074,9 +22330,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/lysara-taupe-multi",
@@ -22094,12 +22350,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -22134,12 +22390,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -22232,12 +22488,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -22272,12 +22528,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -22310,12 +22566,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -22492,7 +22748,13 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_CHAMPAGNE_05.jpg?v=1794110250",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_CHAMPAGNE_04.jpg?v=1794110250",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_CHAMPAGNE_03.jpg?v=1794110250",
-        "https://cdn.shopify.com/s/files/1/2170/8465/files/SM_2026_DECEMBER_DTC_WESS_MAGGIE_SD10082_273_cf998e95-f02c-400f-8503-11922d5f5fa7.jpg?v=1796236303"
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/SM_2026_DECEMBER_DTC_WESS_MAGGIE_SD10082_273_cf998e95-f02c-400f-8503-11922d5f5fa7.jpg?v=1796236303",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_01.jpg?v=1796756267",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEAT_08.jpg?v=1796066321",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_02.jpg?v=1796756267",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_05.jpg?v=1796756267",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_04.jpg?v=1796756267",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_03.jpg?v=1796756266"
       ],
       "variants": [
         {
@@ -22535,6 +22797,26 @@
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://www.stevemadden.com/products/maggie-white-leather",
+          "handle": "maggie-white-leather",
+          "title": "MAGGIE WHITE LEATHER",
+          "color": "WHITE LEATHER",
+          "sku": "MAGGIE",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_01.jpg?v=1796756267",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEAT_08.jpg?v=1796066321",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_02.jpg?v=1796756267",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_05.jpg?v=1796756267",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_04.jpg?v=1796756267",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_MAGGIE_WHITE-LEATHER_03.jpg?v=1796756266"
+          ],
+          "category": "PUMP",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -22573,9 +22855,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/magnolia-espresso-suede",
@@ -22592,12 +22874,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -22698,9 +22980,9 @@
           ],
           "category": "LOAFER",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/malik-brown-suede",
@@ -22718,12 +23000,12 @@
           ],
           "category": "LOAFER",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -22756,12 +23038,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -23108,9 +23390,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/marna-brown-leather",
@@ -23127,9 +23409,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/marna-dark-grey-suede",
@@ -23146,12 +23428,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -24474,12 +24756,12 @@
           ],
           "category": "LOAFER",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -24818,12 +25100,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -25759,9 +26041,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/nitro-white",
@@ -25779,12 +26061,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -26267,12 +26549,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -27358,6 +27640,82 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "steve-madden--playing--playing-denim",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Playing",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_01.jpg?v=1797271554",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_02.jpg?v=1797271555",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_03.jpg?v=1797271554",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_04.jpg?v=1797271554",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_05.jpg?v=1797271554",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_BLACK-LEATHER_0143_24cdb8c8-7090-4707-937d-e7ba3a802480.jpg?v=1782486614"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/playing-denim",
+          "handle": "playing-denim",
+          "title": "PLAYING DENIM",
+          "color": "DENIM",
+          "sku": "PLAYING",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_01.jpg?v=1797271554",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_02.jpg?v=1797271555",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_03.jpg?v=1797271554",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_04.jpg?v=1797271554",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_DENIM_05.jpg?v=1797271554",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING_BLACK-LEATHER_0143_24cdb8c8-7090-4707-937d-e7ba3a802480.jpg?v=1782486614"
+          ],
+          "category": "THONG",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--playing-espadrille",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Playing Espadrille",
+      "category": "THONG",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_01.jpg?v=1796763184",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_08.jpg?v=1796073454",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_02.jpg?v=1796763184",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_05.jpg?v=1796763184",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_04.jpg?v=1796763184",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_03.jpg?v=1796763184"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/playing-esp-sand-suede",
+          "handle": "playing-esp-sand-suede",
+          "title": "PLAYING ESPADRILLE SAND SUEDE",
+          "color": "SAND SUEDE",
+          "sku": "PLAYING-ESP",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_01.jpg?v=1796763184",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_08.jpg?v=1796073454",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_02.jpg?v=1796763184",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_05.jpg?v=1796763184",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_04.jpg?v=1796763184",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PLAYING-ESP_SAND-SUEDE_03.jpg?v=1796763184"
+          ],
+          "category": "THONG",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--playing-lime",
       "brand": "STEVE MADDEN",
       "canonicalName": "Playing Lime",
@@ -28172,12 +28530,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -28208,12 +28566,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -29231,9 +29589,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/ridge-chestnut-suede",
@@ -29250,12 +29608,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -29375,9 +29733,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/rift-grey-suede",
@@ -29394,12 +29752,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -30748,12 +31106,12 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -30789,9 +31147,9 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/rue-dark-taupe-suede",
@@ -30808,12 +31166,12 @@
           ],
           "category": "BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -31048,12 +31406,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -32045,12 +32403,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -32083,12 +32441,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -32601,12 +32959,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -33685,12 +34043,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -33721,12 +34079,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -33857,12 +34215,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -33893,12 +34251,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -34203,9 +34561,9 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/stelan-purple-snake",
@@ -34529,12 +34887,12 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -37838,9 +38196,9 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/virtues-red",
@@ -37857,12 +38215,12 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -38055,9 +38413,9 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/wess-multi",
@@ -38097,9 +38455,9 @@
           ],
           "category": "PUMP",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
       "isNew": true,
@@ -38544,9 +38902,9 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.stevemadden.com/products/xena-burgundy",
@@ -38563,12 +38921,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Women's Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -39179,6 +39537,7 @@
     "https://www.stevemadden.com/products/brazinn-tan-leather",
     "https://www.stevemadden.com/products/bri-black-lace",
     "https://www.stevemadden.com/products/bri-black-suede",
+    "https://www.stevemadden.com/products/bri-blush-mesh",
     "https://www.stevemadden.com/products/bri-mesh-blush",
     "https://www.stevemadden.com/products/bri-white-lace",
     "https://www.stevemadden.com/products/bri-white-satin",
@@ -39303,6 +39662,7 @@
     "https://www.stevemadden.com/products/danika-cognac-leather",
     "https://www.stevemadden.com/products/darelis-black-box",
     "https://www.stevemadden.com/products/darelis-leopard-patent",
+    "https://www.stevemadden.com/products/darelis-tan-box",
     "https://www.stevemadden.com/products/davina-black-patent",
     "https://www.stevemadden.com/products/davina-l-black-satin",
     "https://www.stevemadden.com/products/davina-vinyl-bright-multi",
@@ -39371,6 +39731,8 @@
     "https://www.stevemadden.com/products/drazer-white",
     "https://www.stevemadden.com/products/drelia-blush",
     "https://www.stevemadden.com/products/drelia-brown",
+    "https://www.stevemadden.com/products/drelia-gold",
+    "https://www.stevemadden.com/products/drelia-pink",
     "https://www.stevemadden.com/products/drelia-spearmint",
     "https://www.stevemadden.com/products/drelia-taupe",
     "https://www.stevemadden.com/products/duchess-black-multi",
@@ -39561,6 +39923,8 @@
     "https://www.stevemadden.com/products/jezzica-clear",
     "https://www.stevemadden.com/products/jezzica-gold",
     "https://www.stevemadden.com/products/jezzica-red-patent",
+    "https://www.stevemadden.com/products/jitter-black-leather",
+    "https://www.stevemadden.com/products/jitter-white-leather",
     "https://www.stevemadden.com/products/joette-black-leather",
     "https://www.stevemadden.com/products/joette-brown-suede",
     "https://www.stevemadden.com/products/jones-black-leather",
@@ -39656,6 +40020,8 @@
     "https://www.stevemadden.com/products/lanti-red-leather",
     "https://www.stevemadden.com/products/larah-black-leather",
     "https://www.stevemadden.com/products/larah-r-rhinestone",
+    "https://www.stevemadden.com/products/larela-black-mesh",
+    "https://www.stevemadden.com/products/larela-camel-mesh",
     "https://www.stevemadden.com/products/larina-b-black-multi",
     "https://www.stevemadden.com/products/larina-black-satin",
     "https://www.stevemadden.com/products/larina-blue-satin",
@@ -39742,6 +40108,7 @@
     "https://www.stevemadden.com/products/madison-red-suede",
     "https://www.stevemadden.com/products/maggie-black-suede",
     "https://www.stevemadden.com/products/maggie-champagne",
+    "https://www.stevemadden.com/products/maggie-white-leather",
     "https://www.stevemadden.com/products/magnolia-black-leather",
     "https://www.stevemadden.com/products/magnolia-espresso-suede",
     "https://www.stevemadden.com/products/malcolm-black-patent",
@@ -39887,6 +40254,8 @@
     "https://www.stevemadden.com/products/playing-brown-suede",
     "https://www.stevemadden.com/products/playing-clear",
     "https://www.stevemadden.com/products/playing-cork-tan-leather",
+    "https://www.stevemadden.com/products/playing-denim",
+    "https://www.stevemadden.com/products/playing-esp-sand-suede",
     "https://www.stevemadden.com/products/playing-eva-lime-multi",
     "https://www.stevemadden.com/products/playing-red-suede",
     "https://www.stevemadden.com/products/playing-tortoise",
