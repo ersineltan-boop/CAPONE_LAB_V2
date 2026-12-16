@@ -178,7 +178,73 @@ describe("catalog delivery", () => {
     const freshness = { kind: "official-product-check", at: fallBack.lastSeenAt };
     expect(marketplaceShards[0]?.marketplaceFreshness).toEqual(freshness);
     expect(summary.marketplaces[0]?.marketplaceFreshness).toEqual(freshness);
-    expect(summary.marketplaces[0]).not.toHaveProperty("previewModels");
+    expect(summary.marketplaces[0]?.previewModels).toEqual([
+      { name: model.canonicalName, brand: model.brand, image: model.representativeImage },
+    ]);
+  });
+
+  it("previews up to four different brands from each marketplace's own eligible models", () => {
+    const sighting = family().sourceSightings![0]!;
+    const listing = (
+      name: string,
+      brand: string,
+      primaryCategory: ModelFamily["primaryCategory"] = "PUMP",
+      sourceId = "farfetch",
+    ) => family({
+      modelFamilyId: name,
+      canonicalName: name,
+      brand,
+      primaryCategory,
+      representativeImage: `https://example.org/${name}.jpg`,
+      representativeImages: [],
+      sourceSightings: [{ ...sighting, sourceId, sourceKind: "LUXURY_MARKETPLACE" }],
+    });
+    const { summary } = buildCatalogDelivery({
+      families: [
+        family(),
+        listing("Other", "Elsewhere", "BOOT", "24s"),
+        listing("Excluded", "NIKE", "SNEAKER"),
+        listing("placeholder", "No Photo"),
+        {
+          ...listing("Ava", "Atelier A"),
+          variants: [{
+            productId: "ava",
+            title: "Ava Suede Pump",
+            url: "https://example.org/ava",
+            material: "suede",
+            color: "black",
+            images: ["https://example.org/Ava.jpg?width=500"],
+          }],
+        },
+        listing("Ada", "ATELIER-A", "SANDAL"),
+        { ...listing("Repeat", "Clone", "SANDAL"), representativeImage: "https://example.org/Ava.jpg?v=2" },
+        listing("Pia", "Maison P"),
+        listing("Mia", "Maison M"),
+        listing("Fay", "Studio F", "BOOT"),
+        listing("Lea", "Studio L", "LOAFER"),
+      ],
+      brands: [],
+      marketplaces: [
+        { id: "farfetch", name: "Farfetch", country: "UK", isActive: true },
+        { id: "24s", name: "24S", country: "FR", isActive: true },
+      ],
+    });
+    expect(summary.marketplaces[0]).toMatchObject({
+      country: "UK",
+      productCount: 8,
+      images: ["https://example.org/Ava.jpg"],
+      previewModels: [
+        { name: "Ava Suede Pump", brand: "Atelier A", image: "https://example.org/Ava.jpg" },
+        { name: "Fay", brand: "Studio F", image: "https://example.org/Fay.jpg" },
+        { name: "Lea", brand: "Studio L", image: "https://example.org/Lea.jpg" },
+        { name: "Pia", brand: "Maison P", image: "https://example.org/Pia.jpg" },
+      ],
+    });
+    expect(summary.marketplaces[1]).toMatchObject({
+      country: "FR",
+      productCount: 1,
+      previewModels: [{ name: "Other", brand: "Elsewhere", image: "https://example.org/Other.jpg" }],
+    });
   });
 
   it("keeps the marketplace delivery date and partial coverage on the published catalog", () => {

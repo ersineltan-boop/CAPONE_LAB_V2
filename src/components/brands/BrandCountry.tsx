@@ -10,6 +10,10 @@ const flags: Record<string, string> = {
 
 export default function BrandCountry({ card }: { card: CatalogBrandSummary }) {
   const code = flags[brandCardCountryGroup(card)];
+  return <CountryLabel code={code} label={brandCardCountryLabel(card)} />;
+}
+
+export function CountryLabel({ code, label }: { code?: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5 text-[11px] leading-snug text-ink-muted">
       {code && (
@@ -17,7 +21,7 @@ export default function BrandCountry({ card }: { card: CatalogBrandSummary }) {
           <use href={`/icons/brand-flags.svg#${code}`} />
         </svg>
       )}
-      {brandCardCountryLabel(card)}
+      {label}
     </span>
   );
 }

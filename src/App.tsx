@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import Header from "./components/Header";
+import type { MarketplaceVisit } from "./components/marketplaces/MarketplacesIndex";
 import BrandsIndex, { type DirectoryVisit } from "./components/brands/BrandsIndex";
 import { CatalogLoadingState } from "./catalog/CatalogStatus";
 import { loadBrandRegistry } from "./registry/data/index";
@@ -28,6 +29,7 @@ const RomaniaBrandDetail = lazy(() => import("./marketResearch/ui/RomaniaBrandDe
 
 function App() {
   const initialNav = readNavigationFromLocation();
+  const marketplaceVisit = useRef<MarketplaceVisit | null>(null);
   const directoryVisit = useRef<DirectoryVisit | null>(null);
   const [view, setView] = useState<AppView>(initialNav.view);
   const [selectedBrandId, setSelectedBrandId] = useState<string | null>(initialNav.brandId);
@@ -164,7 +166,7 @@ function App() {
                 }
               />
             ) : (
-              <MarketplacesIndex onSelectMarketplace={openMarketplace} />
+              <MarketplacesIndex onSelectMarketplace={openMarketplace} lastVisit={marketplaceVisit} />
             )
           ) : selectedBrandId && resolvedBrandName ? (
             <BrandDetail

@@ -14,7 +14,7 @@ import { useCatalogResource } from "../../catalog/useCatalogResource";
 import { UI_COPY } from "../../presentation/turkishLabels";
 import { useBrandFavorites } from "../../research/useBrandFavorites";
 import BrandCountry from "./BrandCountry";
-import BrandPreview, { useBrandPreview } from "./BrandPreview";
+import BrandPreview, { Eye, useBrandPreview } from "./BrandPreview";
 
 const defaults = {
   query: "",
@@ -34,16 +34,6 @@ function Heart({ filled }: { filled: boolean }) {
     <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.55"
       fill={filled ? "currentColor" : "none"} aria-hidden="true">
       <path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21.3l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
-    </svg>
-  );
-}
-
-function Eye() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"
-      fill="none" aria-hidden="true">
-      <path d="M1.5 12C4 7.5 7.5 5 12 5s8 2.5 10.5 7C20 16.5 16.5 19 12 19S4 16.5 1.5 12Z" />
-      <circle cx="12" cy="12" r="3.2" />
     </svg>
   );
 }

@@ -3,18 +3,30 @@ import { createPortal } from "react-dom";
 
 import { brandPriceSegmentLabel } from "../../brands/brandPriceSegments";
 import { brandCardCountryLabel } from "../../catalog/brandIndexFromSummary";
-import type { CatalogBrandSummary } from "../../catalog/types";
+import { marketplaceCountry } from "../../presentation/marketplaceDirectory";
+import type { CatalogBrandSummary, CatalogMarketplaceSummary } from "../../catalog/types";
 import { resolveDisplayImage } from "../../images/resolveImageQuality";
 import { UI_COPY } from "../../presentation/turkishLabels";
 
-type Preview = {
-  card: CatalogBrandSummary;
+export function Eye() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"
+      fill="none" aria-hidden="true">
+      <path d="M1.5 12C4 7.5 7.5 5 12 5s8 2.5 10.5 7C20 16.5 16.5 19 12 19S4 16.5 1.5 12Z" />
+      <circle cx="12" cy="12" r="3.2" />
+    </svg>
+  );
+}
+
+type DirectoryEntry = CatalogBrandSummary | CatalogMarketplaceSummary;
+type Preview<T extends DirectoryEntry = DirectoryEntry> = {
+  card: T;
   anchor: HTMLElement;
   mode: "hover" | "focus" | "dialog";
 };
 
-export function useBrandPreview() {
-  const [active, setActive] = useState<Preview | null>(null);
+export function useBrandPreview<T extends DirectoryEntry = CatalogBrandSummary>() {
+  const [active, setActive] = useState<Preview<T> | null>(null);
   const pending = useRef<number | undefined>(undefined);
 
   function cancelTimer() {
@@ -31,7 +43,7 @@ export function useBrandPreview() {
     if (active?.mode === "hover") pending.current = window.setTimeout(close, 110);
   }
 
-  function show(card: CatalogBrandSummary, anchor: HTMLElement, mode: Preview["mode"]) {
+  function show(card: T, anchor: HTMLElement, mode: Preview["mode"]) {
     cancelTimer();
     if (mode === "hover") {
       // Passing the pointer over the list should not download dozens of images.
@@ -62,7 +74,7 @@ export function useBrandPreview() {
   return { active, show, close, leave, cancelTimer };
 }
 
-function ModelPhoto({ image, name }: { image: string; name: string }) {
+function ModelPhoto({ image, name, brand }: { image: string; name: string; brand?: string }) {
   const [failed, setFailed] = useState(false);
   const photo = resolveDisplayImage(image, "180px");
   return (
@@ -74,13 +86,13 @@ function ModelPhoto({ image, name }: { image: string; name: string }) {
             src={photo.src}
             srcSet={photo.srcSet}
             sizes={photo.sizes}
-            alt={name}
+            alt={brand ? brand + " · " + name : name}
             decoding="async"
             onError={() => setFailed(true)}
           />
         )}
       </div>
-      <figcaption className="mt-1 truncate text-[11px] text-ink-muted" title={name}>{name}</figcaption>
+      <figcaption className="mt-1 truncate text-[11px] text-ink-muted" title={name}>{brand ?? name}</figcaption>
     </figure>
   );
 }
@@ -97,9 +109,14 @@ export default function BrandPreview({ preview, onClose, onEnter, onLeave, onOpe
   const { card, mode, anchor } = preview;
   const dialog = useRef<HTMLDialogElement>(null);
   const popup = useRef<HTMLDivElement>(null);
+  const marketplace = "sourceId" in card;
+  const title = marketplace ? card.name : card.brandName;
+  const details = marketplace
+    ? [marketplaceCountry(card).label, card.brandCount + " marka"]
+    : [brandCardCountryLabel(card), brandPriceSegmentLabel(card.brandId, card.brandName)];
   const models = card.previewModels?.length
     ? card.previewModels
-    : card.images.slice(0, 1).map((image) => ({ image, name: card.brandName }));
+    : card.images.slice(0, 1).map((image) => ({ image, name: title }));
 
   useLayoutEffect(() => {
     const modal = dialog.current;
@@ -114,7 +131,7 @@ export default function BrandPreview({ preview, onClose, onEnter, onLeave, onOpe
     }
     const panel = popup.current;
     if (!panel) return;
-    const rect = (anchor.closest("li") ?? anchor).getBoundingClientRect();
+    const rect = (marketplace ? anchor : anchor.closest("li") ?? anchor).getBoundingClientRect();
     const { offsetHeight: height, offsetWidth: width } = panel;
     const right = rect.right + 8;
     const left = rect.left - width - 8;
@@ -125,15 +142,14 @@ export default function BrandPreview({ preview, onClose, onEnter, onLeave, onOpe
       : rect.bottom + height + 16 <= window.innerHeight ? rect.bottom + 8 : rect.top - height - 8;
     panel.style.left = Math.max(8, Math.min(x, window.innerWidth - width - 8)) + "px";
     panel.style.top = Math.max(8, Math.min(y, window.innerHeight - height - 8)) + "px";
-  }, [anchor, mode]);
+  }, [anchor, mode, marketplace]);
 
   const content = (
     <>
       <div className="pr-9">
-        <h3 className="text-sm font-semibold tracking-wide">{card.brandName}</h3>
+        <h3 className="text-sm font-semibold tracking-wide">{title}</h3>
         <p className="mt-0.5 text-xs text-ink-muted">
-          {[brandCardCountryLabel(card), brandPriceSegmentLabel(card.brandId, card.brandName),
-            card.productCount + " model"].filter(Boolean).join(" · ")}
+          {[...details, card.productCount.toLocaleString("tr-TR") + " model"].filter(Boolean).join(" · ")}
         </p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -145,7 +161,7 @@ export default function BrandPreview({ preview, onClose, onEnter, onLeave, onOpe
   return createPortal(mode === "dialog" ? (
     <dialog
       ref={dialog}
-      aria-label={card.brandName + " model önizlemesi"}
+      aria-label={title + " model önizlemesi"}
       className="fixed inset-0 m-auto max-h-[92dvh] w-[min(26rem,92vw)] overflow-auto border border-line bg-cream text-ink shadow-xl backdrop:bg-black/35"
       onCancel={onClose}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
