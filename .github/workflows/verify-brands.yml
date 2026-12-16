@@ -1,0 +1,42 @@
+name: Verify brands against released archive
+on:
+  push:
+    branches: ["staging/dec16-batch-recovery"]
+permissions:
+  contents: write
+jobs:
+  verify-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      NODE_OPTIONS: --max-old-space-size=5096
+      CAPONE_REFRESH_MARKETPLACES: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "fe6c747070b8b4e9d0724d1401f67980eea53281"
+          git reset --mixed "fe6c747070b8b4e9d0724d1401f67980eea53281"
+          npm ci
+          node --import tsx scripts/refresh-archive-handoff.ts hydrate
+      - name: Verify evidence and protect the archive
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/verify-independent-groups.ts
+      - name: Save validated data to a new review branch only
+        run: |
+          set -euo pipefail
+          git diff --cached --name-only --no-renames | head -n 10 || true
+          if git diff --cached --name-only --no-renames | grep -vE '^data/(multibrand/|registry/)'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh brands against verified production archive"
+          git push origin HEAD:refs/heads/review/dec16-batch-recovery
+          echo "DELIVERY=$(git rev-parse HEAD)"
+
