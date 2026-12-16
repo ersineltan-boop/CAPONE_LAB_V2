@@ -5,6 +5,14 @@ export interface SampleEvidence {
   url: string;
 }
 
+export interface RelatedSampleModel {
+  brand: string;
+  model: string;
+  sourceUrl: string;
+  imageUrl: string;
+  sharedDetail: string;
+}
+
 export interface SampleIdea {
   season: string;
   model: string;
@@ -16,6 +24,7 @@ export interface SampleIdea {
   priority?: 1 | 2 | 3;
   reason?: string;
   evidence?: SampleEvidence[];
+  relatedModels?: RelatedSampleModel[];
 }
 
 export interface WeeklySelection {
@@ -54,6 +63,22 @@ function hasEvidence(value: unknown): value is SampleEvidence[] {
   return hosts.size >= 2;
 }
 
+function hasCuratedRelated(value: unknown, primaryUrl: string): boolean {
+  if (!Array.isArray(value) || value.length < 1 || value.length > 3) return false;
+  const urls = new Set<string>();
+  for (const item of value) {
+    if (!item || typeof item !== "object") return false;
+    const model = item as Partial<RelatedSampleModel>;
+    if (typeof model.brand !== "string" || !model.brand.trim() ||
+        typeof model.model !== "string" || !model.model.trim() ||
+        typeof model.sharedDetail !== "string" || !model.sharedDetail.trim() ||
+        !isHttpsUrl(model.sourceUrl) || !isHttpsUrl(model.imageUrl) ||
+        model.sourceUrl === primaryUrl) return false;
+    urls.add(model.sourceUrl);
+  }
+  return urls.size === value.length;
+}
+
 function isSampleIdea(value: unknown): value is SampleIdea {
   if (!value || typeof value !== "object") return false;
   const idea = value as Partial<SampleIdea>;
@@ -67,7 +92,8 @@ function isSampleIdea(value: unknown): value is SampleIdea {
     typeof idea.brand === "string" &&
     isHttpsUrl(idea.sourceUrl) &&
     isHttpsUrl(idea.imageUrl) &&
-    (idea.priority === undefined || [1, 2, 3].includes(idea.priority))
+    (idea.priority === undefined || [1, 2, 3].includes(idea.priority)) &&
+    (idea.relatedModels === undefined || hasCuratedRelated(idea.relatedModels, idea.sourceUrl!))
   );
 }
 
