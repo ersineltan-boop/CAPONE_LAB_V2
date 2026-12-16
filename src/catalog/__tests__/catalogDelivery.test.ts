@@ -110,13 +110,14 @@ describe("catalog delivery", () => {
       { ...official, lastSeenAt: "not a date" },
       { ...official, sourceId: "farfetch", sourceKind: "LUXURY_MARKETPLACE", lastSeenAt: "2026-11-28T09:00:00Z" },
     ];
-    const { brandShards } = buildCatalogDelivery({
+    const { brandShards, summary } = buildCatalogDelivery({
       families: [model],
       brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
       marketplaces: [],
       generatedAt: "2026-11-30T09:00:00Z",
       brandUpdates: new Map([["jeffrey-campbell", { verifiedAt: "2026-11-29T09:00:00Z" }]]),
     });
+    expect(summary.brands[0]?.brandFreshness).toEqual(brandShards[0]?.brandFreshness);
     expect(brandShards[0]?.brandFreshness).toEqual({
       kind: "official-product-check",
       at: official.lastSeenAt,
@@ -131,13 +132,14 @@ describe("catalog delivery", () => {
       pending: 5,
       lastVerifiedAt: "2026-10-11T10:05:00Z",
     };
-    const { brandShards } = buildCatalogDelivery({
+    const { brandShards, summary } = buildCatalogDelivery({
       families: [model],
       brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
       marketplaces: [],
       brandUpdates: new Map([["jeffrey-campbell", { coverage }]]),
     });
     expect(brandShards[0]?.coverage).toEqual(coverage);
+    expect(summary.brands[0]?.brandFreshness).toEqual(brandShards[0]?.brandFreshness);
     expect(brandShards[0]?.brandFreshness).toEqual({
       kind: "verified-update",
       at: coverage.lastVerifiedAt,
@@ -147,13 +149,24 @@ describe("catalog delivery", () => {
   it("shows a verified archive date when it is backed by the shipped official source", () => {
     const model = family();
     const verifiedAt = model.sourceSightings![0]!.lastSeenAt;
-    const { brandShards } = buildCatalogDelivery({
+    const { brandShards, summary } = buildCatalogDelivery({
       families: [model],
       brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
       marketplaces: [],
       brandUpdates: new Map([["jeffrey-campbell", { verifiedAt }]]),
     });
+    expect(summary.brands[0]?.brandFreshness).toEqual(brandShards[0]?.brandFreshness);
     expect(brandShards[0]?.brandFreshness).toEqual({ kind: "verified-update", at: verifiedAt });
+  });
+
+  it("omits the brand date when only a build timestamp exists", () => {
+    const { summary } = buildCatalogDelivery({
+      families: [],
+      brands: [{ id: "test", brand: "TEST", country: "France", isActive: true }],
+      marketplaces: [],
+      generatedAt: "2026-12-15T20:00:00Z",
+    });
+    expect(summary.brands[0]?.brandFreshness).toBeUndefined();
   });
 
   it("shows the last product check on both marketplace surfaces from that source only", () => {

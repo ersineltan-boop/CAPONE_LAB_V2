@@ -8,6 +8,7 @@ export interface CatalogBrandSummary {
   verifiedNewCount: number;
   images: string[];
   previewModels?: Array<{ name: string; image: string }>;
+  brandFreshness?: CatalogSourceFreshness;
 }
 
 export interface CatalogMarketplaceSummary {

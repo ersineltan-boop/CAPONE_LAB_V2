@@ -8,6 +8,7 @@ import {
   countryOptionsFromSummary,
 } from "../../catalog/brandIndexFromSummary";
 import { loadCatalogSummary } from "../../catalog/catalogClient";
+import { BrandDirectoryDate } from "../../catalog/CatalogFreshnessLine";
 import { CatalogErrorState, CatalogLoadingState } from "../../catalog/CatalogStatus";
 import type { CatalogBrandSummary } from "../../catalog/types";
 import { useCatalogResource } from "../../catalog/useCatalogResource";
@@ -38,7 +39,7 @@ function Heart({ filled }: { filled: boolean }) {
   );
 }
 
-const fields = "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_3rem] items-center gap-x-2 min-[440px]:grid-cols-[minmax(0,1fr)_5.5rem_3rem]";
+const fields = "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_3rem] items-center gap-x-2 min-[440px]:grid-cols-[minmax(0,1fr)_5.125rem_2.75rem]";
 const iconButton = "touch-target grid size-9 shrink-0 place-items-center text-ink-muted hover:bg-cream-dark hover:text-ink";
 const inputStyle = "h-11 min-w-0 border border-line bg-white/40 px-3 text-sm focus:border-ink focus:outline-1 focus:outline-ink";
 
@@ -155,12 +156,17 @@ export default function BrandsIndex({ onSelectBrand, lastVisit }: BrandsIndexPro
                       if (available && event.currentTarget.matches(":focus-visible")) preview.show(card, event.currentTarget, "focus");
                     }}
                     onBlur={preview.close}
-                    className={fields + " min-h-14 py-2 text-left"}>
-                    <span className="text-[13px] leading-snug font-semibold tracking-[0.025em] [overflow-wrap:anywhere]">
-                      {card.brandName}
+                    className={fields + " min-h-14 py-1.5 text-left min-[440px]:py-0.5"}>
+                    <span className="contents min-[440px]:block">
+                      <span className="block text-[13px] leading-tight font-semibold tracking-[0.025em] [overflow-wrap:anywhere]">
+                        {card.brandName}
+                      </span>
+                      <span className="col-start-1 row-start-3 mt-0.5 block text-[11px] leading-snug tracking-[-0.01em] text-ink-muted tabular-nums">
+                        <BrandDirectoryDate freshness={card.brandFreshness} />
+                      </span>
                     </span>
                     <BrandCountry card={card} />
-                    <span className="col-start-2 row-span-2 row-start-1 text-right text-sm tabular-nums min-[440px]:col-start-3 min-[440px]:row-span-1">
+                    <span className="col-start-2 row-span-3 row-start-1 text-right text-sm tabular-nums min-[440px]:col-start-3 min-[440px]:row-span-1">
                       {card.productCount}<span className="sr-only"> model</span>
                       {card.verifiedNewCount > 0 && (
                         <span className="block text-[10px] text-[#426752]">{UI_COPY.newCount(card.verifiedNewCount)}</span>
