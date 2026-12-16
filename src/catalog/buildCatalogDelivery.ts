@@ -142,6 +142,7 @@ export function buildCatalogDelivery(input: CatalogDeliveryInput): CatalogDelive
         country: entry.country,
         productCount: shard.families.length,
         verifiedNewCount: countVerifiedNewForSource(shard.families, slugifyBrandId(entry.brand)),
+        brandFreshness: shard.brandFreshness,
         ...selectBrandSummaryMedia(shard.families),
       };
     }),
