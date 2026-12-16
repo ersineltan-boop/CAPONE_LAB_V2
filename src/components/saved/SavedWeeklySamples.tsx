@@ -2,7 +2,7 @@ import { useSavedSampleUrls } from "../weeklySamples/sampleSaves";
 import { weeklySelections } from "../weeklySamples/selections";
 
 export default function SavedWeeklySamples() {
-  const { urls, toggle } = useSavedSampleUrls();
+  const { urls, toggle, error, teamEnabled } = useSavedSampleUrls();
   const saved = weeklySelections.flatMap((week) =>
     week.ideas.filter((idea) => urls.includes(idea.sourceUrl)).map((idea) => ({ week, idea })),
   );
@@ -13,8 +13,9 @@ export default function SavedWeeklySamples() {
     <section aria-label="Kaydedilen numune fikirleri" className="space-y-3 border-b border-line pb-6">
       <div>
         <h3 className="font-serif text-xl">Kaydedilen numune fikirleri · {saved.length}</h3>
-        <p className="text-xs text-ink-muted">Bu fikirler bu cihazda saklanır; ekip hesabıyla eşitlenmez.</p>
+        <p className="text-xs text-ink-muted">{teamEnabled ? "Bu fikirler üye hesabınla eşitlenir." : "Bu fikirler yalnızca bu cihazda saklanır."}</p>
       </div>
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {saved.map(({ week, idea }) => (
           <article key={idea.sourceUrl} className="min-w-0 border border-line bg-cream/40 p-2">
