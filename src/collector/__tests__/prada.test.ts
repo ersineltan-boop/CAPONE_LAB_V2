@@ -117,6 +117,49 @@ describe("PRADA official US shoes", () => {
     expect(pradaCategoryOf("prada-americas-cup-soft-rubber-and-bike-fabric-sneakers")).toBe("SNEAKER");
   });
 
+  it("keeps each paired après-ski size as one official option without assuming availability", async () => {
+    const size = ["35/36", "37/38", "39/40", "41/42", "43/44", "45/46"];
+    const { http } = fixture(1, (r, i) => { if (i === 1) r.text = detail(row(0), { size }, size); });
+    const result = await collectPrada(http);
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]?.sourceSizes).toEqual(size.map(value => ({
+      size: value, displaySize: value, sku: null, selectable: null,
+    })));
+  });
+
+  it("rejects mixed size systems, overlaps, malformed ranges and disagreement with the selector", async () => {
+    for (const size of [["35/36", "37"], ["35/36", "36/37"], ["37/38", "35/36"], ["35/37"], ["35/36", "35/36"]]) {
+      await rejectAt(1, r => { r.text = detail(row(0), { size }, size); });
+    }
+    await rejectAt(1, r => { r.text = detail(row(0), { size: ["35/36"] }, ["35"]); });
+  });
+
+  it("requires independent footwear evidence for the same model on the women's gift shelf", async () => {
+    const category = "Womens > Gifts > Mother's Day";
+    const f = fixture(2, (r, i) => { if (i === 2) r.text = detail(row(1), { category }); });
+    const c = await collectPrada(f.http);
+    expect(c.errors).toEqual([]);
+    expect(c.products[1]?.sourceProductType).toBe(category);
+    const alone = fixture(1, (r, i) => { if (i === 1) r.text = detail(row(0), { category }); });
+    expect(await collectPrada(alone.http)).toMatchObject({ products: [], paginationExhausted: false });
+    await rejectAt(2, r => { r.text = detail(row(1), { category: "Womens > Gifts > Bags" }); });
+    await rejectAt(2, r => { r.text = detail(row(1), { category, audience: {} }); });
+  });
+
+  it("distinguishes the dedicated New In shoe category from the generic seasonal category", async () => {
+    const category = "Womens > New In";
+    const f = fixture(2, (r, i) => {
+      if (i === 1) r.text = detail(row(0), { category });
+      if (i === 2) r.text = detail(row(1), { category: "Womens > New In > Shoes" });
+    });
+    const c = await collectPrada(f.http);
+    expect(c.errors).toEqual([]);
+    expect(c.products.map(p => p.hasNewBadge)).toEqual([false, false]);
+    const alone = fixture(1, (r, i) => { if (i === 1) r.text = detail(row(0), { category }); });
+    expect(await collectPrada(alone.http)).toMatchObject({ products: [], paginationExhausted: false });
+    await rejectAt(1, r => { r.text = detail(row(0), { category: "Womens > New In > Bags" }); });
+  });
+
   it("supports whole sizes through 46 and schema-only canonical evidence", async () => {
     const sizes = Array.from({ length: 13 }, (_, i) => String(34 + i));
     const { http } = fixture(1, (r, i) => {

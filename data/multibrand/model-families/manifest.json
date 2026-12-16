@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-16T13:32:13.483Z",
-  "totalFamilies": 22264,
-  "shardCount": 75,
+  "generatedAt": "2026-12-16T14:08:21.559Z",
+  "totalFamilies": 22429,
+  "shardCount": 76,
   "shards": [
     {
       "file": "part-000.json",
@@ -289,6 +289,11 @@
       "file": "brands/pavement.json",
       "familyCount": 153,
       "bytes": 835990
+    },
+    {
+      "file": "brands/prada.json",
+      "familyCount": 165,
+      "bytes": 1045916
     },
     {
       "file": "brands/pretty-ballerinas.json",

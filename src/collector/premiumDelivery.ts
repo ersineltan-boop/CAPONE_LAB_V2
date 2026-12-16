@@ -18,6 +18,8 @@ import { labucqIdentity } from "./labucq";
 import {
   LABUCQ_DELIVERY, labucqArticle, validateLabucqArchive, validateLabucqExclusion, validateLabucqProduct,
 } from "./labucqDelivery";
+import { pradaName } from "./prada";
+import { pradaVariant, validatePradaArchive, validatePradaCatalog } from "./pradaDelivery";
 import type { FootwearCategory, PilotProduct } from "./types";
 
 export interface PremiumCatalog {
@@ -34,7 +36,7 @@ export interface PremiumCatalog {
 }
 
 // An adapter must be approved here before it can address any shard.
-const sources = new Map([
+const shopifySources = new Map([
   ["agl", AGL_DELIVERY],
   ["labucq", LABUCQ_DELIVERY],
   ["essen-the-label", {
@@ -59,20 +61,23 @@ function unique(set: Set<string>, id: string, kind: string): void {
   set.add(key);
 }
 
-const modelName = (p: PilotProduct) => p.source === "labucq"
-  ? labucqIdentity(labucqArticle(p)).style
-  : p.productName.split(" - ")[0]!.trim();
+function modelName(p: PilotProduct): string {
+  if (p.source === "prada") return pradaName(p.productName, p.color);
+  if (p.source === "labucq") return labucqIdentity(labucqArticle(p)).style;
+  return p.productName.split(" - ")[0]!.trim();
+}
 
 export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
   const { slug, brand, root, products, total, collectedAt } = catalog;
-  const source = sources.get(slug);
-  check(source && source.brand === brand && source.root === root, "unapproved source");
   check(Number.isFinite(Date.parse(collectedAt)) && new Date(collectedAt).toISOString() === collectedAt, "timestamp");
   // Only the mixed LABUCQ storefront permits exclusions. Every URL needs independent evidence.
   check(catalog.paginationExhausted === true && Array.isArray(catalog.errors) && catalog.errors.length === 0 &&
     Array.isArray(catalog.excluded) && (slug === "labucq" || catalog.excluded.length === 0) &&
     Array.isArray(products) && products.length > 0 && total === catalog.endTotal &&
     total === products.length + catalog.excluded.length, "incomplete collection");
+  if (slug === "prada") return validatePradaCatalog(catalog);
+  const source = shopifySources.get(slug);
+  check(source && source.brand === brand && source.root === root, "unapproved source");
   if (slug === "agl") check("detailLabelsVerified" in catalog && catalog.detailLabelsVerified === true,
     "AGL requires verified product pages");
   const { origin, pathname } = new URL(root);
@@ -149,7 +154,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
   return [...groups].map(([code, rows]) => {
     rows.sort((a, b) => a.productUrl.localeCompare(b.productUrl, "en"));
     const first = rows[0]!;
-    const variants: ModelFamilyVariant[] = rows.map(p => ({
+    const variants: ModelFamilyVariant[] = rows.map(p => slug === "prada" ? pradaVariant(p) : ({
       productId: p.productUrl, url: p.productUrl, title: p.productName, color: p.color,
       material: p.material, modelCode: code, images: p.images!, sourceSizes: p.sourceSizes,
       ...(slug === "agl" ? { styleCode: aglArticle(p) } : {}),
@@ -177,6 +182,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
 // The live run is complete, but discontinued finishes and sizes still belong to the archive.
 // Retain their identity without attributing current stock to a size no longer listed.
 function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFamily[] {
+  if (catalog.slug === "prada") validatePradaArchive(previous);
   if (catalog.slug === "agl") validateAglArchive(previous);
   if (catalog.slug === "labucq") validateLabucqArchive(previous);
   const live = new Set(catalog.products.map(p => p.productUrl));
@@ -209,6 +215,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
     }
     return family;
   });
+  if (catalog.slug === "prada") validatePradaArchive(families);
   if (catalog.slug === "labucq") validateLabucqArchive(families);
   return sortModelFamiliesForPersistence(families);
 }
