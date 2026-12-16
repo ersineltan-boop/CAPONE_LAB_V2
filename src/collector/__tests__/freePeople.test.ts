@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   collectFreePeople,
@@ -20,7 +22,8 @@ import {
 } from "../../modelFamily/sourceIdentity";
 import { buildModelFamilies } from "../../modelFamily/buildFamilies";
 import type { RawAnalyzedProduct } from "../../modelFamily/types";
-import { freePeopleBrowserProductKey } from "../freePeopleBrowser";
+import { collectFreePeopleWithBrowser, freePeopleBrowserProductKey } from "../freePeopleBrowser";
+import { recordSourceRetry, sourceRetryPause } from "../sourceRetry";
 
 const FIXTURE = JSON.parse(
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), "fixtures/free-people-pinia-category.json"), "utf-8"),
@@ -76,6 +79,40 @@ describe("Free People anti-bot probe", () => {
     const result = await collectFreePeople();
     expect(result.products).toEqual([]);
     expect(result.blocker).toMatch(/staging-only/i);
+  });
+
+  it.each([
+    [401, "Unauthorized", 168],
+    [403, "Forbidden", 168],
+    [429, "Too many requests", 1],
+    [503, "Service unavailable", 0],
+    [503, "<title>Access Denied</title>", 168],
+    [200, "<p>captcha</p>", 168],
+  ] as const)("stops HTTP %i (%s) with an appropriate retry window and no fallback", async (status, html, hours) => {
+    const directory = await mkdtemp(join(tmpdir(), "free-people-retry-"));
+    const goto = vi.fn(async () => ({ status: () => status }));
+    const page = { goto, content: async () => html };
+    const context = { newPage: async () => page, close: async () => {} };
+    const launch = vi.fn(async () => ({ newContext: async () => context, close: async () => {} }));
+    vi.doMock("playwright", () => ({ chromium: { launch } }));
+    try {
+      const result = await collectFreePeopleWithBrowser({ allowHeadedRetry: true });
+      expect(launch).toHaveBeenCalledTimes(1);
+      expect(goto).toHaveBeenCalledTimes(1);
+      expect(result.status).toBe("BLOCKED");
+      expect(result.products).toEqual([]);
+      expect(result.paginationExhausted).toBe(false);
+      expect(result.errors).toHaveLength(1);
+      expect(result.errors[0]).toContain(`HTTP ${status}`);
+      const now = Date.now();
+      await recordSourceRetry(directory, "free-people", result.errors, now);
+      const pause = await sourceRetryPause(directory, "free-people", now);
+      if (hours === 0) expect(pause).toBeNull();
+      else expect(pause?.retryAt).toBe(new Date(now + hours * 3600_000).toISOString());
+    } finally {
+      vi.doUnmock("playwright");
+      await rm(directory, { recursive: true, force: true });
+    }
   });
 });
 

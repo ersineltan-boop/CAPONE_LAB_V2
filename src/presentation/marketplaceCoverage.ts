@@ -2,6 +2,9 @@ import type {CatalogShard} from '../catalog/types';
 const labels:Record<string,string> = {
   'new':'Yeni Gelenler', espadrilles:'Espadril', slippers:'Ev terliği', mules:'Mule', loafers:'Loafer', ballerinas:'Babet', 'ballet-flats':'Babet',
   sandals:'Sandalet', pumps:'Topuklu', boots:'Bot / çizme', trainers:'Sneaker',
+  ballet:'Babet sneaker', 'high-tops':'Bilekli sneaker', hiking:'Doğa yürüyüşü', 'racquet-sports':'Raket sporları', training:'Antrenman',
+  'ballet-pumps':'Babet', 'boots-ankle-boots':'Bot / çizme', 'oxfords-derbies':'Oxford / Derby', 'mary-janes':'Mary Jane',
+  'sandals-slides':'Sandalet / terlik', sneakers:'Sneaker',
   'derby-oxford-shoes':'Oxford / Derby', 'flip-flops-slides':'Parmak arası / slide',
 };
 export function marketplaceCoverageText(coverage:NonNullable<CatalogShard['coverage']>): string {

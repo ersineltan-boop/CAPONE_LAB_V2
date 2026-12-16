@@ -2,7 +2,7 @@ import {afterEach, describe, expect, it} from 'vitest';
 import {mkdtemp, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {collectFarfetchCategories} from '../farfetchCategories';
+import {collectFarfetchCategories, type FarfetchVerifiedBatch} from '../farfetchCategories';
 import {collectFarfetchProgress} from '../farfetchProgress';
 import {FARFETCH_SHOES_URL, discoverFarfetchFootwearListings, farfetchCategoryKey} from '../farfetch';
 import type {fetchText} from '../http';
@@ -18,16 +18,63 @@ function html(ids:number[], total=ids.length, links:string[]=[]) {
 }
 const response=(url:string,text:string)=>({url,text,ok:true,status:200});
 describe('Farfetch category completeness',()=>{
- it('does not certify a category epoch which expires while later categories are collected',async()=>{
+ it.each([403,429])('awaits one complete batch and stops immediately on a later HTTP %i',async status=>{
+  const slippers=FARFETCH_SHOES_URL.replace('shoes-1','slippers-1');
+  const calls:string[]=[], batches:FarfetchVerifiedBatch[]=[];
+  const http:typeof fetchText=async url=>{
+   calls.push(url);
+   if(url===FARFETCH_SHOES_URL)return response(url,html([1,2],6,[slippers,loafers,mules]));
+   if(url===mules)return response(url,html([1,2]));
+   expect(batches).toHaveLength(1);
+   return {url,text:'unavailable',ok:false,status};
+  };
+  const r=await collectFarfetchCategories({directory:await directory(),http,onVerifiedBatch:async batch=>{
+   await new Promise(resolve=>setTimeout(resolve,0));
+   expect(calls).toEqual([FARFETCH_SHOES_URL,mules,mules]);
+   batches.push(batch);
+  }});
+  expect(calls).toEqual([FARFETCH_SHOES_URL,mules,mules,loafers]);
+  expect(r.blocked).toBe(true);expect(r.products).toEqual([]);
+  expect(r.errors.join()).toContain(`HTTP ${status}`);
+  expect(r.progress.categories).toHaveLength(2);
+  expect(batches).toHaveLength(1);
+  expect(batches[0]).toMatchObject({
+   coverageStatus:'PARTIAL',blocked:false,paginationExhausted:false,errors:[],
+   rawSourceProducts:2,sourceReportedProductCount:6,pagesTraversed:3,
+   verifiedScopes:[{url:mules,coverageStatus:'FULL',paginationExhausted:true,sourceTotal:2,rawCollected:2}],
+   progress:{strategy:'categories',categories:[{url:mules,status:'FULL',raw:2,errors:[]}]},
+  });
+  expect(batches[0]!.products.map(product=>product.productUrl)).toEqual(batches[0]!.verifiedScopes[0]!.productUrls);
+ });
+ it('does not drop earlier category errors to emit a later success',async()=>{
+  const batches:FarfetchVerifiedBatch[]=[];
+  const r=await collectFarfetchCategories({directory:await directory(),onVerifiedBatch:batch=>{batches.push(batch);},
+   http:async url=>response(url,url===mules?'invalid':html([1,2],2,url===FARFETCH_SHOES_URL?[loafers,mules]:[]))});
+  expect(r.progress.categories.map(category=>category.status)).toEqual(['FAILED','FULL']);
+  expect(r.errors.join()).toContain('mules: Farfetch authoritative');
+  expect(batches).toEqual([]);
+ });
+ it('does not make another request after a failed batch handoff',async()=>{
+  const calls:string[]=[];
+  await expect(collectFarfetchCategories({directory:await directory(),http:async url=>{
+   calls.push(url);return response(url,html([1,2],2,url===FARFETCH_SHOES_URL?[loafers,mules]:[]));
+  },onVerifiedBatch:async()=>{throw new Error('could not save verified batch');}})).rejects.toThrow('could not save verified batch');
+  expect(calls).toEqual([FARFETCH_SHOES_URL,mules,mules]);
+ });
+ it.each([false,true])('does not certify a category epoch which expires during collection (batching %s)',async batching=>{
   const dir=await directory();
+  const batches:FarfetchVerifiedBatch[]=[];
   await collectFarfetchProgress({directory:join(dir,'mules'),listingUrl:mules,reconcileCountChanges:true,
    now:()=>0,http:async url=>response(url,html([1,2]))});
   let clock=50*60_000,moved=false;
-  const r=await collectFarfetchCategories({directory:dir,budgetMs:20*60_000,now:()=>clock,http:async url=>{
+  const r=await collectFarfetchCategories({directory:dir,budgetMs:20*60_000,now:()=>clock,
+   onVerifiedBatch:batching?batch=>{batches.push(batch);}:undefined,http:async url=>{
    if(url===loafers&&!moved){clock+=15*60_000;moved=true;}
    return response(url,html([1,2],2,url===FARFETCH_SHOES_URL?[loafers,mules]:[]));
   }});
-  expect(r.coverageStatus).toBe('PARTIAL');expect(r.errors.join()).toContain('epoch became stale');
+  expect(r.coverageStatus).toBe('PARTIAL');
+  expect(r.errors.join()).toContain(batching?'collection epoch is stale':'epoch became stale');
+  expect(batches.map(batch=>batch.verifiedScopes.map(scope=>scope.url))).toEqual(batching?[[mules]]:[]);
  });
  it('reconciles a moving root count only against the final count and complete category union',async()=>{
   let roots=0;
@@ -53,10 +100,19 @@ describe('Farfetch category completeness',()=>{
   expect(found).toEqual(routes);
   for(const url of forbidden)expect(farfetchCategoryKey(url)).toBeNull();
  });
- it('merges overlapping categories only after root and every category reconcile',async()=>{
-  const calls:string[]=[];
+ it('merges overlapping partial batches and only returns FULL after the final root check',async()=>{
+  const calls:string[]=[], batches:FarfetchVerifiedBatch[]=[];
   const http:typeof fetchText=async url=>{calls.push(url);return response(url,html([1,2],2,url===FARFETCH_SHOES_URL?[mules,loafers]:[]));};
-  const r=await collectFarfetchCategories({directory:await directory(),http});
+  const r=await collectFarfetchCategories({directory:await directory(),http,onVerifiedBatch:batch=>{
+   expect(calls.filter(url=>url===FARFETCH_SHOES_URL)).toHaveLength(1);
+   batches.push(batch);
+  }});
+  expect(batches.map(batch=>batch.verifiedScopes.length)).toEqual([1,2]);
+  expect(batches.map(batch=>batch.progress.categories.length)).toEqual([1,2]);
+  for(const batch of batches){
+   expect(batch.products).toHaveLength(2);
+   expect(batch).toMatchObject({rawSourceProducts:2,coverageStatus:'PARTIAL',paginationExhausted:false,errors:[]});
+  }
   expect(r.coverageStatus).toBe('FULL');expect(r.products).toHaveLength(2);expect(r.rawSourceProducts).toBe(2);
   expect(r.progress.categories).toHaveLength(2);expect(calls.at(-1)).toBe(FARFETCH_SHOES_URL);
  });

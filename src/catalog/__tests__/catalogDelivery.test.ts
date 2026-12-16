@@ -159,6 +159,30 @@ describe("catalog delivery", () => {
     expect(brandShards[0]?.brandFreshness).toEqual({ kind: "verified-update", at: verifiedAt });
   });
 
+  it("uses a confirmed cloud delivery even when products retain the original discovery date", () => {
+    const model = family();
+    const cloudVerifiedAt = "2026-12-12T18:00:00Z";
+    const { summary } = buildCatalogDelivery({
+      families: [model],
+      brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
+      marketplaces: [],
+      brandUpdates: new Map([["jeffrey-campbell", { cloudVerifiedAt, verifiedAt: "2031-01-01T00:00:00Z" }]]),
+    });
+    expect(summary.brands[0]?.brandFreshness).toEqual({ kind: "verified-update", at: cloudVerifiedAt });
+  });
+
+  it("distinguishes a later complete check with no changes from an update", () => {
+    const model = family();
+    const officialCheckedAt = "2026-12-15T00:00:00Z";
+    const { summary } = buildCatalogDelivery({
+      families: [model],
+      brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
+      marketplaces: [],
+      brandUpdates: new Map([["jeffrey-campbell", { officialCheckedAt, verifiedAt: model.sourceSightings![0]!.lastSeenAt }]]),
+    });
+    expect(summary.brands[0]?.brandFreshness).toEqual({ kind: "official-product-check", at: officialCheckedAt });
+  });
+
   it("omits the brand date when only a build timestamp exists", () => {
     const { summary } = buildCatalogDelivery({
       families: [],

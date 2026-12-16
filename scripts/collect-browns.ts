@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { collectBrowns, publishBrownsCatalog } from "../src/collector/browns";
+import { brownsRefreshOutcome, collectBrowns, publishBrownsCatalog } from "../src/collector/browns";
 import { readMarketplaceDelivery } from "../src/collector/marketplaceDelivery";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,9 +26,10 @@ const report = {
   modelFamilies: publish.modelFamilies || result.coverage.modelFamilies,
   published: publish.published,
   publishReason: publish.reason,
+  outcome: brownsRefreshOutcome(result.coverage, publish),
   quarantinedSample: result.quarantined.slice(0, 40),
 };
 await mkdir(dirname(reportPath), { recursive: true });
 await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 console.log(JSON.stringify(report, null, 2));
-if (result.coverage.status === "FAILED") process.exitCode = 1;
+if (!publish.published) process.exitCode = 1;

@@ -5,7 +5,8 @@ import { BRAND_ONBOARDING_LANE_ID, buildRefreshCyclePlan } from "../src/refresh/
 import { hydrateRefreshArchive } from "../src/refresh/refreshArchiveHandoff";
 import { transactionalRefreshLane } from "../src/refresh/transactionalLane";
 import { cycleCatalogSnapshot } from "../src/refresh/cycleCatalogSnapshot";
-import { MARKETPLACE_REFRESH_STATUS_PATH, type MarketplaceRefreshAttempt } from "../src/catalog/types";
+import { recordMarketplaceAttempts } from "../src/refresh/marketplaceAttempts";
+import { recordOfficialChecks } from "../src/refresh/officialChecks";
 import type { MarketplaceGateReport } from "../src/marketplaces/automation";
 import { ADAPTERS_PATH, REPORT_PATH } from "../src/onboarding/policy";
 import type { BrandOnboardingReportFile } from "../src/onboarding/types";
@@ -59,7 +60,7 @@ for (const lane of plan.lanes) {
     for (const command of lane.scripts) {
       const args = command[0] === "onboard-brands.ts" && restored.source === "archive"
         ? [...command, "--archive-delivery"] : command;
-      if (!run(args, {}, deadline, isOnboarding ? onboardingMinutes : 45)) { succeeded = false; break; }
+      if (!run(args, {}, deadline, isOnboarding ? onboardingMinutes : (lane.maxMinutes ?? 45))) { succeeded = false; break; }
     }
     // Marketplace collection stages raw products; rebuild its accepted deliveries once.
     if (succeeded && lane.id === "marketplaces") {
@@ -87,6 +88,10 @@ for (const lane of plan.lanes) {
         freshReports.push(name);
       } catch { /* Missing evidence is explicitly reported, never treated as fresh. */ }
     }
+    if (succeeded && lane.id === "official-brands" && freshReports.includes("official-brands-0.json")) {
+      const report = JSON.parse(await readFile(join(audit, "official-brands-0.json"), "utf8"));
+      await recordOfficialChecks(root, report, lane.brands, startedAt);
+    }
     if (succeeded && isOnboarding) {
       const report = JSON.parse(await readFile(join(root, REPORT_PATH), "utf8")) as BrandOnboardingReportFile;
       if (freshReports.length !== lane.reports.length) throw new Error("Candidate scan did not produce both current reports.");
@@ -100,21 +105,9 @@ for (const lane of plan.lanes) {
     }
     return succeeded;
   });
-  if (lane.id === "marketplaces" && freshReports.includes("marketplaces-0.json")) {
-    const { gates } = JSON.parse(await readFile(join(audit, "marketplaces-0.json"), "utf8")) as {
-      gates: MarketplaceGateReport[];
-    };
-    const at = new Date().toISOString();
-    const attempts: Record<string, MarketplaceRefreshAttempt> = {};
-    for (const id of lane.marketplaces) {
-      const sourceGates = gates.filter(gate => gate.sourceId === id);
-      const outcome = succeeded && sourceGates.some(gate => gate.accepted) ? "updated"
-        : sourceGates.some(gate => gate.retryWindow?.probedThisRun === false ||
-          gate.collectorErrors?.some(error => /HTTP\s*(401|403|429)\b|access|human verification/i.test(error))) ? "access"
-        : sourceGates.length && !sourceGates.some(gate => gate.accepted) ? "verification" : "error";
-      attempts[id] = { at, outcome };
-    }
-    await writeFile(join(root, MARKETPLACE_REFRESH_STATUS_PATH), JSON.stringify(attempts, null, 2) + "\n");
+  if (["marketplaces", "browns"].includes(lane.id) && freshReports.includes(`${lane.id}-0.json`)) {
+    const report = JSON.parse(await readFile(join(audit, `${lane.id}-0.json`), "utf8"));
+    await recordMarketplaceAttempts(root, report, succeeded);
   }
   outcomes.push({ id: lane.id, startedAt, finishedAt: new Date().toISOString(), status: succeeded ? "COLLECTED_PENDING_PUBLICATION" : "FAILED_LAST_GOOD_PRESERVED", reports: freshReports });
   const report = { ...plan, finishedAt: new Date().toISOString(), publication: "PENDING_VALIDATION", outcomes };

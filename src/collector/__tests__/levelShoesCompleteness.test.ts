@@ -105,7 +105,7 @@ describe("Level Shoes completeness", () => {
     );
     expect(products).toHaveLength(1);
     expect(products[0]?.brand).toBe("Paris Texas");
-    expect(products[0]?.images.length).toBe(2);
+    expect(products[0]?.images?.length).toBe(2);
     expect(products[0]?.hasNewBadge).toBe(true);
   });
   it("adds later-page products instead of stopping at page one", () => {
