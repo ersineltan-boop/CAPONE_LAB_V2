@@ -14,6 +14,10 @@ import type { PrimaryFootwearCategory } from "../taxonomy/types";
 import { AGL_DELIVERY, aglArticle, aglFamilyCategory, validateAglArchive, validateAglProduct } from "./aglDelivery";
 import { ESSEN_MODELS, ESSEN_ROOT } from "./essen";
 import { evaluateFootwearProduct } from "./footwearGate";
+import { labucqIdentity } from "./labucq";
+import {
+  LABUCQ_DELIVERY, labucqArticle, validateLabucqArchive, validateLabucqExclusion, validateLabucqProduct,
+} from "./labucqDelivery";
 import type { FootwearCategory, PilotProduct } from "./types";
 
 export interface PremiumCatalog {
@@ -32,6 +36,7 @@ export interface PremiumCatalog {
 // An adapter must be approved here before it can address any shard.
 const sources = new Map([
   ["agl", AGL_DELIVERY],
+  ["labucq", LABUCQ_DELIVERY],
   ["essen-the-label", {
     brand: "ESSĒN", root: ESSEN_ROOT,
     cdn: "https://cdn.shopify.com/s/files/1/0881/8988/",
@@ -54,21 +59,28 @@ function unique(set: Set<string>, id: string, kind: string): void {
   set.add(key);
 }
 
-const modelName = (p: PilotProduct) => p.productName.split(" - ")[0]!.trim();
+const modelName = (p: PilotProduct) => p.source === "labucq"
+  ? labucqIdentity(labucqArticle(p)).style
+  : p.productName.split(" - ")[0]!.trim();
 
 export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
   const { slug, brand, root, products, total, collectedAt } = catalog;
   const source = sources.get(slug);
   check(source && source.brand === brand && source.root === root, "unapproved source");
   check(Number.isFinite(Date.parse(collectedAt)) && new Date(collectedAt).toISOString() === collectedAt, "timestamp");
-  // This collection contains only shoes. Unexplained omissions cannot count toward completion.
+  // Only the mixed LABUCQ storefront permits exclusions. Every URL needs independent evidence.
   check(catalog.paginationExhausted === true && Array.isArray(catalog.errors) && catalog.errors.length === 0 &&
-    Array.isArray(catalog.excluded) && catalog.excluded.length === 0 && Array.isArray(products) &&
-    total > 0 && total === catalog.endTotal && total === products.length, "incomplete collection");
+    Array.isArray(catalog.excluded) && (slug === "labucq" || catalog.excluded.length === 0) &&
+    Array.isArray(products) && products.length > 0 && total === catalog.endTotal &&
+    total === products.length + catalog.excluded.length, "incomplete collection");
   if (slug === "agl") check("detailLabelsVerified" in catalog && catalog.detailLabelsVerified === true,
     "AGL requires verified product pages");
   const { origin, pathname } = new URL(root);
   const urls = new Set<string>(), colors = new Set<string>(), photos = new Set<string>(), skus = new Set<string>();
+  for (const row of catalog.excluded) {
+    validateLabucqExclusion(row);
+    unique(urls, row.url, "excluded URL");
+  }
   for (const p of products) {
     const { sourceModelCode: code, category, productUrl, color, images, sourceSizes } = p;
     check(p.source === slug && p.brand === brand && p.collectionPath === pathname &&
@@ -79,6 +91,9 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
     if (slug === "agl") {
       validateAglProduct(p);
       unique(colors, aglArticle(p), "article");
+    } else if (slug === "labucq") {
+      validateLabucqProduct(p);
+      unique(colors, labucqArticle(p), "article");
     } else {
       check(code && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(code) && code === modelName(p).toLowerCase().replace(/[^a-z0-9]+/g, "-") &&
         color?.trim() && p.productName.split(" - ")[1] === color, "model or color " + productUrl);
@@ -87,9 +102,12 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
     }
     const gate = evaluateFootwearProduct({
       title: p.productName, productType: p.sourceProductType, tags: p.sourceProductTags,
-      handle: productUrl, collectionPath: pathname, fromVerifiedFootwearCollection: true,
+      handle: productUrl, collectionPath: pathname, fromVerifiedFootwearCollection: slug !== "labucq",
     });
-    check(category && Object.hasOwn(primary, category) && gate.decision === "ACCEPT_FOOTWEAR" &&
+    // A LABUCQ product_type may just be its model name. The exact reviewed article above supplies its silhouette.
+    const accepted = gate.decision === "ACCEPT_FOOTWEAR" ||
+      (slug === "labucq" && gate.decision === "EXCLUDE_UNCERTAIN_PRODUCT_TYPE");
+    check(category && Object.hasOwn(primary, category) && accepted &&
       !/\b(mens?|kids?|children|boys?|girls?)\b/i.test([p.productName, p.sourceProductType, productUrl, ...(p.sourceProductTags ?? [])].join(" ")),
       "non-women's footwear " + productUrl);
     check(Array.isArray(images) && images.length >= 2 && p.imageUrl === images[0], "missing gallery " + productUrl);
@@ -135,6 +153,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
       productId: p.productUrl, url: p.productUrl, title: p.productName, color: p.color,
       material: p.material, modelCode: code, images: p.images!, sourceSizes: p.sourceSizes,
       ...(slug === "agl" ? { styleCode: aglArticle(p) } : {}),
+      ...(slug === "labucq" ? { styleCode: labucqArticle(p) } : {}),
     }));
     const category = slug === "agl" ? aglFamilyCategory(code, modelName(first), variants) : first.category!;
     const images = variants.flatMap(v => v.images);
@@ -145,7 +164,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
       primaryCategory: primary[category], hybridInfluences: [], representativeProductId: first.productUrl,
       representativeImage: images[0]!, representativeImages: images, allImages: images,
       variants, variantCount: variants.length, sourceProductIds: variants.map(v => v.productId),
-      sourceCategoryRefs: [{ sourceId: slug, ...ref }], groupingConfidence: "HIGH", groupingReason: slug === "agl" ? "official-model-code" : "official-model-title",
+      sourceCategoryRefs: [{ sourceId: slug, ...ref }], groupingConfidence: "HIGH", groupingReason: slug === "essen-the-label" ? "official-model-title" : "official-model-code",
       modelFamilyFirstSeenAt: collectedAt,
       sourceSightings: [{
         sourceId: slug, sourceLabel: brand, sourceKind: "BRAND_OFFICIAL",
@@ -159,6 +178,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
 // Retain their identity without attributing current stock to a size no longer listed.
 function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFamily[] {
   if (catalog.slug === "agl") validateAglArchive(previous);
+  if (catalog.slug === "labucq") validateLabucqArchive(previous);
   const live = new Set(catalog.products.map(p => p.productUrl));
   const prior = new Map(previous.flatMap(f => f.variants.map(v => [v.url, v] as const)));
   const seen = new Set<string>(), colors = new Set<string>(), skus = new Set<string>(), photos = new Set<string>();
@@ -166,7 +186,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
   function mergeVariant(f: ModelFamily, v: ModelFamilyVariant): ModelFamilyVariant {
     check(f.modelFamilyId === catalog.slug + "--" + v.modelCode && v.productId === v.url, "archive identity changed");
     unique(seen, v.url, "archived product");
-    unique(colors, catalog.slug === "agl" ? v.styleCode! : v.modelCode + "|" + v.color, "archived colorway");
+    unique(colors, catalog.slug === "essen-the-label" ? v.modelCode + "|" + v.color : v.styleCode!, "archived colorway");
     const sourceSizes = (v.sourceSizes ?? []).map(row => live.has(v.url) ? row : { ...row, selectable: null });
     for (const old of prior.get(v.url)?.sourceSizes ?? []) {
       if (!sourceSizes.some(row => row.size === old.size)) sourceSizes.push({ ...old, selectable: null });
@@ -189,6 +209,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
     }
     return family;
   });
+  if (catalog.slug === "labucq") validateLabucqArchive(families);
   return sortModelFamiliesForPersistence(families);
 }
 

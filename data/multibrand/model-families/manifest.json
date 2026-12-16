@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-16T13:19:04.964Z",
-  "totalFamilies": 22228,
-  "shardCount": 74,
+  "generatedAt": "2026-12-16T13:32:13.483Z",
+  "totalFamilies": 22264,
+  "shardCount": 75,
   "shards": [
     {
       "file": "part-000.json",
@@ -184,6 +184,11 @@
       "file": "brands/khaite.json",
       "familyCount": 148,
       "bytes": 868077
+    },
+    {
+      "file": "brands/labucq.json",
+      "familyCount": 36,
+      "bytes": 291882
     },
     {
       "file": "brands/larroude.json",

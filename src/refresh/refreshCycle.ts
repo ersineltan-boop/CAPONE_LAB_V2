@@ -81,6 +81,9 @@ export async function buildRefreshCyclePlan(root: string) {
     ...(activeBrands.includes("agl") ? [
       { id: "agl", brands: ["agl"], marketplaces: [], scripts: [["refresh-agl.ts"]], reports: ["data/registry/agl-staging-report.json"] },
     ] : []),
+    ...(activeBrands.includes("labucq") ? [
+      { id: "labucq", brands: ["labucq"], marketplaces: [], scripts: [["refresh-labucq.ts"]], reports: ["data/registry/labucq-staging-report.json"] },
+    ] : []),
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
     {
       id: BRAND_ONBOARDING_LANE_ID,
