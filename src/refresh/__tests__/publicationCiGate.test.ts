@@ -10,7 +10,7 @@ const job = { name: "Full tests and production build", head_sha: sha, status: "c
 const dispatchedRun = {
   ...run,
   event: "workflow_dispatch",
-  head_branch: "automation/complete-refresh",
+  head_branch: "automation/complete-refresh-781-2",
   repository: { full_name: "example/repo" },
   head_repository: { full_name: "example/repo" },
   run_attempt: 1,
@@ -24,7 +24,7 @@ const dispatchedJob = {
   steps: ["Checkout", "Full test suite", "Production build"].map(name => ({ name, conclusion: "success" })),
 };
 
-function gate(runs: unknown[], jobs: unknown[], delayed = false, dispatchRunId?: string) {
+function gate(runs: unknown[], jobs: unknown[], delayed = false, dispatchRunId?: string, branch = dispatchedRun.head_branch) {
   const root = mkdtempSync(join(tmpdir(), "capone-ci-gate-"));
   try {
     writeFileSync(join(root, "runs.json"), JSON.stringify({ workflow_runs: runs }));
@@ -44,7 +44,7 @@ esac
     writeFileSync(join(root, "sleep"), "#!/usr/bin/env bash\nexit 0\n", { mode: 0o755 });
     writeFileSync(join(root, "seq"), "#!/usr/bin/env bash\nprintf '1\\n2\\n3\\n'\n", { mode: 0o755 });
     const args = [resolve("scripts/wait-for-pr-ci.sh"), sha];
-    if (dispatchRunId !== undefined) args.push(dispatchRunId);
+    if (dispatchRunId !== undefined) args.push(dispatchRunId, branch);
     return spawnSync("bash", args, { encoding: "utf8", env: { ...process.env, PATH: `${root}:${process.env.PATH}`, MOCK_ROOT: root, DELAYED: delayed ? "1" : "0", GH_TOKEN: "test-placeholder", GITHUB_REPOSITORY: "example/repo" }, timeout: 10000 });
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
@@ -77,12 +77,19 @@ describe.skipIf(spawnSync("jq", ["--version"]).status !== 0)("exact-head PR CI p
     expect(gate([dispatchedRun], [dispatchedJob]).status).toBe(1);
     expect(gate([dispatchedRun], [dispatchedJob], false, "42/other").status).toBe(1);
   });
+  it.each(["", "automation/complete-refresh", "automation/complete-refresh-781-0", "automation/complete-refresh-781-2/other"])(
+    "refuses a missing or malformed expected branch %j even when the run and job agree",
+    branch => {
+      expect(gate([{ ...dispatchedRun, head_branch: branch }], [{ ...dispatchedJob, head_branch: branch }], false, "42", branch).status).toBe(1);
+    },
+  );
   it.each([
     { id: 43 },
     { head_sha: "b".repeat(40) },
     { event: "pull_request" },
     { path: ".github/workflows/other.yml" },
     { head_branch: "someone-else" },
+    { head_branch: "automation/complete-refresh-781-1" },
     { repository: { full_name: "someone/else" } },
     { head_repository: { full_name: "someone/else" } },
     { run_attempt: 2 },
@@ -95,6 +102,7 @@ describe.skipIf(spawnSync("jq", ["--version"]).status !== 0)("exact-head PR CI p
     { run_id: 43 },
     { run_attempt: 2 },
     { head_branch: "someone-else" },
+    { head_branch: "automation/complete-refresh-782-2" },
     { workflow_name: "Not CAPONE CI" },
     { steps: [{ name: "Checkout", conclusion: "success" }] },
     { steps: dispatchedJob.steps.map(step => ({ ...step, conclusion: "skipped" })) },
@@ -108,6 +116,7 @@ describe.skipIf(spawnSync("jq", ["--version"]).status !== 0)("exact-head PR CI p
     expect(loop.indexOf("require_unchanged_main")).toBeLessThan(loop.indexOf("gh pr merge"));
     expect(script).toContain('--match-head-commit "$head_sha"');
     expect(script).toContain('automation/complete-refresh');
+    expect(script).toContain('ci_args+=("$dispatch_run_id" "$AUTOMATION_BRANCH")');
     expect(script.match(/capone-ci\.yml\/dispatches/g)).toHaveLength(1);
   });
 });

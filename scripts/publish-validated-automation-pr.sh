@@ -18,6 +18,14 @@ if [[ "$dispatch_ci" == "true" ]] && [[
   echo "Only the consolidated workflow on main can dispatch publication CI." >&2
   exit 1
 fi
+if [[ "$dispatch_ci" == "true" ]]; then
+  if [[ ! "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ || ! "${GITHUB_RUN_ATTEMPT:-}" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Invalid consolidated refresh run ID or attempt." >&2
+    exit 1
+  fi
+  # Each workflow attempt owns its ref. Leave prior unmerged deliveries available for review.
+  AUTOMATION_BRANCH="automation/complete-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+fi
 
 require_unchanged_main() {
   git fetch origin main:refs/remotes/origin/main
@@ -28,6 +36,67 @@ require_unchanged_main() {
     return 1
   fi
 }
+
+# Only a forward move confined to known presentation files can reuse a collection.
+# Read both sides of renames as separate paths. No deletions, symlinks or mode changes.
+require_ui_only_advance() {
+  local next="$1" entry path
+  if ! git merge-base --is-ancestor "$base_sha" "$next"; then
+    echo "Main is not a descendant of the collection base. Refusing replay." >&2
+    return 1
+  fi
+  git diff --no-renames --raw -z "$base_sha" "$next" -- |
+    while IFS= read -r -d '' entry && IFS= read -r -d '' path; do
+      case "$path" in
+        src/App.tsx|src/index.css|src/components/Header.tsx|public/icons/brand-flags.svg|\
+        src/components/brands/BrandCountry.tsx|src/components/brands/BrandPreview.tsx|\
+        src/components/brands/BrandsIndex.tsx|src/components/marketplaces/MarketplacesIndex.tsx|\
+        src/brands/countryGrouping.ts|src/catalog/brandIndexFromSummary.ts|src/catalog/CatalogFreshnessLine.tsx|\
+        src/navigation/primaryNav.ts|src/navigation/appNavigation.ts|\
+        src/presentation/marketplaceDirectory.ts|src/presentation/marketplaceCoverage.ts|\
+        src/presentation/turkishDates.ts|src/presentation/turkishLabels.ts|\
+        src/trendResearch/TrendResearch.tsx|src/trendResearch/trends.ts|src/trendResearch/deepDive.ts) ;;
+        *) printf 'Main changed outside the UI allowlist: %q. Refusing replay.\n' "$path" >&2; return 1 ;;
+      esac
+      if [[ ! "$entry" =~ ^:(100644|000000)[[:space:]]100644[[:space:]].*[[:space:]][AM]$ ]] ||
+          ! git diff --quiet --cached "$base_sha" -- "$path"; then
+        printf 'Unsafe UI mode, deletion or delivery overlap: %q. Refusing replay.\n' "$path" >&2
+        return 1
+      fi
+    done
+  # Even a presentation module can start touching persistent state or delivery inputs.
+  local protected='localStorage|sessionStorage|indexedDB|[Ss]upabase|document[.]cookie|/(registry|storage|auth|collector|refresh|scripts|data)/'
+  if ! git diff --quiet --no-renames -G "$protected" "$base_sha" "$next" --; then
+    echo "UI change touches persistence or delivery inputs. Refusing replay." >&2
+    return 1
+  fi
+  # The staging policy permits generated data and the generated brand registry only.
+  git diff --quiet --cached "$base_sha" -- . ':(exclude)data/**' ':(exclude)src/registry/data/brands.ts' || {
+    echo "Unexpected generated code. Refusing replay." >&2
+    return 1
+  }
+}
+
+# Hash the raw paths, modes and full before/after object IDs, not a formatted patch.
+delivery_digest() {
+  git diff --raw --no-abbrev --no-renames -z "$@" -- | sha256sum
+}
+
+validate_replayed_delivery() (
+  local check_dir
+  check_dir="$(mktemp -d)"
+  git worktree add --quiet --detach "$check_dir" "$1"
+  trap 'git worktree remove --force "$check_dir"' EXIT
+  # Dependency files cannot change above. Test only committed files, never hydrated
+  # working catalogs, collector leftovers or uncommitted changes in the main checkout.
+  ln -s "$PWD/node_modules" "$check_dir/node_modules"
+  unset GH_TOKEN GITHUB_TOKEN GITHUB_OUTPUT GITHUB_ENV GITHUB_PATH
+  (
+    cd "$check_dir"
+    npm test
+    NODE_OPTIONS=--max-old-space-size=4096 npm run build
+  )
+)
 
 wait_for_vercel() {
   local sha="$1"
@@ -57,17 +126,48 @@ wait_for_vercel() {
 }
 
 if git ls-remote --exit-code --heads origin "refs/heads/${AUTOMATION_BRANCH}" >/dev/null 2>&1; then
+  if [[ "$dispatch_ci" == "true" ]]; then
+    echo "Consolidated delivery branch already exists. Refusing to overwrite it." >&2
+    exit 1
+  fi
   git fetch origin "refs/heads/${AUTOMATION_BRANCH}:refs/remotes/origin/${AUTOMATION_BRANCH}"
+elif [[ "$?" != 2 && "$dispatch_ci" == "true" ]]; then
+  echo "Could not verify availability of the consolidated delivery branch." >&2
+  exit 1
 fi
 
-git switch -C "$AUTOMATION_BRANCH"
+# One pre-publication replay at most. Later races still stop publication.
+replay_digest=""
+if [[ "$dispatch_ci" == "true" ]]; then
+  git fetch origin main:refs/remotes/origin/main
+  current_main="$(git rev-parse refs/remotes/origin/main)"
+  if [[ "$current_main" != "$base_sha" ]]; then
+    require_ui_only_advance "$current_main"
+    replay_digest="$(delivery_digest --cached "$base_sha")"
+    echo "Replaying the staged collection across UI changes ($base_sha -> $current_main)."
+    base_sha="$current_main"
+  fi
+fi
+git switch -C "$AUTOMATION_BRANCH" "$base_sha"
 git commit -m "$AUTOMATION_COMMIT_MESSAGE"
 head_sha="$(git rev-parse HEAD)"
 if [[ "$dispatch_ci" == "true" ]] && ! git diff --quiet "$base_sha" "$head_sha" -- .github/workflows/capone-ci.yml; then
   echo "Refusing to dispatch a CI workflow modified by the generated delivery." >&2
   exit 1
 fi
-git push --force-with-lease --set-upstream origin "$AUTOMATION_BRANCH"
+if [[ -n "$replay_digest" ]]; then
+  if [[ "$(git rev-parse HEAD^)" != "$base_sha" || "$(delivery_digest "$base_sha" "$head_sha")" != "$replay_digest" ]]; then
+    echo "Replayed delivery differs from the staged collection. Refusing publication." >&2
+    exit 1
+  fi
+  validate_replayed_delivery "$head_sha"
+  require_unchanged_main
+fi
+if [[ "$dispatch_ci" == "true" ]]; then
+  git push --set-upstream origin "$AUTOMATION_BRANCH"
+else
+  git push --force-with-lease --set-upstream origin "$AUTOMATION_BRANCH"
+fi
 
 # The Vercel Git integration attaches this status to a branch preview. A
 # generated delivery is never merged until its exact commit is READY.
@@ -117,7 +217,7 @@ if [[ "$dispatch_ci" == "true" ]]; then
   dispatch_payload="$(gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
     "repos/${GITHUB_REPOSITORY}/actions/workflows/capone-ci.yml/dispatches" -f "ref=$AUTOMATION_BRANCH")"
   dispatch_run_id="$(jq -er '.workflow_run_id | select(type == "number" and . > 0 and . == floor)' <<< "$dispatch_payload")"
-  ci_args+=("$dispatch_run_id")
+  ci_args+=("$dispatch_run_id" "$AUTOMATION_BRANCH")
 fi
 bash "$(dirname "${BASH_SOURCE[0]}")/wait-for-pr-ci.sh" "${ci_args[@]}"
 require_unchanged_main
