@@ -253,6 +253,21 @@ export async function collectBrandByCollectorType(
     };
   }
 
+  if (entry.id === "agl") {
+    const { collectAglWithDetails } = await import("../../collector/agl");
+    const c = await collectAglWithDetails();
+    const discoveredLinks = new Set(c.products.map(product => product.productUrl));
+    const complete = c.detailLabelsVerified && c.paginationExhausted && c.total > 0 &&
+      c.total === c.endTotal && c.total === c.products.length && discoveredLinks.size === c.total &&
+      c.errors.length === 0 && c.excluded.length === 0;
+    return {
+      method: "custom-adapter", products: complete ? c.products : [],
+      errors: complete || c.errors.length ? c.errors : ["AGL: incomplete footwear or colour verification"],
+      collectionsCrawled: [c.root], discoveredLinks, sourceReportedProductCount: c.total,
+      rawProductUrlsDiscovered: c.total, paginationExhausted: c.paginationExhausted,
+    };
+  }
+
   if (entry.id === "gianvito-rossi") {
     const { collectGianvitoRossi } = await import("../../collector/gianvitoRossi");
     return collectGianvitoRossi();

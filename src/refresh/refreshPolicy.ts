@@ -131,7 +131,7 @@ export function isBrandAutomationOwned(entry: BrandRegistryEntry): boolean {
 
 /** Official catalogs with their own last-good lane. The generic cloud crawl must not rebuild them. */
 export const DEDICATED_OFFICIAL_REFRESH_IDS: ReadonlySet<string> = new Set([
-  "aquazzura", "reike-nen", "gianvito-rossi", "essen-the-label",
+  "aquazzura", "reike-nen", "gianvito-rossi", "essen-the-label", "agl",
 ]);
 
 export function getCloudRefreshBrands(
