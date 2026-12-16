@@ -1,7 +1,7 @@
 {
-  "runStartedAt": "2026-12-16T17:34:36.499Z",
-  "runFinishedAt": "2026-12-16T17:36:48.424Z",
-  "totalProducts": 25004,
+  "runStartedAt": "2026-12-16T22:00:36.502Z",
+  "runFinishedAt": "2026-12-16T22:45:06.110Z",
+  "totalProducts": 25096,
   "sources": [
     {
       "source": "CHRISTEN",
@@ -47,8 +47,8 @@
       ],
       "sourceReportedProductCount": 134,
       "brandId": "christen",
-      "checkedAt": "2026-12-16T17:12:23.092Z",
-      "verifiedAt": "2026-12-16T17:12:23.092Z"
+      "checkedAt": "2026-12-16T20:57:16.283Z",
+      "verifiedAt": "2026-12-16T20:57:16.283Z"
     },
     {
       "source": "JIL SANDER",
@@ -77,27 +77,40 @@
       "collectionsCrawled": [
         "/en-us/women/accessories/shoes"
       ],
-      "sourceReportedProductCount": null
+      "sourceReportedProductCount": null,
+      "brandId": "jil-sander",
+      "checkedAt": "2026-12-16T20:57:16.283Z"
     },
     {
       "source": "COPERNI",
-      "status": "success",
+      "status": "failed",
       "method": "custom-adapter",
-      "discoveredProductLinks": 26,
-      "parsedProducts": 25,
-      "productsWithImages": 25,
-      "productsWithMaterial": 2,
-      "errors": [],
-      "hitLegacyCap": false,
+      "discoveredProductLinks": 0,
+      "parsedProducts": 0,
+      "productsWithImages": 0,
+      "productsWithMaterial": 0,
+      "errors": [
+        "WAVE_SCOPE_OR_HTTP:https://coperni.com/collections/all-shoes?country=FR:402:resolved=https://coperni.com/collections/all-shoes?country=FR",
+        "WAVE_STOREFRONT_COUNT_UNKNOWN",
+        "WAVE_SCOPE_OR_HTTP:https://coperni.com/collections/all-shoes/products.json?country=FR&limit=250&page=1:402:resolved=https://coperni.com/collections/all-shoes/products.json?country=FR&limit=250&page=1",
+        "WAVE_SOURCE_COUNT_MISMATCH:0/null",
+        "WAVE_SCOPE_OR_HTTP:https://coperni.com/collections/all-shoes?country=FR:402:resolved=https://coperni.com/collections/all-shoes?country=FR",
+        "WAVE_SOURCE_TOTAL_CHANGED",
+        "WAVE_PAGINATION_NOT_EXHAUSTED"
+      ],
+      "hitLegacyCap": true,
       "footwearRoots": [
         "/collections/all-shoes"
       ],
-      "pagesTraversed": 4,
-      "paginationExhausted": true,
+      "pagesTraversed": 3,
+      "paginationExhausted": false,
+      "hitCollectionCrawlCap": true,
       "collectionsCrawled": [
         "/collections/all-shoes"
       ],
-      "sourceReportedProductCount": 25
+      "sourceReportedProductCount": null,
+      "brandId": "coperni",
+      "checkedAt": "2026-12-16T20:57:16.283Z"
     },
     {
       "source": "DRIES VAN NOTEN",
@@ -119,8 +132,8 @@
       "paginationExhausted": true,
       "sourceReportedProductCount": 63,
       "brandId": "dries-van-noten",
-      "checkedAt": "2026-12-16T17:12:23.092Z",
-      "verifiedAt": "2026-12-16T17:12:23.092Z"
+      "checkedAt": "2026-12-16T20:57:16.283Z",
+      "verifiedAt": "2026-12-16T20:57:16.283Z"
     },
     {
       "source": "PROENZA SCHOULER",
@@ -202,8 +215,8 @@
       ],
       "sourceReportedProductCount": 429,
       "brandId": "proenza-schouler",
-      "checkedAt": "2026-12-16T17:12:23.092Z",
-      "verifiedAt": "2026-12-16T17:12:23.092Z"
+      "checkedAt": "2026-12-16T20:57:16.283Z",
+      "verifiedAt": "2026-12-16T20:57:16.283Z"
     },
     {
       "source": "CECILIE BAHNSEN",
@@ -231,25 +244,37 @@
       ],
       "sourceReportedProductCount": 17,
       "brandId": "cecilie-bahnsen",
-      "checkedAt": "2026-12-16T17:18:25.900Z",
-      "verifiedAt": "2026-12-16T17:18:25.900Z"
+      "checkedAt": "2026-12-16T21:04:09.940Z",
+      "verifiedAt": "2026-12-16T21:04:09.940Z"
     },
     {
       "source": "SIMONE ROCHA",
-      "status": "failed",
-      "method": "none",
-      "discoveredProductLinks": 0,
-      "parsedProducts": 0,
-      "productsWithImages": 0,
-      "productsWithMaterial": 0,
-      "errors": [
-        "Structured collection returned zero footwear products for SIMONE ROCHA"
-      ],
+      "status": "success",
+      "method": "shopify",
+      "discoveredProductLinks": 193,
+      "parsedProducts": 4,
+      "productsWithImages": 4,
+      "productsWithMaterial": 3,
+      "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
         "/collections/shoes",
-        "/collections/brogues"
-      ]
+        "/collections/brogues",
+        "/collections/flats"
+      ],
+      "rawProductUrlsDiscovered": 193,
+      "duplicateCount": 189,
+      "pagesTraversed": 3,
+      "paginationExhausted": true,
+      "collectionsCrawled": [
+        "/collections/shoes",
+        "/collections/brogues",
+        "/collections/flats"
+      ],
+      "sourceReportedProductCount": 28,
+      "brandId": "simone-rocha",
+      "checkedAt": "2026-12-16T21:04:09.940Z",
+      "verifiedAt": "2026-12-16T21:04:09.940Z"
     },
     {
       "source": "JW ANDERSON",
@@ -279,16 +304,16 @@
       ],
       "sourceReportedProductCount": 85,
       "brandId": "jw-anderson",
-      "checkedAt": "2026-12-16T17:18:25.900Z"
+      "checkedAt": "2026-12-16T21:04:09.940Z"
     },
     {
       "source": "SERGIO ROSSI",
       "status": "partial",
       "method": "shopify",
-      "discoveredProductLinks": 146,
-      "parsedProducts": 146,
-      "productsWithImages": 146,
-      "productsWithMaterial": 0,
+      "discoveredProductLinks": 148,
+      "parsedProducts": 147,
+      "productsWithImages": 147,
+      "productsWithMaterial": 8,
       "errors": [
         "SERGIO_ROSSI_CATEGORY_COUNT_UNKNOWN:/collections/pumps:200",
         "SERGIO_ROSSI_CATEGORY_COUNT_UNKNOWN:/collections/slingback:200",
@@ -299,6 +324,7 @@
         "SERGIO_ROSSI_CATEGORY_COUNT_UNKNOWN:/collections/womens-ankle-boots-and-booties:200",
         "SERGIO_ROSSI_CATEGORY_COUNT_UNKNOWN:/collections/womens-boots:200",
         "SERGIO_ROSSI_CATEGORY_COUNT_UNKNOWN:/collections/bridal-and-ceremony-shoes:200",
+        "SERGIO_ROSSI_MISSING_GALLERY:sr1-addict-sneaker-black-a86120mcrm13400-1498",
         "SERGIO_ROSSI_STOREFRONT_CHANGED_OR_UNAVAILABLE:/collections/pumps",
         "SERGIO_ROSSI_STOREFRONT_CHANGED_OR_UNAVAILABLE:/collections/slingback",
         "SERGIO_ROSSI_STOREFRONT_CHANGED_OR_UNAVAILABLE:/collections/womens-sandals",
@@ -336,7 +362,9 @@
         "/collections/womens-boots",
         "/collections/bridal-and-ceremony-shoes"
       ],
-      "sourceReportedProductCount": 146
+      "sourceReportedProductCount": 148,
+      "brandId": "sergio-rossi",
+      "checkedAt": "2026-12-16T21:04:09.940Z"
     },
     {
       "source": "CASADEI",
@@ -363,7 +391,9 @@
       "collectionsCrawled": [
         "/en-us/shoes/"
       ],
-      "sourceReportedProductCount": null
+      "sourceReportedProductCount": null,
+      "brandId": "casadei",
+      "checkedAt": "2026-12-16T21:04:09.940Z"
     },
     {
       "source": "GIA BORGHINI",
@@ -393,8 +423,8 @@
       ],
       "sourceReportedProductCount": 124,
       "brandId": "gia-borghini",
-      "checkedAt": "2026-12-16T17:18:25.900Z",
-      "verifiedAt": "2026-12-16T17:18:25.900Z"
+      "checkedAt": "2026-12-16T21:04:09.940Z",
+      "verifiedAt": "2026-12-16T21:04:09.940Z"
     },
     {
       "source": "TUAS",
@@ -522,8 +552,8 @@
       ],
       "sourceReportedProductCount": 76,
       "brandId": "paloma-wool",
-      "checkedAt": "2026-12-16T17:36:48.424Z",
-      "verifiedAt": "2026-12-16T17:36:48.424Z"
+      "checkedAt": "2026-12-16T21:44:49.565Z",
+      "verifiedAt": "2026-12-16T21:44:49.565Z"
     },
     {
       "source": "MARGAUX",
@@ -555,14 +585,14 @@
       ],
       "sourceReportedProductCount": 279,
       "brandId": "margaux",
-      "checkedAt": "2026-12-16T17:36:48.424Z",
-      "verifiedAt": "2026-12-16T17:36:48.424Z"
+      "checkedAt": "2026-12-16T21:44:49.565Z",
+      "verifiedAt": "2026-12-16T21:44:49.565Z"
     },
     {
       "source": "4CCCCEES",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 186,
+      "discoveredProductLinks": 185,
       "parsedProducts": 176,
       "productsWithImages": 176,
       "productsWithMaterial": 153,
@@ -584,8 +614,8 @@
         "/collections/sneakers-1",
         "/collections/boots-1"
       ],
-      "rawProductUrlsDiscovered": 186,
-      "duplicateCount": 10,
+      "rawProductUrlsDiscovered": 185,
+      "duplicateCount": 9,
       "pagesTraversed": 8,
       "paginationExhausted": true,
       "collectionsCrawled": [
@@ -604,19 +634,19 @@
         "/collections/sneakers-1",
         "/collections/boots-1"
       ],
-      "sourceReportedProductCount": 72,
+      "sourceReportedProductCount": 71,
       "brandId": "4ccccees",
-      "checkedAt": "2026-12-16T17:36:48.424Z",
-      "verifiedAt": "2026-12-16T17:36:48.424Z"
+      "checkedAt": "2026-12-16T21:44:49.565Z",
+      "verifiedAt": "2026-12-16T21:44:49.565Z"
     },
     {
       "source": "ALEXANDRE BIRMAN",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 604,
-      "parsedProducts": 603,
-      "productsWithImages": 603,
-      "productsWithMaterial": 601,
+      "discoveredProductLinks": 660,
+      "parsedProducts": 659,
+      "productsWithImages": 659,
+      "productsWithMaterial": 657,
       "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -628,55 +658,58 @@
         "/collections/sandals",
         "/collections/boots",
         "/collections/women-shoes-1",
-        "/collections/slides",
         "/collections/pumps",
-        "/collections/ballet-flats",
         "/collections/platforms",
-        "/collections/loafers",
+        "/collections/slides",
         "/collections/flats",
+        "/collections/ballet-flats",
+        "/collections/loafers",
         "/collections/mules",
         "/collections/sneakers",
+        "/collections/wedges",
         "/collections/high-heels-1",
-        "/collections/flats-2023",
         "/collections/brogue",
+        "/collections/flats-2023",
         "/collections/block-heels-2",
-        "/collections/comfort-chic-heels",
         "/collections/elevated-platforms",
         "/collections/flats-sandals",
-        "/collections/scuptural-heels",
-        "/collections/block-heels",
+        "/collections/comfort-chic-heels",
         "/collections/stiletto-heels",
+        "/collections/block-heels",
+        "/collections/scuptural-heels",
         "/collections/claritas-sandals",
+        "/collections/geometric-heel",
         "/collections/wedding-bridal-shoes",
         "/collections/loafers-and-more",
-        "/collections/geometric-heel",
+        "/collections/platform-wedge",
         "/collections/sport-sandals",
         "/collections/texture-boots",
         "/collections/ankle-boots",
-        "/collections/best-selling-sandals",
         "/collections/mid-heels",
-        "/collections/platform-wedge",
+        "/collections/best-selling-sandals",
         "/collections/frenchie-heel",
         "/collections/high-heels",
         "/collections/clarita-flats",
         "/collections/kitten-heels",
-        "/collections/flatform",
         "/collections/clarita-sneaker",
+        "/collections/block-heel-boots",
+        "/collections/flatform",
         "/collections/knee-high",
         "/collections/mia-sneaker",
         "/collections/midcalf-boots",
         "/collections/stiletto-boots",
-        "/collections/block-heel-boots",
+        "/collections/flat-boots",
+        "/collections/sleek-boots",
         "/collections/sandals-on-sale",
-        "/collections/sandals-sale",
         "/collections/flats-on-sale",
+        "/collections/sandals-sale",
         "/collections/pumps-on-sale",
         "/collections/boots-on-sale",
         "/collections/platforms-on-sale"
       ],
-      "rawProductUrlsDiscovered": 604,
+      "rawProductUrlsDiscovered": 660,
       "duplicateCount": 1,
-      "pagesTraversed": 45,
+      "pagesTraversed": 47,
       "paginationExhausted": true,
       "collectionsCrawled": [
         "/collections/shoes",
@@ -687,53 +720,59 @@
         "/collections/sandals",
         "/collections/boots",
         "/collections/women-shoes-1",
-        "/collections/slides",
         "/collections/pumps",
-        "/collections/ballet-flats",
         "/collections/platforms",
-        "/collections/loafers",
+        "/collections/slides",
         "/collections/flats",
+        "/collections/ballet-flats",
+        "/collections/loafers",
         "/collections/mules",
         "/collections/sneakers",
+        "/collections/wedges",
         "/collections/high-heels-1",
-        "/collections/flats-2023",
         "/collections/brogue",
+        "/collections/flats-2023",
         "/collections/block-heels-2",
-        "/collections/comfort-chic-heels",
         "/collections/elevated-platforms",
         "/collections/flats-sandals",
-        "/collections/scuptural-heels",
-        "/collections/block-heels",
+        "/collections/comfort-chic-heels",
         "/collections/stiletto-heels",
+        "/collections/block-heels",
+        "/collections/scuptural-heels",
         "/collections/claritas-sandals",
+        "/collections/geometric-heel",
         "/collections/wedding-bridal-shoes",
         "/collections/loafers-and-more",
-        "/collections/geometric-heel",
+        "/collections/platform-wedge",
         "/collections/sport-sandals",
         "/collections/texture-boots",
         "/collections/ankle-boots",
-        "/collections/best-selling-sandals",
         "/collections/mid-heels",
-        "/collections/platform-wedge",
+        "/collections/best-selling-sandals",
         "/collections/frenchie-heel",
         "/collections/high-heels",
         "/collections/clarita-flats",
         "/collections/kitten-heels",
-        "/collections/flatform",
         "/collections/clarita-sneaker",
+        "/collections/block-heel-boots",
+        "/collections/flatform",
         "/collections/knee-high",
         "/collections/mia-sneaker",
         "/collections/midcalf-boots",
         "/collections/stiletto-boots",
-        "/collections/block-heel-boots",
+        "/collections/flat-boots",
+        "/collections/sleek-boots",
         "/collections/sandals-on-sale",
-        "/collections/sandals-sale",
         "/collections/flats-on-sale",
+        "/collections/sandals-sale",
         "/collections/pumps-on-sale",
         "/collections/boots-on-sale",
         "/collections/platforms-on-sale"
       ],
-      "sourceReportedProductCount": 246
+      "sourceReportedProductCount": 306,
+      "brandId": "alexandre-birman",
+      "checkedAt": "2026-12-16T21:44:49.565Z",
+      "verifiedAt": "2026-12-16T21:44:49.565Z"
     },
     {
       "source": "BATA",
@@ -750,21 +789,127 @@
       "footwearRoots": [
         "/pt/woman/brand/bata"
       ],
-      "paginationExhausted": false
+      "paginationExhausted": false,
+      "brandId": "bata",
+      "checkedAt": "2026-12-16T22:00:07.747Z"
+    },
+    {
+      "source": "BOBBIES",
+      "status": "failed",
+      "method": "html-listing",
+      "discoveredProductLinks": 0,
+      "parsedProducts": 0,
+      "productsWithImages": 0,
+      "productsWithMaterial": 0,
+      "errors": [
+        "BOBBIES_SCOPE_OR_HTTP:1:403"
+      ],
+      "hitLegacyCap": false,
+      "footwearRoots": [
+        "/en/30011797-view-all"
+      ],
+      "pagesTraversed": 0,
+      "paginationExhausted": false,
+      "collectionsCrawled": [
+        "/en/30011797-view-all"
+      ],
+      "sourceReportedProductCount": null,
+      "brandId": "bobbies",
+      "checkedAt": "2026-12-16T20:57:16.283Z"
+    },
+    {
+      "source": "UNISA",
+      "status": "success",
+      "method": "custom-adapter",
+      "discoveredProductLinks": 996,
+      "parsedProducts": 996,
+      "productsWithImages": 996,
+      "productsWithMaterial": 906,
+      "errors": [],
+      "hitLegacyCap": false,
+      "footwearRoots": [
+        "/en-GB/women-shoes/",
+        "/en-GB/women-shoes/Loafers/",
+        "/en-GB/women-shoes/Mary-Jane/",
+        "/en-GB/women-shoes/ballerinas/",
+        "/en-GB/women-shoes/court-shoes/",
+        "/en-GB/women-shoes/Sneakers/",
+        "/en-GB/women-shoes/ankle-boots/",
+        "/en-GB/women-shoes/boots/",
+        "/en-GB/women-shoes/sandals/",
+        "/en-GB/women-shoes/heeled-sandals/",
+        "/en-GB/women-shoes/flat-sandals/",
+        "/en-GB/women-shoes/Espadrilles/",
+        "/en-GB/women-shoes/Wedges/",
+        "/en-GB/women-shoes/Slingbacks/",
+        "/en-GB/women-shoes/Mules/",
+        "/en-GB/hottest/rubber-boots/",
+        "/en-GB/women-shoes/Over-the-knee boots/"
+      ],
+      "pagesTraversed": 17,
+      "paginationExhausted": true,
+      "collectionsCrawled": [
+        "/en-GB/women-shoes/",
+        "/en-GB/women-shoes/Loafers/",
+        "/en-GB/women-shoes/Mary-Jane/",
+        "/en-GB/women-shoes/ballerinas/",
+        "/en-GB/women-shoes/court-shoes/",
+        "/en-GB/women-shoes/Sneakers/",
+        "/en-GB/women-shoes/ankle-boots/",
+        "/en-GB/women-shoes/boots/",
+        "/en-GB/women-shoes/sandals/",
+        "/en-GB/women-shoes/heeled-sandals/",
+        "/en-GB/women-shoes/flat-sandals/",
+        "/en-GB/women-shoes/Espadrilles/",
+        "/en-GB/women-shoes/Wedges/",
+        "/en-GB/women-shoes/Slingbacks/",
+        "/en-GB/women-shoes/Mules/",
+        "/en-GB/hottest/rubber-boots/",
+        "/en-GB/women-shoes/Over-the-knee boots/"
+      ],
+      "sourceReportedProductCount": 996,
+      "brandId": "unisa",
+      "checkedAt": "2026-12-16T21:53:56.835Z",
+      "verifiedAt": "2026-12-16T21:53:56.835Z"
+    },
+    {
+      "source": "VAGABOND SHOEMAKERS",
+      "status": "partial",
+      "method": "html-listing",
+      "discoveredProductLinks": 247,
+      "parsedProducts": 247,
+      "productsWithImages": 247,
+      "productsWithMaterial": 247,
+      "errors": [
+        "VAGABOND_STOREFRONT_CHANGED"
+      ],
+      "hitLegacyCap": false,
+      "footwearRoots": [
+        "/us/women/footwear/"
+      ],
+      "pagesTraversed": 249,
+      "paginationExhausted": false,
+      "collectionsCrawled": [
+        "/us/women/footwear/"
+      ],
+      "sourceReportedProductCount": null,
+      "brandId": "vagabond-shoemakers",
+      "checkedAt": "2026-12-16T22:45:06.110Z"
     }
   ],
   "failedBrands": [
     "JIL SANDER",
-    "SIMONE ROCHA",
+    "COPERNI",
     "CASADEI",
-    "BATA"
+    "BATA",
+    "BOBBIES"
   ],
   "successfulBrands": [
     "CHRISTEN",
-    "COPERNI",
     "DRIES VAN NOTEN",
     "PROENZA SCHOULER",
     "CECILIE BAHNSEN",
+    "SIMONE ROCHA",
     "GIA BORGHINI",
     "TUAS",
     "PAZZION",
@@ -773,6 +918,7 @@
     "PALOMA WOOL",
     "MARGAUX",
     "4CCCCEES",
-    "ALEXANDRE BIRMAN"
+    "ALEXANDRE BIRMAN",
+    "UNISA"
   ]
 }
