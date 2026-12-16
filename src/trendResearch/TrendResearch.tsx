@@ -36,7 +36,7 @@ export default function TrendResearch() {
 
       {seasons.map((season) => (
         <section key={season.id} id={`trend-${season.id}`} aria-labelledby={`heading-${season.id}`}
-          className="scroll-mt-28 border-b border-line py-9">
+          className="scroll-mt-52 sm:scroll-mt-28 border-b border-line py-9">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">{season.sourceSeason} · CAPONE sezonu</p>
