@@ -17,3 +17,8 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: node scripts/labucq-listing.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labucq-scope
+          path: evidence/*.json
+          retention-days: 2
