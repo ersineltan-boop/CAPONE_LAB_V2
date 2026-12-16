@@ -1,7 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import Header from "./components/Header";
-import BrandsIndex from "./components/brands/BrandsIndex";
+import BrandsIndex, { type DirectoryVisit } from "./components/brands/BrandsIndex";
 import { CatalogLoadingState } from "./catalog/CatalogStatus";
 import { loadBrandRegistry } from "./registry/data/index";
 import {
@@ -27,6 +27,7 @@ const RomaniaBrandDetail = lazy(() => import("./marketResearch/ui/RomaniaBrandDe
 
 function App() {
   const initialNav = readNavigationFromLocation();
+  const directoryVisit = useRef<DirectoryVisit | null>(null);
   const [view, setView] = useState<AppView>(initialNav.view);
   const [selectedBrandId, setSelectedBrandId] = useState<string | null>(initialNav.brandId);
   const [selectedBrandName, setSelectedBrandName] = useState<string | null>(initialNav.brandName);
@@ -178,7 +179,7 @@ function App() {
               }
             />
           ) : (
-            <BrandsIndex onSelectBrand={openBrand} />
+            <BrandsIndex onSelectBrand={openBrand} lastVisit={directoryVisit} />
           )}
         </Suspense>
       </main>

@@ -2,7 +2,7 @@ import type { ModelFamily } from "../modelFamily/types";
 import type { SourceSighting } from "../taxonomy/types";
 import type { BrandRegistryEntry } from "../registry/types/brand";
 import type { MarketplaceRegistryEntry } from "../registry/data/marketplaces";
-import { selectBrandCardImages } from "../brands/brandCardImages";
+import { selectBrandCardImages, selectBrandSummaryMedia } from "../brands/brandCardImages";
 import {
   countVerifiedNewForSource,
   extractMarketplaceBrands,
@@ -143,7 +143,7 @@ export function buildCatalogDelivery(input: CatalogDeliveryInput): CatalogDelive
         country: entry.country,
         productCount: shard.families.length,
         verifiedNewCount: countVerifiedNewForSource(shard.families, slugifyBrandId(entry.brand)),
-        images: selectBrandCardImages(shard.families, MAX_BRAND_CARD_IMAGES),
+        ...selectBrandSummaryMedia(shard.families),
       };
     }),
     marketplaces: marketplaceShards.map((shard) => {
