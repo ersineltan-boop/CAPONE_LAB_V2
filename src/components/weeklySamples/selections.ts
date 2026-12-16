@@ -1,5 +1,10 @@
 import rawSelections from "./selections.json";
 
+export interface SampleEvidence {
+  label: string;
+  url: string;
+}
+
 export interface SampleIdea {
   season: string;
   model: string;
@@ -9,17 +14,43 @@ export interface SampleIdea {
   sourceUrl: string;
   imageUrl: string;
   priority?: 1 | 2 | 3;
+  reason?: string;
+  evidence?: SampleEvidence[];
 }
 
 export interface WeeklySelection {
   date: string;
   title: string;
   catalogDate: string;
+  selectedBy?: string;
   ideas: SampleIdea[];
 }
 
+function httpsHostname(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.hostname : null;
+  } catch {
+    return null;
+  }
+}
+
 function isHttpsUrl(value: unknown): value is string {
-  return typeof value === "string" && value.startsWith("https://");
+  return httpsHostname(value) !== null;
+}
+
+function hasEvidence(value: unknown): value is SampleEvidence[] {
+  if (!Array.isArray(value) || value.length < 2) return false;
+  const hosts = new Set<string>();
+  for (const item of value) {
+    if (!item || typeof item !== "object") return false;
+    const evidence = item as Partial<SampleEvidence>;
+    const hostname = httpsHostname(evidence.url);
+    if (!hostname || typeof evidence.label !== "string" || !evidence.label.trim()) return false;
+    hosts.add(hostname.replace(/^www\\./, ""));
+  }
+  return hosts.size >= 2;
 }
 
 function isSampleIdea(value: unknown): value is SampleIdea {
@@ -39,6 +70,10 @@ function isSampleIdea(value: unknown): value is SampleIdea {
   );
 }
 
+function hasDocumentedSelection(idea: SampleIdea): boolean {
+  return typeof idea.reason === "string" && idea.reason.trim().length > 0 && hasEvidence(idea.evidence);
+}
+
 function isWeeklySelection(value: unknown): value is WeeklySelection {
   if (!value || typeof value !== "object") return false;
   const selection = value as Partial<WeeklySelection>;
@@ -49,7 +84,10 @@ function isWeeklySelection(value: unknown): value is WeeklySelection {
     typeof selection.catalogDate === "string" &&
     Array.isArray(selection.ideas) &&
     selection.ideas.length === 10 &&
-    selection.ideas.every(isSampleIdea)
+    selection.ideas.every(isSampleIdea) &&
+    (selection.date <= "2026-12-02" ||
+      (typeof selection.selectedBy === "string" && selection.selectedBy.trim().length > 0 &&
+        selection.ideas.every(hasDocumentedSelection)))
   );
 }
 
