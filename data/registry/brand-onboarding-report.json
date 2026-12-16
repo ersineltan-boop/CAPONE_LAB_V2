@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T15:52:29.173Z",
+  "generatedAt": "2026-12-16T22:45:45.607Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 95,
@@ -8,58 +8,16 @@
     "attempted": 5,
     "activated": 0,
     "partial": 0,
-    "blocked": 3,
-    "customAdapterRequired": 1,
-    "failed": 1,
+    "blocked": 5,
+    "customAdapterRequired": 0,
+    "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "CELINE",
-      "slug": "celine",
-      "attemptedAt": "2026-12-16T15:52:29.173Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "CHARLES & KEITH",
-      "slug": "charles-keith",
-      "attemptedAt": "2026-12-16T15:52:29.173Z",
-      "detectedPlatform": "SALESFORCE COMMERCE",
-      "sourceStrategy": "salesforce-public",
-      "status": "CUSTOM_ADAPTER_REQUIRED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Public storefront fingerprint found, but generic CAPONE collectors cannot safely model this catalog yet",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "salesforce, jsonld"
-    },
-    {
-      "brand": "COACH",
-      "slug": "coach",
-      "attemptedAt": "2026-12-16T15:52:29.173Z",
+      "brand": "FERRAGAMO",
+      "slug": "ferragamo",
+      "attemptedAt": "2026-12-16T22:45:45.607Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,37 +29,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 5,
-        "levelShoes": 0
+        "farfetch": 15,
+        "levelShoes": 6
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "COURRÈGES",
-      "slug": "courr-ges",
-      "attemptedAt": "2026-12-16T15:52:29.173Z",
-      "detectedPlatform": "SITEMAP PRODUCT CRAWL",
-      "sourceStrategy": "sitemap-product-crawl",
-      "status": "FAILED",
-      "productsFound": 9,
-      "families": 5,
-      "realMultiColorFamilies": 1,
-      "verifiedNewArrivals": 0,
-      "galleryImageCoverage": 0,
-      "categoriesFound": [],
-      "blocker": "footwear leakage: 9",
-      "marketplaceCoverage": {
-        "farfetch": 1,
-        "levelShoes": 0
-      },
-      "activationDecision": "skip",
-      "notes": "Sitemap exposed 40 product URLs; REJECTED: footwear leakage: 9"
-    },
-    {
-      "brand": "USAFLEX",
-      "slug": "usaflex",
-      "attemptedAt": "2026-12-16T15:52:29.173Z",
+      "brand": "INTENTIONALLY BLANK",
+      "slug": "intentionally-blank",
+      "attemptedAt": "2026-12-16T22:45:45.607Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -113,11 +50,74 @@
       "categoriesFound": [],
       "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
-        "farfetch": 0,
+        "farfetch": 8,
+        "levelShoes": 49
+      },
+      "activationDecision": "blocked",
+      "notes": "Probe threw; recorded as blocked and continuing"
+    },
+    {
+      "brand": "JORGE BISCHOFF",
+      "slug": "jorge-bischoff",
+      "attemptedAt": "2026-12-16T22:45:45.607Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "marketplaceCoverage": {
+        "farfetch": 14,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
       "notes": "Probe threw; recorded as blocked and continuing"
+    },
+    {
+      "brand": "KATE SPADE",
+      "slug": "kate-spade",
+      "attemptedAt": "2026-12-16T22:45:45.607Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "MIISTA",
+      "slug": "miista",
+      "attemptedAt": "2026-12-16T22:45:45.607Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 429",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     }
   ]
 }
