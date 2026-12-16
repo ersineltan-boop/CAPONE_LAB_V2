@@ -13,11 +13,13 @@ export interface CatalogBrandSummary {
 export interface CatalogMarketplaceSummary {
   sourceId: string;
   name: string;
+  country?: string;
   productCount: number;
   brandCount: number;
   categoryCount: number;
   verifiedNewCount: number;
   images: string[];
+  previewModels?: Array<{ name: string; brand: string; image: string }>;
   marketplaceFreshness?: CatalogSourceFreshness;
   marketplaceCoverage?: CatalogShard["coverage"];
   refreshAttempt?: MarketplaceRefreshAttempt;

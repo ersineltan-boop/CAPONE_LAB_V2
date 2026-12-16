@@ -2,7 +2,7 @@ import type { ModelFamily } from "../modelFamily/types";
 import type { SourceSighting } from "../taxonomy/types";
 import type { BrandRegistryEntry } from "../registry/types/brand";
 import type { MarketplaceRegistryEntry } from "../registry/data/marketplaces";
-import { selectBrandCardImages, selectBrandSummaryMedia } from "../brands/brandCardImages";
+import { selectBrandSummaryMedia, selectMarketplaceSummaryMedia } from "../brands/brandCardImages";
 import {
   countVerifiedNewForSource,
   extractMarketplaceBrands,
@@ -22,13 +22,12 @@ import type {
   FamilyLocator,
   MarketplaceRefreshAttempt,
 } from "./types";
-import { MAX_BRAND_CARD_IMAGES } from "./types";
 import { countFamiliesByBasicCategory } from "../visual/basicCategories";
 
 export interface CatalogDeliveryInput {
   families: ModelFamily[];
   brands: Array<Pick<BrandRegistryEntry, "id" | "brand" | "country" | "isActive">>;
-  marketplaces: Array<Pick<MarketplaceRegistryEntry, "id" | "name" | "isActive">>;
+  marketplaces: Array<Pick<MarketplaceRegistryEntry, "id" | "name" | "isActive"> & { country?: string }>;
   brandUpdates?: ReadonlyMap<string, BrandUpdateEvidence>;
   marketplaceCoverage?: ReadonlyMap<string, NonNullable<CatalogShard["coverage"]>>;
   marketplaceAttempts?: Readonly<Record<string, MarketplaceRefreshAttempt>>;
@@ -151,13 +150,14 @@ export function buildCatalogDelivery(input: CatalogDeliveryInput): CatalogDelive
       return {
         sourceId: shard.id,
         name: entry.name,
+        country: entry.country,
         productCount: shard.families.length,
         brandCount: extractMarketplaceBrands(shard.families, shard.id).length,
         categoryCount: countFamiliesByBasicCategory(shard.families).filter(
           (item) => item.id !== "tumu" && item.count > 0,
         ).length,
         verifiedNewCount: countVerifiedNewForSource(shard.families, shard.id),
-        images: selectBrandCardImages(shard.families, MAX_BRAND_CARD_IMAGES),
+        ...selectMarketplaceSummaryMedia(shard.families),
         marketplaceFreshness: shard.marketplaceFreshness,
         marketplaceCoverage: shard.coverage,
         refreshAttempt: input.marketplaceAttempts?.[shard.id],

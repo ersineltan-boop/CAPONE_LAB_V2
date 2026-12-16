@@ -37,14 +37,14 @@ export function selectBrandCardImages(
   return selected;
 }
 
-/** Rank the official galleries once. Keep the legacy cover and a small, diverse preview. */
-export function selectBrandSummaryMedia(families: ModelFamily[]) {
+/** Rank a single source's galleries once. Keep the legacy cover and a small, diverse preview. */
+function selectSummaryMedia(families: ModelFamily[], distinctBy: "style" | "brand") {
   const ranked = rankedCovers(families);
   const images = ranked.slice(0, MAX_CARD_IMAGES).map(({ image }) => image);
-  const previewModels: Array<{ name: string; image: string }> = [];
+  const previewModels: Array<{ name: string; brand: string; image: string }> = [];
   const categories = new Set<string>();
   const familyIds = new Set<string>();
-  const names = new Set<string>();
+  const identities = new Set<string>();
   const photos = new Set<string>();
 
   // Prefer different categories, then fill the gaps for specialist brands.
@@ -53,19 +53,37 @@ export function selectBrandSummaryMedia(families: ModelFamily[]) {
       if (previewModels.length === MAX_PREVIEW_MODELS) return { images, previewModels };
       const category = family.basicCategory ?? family.primaryCategory ?? family.category ?? "diger";
       if (diversify && (score < 0 || category === "diger" || categories.has(category))) continue;
-      const name = family.canonicalName.trim();
-      if (!name || familyIds.has(family.modelFamilyId)) continue;
-      const style = stripColorwayDescriptors(name, family.variants[0]?.color) || name.toLowerCase();
+      if (familyIds.has(family.modelFamilyId)) continue;
+      const brand = family.brand.trim();
       const photo = imageDedupeKey(image);
-      if (names.has(style) || photos.has(photo)) continue;
+      if (photos.has(photo)) continue;
+      // A marketplace's normalized grouping name may omit parts of a product title.
+      const variant = distinctBy === "brand"
+        ? family.variants.find((item) => item.images.some((url) => imageDedupeKey(url) === photo))
+        : undefined;
+      const name = variant?.title?.trim() || family.canonicalName.trim();
+      if (!name) continue;
+      const identity = distinctBy === "brand"
+        ? brand.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "")
+        : stripColorwayDescriptors(name, family.variants[0]?.color) || name.toLowerCase();
+      if (!identity || identities.has(identity)) continue;
       categories.add(category);
       familyIds.add(family.modelFamilyId);
-      names.add(style);
+      identities.add(identity);
       photos.add(photo);
-      previewModels.push({ name, image });
+      previewModels.push({ name, brand, image });
     }
   }
   return { images, previewModels };
+}
+
+export function selectBrandSummaryMedia(families: ModelFamily[]) {
+  const { images, previewModels } = selectSummaryMedia(families, "style");
+  return { images, previewModels: previewModels.map(({ name, image }) => ({ name, image })) };
+}
+
+export function selectMarketplaceSummaryMedia(families: ModelFamily[]) {
+  return selectSummaryMedia(families, "brand");
 }
 
 export function brandCardLayout(imageCount: number): "one" | "two" | "three" {
