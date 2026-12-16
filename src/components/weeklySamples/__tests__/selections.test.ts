@@ -26,6 +26,34 @@ describe("weekly sample selections", () => {
     expect(parsed.map((selection) => selection.date)).toEqual(["2026-12-09", "2026-12-02"]);
   });
 
+  it("requires a named curator and two independent sources for each new idea", () => {
+    const documented = {
+      ...weeklySelections[0]!,
+      date: "2026-12-16",
+      selectedBy: "CAPONE LAB araştırması",
+      ideas: weeklySelections[0]!.ideas.map((idea) => ({
+        ...idea,
+        reason: "İki sinyal ve ürün yapısı birlikte değerlendirildi.",
+        evidence: [
+          { label: "Defile", url: "https://www.vogue.com/fashion-shows/example" },
+          { label: "Arama", url: "https://trends.google.com/trends/example" },
+        ],
+      })),
+    };
+    expect(parseWeeklySelections([documented])).toHaveLength(1);
+    expect(() => parseWeeklySelections([{ ...documented, selectedBy: "" }])).toThrow();
+    expect(() => parseWeeklySelections([{
+      ...documented,
+      ideas: documented.ideas.map((idea, index) => index === 0 ? {
+        ...idea,
+        evidence: [
+          { label: "Defile", url: "https://www.vogue.com/fashion-shows/example" },
+          { label: "Başka sayfa", url: "https://vogue.com/fashion-shows/other" },
+        ],
+      } : idea),
+    }])).toThrow();
+  });
+
   it("fails closed when a weekly delivery is incomplete", () => {
     expect(() =>
       parseWeeklySelections([{ ...weeklySelections[0], ideas: weeklySelections[0]!.ideas.slice(0, 9) }]),
