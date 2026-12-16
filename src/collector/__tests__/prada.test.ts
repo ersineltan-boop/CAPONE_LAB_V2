@@ -117,6 +117,23 @@ describe("PRADA official US shoes", () => {
     expect(pradaCategoryOf("prada-americas-cup-soft-rubber-and-bike-fabric-sneakers")).toBe("SNEAKER");
   });
 
+  it("keeps each paired après-ski size as one official option without assuming availability", async () => {
+    const size = ["35/36", "37/38", "39/40", "41/42", "43/44", "45/46"];
+    const { http } = fixture(1, (r, i) => { if (i === 1) r.text = detail(row(0), { size }, size); });
+    const result = await collectPrada(http);
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]?.sourceSizes).toEqual(size.map(value => ({
+      size: value, displaySize: value, sku: null, selectable: null,
+    })));
+  });
+
+  it("rejects mixed size systems, overlaps, malformed ranges and disagreement with the selector", async () => {
+    for (const size of [["35/36", "37"], ["35/36", "36/37"], ["37/38", "35/36"], ["35/37"], ["35/36", "35/36"]]) {
+      await rejectAt(1, r => { r.text = detail(row(0), { size }, size); });
+    }
+    await rejectAt(1, r => { r.text = detail(row(0), { size: ["35/36"] }, ["35"]); });
+  });
+
   it("supports whole sizes through 46 and schema-only canonical evidence", async () => {
     const sizes = Array.from({ length: 13 }, (_, i) => String(34 + i));
     const { http } = fixture(1, (r, i) => {

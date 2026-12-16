@@ -48,6 +48,7 @@ function validateVariant(v: ModelFamilyVariant, category: FootwearCategory | nul
   check(v.sourceSizes?.length && v.sizes === undefined && v.soldOut === undefined, "unknown stock or missing sizes");
   for (const row of v.sourceSizes) {
     check(typeof row.size === "string" && PRADA_SIZE.test(row.size) && row.displaySize === row.size.replace(".", ",") &&
+      row.size.includes("/") === v.sourceSizes[0]!.size.includes("/") &&
       row.sku === null && row.selectable === null && !sizes.has(row.size), "unverified size or inventory " + article);
     sizes.add(row.size);
   }

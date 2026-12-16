@@ -6,7 +6,8 @@ const origin = "https://www.prada.com";
 const path = "/us/en/womens/shoes/c/10070US";
 export const PRADA_ROOT = origin + path;
 export const PRADA_CDN = origin + "/content/dam/pradabkg_products/";
-export const PRADA_SIZE = /^(?:3[3-9]|4[0-6])(?:\.5)?$/;
+// The après-ski selector sells paired EU ranges as one option each.
+export const PRADA_SIZE = /^(?:(?:3[3-9]|4[0-6])(?:\.5)?|35\/36|37\/38|39\/40|41\/42|43\/44|45\/46)$/;
 const pageSize = 24;
 const maxProducts = 320;
 const articlePattern = /^([A-Z0-9]{6})_([A-Z0-9]{3,4})_(F[A-Z0-9]{4})_F_([A-Z0-9]{3,5})$/;
@@ -197,7 +198,8 @@ function sizesFor(sizes: unknown, markup: string, article: string) {
   }
   check(Array.isArray(sizes) && sizes.length > 0 && labels.length === sizes.length, "missing size evidence: " + article);
   return sizes.map((size, i) => {
-    check(typeof size === "string" && PRADA_SIZE.test(size) && (!i || Number(size) > Number(sizes[i - 1])) &&
+    check(typeof size === "string" && PRADA_SIZE.test(size) && size.includes("/") === sizes[0].includes("/") &&
+      (!i || Number(size.split("/")[0]) > Number(sizes[i - 1].split("/").at(-1))) &&
       labels[i] === size.replace(".", ","), "size mismatch or duplicate: " + article);
     // A product-wide Offer does not identify a size SKU or its stock state.
     return { size, displaySize: labels[i], sku: null, selectable: null };

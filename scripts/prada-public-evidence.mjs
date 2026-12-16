@@ -11,7 +11,7 @@ globalThis.fetch = async (...args) => {
       const pages = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>{try{return [JSON.parse(m[1])].flat()}catch{return []}});
       const item = pages.find(p => p?.["@type"] === "Product");
       const {name,sku,mpn,color,category,size,image}=item??{};
-      const labels=[...html.matchAll(/aria-label=["']Select size ([0-9,.]+)["']/gi)].map(m=>m[1]);
+      const labels=[...html.matchAll(/aria-label=["']Select size ([0-9,.\/]+)["']/gi)].map(m=>m[1]);
       last={url,name,sku,mpn,color,category,size,labels,photos:Array.isArray(image)?image.map(p=>String(p).split("/").pop()):[]};
       if(++count%40===0) console.log("Public product pages read",count);
     }
