@@ -145,9 +145,10 @@ export async function runCloudRefresh(onlyBrandIds?: readonly string[]): Promise
 
   for (const brand of plan.membershipBrands) {
     const source = brandReport.sources.find(item => item.source === brand.brand);
-    if (!source || source.status === "failed") continue;
+    if (!source || !isVerifiedCloudCollection(source)) continue;
     const membership = await refreshBrandMembership(brand.id, brand.brand, products);
     outcomes.push(membership.outcome);
+    console.log(`Collection membership finished: ${brand.brand} (${membership.outcome.status})`);
     if (membership.outcome.status !== "success") {
       products = preserveSourceBeforeFailedMembership(membership.products, previousProducts, brand.id);
       source.status = "failed";
@@ -224,7 +225,9 @@ export async function runCloudRefresh(onlyBrandIds?: readonly string[]): Promise
   if (scoped && acceptedIds.size === 0) {
     modelFamilyCount = (await loadModelFamilies()).length;
   } else {
+    console.log(`Analyzing ${products.length} archived products for ${acceptedIds.size} verified sources.`);
     await runMultibrandAnalysis();
+    console.log("Analysis complete. Checking immutable model identities.");
     modelFamilyCount = await rebuildModelFamilies(refreshedBrands, scoped);
   }
   await writeCoverageReports();
@@ -379,6 +382,8 @@ async function refreshBrandMembership(
       .map((product) => product.productUrl);
     console.log(`Refreshing collection membership: ${brand}`);
     const collected = await collectShopifyCollectionMembership(config, {
+      // A single large store must not consume the entire independent group.
+      deadline: Date.now() + 6 * 60_000,
       knownProductUrls: known,
       maxCollections: FULL_COLLECTION_CRAWL_CAP,
     });
