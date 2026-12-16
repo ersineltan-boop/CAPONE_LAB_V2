@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 import type { BrandAutomationReport } from "../../brands/automation/run";
-import { readOfficialChecks, recordOfficialChecks, verifiedOfficialCheck } from "../officialChecks";
+import type { OfficialBrandEvidence } from "../../brands/officialShopify/collect";
+import { recordUnchangedShopifyCheck, readOfficialChecks, recordOfficialChecks, verifiedOfficialCheck } from "../officialChecks";
 
 const first = "2025-11-01T00:00:00.000Z";
 const later = "2025-11-02T00:00:00.000Z";
@@ -60,6 +61,18 @@ describe("official brand checks", () => {
       await deliver(later, url);
       await recordOfficialChecks(root, { ...next, outcomes: [{ ...row, status: "LAST_GOOD_BLOCKED" }] }, ["example"], later);
       expect((await readOfficialChecks(root)).example).toEqual({ checkedAt: first, verifiedAt: first });
+      const shop = { slug: "example", brand: "EXAMPLE", collectedAt: later, refresh: true, status: "FULL",
+        paginationExhausted: true, blocker: null, quarantined: 0, acceptedFootwear: 1, fetchedProducts: 1,
+        storefrontProductCount: 1, modelFamilies: 1 } as OfficialBrandEvidence;
+      await recordUnchangedShopifyCheck(root, { ...shop, status: "PARTIAL" });
+      await recordUnchangedShopifyCheck(root, { ...shop, quarantined: 1 });
+      await deliver(later, url + "/other");
+      await recordUnchangedShopifyCheck(root, shop);
+      expect((await readOfficialChecks(root)).example).toEqual({ checkedAt: first, verifiedAt: first });
+      await deliver(later, url);
+      await recordUnchangedShopifyCheck(root, shop);
+      expect((await readOfficialChecks(root)).example).toEqual({ checkedAt: later, verifiedAt: first });
+      await put(dir + "/official-checks.json", { example: { checkedAt: first, verifiedAt: first } });
       await recordOfficialChecks(root, next, ["example"], later);
       expect((await readOfficialChecks(root)).example).toEqual({ checkedAt: later, verifiedAt: first });
     } finally { await rm(root, { recursive: true, force: true }); }

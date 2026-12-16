@@ -100,9 +100,46 @@ export async function recordOfficialChecks(
     }, checks[row.slug]);
     if (next) { checks[row.slug] = next; changed = true; }
   }
-  if (!changed) return;
+  if (changed) await writeChecks(root, checks);
+}
+
+async function writeChecks(root: string, checks: Checks) {
   const path = join(root, OFFICIAL_CHECKS_PATH);
   const tmp = `${path}.${process.pid}.tmp`;
   await writeFile(tmp, JSON.stringify(checks, null, 2) + "\n");
   await rename(tmp, path);
+}
+
+/** Shopify retains the original last-good timestamp when the payload is
+ * identical. A successful refresh still has to match every archived product
+ * against a current official sighting before it may advance the check date. */
+export async function recordUnchangedShopifyCheck(
+  root: string, evidence: import("../brands/officialShopify/collect").OfficialBrandEvidence,
+): Promise<void> {
+  const { slug, brand, collectedAt, acceptedFootwear } = evidence;
+  if (!/^[a-z0-9-]+$/.test(slug) || !validTime(collectedAt) || evidence.refresh !== true ||
+      evidence.status !== "FULL" || !evidence.paginationExhausted || evidence.blocker !== null ||
+      evidence.quarantined !== 0 || !Number.isSafeInteger(acceptedFootwear) || acceptedFootwear < 1 ||
+      evidence.storefrontProductCount !== acceptedFootwear || evidence.fetchedProducts !== acceptedFootwear) return;
+  const catalog = await optional<WaveCatalog>(join(root, "data/brands/wave50/last-good", slug + ".json"));
+  if (!catalog || catalog.slug !== slug || catalog.brand !== brand || !validTime(catalog.collectedAt) ||
+      catalog.collectedAt >= collectedAt || catalog.coverage?.sampleOnly !== false ||
+      fullCatalogPassBlocker(catalog.coverage) || catalog.coverage.collected !== acceptedFootwear ||
+      catalog.productUrls.length !== acceptedFootwear || catalog.families.length !== evidence.modelFamilies) return;
+  const dir = join(root, "data/multibrand/model-families");
+  const manifest = await optional<ModelFamilyDatasetManifest>(join(dir, "manifest.json"));
+  const file = `brands/${slug}.json`;
+  const shard = manifest?.shards.find(item => item.file === file);
+  if (!shard) return;
+  const families = await optional<ModelFamily[]>(join(dir, file));
+  if (!families || families.length !== shard.familyCount) return;
+  const seen = new Set(families.filter(f => f.brand === brand && f.sourceSightings?.some(s =>
+    s.sourceKind === "BRAND_OFFICIAL" && s.sourceId === slug && s.lastSeenAt === collectedAt))
+    .flatMap(f => f.variants.map(v => productUrlKey(v.url))));
+  if (new Set(catalog.productUrls.map(productUrlKey)).size !== acceptedFootwear ||
+      catalog.productUrls.some(url => !seen.has(productUrlKey(url)))) return;
+  const checks = await readOfficialChecks(root);
+  if (checks[slug]?.checkedAt >= collectedAt) return;
+  checks[slug] = { ...checks[slug], checkedAt: collectedAt };
+  await writeChecks(root, checks);
 }
