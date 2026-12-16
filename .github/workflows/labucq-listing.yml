@@ -1,0 +1,19 @@
+name: LABUCQ official collection pagination
+on:
+  push:
+    branches: ["probe/labucq-shoe-scope-287"]
+    paths: ["scripts/labucq-listing.mjs",".github/workflows/labucq-listing.yml"]
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/labucq-listing.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: node scripts/labucq-listing.mjs
