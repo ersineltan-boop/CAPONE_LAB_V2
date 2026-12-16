@@ -1,8 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import { loadVisualShard } from "../../catalog/catalogClient";
-import type { VisualMappedCategoryId } from "../../visual/basicCategories";
-import type { VisualCard } from "../../visual/types";
 import { useSavedSampleUrls } from "./sampleSaves";
 
 import ImagePlaceholder from "../radar/ImagePlaceholder";
@@ -17,70 +14,23 @@ const TREND_SOURCES = [
   { name: "Lyst Index", url: "https://www.lyst.com/the-lyst-index/", use: "Çeyreklik talep kontrolü", rhythm: "Çeyreklik" },
 ] as const;
 
-const RELATED: { match: RegExp; category: VisualMappedCategoryId; terms: string[] }[] = [
-  { match: /bağcıklı düz/i, category: "babet", terms: ["lace", "flat", "derby"] },
-  { match: /mary jane/i, category: "babet", terms: ["mary", "mesh", "strap"] },
-  { match: /loafer/i, category: "loafer", terms: ["loafer", "mule", "soft"] },
-  { match: /pump|kısa topuklu/i, category: "topuklu", terms: ["pump", "kitten", "vamp"] },
-  { match: /parmak arası/i, category: "sandal", terms: ["thong", "flip", "toe"] },
-  { match: /çiçekli/i, category: "sandal", terms: ["flower", "floral", "sandal"] },
-  { match: /dolgu topuklu mule/i, category: "sandal", terms: ["wedge", "mule"] },
-  { match: /clog/i, category: "sandal", terms: ["clog", "sandal"] },
-  { match: /tekne/i, category: "loafer", terms: ["boat", "deck", "moccasin"] },
-  { match: /kapalı topuklu/i, category: "topuklu", terms: ["glove", "pump"] },
-  { match: /sneaker/i, category: "sneaker", terms: ["lace", "cutout", "open"] },
-  { match: /babet/i, category: "babet", terms: ["bow", "ballet", "ballerina"] },
-  { match: /bot/i, category: "bot-cizme", terms: ["zip", "ankle"] },
-  { match: /balıkçı/i, category: "sandal", terms: ["fisherman", "cage"] },
-  { match: /rafya/i, category: "sandal", terms: ["raffia", "wedge"] },
-  { match: /pencereli/i, category: "sandal", terms: ["cutout", "stitch"] },
-  { match: /terlik/i, category: "sandal", terms: ["knot", "slide"] },
-  { match: /sandalet/i, category: "sandal", terms: ["buckle", "sport"] },
-];
-
 function RelatedModels({ idea }: { idea: SampleIdea }) {
-  const [cards, setCards] = useState<VisualCard[] | null>(null);
-  const [error, setError] = useState(false);
-  const rule = RELATED.find((entry) => entry.match.test(idea.model));
-
-  useEffect(() => {
-    if (!rule) return;
-    let active = true;
-    loadVisualShard(rule.category).then((shard) => {
-      if (!active) return;
-      const matches = shard.cards
-        .filter((card) => card.sourceUrl && card.mainImage && card.sourceUrl !== idea.sourceUrl)
-        .map((card) => ({
-          card,
-          score: rule.terms.reduce((score, term) =>
-            score + (card.productName.toLowerCase().includes(term) ? 1 : 0), 0),
-        }))
-        .filter((entry) => entry.score > 0)
-        .sort((a, b) => b.score - a.score || a.card.productName.localeCompare(b.card.productName))
-        .slice(0, 3)
-        .map((entry) => entry.card);
-      setCards(matches);
-    }).catch(() => { if (active) setError(true); });
-    return () => { active = false; };
-  }, [idea.sourceUrl, rule]);
-
-  if (!rule) return <p className="text-xs text-ink-muted">Bu model için katalog eşleşmesi henüz yok.</p>;
-  if (error) return <p className="text-xs text-ink-muted">Benzer modeller yüklenemedi.</p>;
-  if (!cards) return <p className="text-xs text-ink-muted">Benzer modeller yükleniyor…</p>;
-  if (cards.length === 0) return <p className="text-xs text-ink-muted">Katalogda eşleşen model bulunamadı.</p>;
+  const models = idea.relatedModels ?? [];
+  if (models.length === 0) return null;
 
   return (
     <div className="space-y-2 border-t border-line pt-3">
-      <p className="text-[10px] font-medium uppercase tracking-[0.12em]">Benzer modeller · aynı tür ve yapım detayı</p>
-      <div className="grid grid-cols-3 gap-2">
-        {cards.map((card) => (
-          <a key={card.modelFamilyId} href={card.sourceUrl!} target="_blank" rel="noopener noreferrer" className="min-w-0">
-            <div className="aspect-square bg-cream">
-              <img src={card.mainImage!} alt="" loading="lazy" className="h-full w-full object-contain" />
+      <p className="text-[10px] font-medium uppercase tracking-[0.12em]">İncelenmiş benzer ürünler</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {models.map((model) => (
+          <a key={model.sourceUrl} href={model.sourceUrl} target="_blank" rel="noopener noreferrer"
+            className="block border border-line p-2 hover:border-ink">
+            <div className="aspect-[5/3] bg-cream">
+              <img src={model.imageUrl} alt={`${model.brand} ${model.model}`} loading="lazy"
+                className="h-full w-full object-contain" />
             </div>
-            <span className="mt-1 block truncate text-[9px] text-ink-muted" title={card.productName}>
-              {card.brand} · {card.productName}
-            </span>
+            <p className="mt-2 text-[11px] font-medium">{model.brand} · {model.model}</p>
+            <p className="mt-1 text-[10px] text-ink-muted">Ortak detay: {model.sharedDetail}</p>
           </a>
         ))}
       </div>
@@ -153,10 +103,12 @@ function SampleCard({ idea, saved, onToggleSaved }: {
             className={`touch-target border px-3 py-2 text-xs ${saved ? "border-ink bg-ink text-cream" : "border-line text-ink hover:border-ink"}`}>
             {saved ? "Kaydedildi · Kaldır" : "Kaydet"}
           </button>
-          <button type="button" aria-expanded={showRelated} onClick={() => setShowRelated(!showRelated)}
-            className="touch-target border border-line px-3 py-2 text-xs hover:border-ink">
-            {showRelated ? "Benzerleri kapat" : "Benzer modeller"}
-          </button>
+          {idea.relatedModels?.length ? (
+            <button type="button" aria-expanded={showRelated} onClick={() => setShowRelated(!showRelated)}
+              className="touch-target border border-line px-3 py-2 text-xs hover:border-ink">
+              {showRelated ? "Benzerleri kapat" : "Benzer modeller"}
+            </button>
+          ) : null}
         </div>
         <a href={idea.sourceUrl} target="_blank" rel="noopener noreferrer"
           className="inline-block text-[10px] font-medium uppercase tracking-[0.12em] underline underline-offset-4">
