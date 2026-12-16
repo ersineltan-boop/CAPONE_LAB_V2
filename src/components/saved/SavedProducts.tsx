@@ -31,6 +31,7 @@ import ModelFamilyDetailDrawer from "../modelFamily/ModelFamilyDetailDrawer";
 import ModelFamilyProductGrid from "../modelFamily/ModelFamilyProductGrid";
 import { modelFamilyToSimpleGridItem } from "../source/SourceProductBrowse";
 import { TeamProductNotes } from "../../team/TeamProductNotes";
+import SavedWeeklySamples from "./SavedWeeklySamples";
 import { useTeamNotes } from "../../team/useTeamNotes";
 
 interface SavedProductsProps {
@@ -278,6 +279,8 @@ export default function SavedProducts({ onSelectBrand }: SavedProductsProps) {
             {UI_COPY.savedPageBrands}
           </button>
         </div>
+
+        {pageTab === "products" && <SavedWeeklySamples />}
 
         {state.status === "loading" ? <CatalogLoadingState /> : null}
         {state.status === "error" ? <CatalogErrorState onRetry={retry} /> : null}

@@ -1,10 +1,82 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import { loadVisualShard } from "../../catalog/catalogClient";
+import type { VisualMappedCategoryId } from "../../visual/basicCategories";
+import type { VisualCard } from "../../visual/types";
+import { useSavedSampleUrls } from "./sampleSaves";
 
 import ImagePlaceholder from "../radar/ImagePlaceholder";
 import { weeklySelections, type SampleIdea } from "./selections";
 
-function SampleCard({ idea }: { idea: SampleIdea }) {
+const RELATED: { match: RegExp; category: VisualMappedCategoryId; terms: string[] }[] = [
+  { match: /tekne/i, category: "loafer", terms: ["boat", "deck", "moccasin"] },
+  { match: /kapalı topuklu/i, category: "topuklu", terms: ["glove", "pump"] },
+  { match: /sneaker/i, category: "sneaker", terms: ["lace", "cutout", "open"] },
+  { match: /babet/i, category: "babet", terms: ["bow", "ballet", "ballerina"] },
+  { match: /bot/i, category: "bot-cizme", terms: ["zip", "ankle"] },
+  { match: /balıkçı/i, category: "sandal", terms: ["fisherman", "cage"] },
+  { match: /rafya/i, category: "sandal", terms: ["raffia", "wedge"] },
+  { match: /pencereli/i, category: "sandal", terms: ["cutout", "stitch"] },
+  { match: /terlik/i, category: "sandal", terms: ["knot", "slide"] },
+  { match: /sandalet/i, category: "sandal", terms: ["buckle", "sport"] },
+];
+
+function RelatedModels({ idea }: { idea: SampleIdea }) {
+  const [cards, setCards] = useState<VisualCard[] | null>(null);
+  const [error, setError] = useState(false);
+  const rule = RELATED.find((entry) => entry.match.test(idea.model));
+
+  useEffect(() => {
+    if (!rule) return;
+    let active = true;
+    loadVisualShard(rule.category).then((shard) => {
+      if (!active) return;
+      const matches = shard.cards
+        .filter((card) => card.sourceUrl && card.mainImage && card.sourceUrl !== idea.sourceUrl)
+        .map((card) => ({
+          card,
+          score: rule.terms.reduce((score, term) =>
+            score + (card.productName.toLowerCase().includes(term) ? 1 : 0), 0),
+        }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score || a.card.productName.localeCompare(b.card.productName))
+        .slice(0, 3)
+        .map((entry) => entry.card);
+      setCards(matches);
+    }).catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [idea.sourceUrl, rule]);
+
+  if (error) return <p className="text-xs text-ink-muted">Benzer modeller yüklenemedi.</p>;
+  if (!cards) return <p className="text-xs text-ink-muted">Benzer modeller yükleniyor…</p>;
+  if (cards.length === 0) return <p className="text-xs text-ink-muted">Katalogda eşleşen model bulunamadı.</p>;
+
+  return (
+    <div className="space-y-2 border-t border-line pt-3">
+      <p className="text-[10px] font-medium uppercase tracking-[0.12em]">Benzer modeller · aynı tür ve yapım detayı</p>
+      <div className="grid grid-cols-3 gap-2">
+        {cards.map((card) => (
+          <a key={card.modelFamilyId} href={card.sourceUrl!} target="_blank" rel="noopener noreferrer" className="min-w-0">
+            <div className="aspect-square bg-cream">
+              <img src={card.mainImage!} alt="" loading="lazy" className="h-full w-full object-contain" />
+            </div>
+            <span className="mt-1 block truncate text-[9px] text-ink-muted" title={card.productName}>
+              {card.brand} · {card.productName}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SampleCard({ idea, saved, onToggleSaved }: {
+  idea: SampleIdea;
+  saved: boolean;
+  onToggleSaved: () => void;
+}) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [showRelated, setShowRelated] = useState(false);
 
   return (
     <article className="group overflow-hidden border border-line bg-white/40 transition-colors hover:border-ink">
@@ -46,14 +118,21 @@ function SampleCard({ idea }: { idea: SampleIdea }) {
           <span className="font-medium uppercase tracking-[0.12em]">Renkler</span>
           {` · ${idea.colors.join(" / ")}`}
         </p>
-        <a
-          href={idea.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-[10px] font-medium uppercase tracking-[0.12em] underline underline-offset-4"
-        >
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" aria-pressed={saved} onClick={onToggleSaved}
+            className={`touch-target border px-3 py-2 text-xs ${saved ? "border-ink bg-ink text-cream" : "border-line text-ink hover:border-ink"}`}>
+            {saved ? "Kaydedildi · Kaldır" : "Kaydet"}
+          </button>
+          <button type="button" aria-expanded={showRelated} onClick={() => setShowRelated(!showRelated)}
+            className="touch-target border border-line px-3 py-2 text-xs hover:border-ink">
+            {showRelated ? "Benzerleri kapat" : "Benzer modeller"}
+          </button>
+        </div>
+        <a href={idea.sourceUrl} target="_blank" rel="noopener noreferrer"
+          className="inline-block text-[10px] font-medium uppercase tracking-[0.12em] underline underline-offset-4">
           Resmî görsel referansı
         </a>
+        {showRelated && <RelatedModels idea={idea} />}
       </div>
     </article>
   );
@@ -61,6 +140,7 @@ function SampleCard({ idea }: { idea: SampleIdea }) {
 
 export default function WeeklySamples() {
   const [selectedDate, setSelectedDate] = useState(weeklySelections[0]!.date);
+  const { urls: savedUrls, toggle, error, teamEnabled } = useSavedSampleUrls();
   const selection =
     weeklySelections.find((item) => item.date === selectedDate) ?? weeklySelections[0]!;
   const seasons = [...new Set(selection.ideas.map((idea) => idea.season))];
@@ -74,7 +154,7 @@ export default function WeeklySamples() {
             Haftalık Numune Seçkisi
           </h2>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-ink-muted">
-            Kadın ayakkabısı geliştirme fikirleri · {selection.title} · Kaynak kataloğu {selection.catalogDate}
+            Kadın ayakkabısı geliştirme fikirleri · Son yayımlanan seçki: {selection.title} · Kaynak kataloğu {selection.catalogDate}
           </p>
         </div>
 
@@ -96,6 +176,11 @@ export default function WeeklySamples() {
         ) : null}
       </div>
 
+      <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">Bu seçki geliştirme önerileridir; seçen kişi veya onay kaydı tutulmamıştır. Öncelikler öneridir, numune siparişi değildir. Kaydettiğin fikirler Kaydettiklerim ekranında görünür. Üye girişiyle kaydedilenler hesapla eşitlenir; girişsiz kayıtlar bu cihazda kalır.</p>
+
+      {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
+      <p className="mb-4 text-xs text-ink-muted">{teamEnabled ? "Üye hesabıyla kayıt açık." : "Girişsiz kullanım: kayıtlar yalnızca bu cihazda."}</p>
+
       {seasons.map((season) => {
         const ideas = selection.ideas.filter((idea) => idea.season === season);
         return (
@@ -108,7 +193,7 @@ export default function WeeklySamples() {
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {ideas.map((idea) => (
-                <SampleCard key={`${idea.season}-${idea.sourceUrl}`} idea={idea} />
+                <SampleCard key={`${idea.season}-${idea.sourceUrl}`} idea={idea} saved={savedUrls.includes(idea.sourceUrl)} onToggleSaved={() => toggle(idea.sourceUrl)} />
               ))}
             </div>
           </section>
