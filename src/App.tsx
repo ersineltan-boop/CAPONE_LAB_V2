@@ -22,6 +22,7 @@ const BrandOnboardingDashboard = lazy(
 const MarketplaceDetail = lazy(() => import("./components/marketplaces/MarketplaceDetail"));
 const VisualWall = lazy(() => import("./components/visualWall/VisualWall"));
 const WeeklySamples = lazy(() => import("./components/weeklySamples/WeeklySamples"));
+const TrendResearch = lazy(() => import("./trendResearch/TrendResearch"));
 const MarketResearchPage = lazy(() => import("./marketResearch/ui/MarketResearchPage"));
 const RomaniaBrandDetail = lazy(() => import("./marketResearch/ui/RomaniaBrandDetail"));
 
@@ -136,6 +137,8 @@ function App() {
             <VisualWall />
           ) : view === "weekly-samples" ? (
             <WeeklySamples />
+          ) : view === "trend-research" ? (
+            <TrendResearch />
           ) : view === "brand-automation" ? (
             <BrandOnboardingDashboard />
           ) : view === "saved" ? (

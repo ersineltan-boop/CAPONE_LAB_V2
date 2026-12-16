@@ -153,6 +153,7 @@ describe("Visual DİĞER diagnostics", () => {
       "marketplaces",
       "visual-wall",
       "saved",
+      "trend-research",
       "weekly-samples",
       "brand-automation",
     ]);
