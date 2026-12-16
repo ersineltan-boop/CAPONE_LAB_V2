@@ -6,7 +6,8 @@ const origin = "https://www.prada.com";
 const path = "/us/en/womens/shoes/c/10070US";
 export const PRADA_ROOT = origin + path;
 export const PRADA_CDN = origin + "/content/dam/pradabkg_products/";
-export const PRADA_SIZE = /^(?:3[3-9]|4[0-6])(?:\.5)?$/;
+// The après-ski selector sells paired EU ranges as one option each.
+export const PRADA_SIZE = /^(?:(?:3[3-9]|4[0-6])(?:\.5)?|35\/36|37\/38|39\/40|41\/42|43\/44|45\/46)$/;
 const pageSize = 24;
 const maxProducts = 320;
 const articlePattern = /^([A-Z0-9]{6})_([A-Z0-9]{3,4})_(F[A-Z0-9]{4})_F_([A-Z0-9]{3,5})$/;
@@ -197,11 +198,37 @@ function sizesFor(sizes: unknown, markup: string, article: string) {
   }
   check(Array.isArray(sizes) && sizes.length > 0 && labels.length === sizes.length, "missing size evidence: " + article);
   return sizes.map((size, i) => {
-    check(typeof size === "string" && PRADA_SIZE.test(size) && (!i || Number(size) > Number(sizes[i - 1])) &&
+    check(typeof size === "string" && PRADA_SIZE.test(size) && size.includes("/") === sizes[0].includes("/") &&
+      (!i || Number(size.split("/")[0]) > Number(sizes[i - 1].split("/").at(-1))) &&
       labels[i] === size.replace(".", ","), "size mismatch or duplicate: " + article);
     // A product-wide Offer does not identify a size SKU or its stock state.
     return { size, displaySize: labels[i], sku: null, selectable: null };
   });
+}
+
+// A seasonal placement can replace the usual shoe breadcrumb for one
+// finish. It still needs a matching, independently classified shoe sibling.
+const seasonalShelves = new Set(["Womens > Gifts > Mother's Day", "Womens > New In"]);
+const explicitShoeShelf = (category: string) => category === "Womens > New In > Shoes" || /^Womens > Shoes > [^>]+$/.test(category);
+export function pradaShoeCategory(value: unknown): value is string {
+  return typeof value === "string" && (seasonalShelves.has(value) || explicitShoeShelf(value)) &&
+    !/\b(?:mens?|kids?|boys?|girls?|children|bags?|accessories)\b/i.test(value);
+}
+
+export function corroboratePradaFootwear(products: PilotProduct[]): void {
+  for (const p of products) {
+    if (!seasonalShelves.has(p.sourceProductType ?? "")) continue;
+    const identity = pradaIdentity(p.productUrl);
+    const name = pradaName(p.productName, p.color);
+    check(/\b(?:sandals?|loafers?|sneakers?|ballerinas?|booties|boots?|pumps?|mules?|slides?|slippers?|shoes?)\b/i.test(name) &&
+      products.some(other => {
+        if (other === p || other.color === p.color || !explicitShoeShelf(other.sourceProductType ?? "") ||
+          !pradaShoeCategory(other.sourceProductType) || other.category !== p.category) return false;
+        const sibling = pradaIdentity(other.productUrl);
+        return sibling.model === identity.model && sibling.article !== identity.article &&
+          sibling.handle === identity.handle && pradaName(other.productName, other.color) === name;
+      }), "unverified seasonal placement: " + identity.article);
+  }
 }
 
 function product(html: string, url: string, now: string, titles: Map<string, string>): PradaProduct {
@@ -218,8 +245,7 @@ function product(html: string, url: string, now: string, titles: Map<string, str
   }
   const brand = p.brand as Node, audience = p.audience as Node;
   check(brand?.["@type"] === "Brand" && brand.name === "PRADA" && audience?.["@type"] === "PeopleAudience" &&
-    audience.suggestedGender === "female" && typeof p.category === "string" && /^Womens > Shoes > \S/.test(p.category) &&
-    !/\b(?:mens?|kids?|boys?|girls?|children|bags?|accessories)\b/i.test(p.category), "unverified scope: " + article);
+    audience.suggestedGender === "female" && pradaShoeCategory(p.category), "unverified scope: " + article);
   const title = pradaName(p.name, p.color);
   check(!titles.has(model) || titles.get(model) === title, "conflicting model names: " + model);
   titles.set(model, title);
@@ -252,6 +278,7 @@ export async function collectPrada(http: OnboardingHttp = publicHttp): Promise<P
     for (const url of start.pages.flat()) {
       products.push(product(await get(url), url, collectedAt, titles));
     }
+    corroboratePradaFootwear(products);
     const end = await storefront(get, start);
     result.endTotal = end.total;
     check(end.total === start.total && products.length === end.total, "storefront total changed");
