@@ -43,6 +43,14 @@ describe("PRADA product and size evidence", () => {
     expect(() => evaluatePremiumCatalog(catalog())).not.toThrow();
   });
 
+  it("rejects a gift placement when no other shade has the standard women's shoe category", () => {
+    const c = catalog();
+    c.products[0]!.sourceProductType = "Womens > Gifts > Mother's Day";
+    expect(() => evaluatePremiumCatalog(c)).not.toThrow();
+    c.products[1]!.sourceProductType = c.products[0]!.sourceProductType;
+    expect(() => evaluatePremiumCatalog(c)).toThrow(/unverified gift placement/);
+  });
+
   const cases: [string, (p: PradaProduct, c: Catalog) => void][] = [
     ["partial listing", (_, c) => { c.paginationExhausted = false; }],
     ["wrong source", p => { p.source = "agl"; }],

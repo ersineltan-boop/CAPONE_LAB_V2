@@ -134,6 +134,18 @@ describe("PRADA official US shoes", () => {
     await rejectAt(1, r => { r.text = detail(row(0), { size: ["35/36"] }, ["35"]); });
   });
 
+  it("requires independent footwear evidence for the same model on the women's gift shelf", async () => {
+    const category = "Womens > Gifts > Mother's Day";
+    const f = fixture(2, (r, i) => { if (i === 2) r.text = detail(row(1), { category }); });
+    const c = await collectPrada(f.http);
+    expect(c.errors).toEqual([]);
+    expect(c.products[1]?.sourceProductType).toBe(category);
+    const alone = fixture(1, (r, i) => { if (i === 1) r.text = detail(row(0), { category }); });
+    expect(await collectPrada(alone.http)).toMatchObject({ products: [], paginationExhausted: false });
+    await rejectAt(2, r => { r.text = detail(row(1), { category: "Womens > Gifts > Bags" }); });
+    await rejectAt(2, r => { r.text = detail(row(1), { category, audience: {} }); });
+  });
+
   it("supports whole sizes through 46 and schema-only canonical evidence", async () => {
     const sizes = Array.from({ length: 13 }, (_, i) => String(34 + i));
     const { http } = fixture(1, (r, i) => {

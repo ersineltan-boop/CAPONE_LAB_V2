@@ -3,7 +3,7 @@ import { imageDedupeKey } from "../images/resolveImageQuality";
 import type { ModelFamily, ModelFamilyVariant } from "../modelFamily/types";
 import { evaluateFootwearProduct } from "./footwearGate";
 import {
-  PRADA_ROOT, PRADA_SIZE, pradaCategoryOf, pradaGallery, pradaIdentity, pradaName,
+  PRADA_ROOT, PRADA_SIZE, pradaShoeCategory, corroboratePradaFootwear, pradaCategoryOf, pradaGallery, pradaIdentity, pradaName,
 } from "./prada";
 import type { PremiumCatalog } from "./premiumDelivery";
 import type { FootwearCategory, PilotProduct } from "./types";
@@ -59,10 +59,11 @@ export function validatePradaCatalog(catalog: PremiumCatalog): void {
   check(catalog.brand === "PRADA" && catalog.slug === "prada" && catalog.root === PRADA_ROOT && !catalog.excluded.length,
     "unapproved official collection");
   const seen = identities();
+  corroboratePradaFootwear(catalog.products);
   for (const p of catalog.products) {
     check(p.source === "prada" && p.brand === "PRADA" && p.sourceCategoryUrl === PRADA_ROOT &&
       p.collectionPath === path && p.sourceCategoryPath === path && p.sourceCategoryId === "10070US" &&
-      p.sourceCategoryName === "Shoes" && p.collectionLabel === "Shoes" && /^Womens > Shoes > [^>]+$/.test(p.sourceProductType ?? "") &&
+      p.sourceCategoryName === "Shoes" && p.collectionLabel === "Shoes" && pradaShoeCategory(p.sourceProductType) &&
       p.sourceVerifiedAt === catalog.collectedAt && p.discoveredAt === catalog.collectedAt, "scope or verification timestamp");
     const gate = evaluateFootwearProduct({
       title: p.productName, productType: p.sourceProductType, tags: p.sourceProductTags,
