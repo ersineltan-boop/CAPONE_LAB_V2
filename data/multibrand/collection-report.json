@@ -1,15 +1,15 @@
 {
-  "runStartedAt": "2026-11-28T10:57:57.567Z",
-  "runFinishedAt": "2026-11-28T11:10:23.048Z",
-  "totalProducts": 22304,
+  "runStartedAt": "2026-12-16T17:34:36.499Z",
+  "runFinishedAt": "2026-12-16T17:36:48.424Z",
+  "totalProducts": 25004,
   "sources": [
     {
       "source": "CHRISTEN",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 66,
-      "parsedProducts": 66,
-      "productsWithImages": 66,
+      "discoveredProductLinks": 69,
+      "parsedProducts": 69,
+      "productsWithImages": 69,
       "productsWithMaterial": 24,
       "errors": [],
       "hitLegacyCap": false,
@@ -27,7 +27,7 @@
         "/collections/edge-sandal",
         "/collections/edge-mule-and-pump"
       ],
-      "rawProductUrlsDiscovered": 66,
+      "rawProductUrlsDiscovered": 69,
       "duplicateCount": 0,
       "pagesTraversed": 12,
       "paginationExhausted": true,
@@ -45,7 +45,10 @@
         "/collections/edge-sandal",
         "/collections/edge-mule-and-pump"
       ],
-      "sourceReportedProductCount": 134
+      "sourceReportedProductCount": 134,
+      "brandId": "christen",
+      "checkedAt": "2026-12-16T17:12:23.092Z",
+      "verifiedAt": "2026-12-16T17:12:23.092Z"
     },
     {
       "source": "JIL SANDER",
@@ -100,9 +103,9 @@
       "source": "DRIES VAN NOTEN",
       "status": "success",
       "method": "custom-adapter",
-      "discoveredProductLinks": 46,
-      "parsedProducts": 34,
-      "productsWithImages": 34,
+      "discoveredProductLinks": 54,
+      "parsedProducts": 42,
+      "productsWithImages": 42,
       "productsWithMaterial": 4,
       "errors": [],
       "hitLegacyCap": false,
@@ -110,20 +113,23 @@
         "/collections/women-shoes",
         "/collections/sneakers"
       ],
-      "rawProductUrlsDiscovered": 46,
+      "rawProductUrlsDiscovered": 54,
       "duplicateCount": 12,
       "pagesTraversed": 2,
       "paginationExhausted": true,
-      "sourceReportedProductCount": 50
+      "sourceReportedProductCount": 63,
+      "brandId": "dries-van-noten",
+      "checkedAt": "2026-12-16T17:12:23.092Z",
+      "verifiedAt": "2026-12-16T17:12:23.092Z"
     },
     {
       "source": "PROENZA SCHOULER",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 245,
-      "parsedProducts": 172,
-      "productsWithImages": 172,
-      "productsWithMaterial": 169,
+      "discoveredProductLinks": 258,
+      "parsedProducts": 193,
+      "productsWithImages": 193,
+      "productsWithMaterial": 184,
       "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -142,8 +148,8 @@
         "/collections/ballet-flats-and-pumps",
         "/collections/slash_shoes",
         "/collections/trap_shoes",
-        "/collections/uma_shoes",
         "/collections/birkenstock_shoes",
+        "/collections/uma_shoes",
         "/collections/new-shoes",
         "/collections/sandals-edit",
         "/collections/slide-bags",
@@ -158,8 +164,8 @@
         "/collections/sorel-mules",
         "/collections/sale-shoes"
       ],
-      "rawProductUrlsDiscovered": 245,
-      "duplicateCount": 73,
+      "rawProductUrlsDiscovered": 258,
+      "duplicateCount": 65,
       "pagesTraversed": 28,
       "paginationExhausted": true,
       "collectionsCrawled": [
@@ -178,8 +184,8 @@
         "/collections/ballet-flats-and-pumps",
         "/collections/slash_shoes",
         "/collections/trap_shoes",
-        "/collections/uma_shoes",
         "/collections/birkenstock_shoes",
+        "/collections/uma_shoes",
         "/collections/new-shoes",
         "/collections/sandals-edit",
         "/collections/slide-bags",
@@ -194,16 +200,19 @@
         "/collections/sorel-mules",
         "/collections/sale-shoes"
       ],
-      "sourceReportedProductCount": 430
+      "sourceReportedProductCount": 429,
+      "brandId": "proenza-schouler",
+      "checkedAt": "2026-12-16T17:12:23.092Z",
+      "verifiedAt": "2026-12-16T17:12:23.092Z"
     },
     {
       "source": "CECILIE BAHNSEN",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 28,
-      "parsedProducts": 19,
-      "productsWithImages": 19,
-      "productsWithMaterial": 1,
+      "discoveredProductLinks": 27,
+      "parsedProducts": 18,
+      "productsWithImages": 18,
+      "productsWithMaterial": 0,
       "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -211,7 +220,7 @@
         "/collections/shoes-accessories",
         "/collections/shoe-edit"
       ],
-      "rawProductUrlsDiscovered": 28,
+      "rawProductUrlsDiscovered": 27,
       "duplicateCount": 9,
       "pagesTraversed": 2,
       "paginationExhausted": true,
@@ -220,7 +229,10 @@
         "/collections/shoes-accessories",
         "/collections/shoe-edit"
       ],
-      "sourceReportedProductCount": 18
+      "sourceReportedProductCount": 17,
+      "brandId": "cecilie-bahnsen",
+      "checkedAt": "2026-12-16T17:18:25.900Z",
+      "verifiedAt": "2026-12-16T17:18:25.900Z"
     },
     {
       "source": "SIMONE ROCHA",
@@ -243,13 +255,18 @@
       "source": "JW ANDERSON",
       "status": "partial",
       "method": "shopify",
-      "discoveredProductLinks": 81,
-      "parsedProducts": 80,
-      "productsWithImages": 80,
-      "productsWithMaterial": 37,
+      "discoveredProductLinks": 85,
+      "parsedProducts": 79,
+      "productsWithImages": 79,
+      "productsWithMaterial": 36,
       "errors": [
         "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-boot-in-chestnut",
-        "JW_ANDERSON_STOREFRONT_MISMATCH:80/81/81"
+        "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-boot-in-military-green",
+        "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-boot-in-tangerine",
+        "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-in-military-green",
+        "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-in-chestnut",
+        "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-in-tangerine",
+        "JW_ANDERSON_STOREFRONT_MISMATCH:79/85/85"
       ],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -260,7 +277,9 @@
       "collectionsCrawled": [
         "/collections/womens-shoes"
       ],
-      "sourceReportedProductCount": 81
+      "sourceReportedProductCount": 85,
+      "brandId": "jw-anderson",
+      "checkedAt": "2026-12-16T17:18:25.900Z"
     },
     {
       "source": "SERGIO ROSSI",
@@ -350,10 +369,10 @@
       "source": "GIA BORGHINI",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 104,
-      "parsedProducts": 86,
-      "productsWithImages": 86,
-      "productsWithMaterial": 86,
+      "discoveredProductLinks": 67,
+      "parsedProducts": 58,
+      "productsWithImages": 58,
+      "productsWithMaterial": 58,
       "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -362,8 +381,8 @@
         "/collections/heeled-shoes",
         "/collections/flat-shoes"
       ],
-      "rawProductUrlsDiscovered": 104,
-      "duplicateCount": 18,
+      "rawProductUrlsDiscovered": 67,
+      "duplicateCount": 9,
       "pagesTraversed": 3,
       "paginationExhausted": true,
       "collectionsCrawled": [
@@ -372,7 +391,10 @@
         "/collections/heeled-shoes",
         "/collections/flat-shoes"
       ],
-      "sourceReportedProductCount": 118
+      "sourceReportedProductCount": 124,
+      "brandId": "gia-borghini",
+      "checkedAt": "2026-12-16T17:18:25.900Z",
+      "verifiedAt": "2026-12-16T17:18:25.900Z"
     },
     {
       "source": "TUAS",
@@ -484,10 +506,10 @@
       "source": "PALOMA WOOL",
       "status": "success",
       "method": "custom-adapter",
-      "discoveredProductLinks": 80,
-      "parsedProducts": 80,
-      "productsWithImages": 80,
-      "productsWithMaterial": 3,
+      "discoveredProductLinks": 76,
+      "parsedProducts": 76,
+      "productsWithImages": 76,
+      "productsWithMaterial": 1,
       "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -498,15 +520,18 @@
       "collectionsCrawled": [
         "/collections/shoes"
       ],
-      "sourceReportedProductCount": 80
+      "sourceReportedProductCount": 76,
+      "brandId": "paloma-wool",
+      "checkedAt": "2026-12-16T17:36:48.424Z",
+      "verifiedAt": "2026-12-16T17:36:48.424Z"
     },
     {
       "source": "MARGAUX",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 278,
-      "parsedProducts": 278,
-      "productsWithImages": 278,
+      "discoveredProductLinks": 279,
+      "parsedProducts": 279,
+      "productsWithImages": 279,
       "productsWithMaterial": 5,
       "errors": [],
       "hitLegacyCap": false,
@@ -528,16 +553,19 @@
         "/collections/heels",
         "/collections/flats"
       ],
-      "sourceReportedProductCount": 278
+      "sourceReportedProductCount": 279,
+      "brandId": "margaux",
+      "checkedAt": "2026-12-16T17:36:48.424Z",
+      "verifiedAt": "2026-12-16T17:36:48.424Z"
     },
     {
       "source": "4CCCCEES",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 189,
-      "parsedProducts": 179,
-      "productsWithImages": 179,
-      "productsWithMaterial": 156,
+      "discoveredProductLinks": 186,
+      "parsedProducts": 176,
+      "productsWithImages": 176,
+      "productsWithMaterial": 153,
       "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -556,7 +584,7 @@
         "/collections/sneakers-1",
         "/collections/boots-1"
       ],
-      "rawProductUrlsDiscovered": 189,
+      "rawProductUrlsDiscovered": 186,
       "duplicateCount": 10,
       "pagesTraversed": 8,
       "paginationExhausted": true,
@@ -576,7 +604,10 @@
         "/collections/sneakers-1",
         "/collections/boots-1"
       ],
-      "sourceReportedProductCount": 74
+      "sourceReportedProductCount": 72,
+      "brandId": "4ccccees",
+      "checkedAt": "2026-12-16T17:36:48.424Z",
+      "verifiedAt": "2026-12-16T17:36:48.424Z"
     },
     {
       "source": "ALEXANDRE BIRMAN",
@@ -734,8 +765,6 @@
     "DRIES VAN NOTEN",
     "PROENZA SCHOULER",
     "CECILIE BAHNSEN",
-    "JW ANDERSON",
-    "SERGIO ROSSI",
     "GIA BORGHINI",
     "TUAS",
     "PAZZION",

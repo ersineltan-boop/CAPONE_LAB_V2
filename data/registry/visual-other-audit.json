@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-28T11:28:56.747Z",
-  "digerCount": 381,
-  "totalFamilies": 19930,
+  "generatedAt": "2026-12-16T17:41:39.243Z",
+  "digerCount": 409,
+  "totalFamilies": 22493,
   "reasonCounts": {
     "MISSING_SOURCE_CATEGORY": 30,
-    "GENERIC_SOURCE_CATEGORY": 138,
+    "GENERIC_SOURCE_CATEGORY": 149,
     "CONFLICTING_SOURCE_CATEGORIES": 2,
-    "UNMAPPED_SOURCE_CATEGORY": 211,
+    "UNMAPPED_SOURCE_CATEGORY": 228,
     "NO_SAFE_FALLBACK": 0
   },
   "items": [
@@ -232,6 +232,42 @@
       "brand": "Birkenstock",
       "sourceCategories": [
         "Slippers"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "bobbies--id-url-https-www-bobbies-com-en-4000785423-betsy-braided-black-html-unclassified-braided",
+      "brand": "BOBBIES",
+      "sourceCategories": [
+        "Boat Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "bobbies--id-url-https-www-bobbies-com-en-4000785481-farah-irish-coffee-html-unclassified-base",
+      "brand": "BOBBIES",
+      "sourceCategories": [
+        "Boat Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "bobbies--name-bobbies-benthe-boat-shoes-unclassified-base",
+      "brand": "BOBBIES",
+      "sourceCategories": [
+        "Boat Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "bobbies--name-bobbies-betsy-boat-shoes-unclassified-base",
+      "brand": "BOBBIES",
+      "sourceCategories": [
+        "Boat Shoes"
       ],
       "primaryCategory": "UNCLASSIFIED",
       "reason": "UNMAPPED_SOURCE_CATEGORY"
@@ -893,6 +929,15 @@
       "reason": "UNMAPPED_SOURCE_CATEGORY"
     },
     {
+      "modelFamilyId": "hispanitas--style-hispanitas-hi265254-unclassified-base",
+      "brand": "HISPANITAS",
+      "sourceCategories": [
+        "Transitional Barefoot"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "hunter--id-free-people-112022090-unclassified-base",
       "brand": "Hunter",
       "sourceCategories": [
@@ -1257,6 +1302,7 @@
       "brand": "MARGAUX",
       "sourceCategories": [
         "Flats",
+        "Handwoven Leather Shoes",
         "The Vacation Edit",
         "The Work Edit"
       ],
@@ -1707,6 +1753,15 @@
       ],
       "primaryCategory": "UNCLASSIFIED",
       "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "pedro-miralles--name-pedro-miralles-ligos-unclassified-base",
+      "brand": "PEDRO MIRALLES",
+      "sourceCategories": [
+        "Women's Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
     },
     {
       "modelFamilyId": "prada--id-level-shoes-prada-collapse-re-nylon-and-suede-mules-white-recycled-nylon-women-mules-bvem7m-html-unclassified-lite-mule",
@@ -2333,6 +2388,15 @@
       "reason": "GENERIC_SOURCE_CATEGORY"
     },
     {
+      "modelFamilyId": "vagabond-shoemakers--id-url-https-www-vagabond-com-us-hillary-5925-740-29-unclassified-base",
+      "brand": "VAGABOND SHOEMAKERS",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "valentino-garavani--id-farfetch-32722038-unclassified-base",
       "brand": "Valentino Garavani",
       "sourceCategories": [
@@ -2949,6 +3013,15 @@
       "reason": "UNMAPPED_SOURCE_CATEGORY"
     },
     {
+      "modelFamilyId": "agl--D562022PG",
+      "brand": "AGL",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "amina-muaddi--id-shopify-amina-muaddi-alexa-slipper-95-black-lace-polka-dot-unclassified-base",
       "brand": "AMINA MUADDI",
       "sourceCategories": [
@@ -3135,6 +3208,69 @@
       "reason": "UNMAPPED_SOURCE_CATEGORY"
     },
     {
+      "modelFamilyId": "aquazzura--aarhigb0",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "aquazzura--aarhigb1",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "aquazzura--cpdhigb0",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "aquazzura--cpdhigbr",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "aquazzura--olehigbr",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "aquazzura--sudhigbr",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "aquazzura--sudhigs0",
+      "brand": "AQUAZZURA",
+      "sourceCategories": [
+        "Platforms & Wedges"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "atp-atelier--id-shopify-atp-atelier-gift-wrapping-unclassified-base",
       "brand": "ATP ATELIER",
       "sourceCategories": [
@@ -3204,6 +3340,15 @@
       "reason": "GENERIC_SOURCE_CATEGORY"
     },
     {
+      "modelFamilyId": "essen-the-label--the-derby-driver",
+      "brand": "ESSĒN",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "ex--id-shopify-exe-sandalias-abf-97-riga-230-white-copia-unclassified-base",
       "brand": "EXÉ",
       "sourceCategories": [
@@ -3251,6 +3396,51 @@
       "reason": "MISSING_SOURCE_CATEGORY"
     },
     {
+      "modelFamilyId": "gianvito-rossi--g10222.45ric",
+      "brand": "GIANVITO ROSSI",
+      "sourceCategories": [
+        "WOMAN_SHOES_SANDALS_AND_MULES"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "gianvito-rossi--g15450.85cuo",
+      "brand": "GIANVITO ROSSI",
+      "sourceCategories": [
+        "WOMAN_SHOES_SANDALS_AND_MULES"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "gianvito-rossi--g25321.05gom",
+      "brand": "GIANVITO ROSSI",
+      "sourceCategories": [
+        "WOMAN_SHOES_LOAFERS_ AND_BALLERINAS"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "gianvito-rossi--g32733.05cuo",
+      "brand": "GIANVITO ROSSI",
+      "sourceCategories": [
+        "WOMAN_SHOES_FLATS"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "gianvito-rossi--g93094.95ric",
+      "brand": "GIANVITO ROSSI",
+      "sourceCategories": [
+        "WOMAN_SHOES_SANDALS_AND_MULES"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "hereu--id-shopify-hereu-plegada-shiny-for-all-deconstructed-lace-up-shoe-black-1-unclassified-laceup",
       "brand": "HEREU",
       "sourceCategories": [],
@@ -3282,6 +3472,33 @@
       ],
       "primaryCategory": "UNCLASSIFIED",
       "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "labucq--LB11204",
+      "brand": "LABUCQ",
+      "sourceCategories": [
+        "Shop All"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "labucq--LB15203",
+      "brand": "LABUCQ",
+      "sourceCategories": [
+        "Shop All"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "labucq--LB19211",
+      "brand": "LABUCQ",
+      "sourceCategories": [
+        "Shop All"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
     },
     {
       "modelFamilyId": "le-monde-beryl--id-shopify-le-monde-beryl-agnes-sabot-nougat-leather-cream-shearling-unclassified-shearling",
@@ -3577,6 +3794,42 @@
       "reason": "CONFLICTING_SOURCE_CATEGORIES"
     },
     {
+      "modelFamilyId": "prada--1D766N_070_F_010",
+      "brand": "PRADA",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "prada--1E631O_3KDP_F_G045",
+      "brand": "PRADA",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "prada--1E706O_055_F_035",
+      "brand": "PRADA",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "prada--1S715N_JFT_F_ZG50",
+      "brand": "PRADA",
+      "sourceCategories": [
+        "Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "GENERIC_SOURCE_CATEGORY"
+    },
+    {
       "modelFamilyId": "sophia-webster--id-shopify-sophia-webster-my-book-oh-my-gosh-i-love-your-shoes-unclassified-base",
       "brand": "SOPHIA WEBSTER",
       "sourceCategories": [
@@ -3851,6 +4104,14 @@
       "proposedMapping": null
     },
     {
+      "sourceCategory": "Platforms & Wedges",
+      "count": 7,
+      "brands": [
+        "AQUAZZURA"
+      ],
+      "proposedMapping": null
+    },
+    {
       "sourceCategory": "Silver Flats",
       "count": 6,
       "brands": [
@@ -3887,6 +4148,14 @@
       "count": 5,
       "brands": [
         "PAZZION"
+      ],
+      "proposedMapping": null
+    },
+    {
+      "sourceCategory": "Boat Shoes",
+      "count": 4,
+      "brands": [
+        "BOBBIES"
       ],
       "proposedMapping": null
     },
@@ -3963,6 +4232,14 @@
       "proposedMapping": null
     },
     {
+      "sourceCategory": "WOMAN_SHOES_SANDALS_AND_MULES",
+      "count": 3,
+      "brands": [
+        "GIANVITO ROSSI"
+      ],
+      "proposedMapping": null
+    },
+    {
       "sourceCategory": "New In",
       "count": 2,
       "brands": [
@@ -4019,44 +4296,20 @@
         "PAZZION"
       ],
       "proposedMapping": null
-    },
-    {
-      "sourceCategory": "Handbags and Shoes",
-      "count": 2,
-      "brands": [
-        "PROENZA SCHOULER"
-      ],
-      "proposedMapping": null
-    },
-    {
-      "sourceCategory": "shoes_taxes-exclusion",
-      "count": 2,
-      "brands": [
-        "PROENZA SCHOULER"
-      ],
-      "proposedMapping": null
-    },
-    {
-      "sourceCategory": "FALL WINTER 25/26 - SHOES",
-      "count": 2,
-      "brands": [
-        "AMINA MUADDI"
-      ],
-      "proposedMapping": null
     }
   ],
   "visualCounts": {
-    "tumu": 19930,
-    "babet": 1951,
-    "loafer": 1445,
-    "topuklu": 3046,
-    "sandal": 5302,
-    "mule": 1713,
-    "bot-cizme": 4135,
-    "sneaker": 1643,
-    "espadril": 165,
-    "oxford-derby": 38,
-    "clog": 111,
-    "diger": 381
+    "tumu": 22493,
+    "babet": 2193,
+    "loafer": 1660,
+    "topuklu": 3437,
+    "sandal": 5976,
+    "mule": 1818,
+    "bot-cizme": 4906,
+    "sneaker": 1738,
+    "espadril": 193,
+    "oxford-derby": 48,
+    "clog": 115,
+    "diger": 409
   }
 }
