@@ -9,6 +9,7 @@ import {
 import { isColorSwatchImage } from "../gallery";
 import { groupColorwaysIntoModelCards } from "../families";
 import {
+  JACQUEMUS_PROBE_URLS,
   collectJacquemusWomensShoes,
   isJacquemusStorefrontBlocked,
 } from "../jacquemus";
@@ -341,12 +342,38 @@ describe("Salesforce Commerce women's footwear adapters", () => {
     expect(catalog.status).not.toBe("FULL");
     expect(catalog.accepted).toHaveLength(0);
     expect(catalog.families).toHaveLength(0);
-    expect(catalog.attempts?.length).toBeGreaterThan(1);
+    expect(catalog.attempts).toHaveLength(1);
+    expect(catalog.pagesVisited).toEqual([JACQUEMUS_PROBE_URLS[0]]);
     expect(decideSalesforcePublish({
       previousAccepted: null,
       status: catalog.status,
       acceptedFootwear: 0,
     }).publish).toBe(false);
+  });
+
+  it.each([
+    [401, ""],
+    [403, ""],
+    [429, ""],
+    [200, "<title>Verify you are human</title>"],
+    [200, "<title>Vérifiez que vous êtes un humain</title>"],
+    [200, "<title>Vercel Security Checkpoint</title>"],
+    [200, "<title>Just a moment...</title>"],
+  ] as const)("stops Jacquemus requests immediately at HTTP %s %s", async (status, html) => {
+    const calls: string[] = [];
+    const catalog = await collectJacquemusWomensShoes({
+      async fetchText(url) {
+        calls.push(url);
+        if (calls.length === 1) return { ok: true, status: 200, text: "<title>Jacquemus</title>", url };
+        return { ok: status === 200, status, text: html, url };
+      },
+    }, { collectedAt: discoveredAt });
+    expect(calls).toEqual(JACQUEMUS_PROBE_URLS.slice(0, 2));
+    expect(catalog.pagesVisited).toEqual(calls);
+    expect(catalog.attempts?.at(-1)?.status).toBe(status);
+    expect(catalog.status).toBe("BLOCKED");
+    expect(catalog.paginationExhausted).toBe(false);
+    expect(catalog.accepted).toEqual([]);
   });
 
   it("never treats a blocked source as a full catalog", () => {
