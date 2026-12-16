@@ -19,11 +19,11 @@ describe("weekly sample selections", () => {
 
   it("shows the latest week first", () => {
     const parsed = parseWeeklySelections([
-      { ...weeklySelections[0], date: "2026-12-02" },
-      { ...weeklySelections[0], date: "2026-12-09", title: "9 Aralık 2026" },
+      { ...weeklySelections[0], date: "2026-11-25" },
+      { ...weeklySelections[0], date: "2026-12-02", title: "2 Aralık 2026" },
     ]);
 
-    expect(parsed.map((selection) => selection.date)).toEqual(["2026-12-09", "2026-12-02"]);
+    expect(parsed.map((selection) => selection.date)).toEqual(["2026-12-02", "2026-11-25"]);
   });
 
   it("requires a named curator and two independent sources for each new idea", () => {
