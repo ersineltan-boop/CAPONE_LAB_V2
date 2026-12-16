@@ -21,7 +21,7 @@ export interface SampleIdea {
   brand: string;
   sourceUrl: string;
   imageUrl: string;
-  priority?: 1 | 2 | 3;
+  imageUrls?: string[];
   reason?: string;
   evidence?: SampleEvidence[];
   relatedModels?: RelatedSampleModel[];
@@ -92,7 +92,9 @@ function isSampleIdea(value: unknown): value is SampleIdea {
     typeof idea.brand === "string" &&
     isHttpsUrl(idea.sourceUrl) &&
     isHttpsUrl(idea.imageUrl) &&
-    (idea.priority === undefined || [1, 2, 3].includes(idea.priority)) &&
+    (idea.imageUrls === undefined || (Array.isArray(idea.imageUrls) && idea.imageUrls.length >= 1 && idea.imageUrls.length <= 4 &&
+      idea.imageUrls.every(isHttpsUrl) && new Set(idea.imageUrls).size === idea.imageUrls.length &&
+      !idea.imageUrls.includes(idea.imageUrl!))) &&
     (idea.relatedModels === undefined || hasCuratedRelated(idea.relatedModels, idea.sourceUrl!))
   );
 }

@@ -9,8 +9,8 @@ describe("weekly sample selections", () => {
     for (const selection of weeklySelections) {
       expect(selection.ideas).toHaveLength(10);
       expect(new Set(selection.ideas.map((idea) => idea.sourceUrl)).size).toBe(10);
-      expect(selection.ideas.filter((idea) => idea.priority)).toHaveLength(3);
-      expect(selection.ideas.map((idea) => idea.priority).filter(Boolean).sort()).toEqual([1, 2, 3]);
+      expect(selection.ideas.every((idea) => idea.imageUrls?.length === 2)).toBe(true);
+      expect(selection.ideas.every((idea) => idea.imageUrls?.every((url) => url.startsWith("https://")))).toBe(true);
       expect(selection.ideas.every((idea) => idea.colors.length === 2)).toBe(true);
       expect(selection.ideas.every((idea) => idea.sourceUrl.startsWith("https://"))).toBe(true);
       expect(selection.ideas.every((idea) => idea.imageUrl.startsWith("https://"))).toBe(true);
@@ -26,12 +26,21 @@ describe("weekly sample selections", () => {
     expect(parsed.map((selection) => selection.date)).toEqual(["2026-12-02", "2026-11-25"]);
   });
 
-  it("keeps two editions of the same week independently selectable", () => {
-    const published = weeklySelections.find((item) => item.date === "2026-12-16" && !item.edition)!;
-    const trial = weeklySelections.find((item) => item.edition === "deneme")!;
-    expect(selectionKey(published)).toBe("2026-12-16");
-    expect(selectionKey(trial)).toBe("2026-12-16:deneme");
-    expect(() => parseWeeklySelections([trial, trial])).toThrow();
+  it("keeps only the December 16 selection without a trial label", () => {
+    expect(weeklySelections).toHaveLength(1);
+    expect(weeklySelections[0]!.title).toBe("16 Aralık 2026");
+    expect(selectionKey(weeklySelections[0]!)).toBe("2026-12-16");
+    expect(() => parseWeeklySelections([weeklySelections[0], weeklySelections[0]])).toThrow();
+  });
+
+  it("rejects duplicate or non-HTTPS gallery images", () => {
+    const selection = weeklySelections[0]!;
+    const withImages = (imageUrls: string[]) => [{
+      ...selection,
+      ideas: [{ ...selection.ideas[0], imageUrls }, ...selection.ideas.slice(1)],
+    }];
+    expect(() => parseWeeklySelections(withImages([selection.ideas[0]!.imageUrl]))).toThrow();
+    expect(() => parseWeeklySelections(withImages(["http://example.com/image.jpg"]))).toThrow();
   });
 
   it("requires a named curator and two independent sources for each new idea", () => {
