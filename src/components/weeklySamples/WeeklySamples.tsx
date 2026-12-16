@@ -44,49 +44,50 @@ function SampleCard({ idea, saved, onToggleSaved }: {
   onToggleSaved: () => void;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
   const [showRelated, setShowRelated] = useState(false);
+  const photos = [idea.imageUrl, ...(idea.imageUrls ?? [])];
 
   return (
     <article className="group overflow-hidden border border-line bg-white/40 transition-colors hover:border-ink">
-      <a
-        href={idea.sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${idea.brand} resmî ürün sayfası`}
-        className="block"
-      >
-        <div className="relative aspect-[5/4] overflow-hidden bg-cream">
-          {imageFailed ? (
-            <ImagePlaceholder alt={idea.brand} label="Görsel açılamadı" />
-          ) : (
-            <img
-              src={idea.imageUrl}
-              alt={`${idea.brand} ürün görseli`}
-              loading="lazy"
-              decoding="async"
-              onError={() => setImageFailed(true)}
-              className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
-            />
-          )}
-          {idea.priority ? (
-            <span className="absolute left-3 top-3 bg-ink px-2 py-1 text-[9px] uppercase tracking-[0.16em] text-cream">
-              Öncelik {idea.priority}
-            </span>
-          ) : null}
+      <div className="relative aspect-[5/4] overflow-hidden bg-cream">
+        {imageFailed ? (
+          <ImagePlaceholder alt={idea.brand} label="Görsel açılamadı" />
+        ) : (
+          <img
+            src={photos[activeImage]}
+            alt={`${idea.brand} ${idea.model} · Görsel ${activeImage + 1}`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-contain object-center"
+          />
+        )}
+      </div>
+      {photos.length > 1 ? (
+        <div className="flex gap-2 border-b border-line p-3" aria-label={`${idea.model} fotoğrafları`}>
+          {photos.map((photo, index) => (
+            <button key={photo} type="button" aria-label={`Görsel ${index + 1} / ${photos.length}`}
+              aria-pressed={activeImage === index}
+              onClick={() => { setActiveImage(index); setImageFailed(false); }}
+              className={`h-16 w-16 shrink-0 border bg-cream p-1 ${activeImage === index ? "border-ink" : "border-line hover:border-ink"}`}>
+              <img src={photo} alt="" loading="lazy" className="h-full w-full object-contain" />
+            </button>
+          ))}
         </div>
-      </a>
+      ) : null}
 
       <div className="space-y-3 p-4">
         <div>
           <p className="text-[9px] uppercase tracking-[0.16em] text-ink-faint">{idea.brand}</p>
           <h3 className="mt-1 font-serif text-xl tracking-wide text-ink">{idea.model}</h3>
         </div>
-        <p className="text-[11px] leading-relaxed text-ink-muted">{idea.detail}</p>
-        <div className="border-l-2 border-line pl-3 text-[11px] leading-relaxed text-ink-muted">
-          <p className="font-medium text-ink">Neden seçildi?</p>
+        <p className="text-xs leading-5 text-ink-muted">{idea.detail}</p>
+        <div className="border-l-2 border-ink pl-3 text-sm leading-6 text-ink">
+          <p className="font-semibold text-ink">Neden seçildi?</p>
           <p>{idea.reason || "Bu eski seçki için gerekçe kaydı bulunmuyor."}</p>
           {idea.evidence && idea.evidence.length > 0 ? (
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-muted">
               {idea.evidence.map((source) => (
                 <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer"
                   className="underline underline-offset-2">{source.label}</a>
@@ -136,7 +137,7 @@ export default function WeeklySamples() {
             Haftalık Numune Seçkisi
           </h2>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-ink-muted">
-            Kadın ayakkabısı geliştirme fikirleri · Görüntülenen seçki: {selection.title} · {selection.edition ? "Araştırma tarihi" : "Kaynak kataloğu"} {selection.catalogDate}
+            Kadın ayakkabısı geliştirme fikirleri · {selection.title} · Araştırma tarihi {selection.catalogDate}
           </p>
         </div>
 
@@ -159,13 +160,13 @@ export default function WeeklySamples() {
       </div>
 
       <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">
-        Hazırlayan: {selection.selectedBy || "Bu eski seçki için kayıt yok"}. Geliştirme önerileridir; öncelikler numune siparişi anlamına gelmez. Kaydedilen fikirler Kaydettiklerim ekranında görünür. Üye girişiyle kayıtlar hesapla eşitlenir; girişsiz kayıtlar bu cihazda kalır.
+        Hazırlayan: {selection.selectedBy || "Bu eski seçki için kayıt yok"}. Geliştirme önerileridir; numune siparişi anlamına gelmez. Kaydedilen fikirler Kaydettiklerim ekranında görünür. Üye girişiyle kayıtlar hesapla eşitlenir; girişsiz kayıtlar bu cihazda kalır.
       </p>
 
       <section aria-label="Trend kaynakları" className="mb-8 border border-line bg-white/40 p-4 sm:p-5">
         <h3 className="font-serif text-lg">Trend kaynakları ve seçim yöntemi</h3>
         <p className="mt-1 max-w-3xl text-xs leading-relaxed text-ink-muted">
-          Defile detaylarını arama ilgisi ve ürün örnekleriyle karşılaştırıyoruz. Yeni seçkilerde her fikrin kısa gerekçesi, iki ayrı kaynaktan kanıtı ve resmî ürün referansı gösterilir. Aşağıdakiler takip planıdır; listedeki her kaynak bu eski seçkide kullanılmış sayılmaz.
+          Defile detaylarını arama ilgisi ve ürün örnekleriyle karşılaştırıyoruz. Yeni seçkilerde her fikrin kısa gerekçesi, iki ayrı kaynaktan kanıtı ve resmî ürün referansı gösterilir. Aşağıdakiler takip planıdır; listedeki her kaynak bu seçkide kullanılmış sayılmaz.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TREND_SOURCES.map((source) => (
