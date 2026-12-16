@@ -8,6 +8,15 @@ import { useSavedSampleUrls } from "./sampleSaves";
 import ImagePlaceholder from "../radar/ImagePlaceholder";
 import { weeklySelections, type SampleIdea } from "./selections";
 
+const TREND_SOURCES = [
+  { name: "Tagwalk", url: "https://www.tag-walk.com/", use: "Defile, model ve detay taraması", rhythm: "Haftalık" },
+  { name: "Vogue Runway", url: "https://www.vogue.com/fashion-shows", use: "Koleksiyon ve ayakkabı görünümleri", rhythm: "Haftalık" },
+  { name: "The Impression", url: "https://theimpression.com/", use: "Defile ve sektör bağlamı", rhythm: "Haftalık" },
+  { name: "Pinterest Trends", url: "https://trends.pinterest.com/", use: "Arama ilgisi ve renk ipuçları", rhythm: "Haftalık" },
+  { name: "Google Trends", url: "https://trends.google.com/trends/", use: "Arama ilgisi karşılaştırması", rhythm: "Haftalık" },
+  { name: "Lyst Index", url: "https://www.lyst.com/the-lyst-index/", use: "Çeyreklik talep kontrolü", rhythm: "Çeyreklik" },
+] as const;
+
 const RELATED: { match: RegExp; category: VisualMappedCategoryId; terms: string[] }[] = [
   { match: /tekne/i, category: "loafer", terms: ["boat", "deck", "moccasin"] },
   { match: /kapalı topuklu/i, category: "topuklu", terms: ["glove", "pump"] },
@@ -114,6 +123,18 @@ function SampleCard({ idea, saved, onToggleSaved }: {
           <h3 className="mt-1 font-serif text-xl tracking-wide text-ink">{idea.model}</h3>
         </div>
         <p className="text-[11px] leading-relaxed text-ink-muted">{idea.detail}</p>
+        <div className="border-l-2 border-line pl-3 text-[11px] leading-relaxed text-ink-muted">
+          <p className="font-medium text-ink">Neden seçildi?</p>
+          <p>{idea.reason || "Bu eski seçki için gerekçe kaydı bulunmuyor."}</p>
+          {idea.evidence && idea.evidence.length > 0 ? (
+            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+              {idea.evidence.map((source) => (
+                <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer"
+                  className="underline underline-offset-2">{source.label}</a>
+              ))}
+            </div>
+          ) : null}
+        </div>
         <p className="text-[10px] text-ink">
           <span className="font-medium uppercase tracking-[0.12em]">Renkler</span>
           {` · ${idea.colors.join(" / ")}`}
@@ -154,7 +175,7 @@ export default function WeeklySamples() {
             Haftalık Numune Seçkisi
           </h2>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-ink-muted">
-            Kadın ayakkabısı geliştirme fikirleri · Son yayımlanan seçki: {selection.title} · Kaynak kataloğu {selection.catalogDate}
+            Kadın ayakkabısı geliştirme fikirleri · Görüntülenen seçki: {selection.title} · Kaynak kataloğu {selection.catalogDate}
           </p>
         </div>
 
@@ -176,7 +197,26 @@ export default function WeeklySamples() {
         ) : null}
       </div>
 
-      <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">Bu seçki geliştirme önerileridir; seçen kişi veya onay kaydı tutulmamıştır. Öncelikler öneridir, numune siparişi değildir. Kaydettiğin fikirler Kaydettiklerim ekranında görünür. Üye girişiyle kaydedilenler hesapla eşitlenir; girişsiz kayıtlar bu cihazda kalır.</p>
+      <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">
+        Hazırlayan: {selection.selectedBy || "Bu eski seçki için kayıt yok"}. Geliştirme önerileridir; öncelikler numune siparişi anlamına gelmez. Kaydedilen fikirler Kaydettiklerim ekranında görünür. Üye girişiyle kayıtlar hesapla eşitlenir; girişsiz kayıtlar bu cihazda kalır.
+      </p>
+
+      <section aria-label="Trend kaynakları" className="mb-8 border border-line bg-white/40 p-4 sm:p-5">
+        <h3 className="font-serif text-lg">Trend kaynakları ve seçim yöntemi</h3>
+        <p className="mt-1 max-w-3xl text-xs leading-relaxed text-ink-muted">
+          Defile detaylarını arama ilgisi ve ürün örnekleriyle karşılaştırıyoruz. Yeni seçkilerde her fikrin kısa gerekçesi, iki ayrı kaynaktan kanıtı ve resmî ürün referansı gösterilir. Aşağıdakiler takip planıdır; listedeki her kaynak bu eski seçkide kullanılmış sayılmaz.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {TREND_SOURCES.map((source) => (
+            <li key={source.name} className="border-t border-line pt-2 text-xs">
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">{source.name}</a>
+              <span className="ml-2 text-[10px] text-ink-faint">{source.rhythm}</span>
+              <p className="mt-1 text-ink-muted">{source.use}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-[11px] text-ink-muted">Bazı sayfalarda üyelik veya kullanım sınırı olabilir. Kapalı içeriğe erişim varmış gibi kaynak gösterilmez.</p>
+      </section>
 
       {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
       <p className="mb-4 text-xs text-ink-muted">{teamEnabled ? "Üye hesabıyla kayıt açık." : "Girişsiz kullanım: kayıtlar yalnızca bu cihazda."}</p>
