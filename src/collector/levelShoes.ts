@@ -263,13 +263,39 @@ export function extractLevelShoesFootwearCategories(
 }
 
 interface LevelShoesListingProduct {
+  id?: number;
+  vpn?: string;
   name?: string;
   brandName?: string;
   imagePreviewGallery?: Array<{ url?: string }>;
-  action?: { url?: string; urlPath?: string; urlSlug?: string };
-  analytics?: { gender?: string; brand?: string; category1?: string; category2?: string; category3?: string };
+  action?: { url?: string; urlPath?: string; urlSlug?: string; type?: string; vpn?: string };
+  analytics?: { gender?: string; brand?: string; category1?: string; category2?: string; category3?: string; sku?: string; productGroupID?: string };
   bottomBadges?: Array<{ text?: string }>;
   color?: string;
+}
+
+export interface LevelShoesListing {
+  products: LevelShoesListingProduct[];
+  pagination?: { page?: number; size?: number; totalCount?: number };
+  urlPath?: string;
+  analytics?: { categoryPath?: string };
+}
+
+export function levelShoesAccessChallenge(html: string): boolean {
+  // A full challenge interstitial can be larger than the common short HTML check.
+  return isAntiBotHtml(html, 200) ||
+    /<title[^>]*>\s*(?:just a moment|access denied|attention required|human verification|security check|captcha)|verify (?:that )?you are human|please complete the security check/i.test(html);
+}
+
+export function levelShoesListing(html: string): LevelShoesListing | null {
+  const props = parseNextDataJson(html)?.props as {
+    pageProps?: { countryCode?: string; languageCode?: string; __APOLLO_STATE__?: { ROOT_QUERY?: Record<string, unknown> } };
+  } | undefined;
+  const page = props?.pageProps;
+  if ((page?.countryCode && page.countryCode !== "ae") || (page?.languageCode && page.languageCode !== "en")) return null;
+  const lists = Object.entries(page?.__APOLLO_STATE__?.ROOT_QUERY ?? {})
+    .filter(([key, item]) => key.startsWith("_productList:") && Array.isArray((item as LevelShoesListing)?.products));
+  return lists.length === 1 ? lists[0]![1] as LevelShoesListing : null;
 }
 
 export function productsFromApolloState(
@@ -558,6 +584,7 @@ export async function collectLevelShoes(options?: {
   enrichDetails?: boolean;
   maxDetailPages?: number;
   maxDurationMs?: number;
+  requireStorefront?: boolean;
 }): Promise<LevelShoesCollectResult> {
   const discoveredAt = new Date().toISOString();
   const maxPages = options?.maxPagesPerListing ?? MAX_PAGES_PER_LISTING;
@@ -566,22 +593,25 @@ export async function collectLevelShoes(options?: {
   let method = "nextjs-apollo-listing";
 
   const root = await fetchText(LEVEL_SHOES_FOOTWEAR_ROOT, { delayMs: 400 });
+  if ((root.ok || root.status === 503) && levelShoesAccessChallenge(root.text)) {
+    return emptyFailed("Level Shoes access blocked by a challenge at the women's shoes root", method, "Source blocked the listing with an anti-bot challenge.", 1);
+  }
   if (!root.ok) {
     return emptyFailed(root.error ?? `HTTP ${root.status}`, method, "Women's shoes root was not accessible.");
   }
-  if (isAntiBotHtml(root.text, root.status)) {
-    return emptyFailed("Level Shoes access blocked by a challenge at the women's shoes root", method, "Source blocked the listing with an anti-bot challenge.", 1);
-  }
 
-  const nextData = parseNextDataJson(root.text);
-  const pageProps = (nextData?.props as { pageProps?: Record<string, unknown> } | undefined)?.pageProps;
-  const apollo = pageProps?.__APOLLO_STATE__ as Record<string, unknown> | undefined;
-  const query = apollo?.ROOT_QUERY as Record<string, unknown> | undefined;
-  const listingState = Object.values(query ?? {}).find(value => value && typeof value === "object" &&
-    Array.isArray((value as {products?: unknown}).products)) as {products: LevelShoesListingProduct[]; pagination?: {page?: number;size?: number;totalCount?: number}} | undefined;
+  const listingState = levelShoesListing(root.text);
+  if (root.url !== LEVEL_SHOES_FOOTWEAR_ROOT || (listingState?.urlPath && listingState.urlPath !== "women/shoes.html")) {
+    return emptyFailed("Level Shoes unexpected storefront URL", method, "Women's shoes root was not verified.", 1);
+  }
   if (listingState?.pagination && Number.isInteger(listingState.pagination.totalCount)) {
     return collectLevelShoesStorefrontPages(listingState, discoveredAt, maxPages, options?.maxDurationMs ?? 20 * 60_000);
   }
+  if (options?.requireStorefront) {
+    return emptyFailed("Level Shoes storefront metadata missing", method, "Women's shoes total was not verified.", 1);
+  }
+  const nextData = parseNextDataJson(root.text);
+  const pageProps = (nextData?.props as { pageProps?: Record<string, unknown> } | undefined)?.pageProps;
   const menuCategories = pageProps?.menuCategories ?? [];
   const fromMenu = extractLevelShoesFootwearCategories(menuCategories);
   const listings = [
@@ -643,9 +673,9 @@ export async function collectLevelShoes(options?: {
   );
 }
 
-/** The current storefront hydrates later pages through its public REST listing. */
+/** Stay on the public www storefront. A larger page-zero snapshot is not another page. */
 async function collectLevelShoesStorefrontPages(
-  first: {products: LevelShoesListingProduct[]; pagination?: {page?: number;size?: number;totalCount?: number}},
+  first: LevelShoesListing,
   now: string,
   maxPages: number,
   maxDurationMs: number,
@@ -658,19 +688,23 @@ async function collectLevelShoesStorefrontPages(
   const errors: string[] = [];
   let pages = 0;
   let state = first;
-  if (!size || first.pagination?.page !== 0) errors.push("Level Shoes initial pagination metadata invalid");
+  if (!size || size < 1 || !Number.isSafeInteger(size) || !Number.isSafeInteger(total) ||
+      total < 1 || first.pagination?.page !== 0) errors.push("Level Shoes initial pagination metadata invalid");
   for (let page = 0; size && page < Math.min(Math.ceil(total / size), maxPages) && !errors.length; page++) {
     if (Date.now() >= deadline) { errors.push("Level Shoes collection time budget exhausted"); break; }
     if (page > 0) {
-      // Same documented request used by the source's shipped Web product-list component.
-      const url = `https://api.levelshoes.com/catalog/ae/en/products/urlPath/v1?urlPath=women/shoes.html&groupID=null&museTier=0&page=${page}&count=${size}&genderType=women`;
-      const response = await fetchText(url, {delayMs: 800, headers: {"x-level-platform": "Web"}});
-      if (!response.ok) { errors.push(`Level Shoes page ${page + 1}: storefront pagination API HTTP ${response.status}`); break; }
-      if (response.text.trimStart().startsWith("<") && isAntiBotHtml(response.text, response.status)) {
+      const url = `${LEVEL_SHOES_FOOTWEAR_ROOT}?page=${page + 1}`;
+      const response = await fetchText(url, {delayMs: 1000});
+      if ((response.ok || response.status === 503) && levelShoesAccessChallenge(response.text)) {
         errors.push(`Level Shoes access blocked by a challenge on page ${page + 1}`);
         break;
       }
-      try {state = JSON.parse(response.text);} catch {errors.push(`Level Shoes page ${page + 1}: invalid storefront JSON`); break;}
+      if (!response.ok) { errors.push(`Level Shoes page ${page + 1}: HTTP ${response.status}`); break; }
+      const listing = levelShoesListing(response.text);
+      if (response.url !== url || !listing || (listing.urlPath && listing.urlPath !== "women/shoes.html")) {
+        errors.push(`Level Shoes page ${page + 1}: unexpected storefront listing`); break;
+      }
+      state = listing;
     }
     const metadata = state?.pagination;
     if (!metadata || !Number.isInteger(metadata.page) || !Number.isInteger(metadata.totalCount) ||
@@ -682,11 +716,13 @@ async function collectLevelShoesStorefrontPages(
       errors.push(`Level Shoes storefront returned wrong page: requested index ${page}, received ${metadata.page}`);
       break;
     }
-    if (metadata.totalCount !== total || metadata.size !== size) {
+    // The last page can report its actual row count. Never allow a short middle
+    // page, changed source total, or a gap in the returned product identities.
+    const expectedCount = Math.min(size, total - page * size);
+    if (metadata.totalCount !== total || (metadata.size !== size && metadata.size !== expectedCount)) {
       errors.push(`Level Shoes page ${page + 1}: storefront snapshot changed (total ${total} → ${metadata.totalCount}, page size ${size} → ${metadata.size})`);
       break;
     }
-    const expectedCount = Math.min(size, total - page * size);
     if (state.products.length !== expectedCount) {
       errors.push(`Level Shoes page ${page + 1}: expected ${expectedCount} products, received ${state.products.length}`); break;
     }
@@ -702,7 +738,7 @@ async function collectLevelShoesStorefrontPages(
   const complete = errors.length === 0 && seen.size === total && pages === Math.ceil(total / (size || 1));
   if (!complete && !errors.length) errors.push(`Level Shoes collected ${seen.size}/${total}; page cap ${maxPages}`);
   return finalizeResult(products, [{url: LEVEL_SHOES_FOOTWEAR_ROOT,name: "Shoes"}], pages, total, errors,
-    "nextjs-storefront-rest-pagination", complete);
+    "nextjs-public-storefront-pagination", complete);
 }
 
 function emptyFailed(

@@ -1,0 +1,42 @@
+name: Verify marketplaces against released archive
+on:
+  push:
+    branches: ["staging/dec16-three-shops-r1"]
+permissions:
+  contents: write
+jobs:
+  verify-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      NODE_OPTIONS: --max-old-space-size=5096
+      CAPONE_REFRESH_MARKETPLACES: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "e9f2aa60c04e5f5e23be55fe3cd73d96926cc67a"
+          git reset --mixed "e9f2aa60c04e5f5e23be55fe3cd73d96926cc67a"
+          npm ci
+          node --import tsx scripts/refresh-archive-handoff.ts hydrate
+      - name: Verify evidence and protect the archive
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/reconcile-scoped-delivery.ts
+      - name: Save validated data to a new review branch only
+        run: |
+          set -euo pipefail
+          git diff --cached --name-only --no-renames | head -n 10 || true
+          if git diff --cached --name-only --no-renames | grep -vE '^data/multibrand/model-families/(marketplace-refresh-status.json|marketplaces/(level-shoes|farfetch|24s)(\.json|/.+\.json))$'; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh marketplaces against verified production archive"
+          git push origin HEAD:refs/heads/review/dec16-three-shops-r1
+          echo "DELIVERY=$(git rev-parse HEAD)"
+

@@ -3,8 +3,30 @@ import { evaluateFootwearProduct } from './footwearGate';
 import type { PilotProduct } from './types';
 import {withExplicitMarketplaceTaxonomy} from './marketplaceTaxonomy';
 import type {SourceNativeCategory} from '../source/types';
+import type {MarketplaceRefreshCandidate} from '../marketplaces/automation';
+import type {VerifiedCategoryScope} from '../marketplaces/verifiedCategoryScopes';
+import {isExcludedMarketplaceBrand} from '../marketplaces/marketplacePolicy';
+import {mergeProductCatalog} from './mergeProducts';
 
 const SOURCE = 'https://www.24s.com/en-us/women/shoes';
+// Native IDs differ from the storefront slugs. Only advertise scopes when both
+// identifiers and the link appear on the official women's footwear page.
+const CATEGORY_IDS = new Map([
+  ['ballet-pumps','women_shoes_ballet_pumps'], ['boots-ankle-boots','women_shoes_boots_and_booties'],
+  ['oxfords-derbies','women_shoes_brogues'], ['espadrilles','women_shoes_espadrilles'],
+  ['loafers','women_shoes_loafers_slippers'], ['mary-janes','women_shoes_mary_janes'],
+  ['pumps','women_shoes_pumps'], ['sandals-slides','women_shoes_sandals'], ['sneakers','women_shoes_sneakers'],
+]);
+export const VERIFIED_24S_URLS = new Set([...CATEGORY_IDS.keys()].map(slug=>SOURCE+'/'+slug));
+
+export function has24SCategoryIdentity(product:PilotProduct, url:string):boolean {
+  const sku=product.productUrl.match(/^https:\/\/www\.24s\.com\/en-us\/[a-zA-Z0-9-]+_([A-Z0-9]{11})$/)?.[1];
+  const slug=url.slice(SOURCE.length+1);
+  return !!sku && product.variants?.some(variant=>variant.sku===sku)===true &&
+    !product.hasNewBadge && !product.isNewArrivalsCollection &&
+    (product.sourceCategories??[]).some(c=>c.categoryId===slug && c.categoryUrl===url);
+}
+type Listing = {sorted?:boolean; category?:SourceNativeCategory};
 interface Hit {
   objectID: string; title: string; brand: string; productSlug: string;
   color?: string; images: Record<string, string>;
@@ -39,12 +61,27 @@ function apply24SProductCategory(product:PilotProduct,category:SourceNativeCateg
     sourceCategoryPath:category.categoryPath,sourceCategoryUrl:category.categoryUrl,
     sourceCategories:[category]};
 }
-export function parse24SPage(html: string, discoveredAt = new Date().toISOString()) {
+export function parse24SPage(html: string, discoveredAt = new Date().toISOString(), listing:Listing={}) {
   const match = html.match(/<script\b[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
   if (!match) throw new Error('24S storefront state missing');
   const plp = JSON.parse(match[1]).props?.pageProps?.initialState?.plp;
-  if (plp?.universe !== 'women' || plp?.idCategory !== 'women_shoes' || !Array.isArray(plp.hits)) {
+  const native=listing.category;
+  const expectedId=native ? CATEGORY_IDS.get(native.categoryId) : 'women_shoes';
+  if (!expectedId || plp?.universe !== 'women' || plp?.idCategory !== expectedId || !Array.isArray(plp.hits)) {
     throw new Error('24S response is not the women shoes catalog');
+  }
+  if (listing.sorted && plp.currentActiveFilters?.orderBy!=='date_desc') throw new Error('24S listing sort changed');
+  const advertised:SourceNativeCategory[]=[];
+  if (!native && plp.page===0 && Array.isArray(plp.hierarchy)) {
+    const children=plp.hierarchy.find((item:{id:string})=>item.id==='women_shoes')?.children;
+    for (const child of Array.isArray(children)?children:[]) {
+      const {slug,id,label}=child;
+      const path='/en-us/women/shoes/'+slug;
+      if (!CATEGORY_IDS.has(slug) || CATEGORY_IDS.get(slug)!==id || child.treePaths?.en!=='women/shoes/'+slug ||
+          typeof label!=='string' || !label || !html.includes('href="'+path+'"') ||
+          advertised.some(entry=>entry.categoryId===slug)) continue;
+      advertised.push({categoryId:slug,categoryName:label,categoryPath:path,categoryUrl:SOURCE+'/'+slug});
+    }
   }
   if (!Number.isInteger(plp.page) || !Number.isInteger(plp.nbPages) || plp.nbPages < 1 || !Number.isInteger(plp.nbHits)) {
     throw new Error('24S pagination metadata missing');
@@ -78,11 +115,16 @@ export function parse24SPage(html: string, discoveredAt = new Date().toISOString
       variants: [{title: hit.title, color: hit.color ?? null, sku: hit.objectID, images}],
     }));
   }
-  return {page: plp.page as number, pages: plp.nbPages as number, total: plp.nbHits as number,
+  if(native) for(const product of products) {
+    if(product.category==='OTHER_FOOTWEAR') product.category=DETAIL_CATEGORY_LEGACY[native.categoryId]??product.category;
+    Object.assign(product, {sourceCategoryId:native.categoryId, sourceCategoryName:native.categoryName,
+      sourceCategoryPath:native.categoryPath, sourceCategoryUrl:native.categoryUrl, sourceCategories:[native]});
+  }
+  return {advertised, page: plp.page as number, pages: plp.nbPages as number, total: plp.nbHits as number,
     products, rejected, excluded, rawIds: (plp.hits as Hit[]).map(hit => hit.objectID)};
 }
 
-export async function collect24S(http = fetchText, maxPages = 100) {
+export async function collect24S(http = fetchText, maxPages = 100, listing:Listing={}) {
   const products = new Map<string, PilotProduct>();
   const ids = new Set<string>();
   const errors: string[] = [];
@@ -90,8 +132,14 @@ export async function collect24S(http = fetchText, maxPages = 100) {
   const excluded = new Set<string>();
   let total = 0, pages = 1, traversed = 0;
   let accessStopped = false;
+  let advertised: SourceNativeCategory[]=[];
+  const base=listing.category?.categoryUrl ?? SOURCE;
+  if (listing.category && (!VERIFIED_24S_URLS.has(base) || base!==SOURCE+'/'+listing.category.categoryId)) throw new Error('Invalid 24S category URL');
   for (let page = 0; page < pages && page < maxPages; page++) {
-    const response = await http(page === 0 ? SOURCE : `${SOURCE}?page=${page + 1}`);
+    const url=new URL(base);
+    if(listing.sorted) url.searchParams.set('orderBy','date_desc');
+    if(page>0) url.searchParams.set('page',String(page+1));
+    const response = await http(url.href);
     if ([401, 403, 429].includes(response.status)) {
       accessStopped = true;
       errors.push(`page ${page + 1}: HTTP ${response.status}`);
@@ -104,7 +152,9 @@ export async function collect24S(http = fetchText, maxPages = 100) {
     }
     if (!response.ok) { errors.push(`page ${page + 1}: HTTP ${response.status}`); break; }
     try {
-      const parsed = parse24SPage(response.text);
+      if (response.url!==url.href) throw new Error('24S listing redirected');
+      const parsed = parse24SPage(response.text,undefined,listing);
+      if (page===0) advertised=parsed.advertised;
       if (parsed.page !== page) throw new Error('pagination returned the wrong page');
       if (page > 0 && (parsed.total !== total || parsed.pages !== pages)) throw new Error('catalog changed during pagination');
       total = parsed.total; pages = parsed.pages; traversed++;
@@ -116,7 +166,9 @@ export async function collect24S(http = fetchText, maxPages = 100) {
       parsed.products.forEach(product => products.set(product.productUrl, product));
     } catch (error) { errors.push(String(error)); break; }
   }
-  const unresolved=[...products.values()].filter(product=>product.category==='OTHER_FOOTWEAR');
+  const listingComplete=errors.length===0 && rejected.length===0 && traversed===pages &&
+    ids.size===total && products.size+excluded.size===total;
+  const unresolved=!listingComplete || listing.category ? [] : [...products.values()].filter(product=>product.category==='OTHER_FOOTWEAR');
   if(!accessStopped && unresolved.length>DETAIL_REQUEST_LIMIT)errors.push(`unresolved detail review exceeds request limit: ${unresolved.length}/${DETAIL_REQUEST_LIMIT}`);
   else for(const product of accessStopped ? [] : unresolved){
     const response=await http(product.productUrl);
@@ -127,8 +179,52 @@ export async function collect24S(http = fetchText, maxPages = 100) {
     const category=parse24SProductCategory(response.text);
     if(category)products.set(product.productUrl,apply24SProductCategory(product,category));
   }
-  const full = errors.length === 0 && rejected.length === 0 && traversed === pages && ids.size === total && products.size + excluded.size === total;
-  return {products: [...products.values()], coverage: {source: '24s', status: full ? 'FULL' : products.size ? 'PARTIAL' : 'FAILED',
+  const full=listingComplete && errors.length===0;
+  return {advertised, products: [...products.values()], coverage: {source: '24s', status: full ? 'FULL' : products.size ? 'PARTIAL' : 'FAILED',
     sourceReportedProductCount: total, pagesTraversed: traversed, expectedPages: pages,
     rawProductCount: ids.size, acceptedProductCount: products.size, excluded: [...excluded], rejected, errors}};
+}
+
+/** The default "Recommended" order can repeat products across pages. The
+ * storefront's chronological order is for pagination only, never NEW evidence. */
+export async function collect24SCandidate(http=fetchText):Promise<MarketplaceRefreshCandidate> {
+  const request:typeof fetchText=url=>http(url,{delayMs:1000});
+  const root=await collect24S(request,100,{sorted:true});
+  const {coverage:c}=root;
+  const eligible=(rows:PilotProduct[])=>rows.filter(p=>!isExcludedMarketplaceBrand(p.brand)).length;
+  const candidate:MarketplaceRefreshCandidate={
+    sourceId:'24s',products:root.products,coverageStatus:c.status as MarketplaceRefreshCandidate['coverageStatus'],
+    sourceTotal:c.sourceReportedProductCount,rawCollected:c.rawProductCount,eligibleTotal:eligible(root.products),
+    paginationExhausted:c.pagesTraversed===c.expectedPages,errors:[...c.errors],
+  };
+  // Only a clean, exhausted but overlapping root warrants a second traversal.
+  // Never retry a block, failed parser, missing image or incomplete request here.
+  if(c.status!=='PARTIAL' || c.errors.length || c.rejected.length || !candidate.paginationExhausted ||
+      c.rawProductCount>=c.sourceReportedProductCount || !root.advertised.length) return candidate;
+  const scopes:VerifiedCategoryScope[]=[];
+  const rows:PilotProduct[]=[];
+  const categories:Record<string,unknown>[]=[];
+  candidate.collectionProgress={rootUnique:c.rawProductCount,rootTotal:c.sourceReportedProductCount,categories};
+  for(const category of root.advertised) {
+    const startedAt=new Date().toISOString();
+    const result=await collect24S(request,6,{sorted:true,category});
+    const {coverage,products}=result;
+    const url=category.categoryUrl!;
+    const complete=coverage.status==='FULL' && products.length>0 && products.length===coverage.sourceReportedProductCount &&
+      products.every(product=>has24SCategoryIdentity(product,url));
+    categories.push({url,status:coverage.status,complete,raw:coverage.rawProductCount,total:coverage.sourceReportedProductCount});
+    if(coverage.errors.length) {
+      candidate.errors.push(...coverage.errors.map(error=>url+' '+error));
+      return candidate;
+    }
+    if(!complete) continue;
+    scopes.push({url,sourceTotal:coverage.sourceReportedProductCount,rawCollected:coverage.rawProductCount,
+      productUrls:products.map(p=>p.productUrl),checkedAt:new Date().toISOString(),epochStartedAt:startedAt,
+      coverageStatus:'FULL',paginationExhausted:true});
+    rows.push(...products);
+  }
+  if(!scopes.length) return candidate;
+  const products=mergeProductCatalog([],rows);
+  return {...candidate,publicationMode:'verified-categories',verifiedScopes:scopes,products,rawCollected:products.length,
+    eligibleTotal:eligible(products),paginationExhausted:false};
 }
