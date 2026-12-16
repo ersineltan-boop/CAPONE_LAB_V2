@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { assertRefreshCoverage, BRAND_ONBOARDING_LANE_ID, buildRefreshCyclePlan, CYCLE_DELIVERY_PATHS } from "../refreshCycle";
+import { assertRefreshCoverage, regularCloudLanes, BRAND_ONBOARDING_LANE_ID, buildRefreshCyclePlan, CYCLE_DELIVERY_PATHS } from "../refreshCycle";
 import { transactionalRefreshLane } from "../transactionalLane";
 import { buildCloudRefreshPlan, CLOUD_REFRESH_AUDIT_PATHS } from "../refreshPolicy";
 import { registryEntryToUniverseEntry } from "../../registry/build/convertBrandUniverse";
@@ -195,5 +195,29 @@ describe("complete automatic refresh", () => {
       expect(child).not.toMatch(/^  (schedule|push):/m);
       expect(child).toContain("workflow_dispatch:");
     }
+  });
+});
+
+describe("independent regular brand batches", () => {
+  it.each([0, 1, 6, 7, 22, 24, 25])("partitions %i active brands exactly once with no empty commands", count => {
+    const ids = Array.from({ length: count }, (_, i) => "item-" + i);
+    const lanes = regularCloudLanes(ids);
+    expect(lanes).toHaveLength(Math.ceil(count / 6));
+    expect(new Set(lanes.map(lane => lane.id)).size).toBe(lanes.length);
+    expect(lanes.flatMap(lane => lane.brands)).toEqual(ids);
+    for (const lane of lanes) {
+      expect(lane.brands.length).toBeGreaterThan(0);
+      expect(lane.brands.length).toBeLessThanOrEqual(6);
+      expect(lane.maxMinutes).toBe(30);
+      expect(lane.scripts).toEqual([["refresh-cloud.ts", "--only", lane.brands.join(",")]]);
+    }
+  });
+  it("collects all marketplaces before the regular groups and slow adapters", async () => {
+    const { lanes } = await buildRefreshCyclePlan(process.cwd());
+    const first = lanes.findIndex(lane => lane.id === "cloud-brands");
+    expect(first).toBeGreaterThan(0);
+    expect(lanes.slice(first).every(lane => !lane.marketplaces.length)).toBe(true);
+    const lastRegular = lanes.map(lane => lane.id.startsWith("cloud-brands")).lastIndexOf(true);
+    expect(lastRegular).toBeLessThan(lanes.findIndex(lane => lane.id === "cloud-unisa"));
   });
 });
