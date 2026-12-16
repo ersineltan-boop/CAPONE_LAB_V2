@@ -6,7 +6,7 @@ import type { VisualCard } from "../../visual/types";
 import { useSavedSampleUrls } from "./sampleSaves";
 
 import ImagePlaceholder from "../radar/ImagePlaceholder";
-import { weeklySelections, type SampleIdea } from "./selections";
+import { selectionKey, weeklySelections, type SampleIdea } from "./selections";
 
 const TREND_SOURCES = [
   { name: "Tagwalk", url: "https://www.tag-walk.com/", use: "Defile, model ve detay taraması", rhythm: "Haftalık" },
@@ -18,6 +18,14 @@ const TREND_SOURCES = [
 ] as const;
 
 const RELATED: { match: RegExp; category: VisualMappedCategoryId; terms: string[] }[] = [
+  { match: /bağcıklı düz/i, category: "babet", terms: ["lace", "flat", "derby"] },
+  { match: /mary jane/i, category: "babet", terms: ["mary", "mesh", "strap"] },
+  { match: /loafer/i, category: "loafer", terms: ["loafer", "mule", "soft"] },
+  { match: /pump|kısa topuklu/i, category: "topuklu", terms: ["pump", "kitten", "vamp"] },
+  { match: /parmak arası/i, category: "sandal", terms: ["thong", "flip", "toe"] },
+  { match: /çiçekli/i, category: "sandal", terms: ["flower", "floral", "sandal"] },
+  { match: /dolgu topuklu mule/i, category: "sandal", terms: ["wedge", "mule"] },
+  { match: /clog/i, category: "sandal", terms: ["clog", "sandal"] },
   { match: /tekne/i, category: "loafer", terms: ["boat", "deck", "moccasin"] },
   { match: /kapalı topuklu/i, category: "topuklu", terms: ["glove", "pump"] },
   { match: /sneaker/i, category: "sneaker", terms: ["lace", "cutout", "open"] },
@@ -56,6 +64,7 @@ function RelatedModels({ idea }: { idea: SampleIdea }) {
     return () => { active = false; };
   }, [idea.sourceUrl, rule]);
 
+  if (!rule) return <p className="text-xs text-ink-muted">Bu model için katalog eşleşmesi henüz yok.</p>;
   if (error) return <p className="text-xs text-ink-muted">Benzer modeller yüklenemedi.</p>;
   if (!cards) return <p className="text-xs text-ink-muted">Benzer modeller yükleniyor…</p>;
   if (cards.length === 0) return <p className="text-xs text-ink-muted">Katalogda eşleşen model bulunamadı.</p>;
@@ -160,10 +169,10 @@ function SampleCard({ idea, saved, onToggleSaved }: {
 }
 
 export default function WeeklySamples() {
-  const [selectedDate, setSelectedDate] = useState(weeklySelections[0]!.date);
+  const [selectedKey, setSelectedKey] = useState(selectionKey(weeklySelections[0]!));
   const { urls: savedUrls, toggle, error, teamEnabled } = useSavedSampleUrls();
   const selection =
-    weeklySelections.find((item) => item.date === selectedDate) ?? weeklySelections[0]!;
+    weeklySelections.find((item) => selectionKey(item) === selectedKey) ?? weeklySelections[0]!;
   const seasons = [...new Set(selection.ideas.map((idea) => idea.season))];
 
   return (
@@ -175,20 +184,20 @@ export default function WeeklySamples() {
             Haftalık Numune Seçkisi
           </h2>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-ink-muted">
-            Kadın ayakkabısı geliştirme fikirleri · Görüntülenen seçki: {selection.title} · Kaynak kataloğu {selection.catalogDate}
+            Kadın ayakkabısı geliştirme fikirleri · Görüntülenen seçki: {selection.title} · {selection.edition ? "Araştırma tarihi" : "Kaynak kataloğu"} {selection.catalogDate}
           </p>
         </div>
 
         {weeklySelections.length > 1 ? (
           <label className="flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-            Hafta
+            Seçki
             <select
-              value={selectedDate}
-              onChange={(event) => setSelectedDate(event.target.value)}
+              value={selectedKey}
+              onChange={(event) => setSelectedKey(event.target.value)}
               className="border border-line bg-cream px-3 py-2 text-[11px] normal-case tracking-normal text-ink"
             >
               {weeklySelections.map((item) => (
-                <option key={item.date} value={item.date}>
+                <option key={selectionKey(item)} value={selectionKey(item)}>
                   {item.title}
                 </option>
               ))}
