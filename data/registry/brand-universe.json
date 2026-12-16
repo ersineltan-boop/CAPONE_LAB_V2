@@ -5685,6 +5685,38 @@
       "footwearCollectionHandles": [
         "shoes"
       ]
+    },
+    {
+      "id": "labucq",
+      "brand": "LABUCQ",
+      "officialUrl": "https://labucq.com",
+      "country": "ABD",
+      "segment": "UNCLASSIFIED",
+      "influenceRole": "UNCLASSIFIED",
+      "trackingPriority": "P2",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
+      "footwearFocus": "WOMENS_FOOTWEAR",
+      "womenFootwearRelevant": true,
+      "sourceType": "BRAND",
+      "notes": "Official Shop All collection. Dedicated refresh verifies each footwear article and accounts for non-footwear exclusions separately. Incomplete runs retain previous families and galleries. Initial verified new count is zero.",
+      "footwearInfluence": 0,
+      "directionalInfluence": 0,
+      "commercialInfluence": 0,
+      "collectionUrl": null,
+      "collectionPaths": [
+        "/collections/shop-all-1"
+      ],
+      "productLimit": 600,
+      "supportsMultipleImages": true,
+      "discoverySources": [],
+      "classificationStatus": "UNREVIEWED",
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "shop-all-1"
+      ]
     }
   ]
 }

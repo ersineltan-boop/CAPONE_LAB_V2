@@ -5096,5 +5096,33 @@ export const brandEntries: BrandRegistryEntry[] = [
     notes: "Official women's shoes collection. Each colour label must match its product page. A failed refresh retains the previous families and galleries. Initial verified new count is zero.",
     classificationStatus: "UNREVIEWED",
     radarEligible: false,
+  }),
+  brand({
+    id: "labucq",
+    brand: "LABUCQ",
+    country: "ABD",
+    footwearCollectionHandles: [
+      "shop-all-1",
+    ],
+    collectionDiscoveryStatus: "VERIFIED",
+    segment: "UNCLASSIFIED",
+    role: "UNCLASSIFIED",
+    footwearInfluence: 0,
+    directionalInfluence: 0,
+    commercialInfluence: 0,
+    trackingPriority: "P2",
+    officialUrl: "https://labucq.com",
+    collectionPaths: [
+      "/collections/shop-all-1",
+    ],
+    collectorType: "CUSTOM_ADAPTER",
+    collectionStatus: "READY_AUTOMATIC",
+    productLimit: 600,
+    supportsMultipleImages: true,
+    discoverySources: [],
+    isActive: true,
+    notes: "Official Shop All collection. Dedicated refresh verifies each footwear article and accounts for non-footwear exclusions separately. Incomplete runs retain previous families and galleries. Initial verified new count is zero.",
+    classificationStatus: "UNREVIEWED",
+    radarEligible: false,
   })
 ];

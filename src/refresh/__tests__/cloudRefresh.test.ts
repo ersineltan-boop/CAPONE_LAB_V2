@@ -157,6 +157,7 @@ describe("cloud refresh sequence", () => {
       brand({ id: "gianvito-rossi", brand: "GIANVITO ROSSI", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "essen-the-label", brand: "ESSĒN", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "agl", brand: "AGL", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
+      brand({ id: "labucq", brand: "LABUCQ", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
     ]).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(getMembershipRefreshBrands(brands).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(buildCloudRefreshPlan({ brands, marketplaces: [] }).brands.map((entry) => entry.id)).toEqual([
