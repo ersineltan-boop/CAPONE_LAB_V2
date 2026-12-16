@@ -1,0 +1,24 @@
+name: Check premium footwear listing scope for 289
+on:
+  push:
+    branches: ["probe/premium-shoe-listings-289"]
+    paths: ["scripts/premium-shoe-listings.mjs",".github/workflows/premium-shoe-listings.yml"]
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/premium-shoe-listings.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: node scripts/premium-shoe-listings.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shoe-scope
+          path: evidence/*.json
+          retention-days: 2
