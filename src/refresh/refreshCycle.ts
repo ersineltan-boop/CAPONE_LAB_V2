@@ -78,6 +78,9 @@ export async function buildRefreshCyclePlan(root: string) {
     ...(activeBrands.includes("essen-the-label") ? [
       { id: "essen-the-label", brands: ["essen-the-label"], marketplaces: [], scripts: [["refresh-essen.ts"]], reports: ["data/registry/essen-the-label-staging-report.json"] },
     ] : []),
+    ...(activeBrands.includes("agl") ? [
+      { id: "agl", brands: ["agl"], marketplaces: [], scripts: [["refresh-agl.ts"]], reports: ["data/registry/agl-staging-report.json"] },
+    ] : []),
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
     {
       id: BRAND_ONBOARDING_LANE_ID,

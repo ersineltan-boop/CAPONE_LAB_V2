@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-16T13:07:55.225Z",
-  "totalFamilies": 22109,
-  "shardCount": 73,
+  "generatedAt": "2026-12-16T13:19:04.964Z",
+  "totalFamilies": 22228,
+  "shardCount": 74,
   "shards": [
     {
       "file": "part-000.json",
@@ -34,6 +34,11 @@
       "file": "brands/aeyde.json",
       "familyCount": 232,
       "bytes": 2605604
+    },
+    {
+      "file": "brands/agl.json",
+      "familyCount": 119,
+      "bytes": 881090
     },
     {
       "file": "brands/ala-a.json",

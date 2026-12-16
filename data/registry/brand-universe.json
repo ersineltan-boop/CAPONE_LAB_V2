@@ -5653,6 +5653,38 @@
       "footwearCollectionHandles": [
         "shoes"
       ]
+    },
+    {
+      "id": "agl",
+      "brand": "AGL",
+      "officialUrl": "https://www.agl.com",
+      "country": "İtalya",
+      "segment": "UNCLASSIFIED",
+      "influenceRole": "UNCLASSIFIED",
+      "trackingPriority": "P2",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
+      "footwearFocus": "WOMENS_FOOTWEAR",
+      "womenFootwearRelevant": true,
+      "sourceType": "BRAND",
+      "notes": "Official women's shoes collection. Each colour label must match its product page. A failed refresh retains the previous families and galleries. Initial verified new count is zero.",
+      "footwearInfluence": 0,
+      "directionalInfluence": 0,
+      "commercialInfluence": 0,
+      "collectionUrl": null,
+      "collectionPaths": [
+        "/collections/shoes"
+      ],
+      "productLimit": 320,
+      "supportsMultipleImages": true,
+      "discoverySources": [],
+      "classificationStatus": "UNREVIEWED",
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "shoes"
+      ]
     }
   ]
 }

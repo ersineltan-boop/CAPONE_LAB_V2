@@ -5068,5 +5068,33 @@ export const brandEntries: BrandRegistryEntry[] = [
     notes: "Official women's shoes collection. Dedicated refresh retains previous families and galleries on incomplete collection. Initial verified new count is zero.",
     classificationStatus: "UNREVIEWED",
     radarEligible: false,
+  }),
+  brand({
+    id: "agl",
+    brand: "AGL",
+    country: "İtalya",
+    footwearCollectionHandles: [
+      "shoes",
+    ],
+    collectionDiscoveryStatus: "VERIFIED",
+    segment: "UNCLASSIFIED",
+    role: "UNCLASSIFIED",
+    footwearInfluence: 0,
+    directionalInfluence: 0,
+    commercialInfluence: 0,
+    trackingPriority: "P2",
+    officialUrl: "https://www.agl.com",
+    collectionPaths: [
+      "/collections/shoes",
+    ],
+    collectorType: "CUSTOM_ADAPTER",
+    collectionStatus: "READY_AUTOMATIC",
+    productLimit: 320,
+    supportsMultipleImages: true,
+    discoverySources: [],
+    isActive: true,
+    notes: "Official women's shoes collection. Each colour label must match its product page. A failed refresh retains the previous families and galleries. Initial verified new count is zero.",
+    classificationStatus: "UNREVIEWED",
+    radarEligible: false,
   })
 ];

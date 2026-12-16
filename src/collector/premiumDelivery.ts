@@ -11,6 +11,7 @@ import { retainModelFamilyArchive, withFamilyVariants } from "../modelFamily/ref
 import type { ModelFamily, ModelFamilyVariant } from "../modelFamily/types";
 import { createNotVerifiedNewness, isVerifiedNew } from "../newArrivals/newness";
 import type { PrimaryFootwearCategory } from "../taxonomy/types";
+import { AGL_DELIVERY, aglArticle, aglFamilyCategory, validateAglArchive, validateAglProduct } from "./aglDelivery";
 import { ESSEN_MODELS, ESSEN_ROOT } from "./essen";
 import { evaluateFootwearProduct } from "./footwearGate";
 import type { FootwearCategory, PilotProduct } from "./types";
@@ -30,9 +31,9 @@ export interface PremiumCatalog {
 
 // An adapter must be approved here before it can address any shard.
 const sources = new Map([
+  ["agl", AGL_DELIVERY],
   ["essen-the-label", {
     brand: "ESSĒN", root: ESSEN_ROOT,
-    category: (code: string) => ESSEN_MODELS.get(code.replace(/^the-/, "").replaceAll("-", " ")),
     cdn: "https://cdn.shopify.com/s/files/1/0881/8988/",
     sizes: /^(?:3[3-9]|4[0-5])(?:\.5)?$/,
   }],
@@ -64,6 +65,8 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
   check(catalog.paginationExhausted === true && Array.isArray(catalog.errors) && catalog.errors.length === 0 &&
     Array.isArray(catalog.excluded) && catalog.excluded.length === 0 && Array.isArray(products) &&
     total > 0 && total === catalog.endTotal && total === products.length, "incomplete collection");
+  if (slug === "agl") check("detailLabelsVerified" in catalog && catalog.detailLabelsVerified === true,
+    "AGL requires verified product pages");
   const { origin, pathname } = new URL(root);
   const urls = new Set<string>(), colors = new Set<string>(), photos = new Set<string>(), skus = new Set<string>();
   for (const p of products) {
@@ -73,9 +76,15 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
       p.discoveredAt === collectedAt && p.sourceVerifiedAt === collectedAt, "source mismatch");
     check(productUrl.startsWith(origin + "/products/") && /^\/products\/[a-z0-9-]+$/.test(productUrl.slice(origin.length)), "product URL");
     unique(urls, productUrl, "product URL");
-    check(code && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(code) && code === modelName(p).toLowerCase().replace(/[^a-z0-9]+/g, "-") &&
-      color?.trim() && p.productName.split(" - ")[1] === color, "model or color " + productUrl);
-    unique(colors, code + "|" + color, "colorway");
+    if (slug === "agl") {
+      validateAglProduct(p);
+      unique(colors, aglArticle(p), "article");
+    } else {
+      check(code && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(code) && code === modelName(p).toLowerCase().replace(/[^a-z0-9]+/g, "-") &&
+        color?.trim() && p.productName.split(" - ")[1] === color, "model or color " + productUrl);
+      unique(colors, code + "|" + color, "colorway");
+      check(ESSEN_MODELS.get(code.replace(/^the-/, "").replaceAll("-", " ")) === category, "unexpected model or silhouette " + code);
+    }
     const gate = evaluateFootwearProduct({
       title: p.productName, productType: p.sourceProductType, tags: p.sourceProductTags,
       handle: productUrl, collectionPath: pathname, fromVerifiedFootwearCollection: true,
@@ -83,7 +92,6 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
     check(category && Object.hasOwn(primary, category) && gate.decision === "ACCEPT_FOOTWEAR" &&
       !/\b(mens?|kids?|children|boys?|girls?)\b/i.test([p.productName, p.sourceProductType, productUrl, ...(p.sourceProductTags ?? [])].join(" ")),
       "non-women's footwear " + productUrl);
-    check(source.category(code) === category, "unexpected model or silhouette " + code);
     check(Array.isArray(images) && images.length >= 2 && p.imageUrl === images[0], "missing gallery " + productUrl);
     for (const image of images) {
       check(image.startsWith(source.cdn) && /^(?:files|products)\/[\w.+-]+\.(?:jpe?g|png|webp|avif)(?:\?v=\d+)?$/i.test(image.slice(source.cdn.length)) &&
@@ -104,6 +112,7 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
         (!variant.imageUrl || images.includes(variant.imageUrl)) && (variant.images ?? []).every(image => images.includes(image))),
       "variant ownership " + productUrl);
   }
+  if (slug === "agl") modelFamilies(catalog); // Check each article and reconcile silhouettes before staging.
 }
 
 const hash = (text: string | Buffer) => createHash("sha256").update(text).digest("hex");
@@ -121,11 +130,13 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
   }
   return [...groups].map(([code, rows]) => {
     rows.sort((a, b) => a.productUrl.localeCompare(b.productUrl, "en"));
-    const first = rows[0]!, category = first.category!;
+    const first = rows[0]!;
     const variants: ModelFamilyVariant[] = rows.map(p => ({
       productId: p.productUrl, url: p.productUrl, title: p.productName, color: p.color,
       material: p.material, modelCode: code, images: p.images!, sourceSizes: p.sourceSizes,
+      ...(slug === "agl" ? { styleCode: aglArticle(p) } : {}),
     }));
+    const category = slug === "agl" ? aglFamilyCategory(code, modelName(first), variants) : first.category!;
     const images = variants.flatMap(v => v.images);
     const ref = { categoryId: first.sourceCategoryId || "shoes", categoryName: first.sourceCategoryName || "Women's Shoes",
       categoryPath: new URL(root).pathname, categoryUrl: root };
@@ -134,7 +145,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
       primaryCategory: primary[category], hybridInfluences: [], representativeProductId: first.productUrl,
       representativeImage: images[0]!, representativeImages: images, allImages: images,
       variants, variantCount: variants.length, sourceProductIds: variants.map(v => v.productId),
-      sourceCategoryRefs: [{ sourceId: slug, ...ref }], groupingConfidence: "HIGH", groupingReason: "official-model-title",
+      sourceCategoryRefs: [{ sourceId: slug, ...ref }], groupingConfidence: "HIGH", groupingReason: slug === "agl" ? "official-model-code" : "official-model-title",
       modelFamilyFirstSeenAt: collectedAt,
       sourceSightings: [{
         sourceId: slug, sourceLabel: brand, sourceKind: "BRAND_OFFICIAL",
@@ -147,6 +158,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
 // The live run is complete, but discontinued finishes and sizes still belong to the archive.
 // Retain their identity without attributing current stock to a size no longer listed.
 function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFamily[] {
+  if (catalog.slug === "agl") validateAglArchive(previous);
   const live = new Set(catalog.products.map(p => p.productUrl));
   const prior = new Map(previous.flatMap(f => f.variants.map(v => [v.url, v] as const)));
   const seen = new Set<string>(), colors = new Set<string>(), skus = new Set<string>(), photos = new Set<string>();
@@ -154,7 +166,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
   function mergeVariant(f: ModelFamily, v: ModelFamilyVariant): ModelFamilyVariant {
     check(f.modelFamilyId === catalog.slug + "--" + v.modelCode && v.productId === v.url, "archive identity changed");
     unique(seen, v.url, "archived product");
-    unique(colors, v.modelCode + "|" + v.color, "archived colorway");
+    unique(colors, catalog.slug === "agl" ? v.styleCode! : v.modelCode + "|" + v.color, "archived colorway");
     const sourceSizes = (v.sourceSizes ?? []).map(row => live.has(v.url) ? row : { ...row, selectable: null });
     for (const old of prior.get(v.url)?.sourceSizes ?? []) {
       if (!sourceSizes.some(row => row.size === old.size)) sourceSizes.push({ ...old, selectable: null });
@@ -169,7 +181,14 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
     for (const key of gallery.keys()) unique(photos, key, "archived photo");
     return { ...v, images: [...gallery.values()], sourceSizes };
   }
-  const families = merged.map(f => withFamilyVariants(f, f.variants.map(v => mergeVariant(f, v))));
+  const families = merged.map(f => {
+    const family = withFamilyVariants(f, f.variants.map(v => mergeVariant(f, v)));
+    if (catalog.slug === "agl") {
+      const category = aglFamilyCategory(family.variants[0]!.modelCode!, family.canonicalName, family.variants);
+      return { ...family, category, primaryCategory: primary[category] };
+    }
+    return family;
+  });
   return sortModelFamiliesForPersistence(families);
 }
 

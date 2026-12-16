@@ -64,16 +64,25 @@ describe("complete automatic refresh", () => {
       scripts: [["refresh-essen.ts"]],
       reports: ["data/registry/essen-the-label-staging-report.json"],
     }]);
+    expect(plan.lanes.filter((lane) => lane.brands.includes("agl"))).toEqual([{
+      id: "agl",
+      brands: ["agl"],
+      marketplaces: [],
+      scripts: [["refresh-agl.ts"]],
+      reports: ["data/registry/agl-staging-report.json"],
+    }]);
     expect(() => assertRefreshCoverage([...plan.activeBrands, "future-brand"], plan.activeMarketplaces, plan.lanes)).toThrow("brand:future-brand");
     expect(() => assertRefreshCoverage(plan.activeBrands, [...plan.activeMarketplaces, "future-marketplace"], plan.lanes)).toThrow("marketplace:future-marketplace");
   });
-  it("keeps ESSĒN in its dedicated lane even with a stale approved Shopify queue entry", async () => {
-    const root = await mkdtemp(join(tmpdir(), "capone-essen-lane-"));
+  it.each([
+    ["essen-the-label", "refresh-essen.ts"],
+    ["agl", "refresh-agl.ts"],
+  ])("keeps %s in its dedicated lane even with a stale approved Shopify queue entry", async (slug, refreshScript) => {
+    const root = await mkdtemp(join(tmpdir(), "capone-dedicated-lane-"));
     try {
       for (const dir of ["data/registry", "data/brands/wave50/last-good", "data/onboarding"]) {
         await mkdir(join(root, dir), { recursive: true });
       }
-      const slug = "essen-the-label";
       const entry = registryEntryToUniverseEntry(brandEntries.find(brand => brand.id === slug)!);
       await writeFile(join(root, "data/registry/brand-universe.json"), JSON.stringify({ version: 1, brands: [entry] }));
       await writeFile(join(root, "data/registry/marketplace-pilot.json"), JSON.stringify({ activeMarketplaceIds: [] }));
@@ -86,7 +95,7 @@ describe("complete automatic refresh", () => {
       const plan = await buildRefreshCyclePlan(root);
       expect(plan.lanes.filter(lane => lane.brands.includes(slug)).map(lane => lane.id)).toEqual([slug]);
       expect(plan.lanes.find(lane => lane.id === "official-brands")?.scripts).toEqual([]);
-      expect(plan.lanes.flatMap(lane => lane.scripts).filter(([script]) => script === "refresh-essen.ts")).toHaveLength(1);
+      expect(plan.lanes.flatMap(lane => lane.scripts).filter(([script]) => script === refreshScript)).toHaveLength(1);
     } finally { await rm(root, { recursive: true, force: true }); }
   });
   it("scans a bounded candidate queue after active sources and stages its reports", async () => {
@@ -100,7 +109,7 @@ describe("complete automatic refresh", () => {
       ],
       reports: [REPORT_PATH, DISCOVERY_REPORT_PATH],
     });
-    expect(CYCLE_DELIVERY_PATHS).toEqual(expect.arrayContaining(ONBOARDING_EXTRA_STAGE_PATHS));
+    expect(CYCLE_DELIVERY_PATHS).toEqual(expect.arrayContaining([...ONBOARDING_EXTRA_STAGE_PATHS]));
   });
   it("restores a failed collector while retaining earlier successful updates and continuing the next collector", async () => {
     const root = await mkdtemp(join(tmpdir(), "capone-cycle-test-"));
