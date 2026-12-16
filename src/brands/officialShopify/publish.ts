@@ -1,3 +1,4 @@
+import { recordUnchangedShopifyCheck } from "../../refresh/officialChecks";
 import { unresolvedOfficialProducts } from "../automation/unresolvedProducts";
 import { join } from "node:path";
 
@@ -124,6 +125,7 @@ export async function publishOfficialBrandCatalog(input: {
   await atomicWriteJson(universePath, nextUniverse);
   await atomicWriteJson(join(input.root, "data/registry/brand-universe-report.json"), built.report);
   await atomicWriteText(join(input.root, "src/registry/data/brands.ts"), built.brandsTsContent);
+  if (!lastGood.changed && lastGood.retained) await recordUnchangedShopifyCheck(input.root, input.evidence);
   return { published: true, blocker: null, families: families.length };
 }
 

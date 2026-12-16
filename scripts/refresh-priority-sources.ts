@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 
-import { priorityRefreshBlocker } from "../src/refresh/prioritySourceGate";
+import { priorityRefreshBlocker, prioritySnapshotBlocker } from "../src/refresh/prioritySourceGate";
 
 const SOURCES = [
   { id: "massimo-dutti", file: "massimo-dutti", args: [] },
@@ -25,6 +25,7 @@ for (const source of SOURCES) {
   const before = await readFile(path, "utf8");
   beforeSnapshots.set(source.id, before);
   const previous = JSON.parse(before) as { products?: unknown[] };
+  const sourceStartedAt = Date.now();
   const processSucceeded = source.id === "massimo-dutti"
     ? run("collect-massimo-staging", [])
     : run("collect-luxury-staging", source.args);
@@ -32,6 +33,8 @@ for (const source of SOURCES) {
   if (!blocker) {
     try {
       const current = JSON.parse(await readFile(path, "utf8")) as {
+        collectedAt?: string;
+        generatedAt?: string;
         products?: unknown[];
         collectedThisRun?: number;
         paginationExhausted?: boolean;
@@ -43,7 +46,7 @@ for (const source of SOURCES) {
           bounded?: boolean;
         };
       };
-      blocker = priorityRefreshBlocker({
+      blocker = prioritySnapshotBlocker(current, sourceStartedAt) ?? priorityRefreshBlocker({
         previousCount: previous.products?.length ?? 0,
         currentCount: current.products?.length ?? 0,
         freshCount: source.id === "massimo-dutti"
