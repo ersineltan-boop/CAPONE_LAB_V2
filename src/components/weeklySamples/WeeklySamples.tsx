@@ -140,7 +140,7 @@ function SampleCard({ idea, saved, onToggleSaved }: {
 
 export default function WeeklySamples() {
   const [selectedDate, setSelectedDate] = useState(weeklySelections[0]!.date);
-  const { urls: savedUrls, toggle } = useSavedSampleUrls();
+  const { urls: savedUrls, toggle, error, teamEnabled } = useSavedSampleUrls();
   const selection =
     weeklySelections.find((item) => item.date === selectedDate) ?? weeklySelections[0]!;
   const seasons = [...new Set(selection.ideas.map((idea) => idea.season))];
@@ -176,7 +176,10 @@ export default function WeeklySamples() {
         ) : null}
       </div>
 
-      <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">Bu seçki geliştirme önerileridir; seçen kişi veya onay kaydı tutulmamıştır. Öncelikler öneridir, numune siparişi değildir. Kaydettiğin fikirler şimdilik bu cihazda saklanır ve Kaydettiklerim ekranında görünür.</p>
+      <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">Bu seçki geliştirme önerileridir; seçen kişi veya onay kaydı tutulmamıştır. Öncelikler öneridir, numune siparişi değildir. Kaydettiğin fikirler Kaydettiklerim ekranında görünür. Üye girişiyle kaydedilenler hesapla eşitlenir; girişsiz kayıtlar bu cihazda kalır.</p>
+
+      {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
+      <p className="mb-4 text-xs text-ink-muted">{teamEnabled ? "Üye hesabıyla kayıt açık." : "Girişsiz kullanım: kayıtlar yalnızca bu cihazda."}</p>
 
       {seasons.map((season) => {
         const ideas = selection.ideas.filter((idea) => idea.season === season);
