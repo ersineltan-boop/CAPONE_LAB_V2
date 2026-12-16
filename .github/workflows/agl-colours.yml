@@ -1,0 +1,24 @@
+name: AGL article colours and scope
+on:
+  push:
+    branches: ["probe/agl-colours-287"]
+    paths: ["scripts/agl-colours.mjs",".github/workflows/agl-colours.yml"]
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/agl-colours.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: node scripts/agl-colours.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agl-article-identity
+          path: evidence/*.json
+          retention-days: 2
