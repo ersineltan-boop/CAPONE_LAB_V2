@@ -29,7 +29,7 @@ export function jacquemusPageTitle(html: string): string | null {
 
 export function isJacquemusStorefrontBlocked(input: { status: number; html: string }): boolean {
   if (input.status === 401 || input.status === 403 || input.status === 429) return true;
-  return /site en cours de maintenance|access denied|attention required|cf-challenge|akamai/i.test(input.html);
+  return /site en cours de maintenance|access denied|attention required|cf-challenge|akamai|verify (?:that )?you are (?:a )?human|v[ée]rifiez que vous [êe]tes (?:un )?humain|vercel security checkpoint|<title[^>]*>\s*just a moment/i.test(input.html);
 }
 
 export async function collectJacquemusWomensShoes(
@@ -44,7 +44,7 @@ export async function collectJacquemusWomensShoes(
     attempts.push({ url, status: response.status, title });
     if (isJacquemusStorefrontBlocked({ status: response.status, html: response.text })) {
       errors.push(`${url} HTTP ${response.status || 0}${title ? ` (${title})` : ""}`);
-      continue;
+      break;
     }
     errors.push(`${url} returned HTTP ${response.status} without a verified women's footwear catalog`);
   }
