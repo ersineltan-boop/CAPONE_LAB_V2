@@ -410,7 +410,6 @@ describe("startup architecture", () => {
       "PAZARYERLERİ",
       "All Styles",
       "KAYDETTİKLERİM",
-      "TREND TAKİBİ",
       "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);
@@ -428,7 +427,6 @@ describe("startup architecture", () => {
     expect(typeof mod.default).toBe("function");
   });
 });
-
 
 it("retains every checked ESSĒN colour photo without lifting the general gallery limit", () => {
   const images = Array.from({length: 9}, (_, i) => "https://cdn.shopify.com/s/files/1/0881/8988/files/shoe-" + i + ".jpg");
