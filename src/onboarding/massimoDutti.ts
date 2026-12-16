@@ -16,18 +16,22 @@ export function parseMassimoTransferState(html: string): Row | null {
   try { return JSON.parse(value); } catch { return null; }
 }
 
+function accessInterstitial(text: string): boolean {
+  return /<(?:title|h1)\b[^>]*>\s*(?:access denied|captcha|just a moment|checking your browser|human verification)|you don't have permission to access|verify (?:that )?you are human/i.test(text);
+}
+
 async function fetchMassimoState(http: OnboardingHttp, url: string) {
-  let response = await http.fetchText(url, { timeoutMs: 20_000 });
-  let state = response.ok ? parseMassimoTransferState(response.text) : null;
-  // A single ordinary retry can recover an incomplete storefront response.
-  // Access-denied/challenge pages are blockers, never schema fallbacks.
-  const blocked = /access denied|captcha|verify you are human|checking your browser/i.test(response.text);
-  if (!state && !blocked && (response.status === 0 || response.status === 200 || response.status === 429 || response.status >= 500)) {
+  for (let attempt = 0; ; attempt++) {
+    const response = await http.fetchText(url, { timeoutMs: 20_000 });
+    const state = response.ok ? parseMassimoTransferState(response.text) : null;
+    // A storefront may serve an access interstitial with HTTP 200. Never
+    // consume embedded records from that document or retry a rate limit.
+    const blocked = accessInterstitial(response.text) ||
+      (!state && /access denied|captcha|checking your browser/i.test(response.text));
+    const retryable = response.status === 0 || response.status === 200 || response.status >= 500;
+    if (attempt > 0 || state || blocked || !retryable) return { response, state: blocked ? null : state, blocked };
     await new Promise(resolve => setTimeout(resolve, 1_000));
-    response = await http.fetchText(url, { timeoutMs: 20_000 });
-    state = response.ok ? parseMassimoTransferState(response.text) : null;
   }
-  return { response, state };
 }
 
 export function isMassimoProductImage(url: string): boolean {
@@ -87,13 +91,15 @@ export function mapMassimoApiProduct(row: Row, discoveredAt: string): PilotProdu
 }
 
 export async function collectMassimoDuttiCatalog(http: OnboardingHttp): Promise<CollectionAttemptResult> {
-  const { response, state } = await fetchMassimoState(http, MASSIMO_SHOES_URL);
+  const { response, state, blocked } = await fetchMassimoState(http, MASSIMO_SHOES_URL);
   const rows = state?.TRANSFER_PRODUCTS_WITH_IDS?.products;
   const now = new Date().toISOString();
   const baseline = (Array.isArray(rows) ? rows : []).map((row: Row) => mapMassimoProduct(row, MASSIMO_SHOES_URL, now)).filter((row): row is PilotProduct => Boolean(row));
   const elements = state?.TRANSFER_CATEGORY_PRODUCTS?.categoryGrid?.gridElements;
   const ids = [...new Set<string>((Array.isArray(elements) ? elements : []).flatMap((element: Row) => Array.isArray(element.ccIds) ? element.ccIds.map(String) : []))].filter(id => /^\d+$/.test(id));
-  const errors = !response.ok ? [`Massimo official footwear page HTTP ${response.status}`] : !state ? ["Massimo transfer-state schema missing"] : [];
+  const errors = !response.ok ? [`Massimo official footwear page HTTP ${response.status}`]
+    : blocked ? ["Massimo official footwear page access blocked"]
+    : !state ? ["Massimo transfer-state schema missing"] : [];
   const boundedIds = ids.slice(0, 500);
   if (boundedIds.length !== ids.length) errors.push("Massimo grid exceeds 500-product collection safety cap");
   const expanded: PilotProduct[] = [];
@@ -103,6 +109,7 @@ export async function collectMassimoDuttiCatalog(http: OnboardingHttp): Promise<
     const url=`https://www.massimodutti.com/itxrest/3/catalog/store/34009527/30359506/productsArray?productIds=${batch.join(",")}&languageId=-1`;
     const page=await http.fetchText(url);
     if(!page.ok){errors.push(`Massimo productsArray HTTP ${page.status}`);break;}
+    if(page.text.trimStart().startsWith("<") && accessInterstitial(page.text)){errors.push("Massimo productsArray access blocked");break;}
     let records: Row[];
     try { records=JSON.parse(page.text).products;if(!Array.isArray(records))throw new Error("products missing"); }
     catch {errors.push("Massimo productsArray schema missing");break;}
@@ -118,10 +125,11 @@ export async function collectMassimoDuttiCatalog(http: OnboardingHttp): Promise<
   // Its full grid is membership evidence even when only initial rows are SSR.
   // A failed New In read must prevent publication of cleared NEW flags.
   if (state && errors.length === 0 && ids.length > 0) {
-    const { response: newPage, state: newState } = await fetchMassimoState(http, MASSIMO_NEW_IN_URL);
+    const { response: newPage, state: newState, blocked: newBlocked } = await fetchMassimoState(http, MASSIMO_NEW_IN_URL);
     const newElements = newState?.TRANSFER_CATEGORY_PRODUCTS?.categoryGrid?.gridElements;
     if (!newPage.ok || !Array.isArray(newElements)) {
-      errors.push(!newPage.ok ? `Massimo New In HTTP ${newPage.status}` : "Massimo New In transfer-state grid missing");
+      errors.push(!newPage.ok ? `Massimo New In HTTP ${newPage.status}`
+        : newBlocked ? "Massimo New In access blocked" : "Massimo New In transfer-state grid missing");
     } else {
       const newIds = new Set<string>(newElements.flatMap((element: Row) =>
         Array.isArray(element.ccIds) ? element.ccIds.map(String) : []));

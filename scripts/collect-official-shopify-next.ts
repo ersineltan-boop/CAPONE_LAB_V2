@@ -13,7 +13,7 @@ const http: OfficialHttp = {
 };
 
 const now = new Date().toISOString();
-const evidence: OfficialBrandEvidence[] = [];
+const evidence: Array<OfficialBrandEvidence & { unresolvedProductUrls?: string[] }> = [];
 const published: string[] = [];
 
 const refreshOnly = process.argv.includes("--refresh-only");
@@ -25,6 +25,7 @@ for (const target of NEXT_OFFICIAL_SHOPIFY_BRAND_TARGETS.filter((item) => !exclu
   process.stdout.write(`collect ${target.slug}\n`);
   try {
     const result = await collectOfficialShopifyBrand(target, http, now, { refresh: active.has(target.slug) });
+    let unresolvedProductUrls: string[] | undefined;
     let publishBlocker: string | null = result.evidence.blocker;
     if (result.evidence.status === "FULL") {
       const delivery = await publishOfficialBrandCatalog({
@@ -34,6 +35,7 @@ for (const target of NEXT_OFFICIAL_SHOPIFY_BRAND_TARGETS.filter((item) => !exclu
         http,
       });
       publishBlocker = delivery.blocker;
+      unresolvedProductUrls = delivery.unresolvedProductUrls;
       if (delivery.published) published.push(`${target.slug}:${delivery.families}`);
     }
     const lastGoodPath = join(root, "data/brands/wave50/last-good", `${target.slug}.json`);
@@ -42,6 +44,7 @@ for (const target of NEXT_OFFICIAL_SHOPIFY_BRAND_TARGETS.filter((item) => !exclu
       : false;
     evidence.push({
       ...result.evidence,
+      unresolvedProductUrls,
       blocker: result.evidence.status === "FULL" ? publishBlocker : result.evidence.blocker,
       lastGoodRetained,
     });

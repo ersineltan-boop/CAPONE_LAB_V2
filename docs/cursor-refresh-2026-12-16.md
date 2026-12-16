@@ -12,7 +12,12 @@ Work these as independent fixes. The automated runner encountered a challenge on
 
 ## Remaining brand exceptions
 
-Use the latest completed cycle before starting. From run 49807878281 check Dear Frances pagination, Naguisa and Mascaró classification, Sophia Webster's catalog count drop, the Massimo Dutti and Maison Margiela collection failures and the Hispanitas server error. The 22-source test runs separately. Check its outcomes before duplicating work. Investigate UNISA, BATA and Vagabond individually and keep the published crawl delays.
+Use the most recent completed report. Compare these findings from 16 December with the next run before changing adapters.
+
+- For Naguisa and Mascaró, inspect `unresolvedProductUrls` from the official catalog and Shopify reports. Only assign a category when the exact product or official category membership supports it.
+- For Dear Frances, the public All Shoes, By Silhouette and Slides feeds contained all 103 archived URLs plus six others. Check the discrepancies between advertised counts and public feeds before accepting coverage. For Sophia Webster, both official feeds returned 73 footwear items against 284 in the archive. Preserve the catalog drop guard and investigate the source scope.
+- Massimo Dutti's scheduled collector did not find valid storefront state. Separate access denials from a real markup change. Maison Margiela refused its sitemap with HTTP 403. Hispanitas returned HTTP 500 on product pages. Do not treat any of these as a catalog update.
+- Check the separate 22-source results before duplicating work. Check UNISA, BATA and Vagabond individually and respect official crawl delays.
 
 ## Acceptance
 

@@ -53,14 +53,35 @@ describe("Massimo official SSR adapter", () => {
     expect(result.products).toHaveLength(1);
     expect(result.paginationExhausted).toBe(false);
   });
-  it.each([403, 200])("does not retry an access-denied response with HTTP %s", async status => {
+  it.each([403, 429, 200])("does not retry an access denial or rate limit with HTTP %s", async status => {
     let requests = 0;
     const result = await collectMassimoDuttiCatalog({fetchText: async url => {
       requests++;
-      return {ok: status === 200, status, url, text: '<title>Access Denied</title>'};
+      return {ok: status === 200, status, url, text: status === 429 ? "Too Many Requests" : "<title>Access Denied</title>"};
     }});
     expect(requests).toBe(1);
     expect(result.products).toEqual([]);
+    expect(result.errors[0]).toContain(status === 200 ? "access blocked" : `HTTP ${status}`);
+  });
+  it("ignores transfer data embedded in an access interstitial", async () => {
+    const state = { TRANSFER_PRODUCTS_WITH_IDS: { products: [row] } };
+    const text = `<title>Access Denied</title><script id="mdfrontw-state">${JSON.stringify(state)}</script>`;
+    const result = await collectMassimoDuttiCatalog({ fetchText: async url => ({ok:true, status:200, url, text}) });
+    expect(result.errors).toEqual(["Massimo official footwear page access blocked"]);
+    expect(result.products).toEqual([]);
+    expect(result.paginationExhausted).toBe(false);
+  });
+  it("stops expanding the grid on an HTTP 200 product-list access denial", async () => {
+    const state = { TRANSFER_CATEGORY_PRODUCTS: { categoryGrid: { gridElements: [{ccIds: [123]}] } } };
+    const requests: string[] = [];
+    const result = await collectMassimoDuttiCatalog({ fetchText: async url => {
+      requests.push(url);
+      return { ok:true, status:200, url, text: url.includes("productsArray")
+        ? "<h1>Access Denied</h1>" : `<script id="mdfrontw-state">${JSON.stringify(state)}</script>` };
+    } });
+    expect(requests).toHaveLength(2);
+    expect(result.errors).toEqual(["Massimo productsArray access blocked"]);
+    expect(result.paginationExhausted).toBe(false);
   });
   it("stops after two ordinary responses when transfer state stays missing", async () => {
     let requests = 0;
@@ -111,6 +132,10 @@ describe("Massimo official SSR adapter", () => {
     const failed = await collectMassimoDuttiCatalog(http);
     expect(failed.paginationExhausted).toBe(false);
     expect(failed.errors).toContain("Massimo New In HTTP 403");
+    const interstitial = await collectMassimoDuttiCatalog({fetchText: async url => url === MASSIMO_NEW_IN_URL
+      ? {ok:true, status:200, url, text:"<title>Just a moment...</title>"} : http.fetchText(url)});
+    expect(interstitial.paginationExhausted).toBe(false);
+    expect(interstitial.errors).toContain("Massimo New In access blocked");
   });
   it("bounds malformed large grids and keeps the collection incomplete", async () => {
     let requests = 0;
