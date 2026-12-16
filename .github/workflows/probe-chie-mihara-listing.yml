@@ -1,0 +1,20 @@
+name: Chie Mihara public listing census
+on:
+  push:
+    branches: ["probe/chie-mihara-footwear-287"]
+    paths: ["scripts/probe-chie-mihara-listing.mjs"]
+permissions:
+  contents: read
+jobs:
+  listing:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/probe-chie-mihara-listing.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read public pagination and three product samples
+        run: node scripts/probe-chie-mihara-listing.mjs
