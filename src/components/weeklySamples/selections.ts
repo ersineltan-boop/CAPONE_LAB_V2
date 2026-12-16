@@ -48,7 +48,7 @@ function hasEvidence(value: unknown): value is SampleEvidence[] {
     const evidence = item as Partial<SampleEvidence>;
     const hostname = httpsHostname(evidence.url);
     if (!hostname || typeof evidence.label !== "string" || !evidence.label.trim()) return false;
-    hosts.add(hostname.replace(/^www\\./, ""));
+    hosts.add(hostname.replace(/^www\./, ""));
   }
   return hosts.size >= 2;
 }
