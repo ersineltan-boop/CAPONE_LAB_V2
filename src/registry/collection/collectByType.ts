@@ -243,6 +243,16 @@ export async function collectBrandByCollectorType(
     return collectReikeNen();
   }
 
+  if (entry.id === "essen-the-label") {
+    const { collectEssen } = await import("../../collector/essen");
+    const c = await collectEssen();
+    return {
+      method: "custom-adapter", products: c.products, errors: c.errors, collectionsCrawled: [c.root],
+      discoveredLinks: new Set(c.products.map(p => p.productUrl)), sourceReportedProductCount: c.total,
+      rawProductUrlsDiscovered: c.total, paginationExhausted: c.paginationExhausted,
+    };
+  }
+
   if (entry.id === "gianvito-rossi") {
     const { collectGianvitoRossi } = await import("../../collector/gianvitoRossi");
     return collectGianvitoRossi();

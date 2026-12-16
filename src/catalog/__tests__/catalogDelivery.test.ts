@@ -427,3 +427,17 @@ describe("startup architecture", () => {
     expect(typeof mod.default).toBe("function");
   });
 });
+
+it("retains every checked ESSĒN colour photo without lifting the general gallery limit", () => {
+  const images = Array.from({length: 9}, (_, i) => "https://cdn.shopify.com/s/files/1/0881/8988/files/shoe-" + i + ".jpg");
+  const url = "https://essenthelabel.com/products/the-riding-boot-black";
+  const f = family({
+    modelFamilyId: "essen-the-label--the-riding-boot",
+    brand: "ESSĒN",
+    groupingReason: "official-model-title",
+    sourceSightings: [{ ...family().sourceSightings![0]!, sourceId: "essen-the-label", sourceLabel: "ESSĒN" }],
+    variants: [{productId: url, title: "The Riding Boot - Black", url, color: "Black", material: "Leather", images}],
+  });
+  expect(slimFamilyForDelivery(f).variants[0]?.images).toEqual(images);
+  expect(slimFamilyForDelivery({...f, sourceSightings: family().sourceSightings}).variants[0]?.images).toHaveLength(8);
+});
