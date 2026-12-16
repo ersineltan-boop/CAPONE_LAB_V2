@@ -1,0 +1,42 @@
+name: Validate official PRADA shoe catalog for delivery
+on:
+  push:
+    branches: ["staging/prada-full-289"]
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Verify versions and validate delivery logic
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = "0fd9d77c5a16a0625c31e7bf8b44ca772f175bb1"
+          npm ci
+          npx --no-install vitest run src/collector/__tests__/prada.test.ts src/collector/__tests__/pradaDelivery.test.ts src/collector/__tests__/premiumDelivery.test.ts
+      - name: Stage a fresh official collection and check the same snapshot before delivery
+        run: |
+          D="$RUNNER_TEMP/prada"
+          node --import ./scripts/prada-public-evidence.mjs --import tsx scripts/refresh-prada.ts --stage-only "$D"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "0fd9d77c5a16a0625c31e7bf8b44ca772f175bb1"
+          test "$(git ls-remote origin refs/heads/staging/prada-full-289 | cut -f1)" = "$GITHUB_SHA"
+          node --import tsx scripts/refresh-prada.ts --publish-staged "$D"
+          cp data/registry/prada-staging-report.json data/multibrand/model-families/{manifest.json,brands/prada.json} "$D/"
+          sha256sum "$D/"*.json
+          git status --porcelain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prada-snapshot
+          path: ${{ runner.temp }}/prada/*.json
+          if-no-files-found: error
+          retention-days: 2
