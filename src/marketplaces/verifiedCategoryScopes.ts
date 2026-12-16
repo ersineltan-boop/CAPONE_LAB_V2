@@ -1,6 +1,8 @@
 import { MODA_OPERANDI_ALL_SHOES_URL, MODA_OPERANDI_NEW_IN_URL } from '../collector/modaOperandiNewIn';
 import {farfetchCategoryKey} from '../collector/farfetch';
 import {NET_A_PORTER_VERIFIED_CATEGORY_URLS} from '../collector/netAPorter';
+import {isLevelShoesProductUrl, LEVEL_SHOES_VERIFIED_CATEGORY_URLS} from './levelShoesCandidate';
+import {has24SCategoryIdentity, VERIFIED_24S_URLS} from '../collector/twentyFourS';
 import {normalizeProductUrl} from '../collector/mergeProducts';
 import type {PilotProduct} from '../collector/types';
 
@@ -23,7 +25,9 @@ export function validateVerifiedCategoryScopes(input: {
   const errors: string[] = [], union = new Set<string>(), categories = new Set<string>();
   const netAPorter = input.sourceId === 'net-a-porter';
   const modaOperandi = input.sourceId === 'moda-operandi';
-  if (!netAPorter && !modaOperandi && input.sourceId !== 'farfetch') errors.push('source has no approved verified categories');
+  const levelShoes = input.sourceId === 'level-shoes';
+  const twentyFourS = input.sourceId === '24s';
+  if (!netAPorter && !modaOperandi && !levelShoes && !twentyFourS && input.sourceId !== 'farfetch') errors.push('source has no approved verified categories');
   const productPrefix = netAPorter
     ? 'https://www.net-a-porter.com/en-gb/shop/product/'
     : modaOperandi ? 'https://www.modaoperandi.com/women/p/' : 'https://www.farfetch.com/uk/shopping/women/';
@@ -32,8 +36,12 @@ export function validateVerifiedCategoryScopes(input: {
   const products = new Map(input.products.map(product => [normalizeProductUrl(product.productUrl), product]));
   const now = input.now ?? Date.now();
   for (const scope of input.scopes) {
-    const farfetchKey = netAPorter ? null : farfetchCategoryKey(scope.url);
-    const validScope = netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url) : modaOperandi ? [MODA_OPERANDI_NEW_IN_URL, MODA_OPERANDI_ALL_SHOES_URL].includes(scope.url) : farfetchKey && farfetchKey !== 'shoes';
+    const farfetchKey = input.sourceId === 'farfetch' ? farfetchCategoryKey(scope.url) : null;
+    const validScope = levelShoes ? LEVEL_SHOES_VERIFIED_CATEGORY_URLS.has(scope.url)
+      : twentyFourS ? VERIFIED_24S_URLS.has(scope.url) && !!scope.epochStartedAt
+      : netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url)
+      : modaOperandi ? [MODA_OPERANDI_NEW_IN_URL, MODA_OPERANDI_ALL_SHOES_URL].includes(scope.url)
+      : farfetchKey && farfetchKey !== 'shoes';
     if (!validScope || categories.has(scope.url)) errors.push('invalid or duplicate verified category');
     categories.add(scope.url);
     const age = now - Date.parse(scope.checkedAt);
@@ -49,7 +57,11 @@ export function validateVerifiedCategoryScopes(input: {
     for (const url of urls) {
       union.add(url);
       const product = products.get(url);
-      if (!url.startsWith(productPrefix) || !product ||
+      const validIdentity = levelShoes
+        ? isLevelShoesProductUrl(url) && !product?.hasNewBadge && !product?.isNewArrivalsCollection
+        : twentyFourS ? !!product && has24SCategoryIdentity(product,scope.url)
+        : url.startsWith(productPrefix);
+      if (!validIdentity || !product ||
           !(product.sourceCategoryUrl === scope.url || product.sourceCategories?.some(ref => ref.categoryUrl === scope.url))) {
         errors.push('product has no matching verified category evidence');
       }
