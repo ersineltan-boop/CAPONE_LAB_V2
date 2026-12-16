@@ -1,0 +1,24 @@
+name: Premium shoe collection checks
+on:
+  push:
+    branches: ["probe/premium-census-287"]
+    paths: ["scripts/premium-census.mjs",".github/workflows/premium-census.yml"]
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/premium-census.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: node scripts/premium-census.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-footwear-evidence
+          path: evidence/*.json
+          retention-days: 2
