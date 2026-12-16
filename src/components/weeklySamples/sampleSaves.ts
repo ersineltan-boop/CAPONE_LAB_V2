@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 
-import { weeklySelections, type SampleIdea } from "./selections";
+import { useTeamSavedProducts } from "../../team/TeamSavedProductsProvider";
+import { weeklySelections } from "./selections";
 
 const KEY = "capone-weekly-sample-saves-v1";
 const EVENT = "capone-weekly-sample-saves-change";
 
-export function savedSampleIdeas(urls: readonly string[]): SampleIdea[] {
-  const saved = new Set(urls);
-  return weeklySelections.flatMap((week) => week.ideas).filter((idea) => saved.has(idea.sourceUrl));
+export function sampleSaveId(url: string): string {
+  let hash = 2166136261;
+  for (let index = 0; index < url.length; index++) {
+    hash = Math.imul(hash ^ url.charCodeAt(index), 16777619);
+  }
+  return `weekly-sample:${url.length.toString(16)}:${(hash >>> 0).toString(16)}`;
 }
 
 function readUrls(): string[] {
@@ -23,10 +27,18 @@ function readUrls(): string[] {
 }
 
 export function useSavedSampleUrls() {
-  const [urls, setUrls] = useState(readUrls);
+  const team = useTeamSavedProducts();
+  const [localUrls, setLocalUrls] = useState(readUrls);
+  const [error, setError] = useState<string | null>(null);
+  const urls = team.memberId
+    ? weeklySelections.flatMap((week) => week.ideas)
+      .filter((idea) => team.rows.some((row) =>
+        row.user_id === team.memberId && row.model_family_id === sampleSaveId(idea.sourceUrl)))
+      .map((idea) => idea.sourceUrl)
+    : localUrls;
 
   useEffect(() => {
-    const refresh = () => setUrls(readUrls());
+    const refresh = () => setLocalUrls(readUrls());
     window.addEventListener("storage", refresh);
     window.addEventListener(EVENT, refresh);
     return () => {
@@ -35,15 +47,28 @@ export function useSavedSampleUrls() {
     };
   }, []);
 
-  function toggle(url: string) {
+  async function toggle(url: string) {
     const allowed = weeklySelections.some((week) => week.ideas.some((idea) => idea.sourceUrl === url));
     if (!allowed) return;
-    const next = new Set(readUrls());
-    if (next.has(url)) next.delete(url);
-    else next.add(url);
-    window.localStorage.setItem(KEY, JSON.stringify([...next]));
-    window.dispatchEvent(new Event(EVENT));
+    setError(null);
+    if (team.memberId) {
+      try {
+        await team.setSaved(sampleSaveId(url), !urls.includes(url));
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "Numune fikri kaydedilemedi.");
+      }
+      return;
+    }
+    try {
+      const next = new Set(readUrls());
+      if (next.has(url)) next.delete(url);
+      else next.add(url);
+      window.localStorage.setItem(KEY, JSON.stringify([...next]));
+      window.dispatchEvent(new Event(EVENT));
+    } catch {
+      setError("Bu cihazda kayıt yapılamadı.");
+    }
   }
 
-  return { urls, toggle };
+  return { urls, toggle, error, teamEnabled: Boolean(team.memberId) };
 }
