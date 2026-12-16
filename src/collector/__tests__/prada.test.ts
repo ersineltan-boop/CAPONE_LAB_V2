@@ -146,6 +146,20 @@ describe("PRADA official US shoes", () => {
     await rejectAt(2, r => { r.text = detail(row(1), { category, audience: {} }); });
   });
 
+  it("distinguishes the dedicated New In shoe category from the generic seasonal category", async () => {
+    const category = "Womens > New In";
+    const f = fixture(2, (r, i) => {
+      if (i === 1) r.text = detail(row(0), { category });
+      if (i === 2) r.text = detail(row(1), { category: "Womens > New In > Shoes" });
+    });
+    const c = await collectPrada(f.http);
+    expect(c.errors).toEqual([]);
+    expect(c.products.map(p => p.hasNewBadge)).toEqual([false, false]);
+    const alone = fixture(1, (r, i) => { if (i === 1) r.text = detail(row(0), { category }); });
+    expect(await collectPrada(alone.http)).toMatchObject({ products: [], paginationExhausted: false });
+    await rejectAt(1, r => { r.text = detail(row(0), { category: "Womens > New In > Bags" }); });
+  });
+
   it("supports whole sizes through 46 and schema-only canonical evidence", async () => {
     const sizes = Array.from({ length: 13 }, (_, i) => String(34 + i));
     const { http } = fixture(1, (r, i) => {

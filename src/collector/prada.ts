@@ -206,27 +206,28 @@ function sizesFor(sizes: unknown, markup: string, article: string) {
   });
 }
 
-// A women's gift placement can replace the usual shoe breadcrumb for one
+// A seasonal placement can replace the usual shoe breadcrumb for one
 // finish. It still needs a matching, independently classified shoe sibling.
-const giftShelf = "Womens > Gifts > Mother's Day";
+const seasonalShelves = new Set(["Womens > Gifts > Mother's Day", "Womens > New In"]);
+const explicitShoeShelf = (category: string) => category === "Womens > New In > Shoes" || /^Womens > Shoes > [^>]+$/.test(category);
 export function pradaShoeCategory(value: unknown): value is string {
-  return typeof value === "string" && (value === giftShelf || /^Womens > Shoes > [^>]+$/.test(value)) &&
+  return typeof value === "string" && (seasonalShelves.has(value) || explicitShoeShelf(value)) &&
     !/\b(?:mens?|kids?|boys?|girls?|children|bags?|accessories)\b/i.test(value);
 }
 
 export function corroboratePradaFootwear(products: PilotProduct[]): void {
   for (const p of products) {
-    if (p.sourceProductType !== giftShelf) continue;
+    if (!seasonalShelves.has(p.sourceProductType ?? "")) continue;
     const identity = pradaIdentity(p.productUrl);
     const name = pradaName(p.productName, p.color);
     check(/\b(?:sandals?|loafers?|sneakers?|ballerinas?|booties|boots?|pumps?|mules?|slides?|slippers?|shoes?)\b/i.test(name) &&
       products.some(other => {
-        if (other === p || other.color === p.color || !other.sourceProductType?.startsWith("Womens > Shoes > ") ||
+        if (other === p || other.color === p.color || !explicitShoeShelf(other.sourceProductType ?? "") ||
           !pradaShoeCategory(other.sourceProductType) || other.category !== p.category) return false;
         const sibling = pradaIdentity(other.productUrl);
         return sibling.model === identity.model && sibling.article !== identity.article &&
           sibling.handle === identity.handle && pradaName(other.productName, other.color) === name;
-      }), "unverified gift placement: " + identity.article);
+      }), "unverified seasonal placement: " + identity.article);
   }
 }
 

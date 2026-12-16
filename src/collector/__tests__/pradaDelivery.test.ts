@@ -48,7 +48,7 @@ describe("PRADA product and size evidence", () => {
     c.products[0]!.sourceProductType = "Womens > Gifts > Mother's Day";
     expect(() => evaluatePremiumCatalog(c)).not.toThrow();
     c.products[1]!.sourceProductType = c.products[0]!.sourceProductType;
-    expect(() => evaluatePremiumCatalog(c)).toThrow(/unverified gift placement/);
+    expect(() => evaluatePremiumCatalog(c)).toThrow(/unverified seasonal placement/);
   });
 
   const cases: [string, (p: PradaProduct, c: Catalog) => void][] = [
