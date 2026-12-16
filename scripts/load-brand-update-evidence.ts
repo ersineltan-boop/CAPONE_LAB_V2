@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { decideLastGoodPublish } from "../src/brands/wave50/lastGood";
+import { readOfficialChecks } from "../src/refresh/officialChecks";
 import type { WaveCatalog } from "../src/brands/wave50/types";
 import type { BrandUpdateEvidence, CatalogShard } from "../src/catalog/types";
 
@@ -95,21 +96,38 @@ export async function loadBrandUpdateEvidence(
   root: string,
   activeBrandIds: readonly string[],
 ): Promise<Map<string, BrandUpdateEvidence>> {
-  const [priority, bataProof] = await Promise.all([
+  const [priority, bataProof, cloud, official] = await Promise.all([
     readOptionalJson<Record<string, PriorityCoverage>>(join(root, "data/registry/priority-brand-coverage.json")),
     activeBrandIds.includes("bata")
       ? readOptionalJson<BataDeliveryProof>(join(root, "data/registry/bata-delivery-proof.json"))
       : undefined,
+    readOptionalJson<{ sources?: Array<{ brandId?: string; checkedAt?: string; verifiedAt?: string }> }>(
+      join(root, "data/multibrand/collection-report.json"),
+    ),
+    readOfficialChecks(root),
   ]);
+  // A batch timestamp is not evidence for any particular source. A failed
+  // later check can retain the source's earlier verified delivery.
+  const cloudDates = new Map<string, string>();
+  for (const source of cloud?.sources ?? []) {
+    const verified = evidenceDate(source.verifiedAt);
+    const checked = evidenceDate(source.checkedAt);
+    if (source.brandId && verified && checked && Date.parse(verified) <= Date.parse(checked)
+        && Date.parse(checked) <= Date.now()) {
+      cloudDates.set(source.brandId, latestEvidence([verified, cloudDates.get(source.brandId)])!);
+    }
+  }
   const entries = await Promise.all(activeBrandIds.map(async (id) => {
     const coverage = normalizePriorityCoverage(priority?.[id]);
     const wave = await readOptionalJson<WaveCatalog>(join(root, "data/brands/wave50/last-good", `${id}.json`));
     const verifiedAt = latestEvidence([
       coverage?.lastVerifiedAt,
       waveVerification(id, wave),
+      evidenceDate(official[id]?.verifiedAt),
       id === "bata" ? bataVerification(bataProof) : undefined,
     ]);
-    return [id, { verifiedAt, coverage }] as const;
+    return [id, { verifiedAt, coverage, cloudVerifiedAt: cloudDates.get(id),
+      officialCheckedAt: evidenceDate(official[id]?.checkedAt) }] as const;
   }));
-  return new Map(entries.filter(([, value]) => value.verifiedAt || value.coverage));
+  return new Map(entries.filter(([, value]) => value.verifiedAt || value.coverage || value.cloudVerifiedAt || value.officialCheckedAt));
 }

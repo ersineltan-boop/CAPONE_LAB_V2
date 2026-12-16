@@ -31,12 +31,13 @@ const count = new Intl.NumberFormat("tr-TR");
 function UpdateDate({ entry }: { entry: CatalogMarketplaceSummary }) {
   const date = entry.marketplaceFreshness;
   const check = date?.kind === "official-product-check";
+  const partial = !check && entry.marketplaceCoverage?.status === "PARTIAL";
   return (
     <span className="col-span-3 mt-1 text-[11px] leading-snug text-ink-muted sm:col-span-1 sm:mt-0 sm:text-right sm:text-xs">
       {date ? (
         <>
-          <span className={check ? "sm:block sm:text-[10px]" : "sm:sr-only"}>
-            {check ? "Son ürün kontrolü" : "Son güncelleme"}{" "}
+          <span className={check || partial ? "sm:block sm:text-[10px]" : "sm:sr-only"}>
+            {check ? "Son ürün kontrolü" : partial ? "Kısmi güncelleme" : "Son güncelleme"}{" "}
           </span>
           <time dateTime={date.at}>{formatDateTurkish(date.at, "Europe/Istanbul")}</time>
         </>
@@ -215,7 +216,8 @@ export default function MarketplacesIndex({ onSelectMarketplace, lastVisit }: Ma
                       {entry.refreshAttempt ? (
                         <>
                           <time dateTime={entry.refreshAttempt.at}>{formatDateTurkish(entry.refreshAttempt.at, "Europe/Istanbul")}</time>
-                          {" · "}{refreshLabels[entry.refreshAttempt.outcome]}
+                          {" · "}{entry.refreshAttempt.outcome === "updated" && entry.marketplaceCoverage?.status === "PARTIAL"
+                            ? "Kısmen güncellendi" : refreshLabels[entry.refreshAttempt.outcome]}
                         </>
                       ) : "—"}
                     </td>

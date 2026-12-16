@@ -156,7 +156,8 @@ export async function publishMarketplaceDelivery(root: string, candidate: Market
   const analyzed = analyzeProducts(products.map(product => current.has(product.productUrl) ? {...product, discoveredAt: updatedAt} : product) as never);
   const rebuilt = buildModelFamilies(analyzed as never, {priorFamilies}).families;
   let families = retainModelFamilyArchive(rebuilt, priorFamilies, analyzed as never);
-  if (candidate.publicationMode === 'the-webster-verified-subset') {
+  // An observation without verified newness cannot re-date an archived NEW badge or assert a new one.
+  if (!candidate.newnessVerified) {
     const priorById = new Map(priorFamilies.map(family => [family.modelFamilyId, family]));
     families = families.map(family => {
       const priorSighting = priorById.get(family.modelFamilyId)?.sourceSightings?.find(sighting => sighting.sourceId === candidate.sourceId);

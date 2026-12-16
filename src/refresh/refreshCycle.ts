@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { convertUniverseToRegistryEntries } from "../registry/build/convertBrandUniverse";
-import { buildCloudRefreshPlan, CLOUD_REFRESH_TRACKED_DATA_PATHS, DEDICATED_OFFICIAL_REFRESH_IDS } from "./refreshPolicy";
+import { buildCloudRefreshPlan, CLOUD_REFRESH_AUDIT_PATHS, CLOUD_REFRESH_TRACKED_DATA_PATHS, DEDICATED_OFFICIAL_REFRESH_IDS } from "./refreshPolicy";
 import { buildBrandAutomationPlan } from "../brands/automation/plan";
 import { loadAdapterFile } from "../onboarding/adapterStore";
 import { loadQueueFile } from "../onboarding/queue";
@@ -18,6 +18,24 @@ export interface RefreshLane {
   marketplaces: string[];
   scripts: string[][];
   reports: string[];
+  maxMinutes?: number;
+}
+
+// These adapters visit individual product pages. Never let a long crawl roll
+// back the faster brands, or spend the marketplace budget before they run.
+const SLOW_CLOUD_ADAPTERS = [
+  { id: "cloud-unisa", brandId: "unisa", maxMinutes: 15 },
+  { id: "cloud-bata", brandId: "bata", maxMinutes: 45 },
+  // The official ten-second crawl delay alone takes over 38 minutes.
+  { id: "cloud-vagabond", brandId: "vagabond-shoemakers", maxMinutes: 75 },
+];
+
+function cloudLane(id: string, brands: string[], maxMinutes?: number): RefreshLane {
+  return {
+    id, brands, marketplaces: [], maxMinutes,
+    scripts: brands.length ? [["refresh-cloud.ts", "--only", brands.join(",")]] : [],
+    reports: [...CLOUD_REFRESH_AUDIT_PATHS],
+  };
 }
 
 // One checkout, source-isolated collection, one final validation/publication gate.
@@ -60,12 +78,14 @@ export async function buildRefreshCyclePlan(root: string) {
   });
   const active = (ids: readonly string[]) => ids.filter((id) => activeBrands.includes(id));
   const cloudBrands = buildCloudRefreshPlan({ brands: brandEntries, includeMarketplaces: false }).brands.map((brand) => brand.id);
+  const slowAdapters = SLOW_CLOUD_ADAPTERS.filter(({ brandId }) => cloudBrands.includes(brandId));
+  const regularBrands = cloudBrands.filter(id => !slowAdapters.some(adapter => adapter.brandId === id));
   const automaticBrands = automation.candidates.map((brand) => brand.slug)
     .filter((id) => !cloudBrands.includes(id) && !DEDICATED_OFFICIAL_REFRESH_IDS.has(id));
   const lanes: RefreshLane[] = [
     // An empty --only argument would make the generic runner select every candidate.
     { id: "official-brands", brands: automaticBrands, marketplaces: [], scripts: automaticBrands.length ? [["run-brand-automation.ts", "--refresh-only", "--only", automaticBrands.join(",")]] : [], reports: ["data/registry/brand-automation-report.json"] },
-    { id: "cloud-brands", brands: cloudBrands, marketplaces: [], scripts: [["refresh-cloud.ts"]], reports: ["logs/cloud-refresh-report.json", "data/multibrand/collection-report.json"] },
+    cloudLane("cloud-brands", regularBrands),
     { id: "official-shopify", brands: active(OFFICIAL_SHOPIFY_BRAND_TARGETS.map((brand) => brand.slug)).filter((id) => !["sergio-rossi", "margaux"].includes(id)), marketplaces: [], scripts: [["collect-official-shopify.ts", "--refresh-only", "--exclude", "sergio-rossi,margaux"]], reports: ["data/registry/issue-91-brand-connections.json"] },
     { id: "official-shopify-next", brands: active(NEXT_OFFICIAL_SHOPIFY_BRAND_TARGETS.map((brand) => brand.slug)).filter((id) => !["sergio-rossi", "margaux"].includes(id)), marketplaces: [], scripts: [["collect-official-shopify-next.ts", "--refresh-only", "--exclude", "sergio-rossi,margaux"]], reports: ["data/registry/issue-91-next-brands.json"] },
     { id: "browns", brands: [], marketplaces: ["browns"], scripts: [["collect-browns.ts"], ["verify-issue-91-refresh.ts"]], reports: ["data/registry/issue-91-browns-marketplace.json"] },
@@ -88,6 +108,7 @@ export async function buildRefreshCyclePlan(root: string) {
       { id: "prada", brands: ["prada"], marketplaces: [], scripts: [["refresh-prada.ts"]], reports: ["data/registry/prada-staging-report.json"] },
     ] : []),
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
+    ...slowAdapters.map(({ id, brandId, maxMinutes }) => cloudLane(id, [brandId], maxMinutes)),
     {
       id: BRAND_ONBOARDING_LANE_ID,
       brands: [],

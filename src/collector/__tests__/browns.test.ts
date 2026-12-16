@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   brownsPublicationBlocker,
+  brownsRefreshOutcome,
   brownsRawProductToPilot,
   collectBrowns,
   isBrownsColorSwatchImage,
@@ -133,6 +134,34 @@ describe("Browns marketplace collector", () => {
     expect(result.coverage.status).toBe("PARTIAL");
     expect(result.coverage.blocker).toContain("5");
     expect(brownsPublicationBlocker(result)).toBeTruthy();
+    expect(brownsRefreshOutcome(result.coverage, { published: false, reason: result.coverage.blocker })).toBe("verification");
+  });
+
+  it.each([
+    [401, "Unauthorized", "access"],
+    [403, "Forbidden", "access"],
+    [429, "Too many requests", "access"],
+    [200, "Verify you are human", "access"],
+    [503, "Unavailable", "error"],
+  ] as const)("reports a blocked or unavailable storefront (%s) without further requests", async (status, text, outcome) => {
+    const result = await collectBrowns({
+      refresh: true,
+      http: {
+        text: async () => ({ ok: status === 200, status, text }),
+        json: async () => { throw new Error("Unexpected request after unavailable storefront"); },
+      },
+    });
+    const reason = brownsPublicationBlocker(result);
+    expect(reason).toBeTruthy();
+    expect(brownsRefreshOutcome(result.coverage, { published: false, reason })).toBe(outcome);
+  });
+
+  it("reports reconciled PARTIAL publication as updated when an individual image is missing", async () => {
+    const result = await collectBrowns({ http: http([raw(), raw({ id: 2, handle: "other-pumps", images: [] })]) });
+    expect(result.coverage.status).toBe("PARTIAL");
+    expect(result.coverage.quarantined).toBe(1);
+    expect(brownsPublicationBlocker(result)).toBeNull();
+    expect(brownsRefreshOutcome(result.coverage, { published: true, reason: null })).toBe("updated");
   });
 
   it("does not publish a partial collect or rewrite the shared catalog", async () => {
@@ -175,6 +204,7 @@ describe("Browns automatic verified NEW refresh", () => {
     const result = await collectBrowns({ refresh: true, http: http([raw()]), membership: membership([], ["HTTP 403"]) });
     expect(result.coverage.status).toBe("PARTIAL");
     expect(brownsPublicationBlocker(result)).toContain("NEW_MEMBERSHIP_BLOCKED");
+    expect(brownsRefreshOutcome(result.coverage, { published: false, reason: brownsPublicationBlocker(result) })).toBe("access");
   });
 
   it("preserves archived products and galleries and retires expired collection membership", async () => {

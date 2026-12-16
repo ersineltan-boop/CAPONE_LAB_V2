@@ -1,3 +1,4 @@
+import { unresolvedOfficialProducts } from "./unresolvedProducts";
 import { loadModelFamilies } from "../../modelFamily/dataset";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -50,6 +51,7 @@ export interface BrandAutomationOutcome {
   families: number;
   deliveryFamilies: number;
   unresolvedFamilies: number;
+  unresolvedProductUrls?: string[];
   catalogDiffNewProducts: number;
   baselineProtected: boolean;
   lastGoodChanged: boolean;
@@ -233,6 +235,7 @@ export async function runBrandAutomation(
               catalogDiffNewProducts: diffNew,
               baselineProtected: previous === null,
               unresolvedFamilies: prepared.unresolved.length,
+              unresolvedProductUrls: unresolvedOfficialProducts(catalog, prepared.unresolved),
               lastGoodRetained: previous !== null,
             }),
             delivery: null,

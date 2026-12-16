@@ -10,9 +10,9 @@ import {
   browsableMarketplaces,
   type MarketplaceRegistryEntry,
 } from "../registry/data/marketplaces";
-import type { PilotProduct } from "../collector/types";
+import type { CollectionReport, PilotProduct, SourceCollectionReport } from "../collector/types";
 import { globalDedupe } from "../collector/dedupe";
-import { mergeProductCatalog } from "../collector/mergeProducts";
+import { mergeProductCatalog, normalizeProductUrl } from "../collector/mergeProducts";
 
 /**
  * Cloud daily refresh sequence. Local text analysis is required for Model Families.
@@ -45,6 +45,13 @@ export const CLOUD_REFRESH_CORE_DATA_PATHS = [
 ] as const;
 
 export const CLOUD_REFRESH_MODEL_FAMILY_DIR = "data/multibrand/model-families";
+
+// The cycle copies these into its per-lane audit directory. The tracked
+// collection-report.json, by contrast, retains evidence across lanes.
+export const CLOUD_REFRESH_AUDIT_PATHS = [
+  "logs/cloud-refresh-report.json",
+  "logs/cloud-collection-report.json",
+] as const;
 
 export function preserveUnrefreshedModelFamilies(
   rebuilt: readonly ModelFamily[],
@@ -167,9 +174,15 @@ export function buildCloudRefreshPlan(input: {
   brands: readonly BrandRegistryEntry[];
   marketplaces?: readonly MarketplaceRegistryEntry[];
   includeMarketplaces?: boolean;
+  onlyBrandIds?: readonly string[];
 }): CloudRefreshPlan {
-  const brands = getCloudRefreshBrands(input.brands);
-  const marketplaces = input.includeMarketplaces === false
+  const eligible = getCloudRefreshBrands(input.brands);
+  const only = input.onlyBrandIds;
+  const brands = only === undefined ? eligible : eligible.filter((brand) => only.includes(brand.id));
+  if (only !== undefined && (!only.length || brands.length !== only.length)) {
+    throw new Error("Expected a non-empty list of distinct active cloud brand IDs");
+  }
+  const marketplaces = only !== undefined || input.includeMarketplaces === false
     ? []
     : getCloudRefreshMarketplaces(input.marketplaces ?? browsableMarketplaces());
   return {
@@ -177,8 +190,79 @@ export function buildCloudRefreshPlan(input: {
     excludedWorkflows: CLOUD_REFRESH_EXCLUDED_WORKFLOWS,
     brands,
     marketplaces,
-    membershipBrands: getMembershipRefreshBrands(input.brands),
+    membershipBrands: getMembershipRefreshBrands(brands),
   };
+}
+
+export interface CloudCollectionSource extends SourceCollectionReport {
+  brandId?: string;
+  /** Latest attempted check, including an unsuccessful or partial collection. */
+  checkedAt?: string;
+  /** Last successful, uncapped, nonempty collection after membership checks.
+   * Preserved on later failures. Never evidence of NEW or full coverage. */
+  verifiedAt?: string;
+}
+
+export interface CloudCollectionReport extends CollectionReport {
+  sources: CloudCollectionSource[];
+}
+
+export function isVerifiedCloudCollection(source: SourceCollectionReport): boolean {
+  return source.status === "success" && source.parsedProducts > 0 && !source.errors.length &&
+    !source.hitLegacyCap && !source.hitCollectionCrawlCap && source.paginationExhausted !== false;
+}
+
+/** Keep each source's own time. An old aggregate timestamp proves no individual success. */
+export function mergeCloudCollectionReports(
+  previous: CloudCollectionReport | null,
+  current: CollectionReport,
+  brands: readonly BrandRegistryEntry[],
+): { latest: CloudCollectionReport; merged: CloudCollectionReport } {
+  const key = (name: string) => name.trim().toUpperCase();
+  const brandIds = new Map(brands.map(brand => [key(brand.brand), brand.id]));
+  const rows = new Map((previous?.sources ?? []).map(source => [key(source.source), source]));
+  const fresh = current.sources.map((source): CloudCollectionSource => {
+    const name = key(source.source);
+    const prior = rows.get(name);
+    const brandId = brandIds.get(name);
+    const checkedAt = current.runFinishedAt;
+    if (prior?.checkedAt && Date.parse(prior.checkedAt) > Date.parse(checkedAt)) {
+      throw new Error(`Stale cloud collection for ${name}`);
+    }
+    const verifiedAt = brandId && isVerifiedCloudCollection(source)
+      ? checkedAt
+      : brandId && prior?.brandId === brandId ? prior.verifiedAt : undefined;
+    const row = { ...source, brandId, checkedAt, verifiedAt };
+    rows.set(name, row);
+    return row;
+  });
+  function report(sources: CloudCollectionSource[]): CloudCollectionReport {
+    return {
+      ...current,
+      sources,
+      failedBrands: sources.filter(source => source.status === "failed").map(source => source.source),
+      successfulBrands: sources.filter(source => source.status === "success").map(source => source.source),
+    };
+  }
+  return { latest: report(fresh), merged: report([...rows.values()]) };
+}
+
+/** Apply only the selected sources' verified rows to the latest on-disk
+ * archive. A conflicting URL may never transfer between sources. */
+export function retainScopedCloudProducts(
+  previous: readonly PilotProduct[],
+  candidate: readonly PilotProduct[],
+  acceptedIds: ReadonlySet<string>,
+): PilotProduct[] {
+  const incoming = new Map(candidate.filter(product => acceptedIds.has(product.source))
+    .map(product => [normalizeProductUrl(product.productUrl), product]));
+  const retained = previous.map(product => {
+    const key = normalizeProductUrl(product.productUrl);
+    const update = incoming.get(key);
+    incoming.delete(key);
+    return update?.source === product.source ? update : product;
+  });
+  return [...retained, ...incoming.values()];
 }
 
 export function normalizeRepoPath(path: string): string {

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assertRefreshCoverage, BRAND_ONBOARDING_LANE_ID, buildRefreshCyclePlan, CYCLE_DELIVERY_PATHS } from "../refreshCycle";
 import { transactionalRefreshLane } from "../transactionalLane";
+import { buildCloudRefreshPlan, CLOUD_REFRESH_AUDIT_PATHS } from "../refreshPolicy";
 import { registryEntryToUniverseEntry } from "../../registry/build/convertBrandUniverse";
 import { brandEntries } from "../../registry/data/brands";
 import { ONBOARDING_EXTRA_STAGE_PATHS, REPORT_PATH, DISCOVERY_REPORT_PATH } from "../../onboarding/policy";
@@ -87,6 +88,29 @@ describe("complete automatic refresh", () => {
     }]);
     expect(() => assertRefreshCoverage([...plan.activeBrands, "future-brand"], plan.activeMarketplaces, plan.lanes)).toThrow("brand:future-brand");
     expect(() => assertRefreshCoverage(plan.activeBrands, [...plan.activeMarketplaces, "future-marketplace"], plan.lanes)).toThrow("marketplace:future-marketplace");
+  });
+  it.each([
+    ["cloud-unisa", "unisa", 15],
+    ["cloud-bata", "bata", 45],
+    ["cloud-vagabond", "vagabond-shoemakers", 75],
+  ] as const)("isolates %s after marketplaces and before onboarding", async (id, slug, maxMinutes) => {
+    const { lanes } = await buildRefreshCyclePlan(process.cwd());
+    const index = lanes.findIndex(lane => lane.id === id);
+    expect(index).toBeGreaterThan(lanes.findIndex(lane => lane.id === "marketplaces"));
+    expect(index).toBeLessThan(lanes.findIndex(lane => lane.id === BRAND_ONBOARDING_LANE_ID));
+    expect(lanes.filter(lane => lane.brands.includes(slug))).toEqual([{
+      id, brands: [slug], marketplaces: [], maxMinutes,
+      scripts: [["refresh-cloud.ts", "--only", slug]], reports: [...CLOUD_REFRESH_AUDIT_PATHS],
+    }]);
+  });
+  it("schedules each cloud adapter exactly once and passes its assigned IDs to the command", async () => {
+    const { lanes } = await buildRefreshCyclePlan(process.cwd());
+    const cloud = lanes.filter(lane => lane.id.startsWith("cloud-"));
+    const all = buildCloudRefreshPlan({ brands: brandEntries });
+    expect(cloud.flatMap(lane => lane.brands).sort()).toEqual(all.brands.map(brand => brand.id).sort());
+    for (const lane of cloud) {
+      expect(lane.scripts).toEqual([["refresh-cloud.ts", "--only", lane.brands.join(",")]]);
+    }
   });
   it.each([
     ["essen-the-label", "refresh-essen.ts"],

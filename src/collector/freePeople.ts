@@ -16,16 +16,16 @@ const STRONG_FOOTWEAR_NAME =
   /\b(shoe|shoes|boot|boots|sandal|sandals|sneaker|sneakers|loafer|loafers|mule|mules|clog|clogs|flat|flats|heel|heels|wedge|wedges|slipper|slippers|slide|slides|espadrille|ballerina|pump|pumps)\b/i;
 
 export function isFreePeopleAntiBot(status: number, body: string): boolean {
-  if (status === 403 || status === 429 || status === 503) return true;
+  if (status === 401 || status === 403) return true;
   if (body.length < 2000 && /#cmsg|pardon our interruption|access denied|captcha|akamai|datadome/i.test(body)) {
     return true;
   }
   return /Pardon Our Interruption|Access Denied|cdn-cgi\/challenge|dd\.freepeople\.com\/captcha/i.test(body);
 }
 
-/** Stop only for a real block status or a challenge body. A Pinia wait timeout is not an HTTP 403. */
+/** All failed navigations stop this run. Only actual denials and challenges need a long pause. */
 export function freePeopleNavigationBlocked(status: number, html: string): boolean {
-  return isFreePeopleAntiBot(status, html) || (html.length < 4000 && isFreePeopleAntiBot(0, html));
+  return status === 0 || status >= 400 || isFreePeopleAntiBot(status, html);
 }
 
 export function freePeopleImageUrl(styleNumber: string, colorCode: string, view: string): string {

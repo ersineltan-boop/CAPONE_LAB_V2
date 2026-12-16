@@ -68,12 +68,20 @@ function resolveBrandFreshness(
   const archiveDate = evidence?.verifiedAt;
   // A last-good collector export must be backed by evidence in the shipped catalog.
   const archiveTime = Date.parse(archiveDate ?? "");
-  const coverageTime = Date.parse(coverageDate ?? "");
-  const verifiedAt = archiveDate && archiveTime <= Date.parse(latestCheckAt ?? "") &&
-    (!Number.isFinite(coverageTime) || archiveTime > coverageTime)
-    ? archiveDate
-    : coverageDate;
 
+  // Only an independently confirmed cloud delivery may advance the date when
+  // the archive intentionally preserves the original product discovery times.
+  const verifiedAt = [
+    coverageDate, evidence?.cloudVerifiedAt,
+    archiveTime <= Date.parse(latestCheckAt ?? "") ? archiveDate : undefined,
+  ].filter((value): value is string => !!value && Number.isFinite(Date.parse(value)))
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const checkedAt = evidence?.officialCheckedAt;
+  if (checkedAt && Number.isFinite(Date.parse(checkedAt)) &&
+      (!verifiedAt || Date.parse(checkedAt) > Date.parse(verifiedAt)) &&
+      (!latestCheckAt || Date.parse(checkedAt) >= Date.parse(latestCheckAt))) {
+    return { kind: "official-product-check", at: checkedAt };
+  }
   if (verifiedAt && Number.isFinite(Date.parse(verifiedAt))) {
     return { kind: "verified-update", at: verifiedAt };
   }

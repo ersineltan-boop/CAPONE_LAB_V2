@@ -63,6 +63,8 @@ export interface CatalogShard {
 }
 
 export interface BrandUpdateEvidence {
+  cloudVerifiedAt?: string;
+  officialCheckedAt?: string;
   verifiedAt?: string;
   coverage?: CatalogShard["coverage"];
 }

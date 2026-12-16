@@ -54,6 +54,10 @@ describe('supplemental marketplace delivery',()=>{
    const refreshed=stored.products.find(p=>p.productUrl===incoming.productUrl)!;
    expect(refreshed.images).toEqual(expect.arrayContaining([...before[0].images,...incoming.images]));expect(refreshed.hasNewBadge).toBe(true);
    expect(stored.quarantined).toContainEqual(pending);expect(stored.report.quarantinedProducts).toBe(1);
+   for (const prior of families) {
+     const refreshedFamily = stored.families.find(f => f.modelFamilyId === prior.modelFamilyId);
+     expect(refreshedFamily?.sourceSightings?.map(s => s.newness)).toEqual(prior.sourceSightings?.map(s => s.newness));
+   }
    expect(stored.families.map(f=>f.modelFamilyId)).toEqual(expect.arrayContaining(families.map(f=>f.modelFamilyId)));
   } finally {await rm(root,{recursive:true,force:true});}
  });

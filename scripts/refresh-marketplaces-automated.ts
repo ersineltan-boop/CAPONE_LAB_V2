@@ -4,14 +4,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { FARFETCH_ID } from "../src/collector/farfetch";
-import {collectFarfetchCategories} from "../src/collector/farfetchCategories";
+import {collectFarfetchCategories, type FarfetchVerifiedBatch} from "../src/collector/farfetchCategories";
 import {collectFarfetchMuleCandidate} from "../src/collector/farfetchMuleRefresh";
 import {recordSourceRetry, sourceRetryPause, supportsSourceRetry} from "../src/collector/sourceRetry";
 import { publishMarketplaceDelivery,loadMarketplaceDeliveries } from "../src/collector/marketplaceDelivery";
-import { collect24S } from "../src/collector/twentyFourS";
+import { collect24SCandidate } from "../src/collector/twentyFourS";
 import { FREE_PEOPLE_ID } from "../src/collector/freePeople";
 import { collectFreePeopleWithBrowser } from "../src/collector/freePeopleBrowser";
-import { collectLevelShoes, LEVEL_SHOES_ID } from "../src/collector/levelShoes";
+import { LEVEL_SHOES_ID } from "../src/collector/levelShoes";
+import { collectLevelShoesCandidate } from "../src/marketplaces/levelShoesCandidate";
 import { collectTheWebster, collectTheWebsterSubset, THE_WEBSTER_ID } from "../src/collector/theWebster";
 import type { PilotProduct } from "../src/collector/types";
 import {
@@ -57,55 +58,38 @@ function excludedCount(products: readonly PilotProduct[]): number {
   return products.filter((product) => isExcludedMarketplaceBrand(product.brand)).length;
 }
 
-async function collectCandidate(sourceId: AutomatedMarketplaceId): Promise<MarketplaceRefreshCandidate> {
+function farfetchCandidate(result: Awaited<ReturnType<typeof collectFarfetchCategories>> | FarfetchVerifiedBatch): MarketplaceRefreshCandidate {
+  return {
+    sourceId: FARFETCH_ID,
+    products: result.products,
+    coverageStatus: result.coverageStatus,
+    sourceTotal: result.sourceReportedProductCount,
+    rawCollected: result.rawSourceProducts,
+    publicationMode: result.coverageStatus === "PARTIAL" && result.verifiedScopes.length ? "verified-categories" : undefined,
+    verifiedScopes: result.verifiedScopes,
+    eligibleTotal: (result.coverageStatus === "FULL" ? result.sourceReportedProductCount! : result.products.length) - excludedCount(result.products),
+    paginationExhausted: result.paginationExhausted,
+    errors: result.errors,
+    collectionProgress: result.progress,
+  };
+}
+
+async function collectCandidate(
+  sourceId: AutomatedMarketplaceId, saveBatch: (candidate: MarketplaceRefreshCandidate) => void,
+): Promise<MarketplaceRefreshCandidate> {
   if (sourceId === "moda-operandi") return collectModaOperandiCandidate();
   if (sourceId === "net-a-porter") return collectNetAPorterCandidate();
-  if (sourceId === '24s') {
-    const result = await collect24S();
-    return {
-      sourceId, products: result.products,
-      coverageStatus: result.coverage.status as MarketplaceRefreshCandidate['coverageStatus'],
-      sourceTotal: result.coverage.sourceReportedProductCount,
-      rawCollected: result.coverage.rawProductCount,
-      eligibleTotal: result.coverage.acceptedProductCount - excludedCount(result.products),
-      paginationExhausted: result.coverage.pagesTraversed === result.coverage.expectedPages,
-      errors: result.coverage.errors,
-    };
-  }
-  if (sourceId === LEVEL_SHOES_ID) {
-    const result = await collectLevelShoes({ enrichDetails: false });
-    const excluded = excludedCount(result.products);
-    return {
-      sourceId,
-      products: result.products,
-      coverageStatus: result.coverageStatus,
-      sourceTotal: result.sourceReportedProductCount,
-      rawCollected: result.uniqueSourceProducts,
-      eligibleTotal: result.sourceReportedProductCount === null
-        ? null
-        : Math.max(0, result.sourceReportedProductCount - excluded),
-      paginationExhausted: result.paginationExhausted,
-      errors: result.errors,
-      newnessVerified: result.coverageStatus === "FULL",
-    };
-  }
-
+  if (sourceId === "24s") return collect24SCandidate();
+  if (sourceId === LEVEL_SHOES_ID) return collectLevelShoesCandidate();
   if (sourceId === FARFETCH_ID) {
-    const result = await collectFarfetchCategories({directory: join(PROGRESS_DIR, 'farfetch-categories'),budgetMs:8*60_000});
+    let verified: FarfetchVerifiedBatch | undefined;
+    const result = await collectFarfetchCategories({
+      directory: join(PROGRESS_DIR, "farfetch-categories"), budgetMs: 8 * 60_000,
+      onVerifiedBatch(batch) { verified = batch; },
+    });
     await writeJson(join(ARTIFACT_DIR, "farfetch-progress.json"), {...result, products: undefined});
-    return {
-      sourceId,
-      products: result.products,
-      coverageStatus: result.coverageStatus,
-      sourceTotal: result.sourceReportedProductCount,
-      rawCollected: result.rawSourceProducts,
-      publicationMode:result.coverageStatus === 'PARTIAL' && result.verifiedScopes.length ? 'verified-categories' : undefined,
-      verifiedScopes:result.verifiedScopes,
-      eligibleTotal:result.coverageStatus === 'FULL' ? result.sourceReportedProductCount! - excludedCount(result.products) : result.products.length - excludedCount(result.products),
-      paginationExhausted: result.paginationExhausted,
-      errors: result.errors,
-      collectionProgress: result.progress,
-    };
+    if (result.blocked && verified) saveBatch(farfetchCandidate(verified));
+    return farfetchCandidate(result);
   }
 
   if (sourceId === FREE_PEOPLE_ID) {
@@ -192,6 +176,7 @@ async function main(): Promise<void> {
   for (const sourceId of AUTOMATED_MARKETPLACE_IDS) {
     console.log(`\nCollecting ${sourceId}...`);
     let candidate: MarketplaceRefreshCandidate;
+    let verifiedBeforeBlock: MarketplaceRefreshCandidate | undefined;
     const usesCooldown = supportsSourceRetry(sourceId);
     try {
       const paused = usesCooldown && !process.argv.includes('--retry-blocked') ? await sourceRetryPause(PROGRESS_DIR, sourceId) : null;
@@ -200,7 +185,7 @@ async function main(): Promise<void> {
         candidate.retryWindow = {...paused, probedThisRun:false};
         await writeJson(join(ARTIFACT_DIR, `${sourceId}-retry.json`), candidate.retryWindow);
       } else {
-        candidate = await collectCandidate(sourceId).catch(error => failedCandidate(sourceId, error));
+        candidate = await collectCandidate(sourceId, batch => { verifiedBeforeBlock = batch; }).catch(error => failedCandidate(sourceId, error));
         if (usesCooldown) {
           candidate.retryWindow = {...await recordSourceRetry(PROGRESS_DIR, sourceId, candidate.errors), probedThisRun:true};
           await writeJson(join(ARTIFACT_DIR, `${sourceId}-retry.json`), candidate.retryWindow);
@@ -209,11 +194,19 @@ async function main(): Promise<void> {
     } catch (error) {
       candidate = failedCandidate(sourceId, error);
     }
+    // A later denial stops all requests. Only the already complete, immutable
+    // category snapshot may proceed, under the normal independent archive gate.
+    if (verifiedBeforeBlock && candidate.retryWindow?.probedThisRun === true) {
+      await publish({
+        ...verifiedBeforeBlock,
+        retryWindow: { ...candidate.retryWindow, checkedAt: verifiedBeforeBlock.verifiedScopes?.at(-1)?.checkedAt },
+      }, "farfetch-verified-before-block");
+    }
     await publish(candidate);
     // Keep independently complete categories and product-page proofs separate.
     // The second append reads the just-published archive, so neither loses the other.
     // Shared access blocks always stop further requests for this source.
-    if(sourceId===FARFETCH_ID&&!await sourceRetryPause(PROGRESS_DIR,sourceId)) {
+    if (sourceId === FARFETCH_ID && !verifiedBeforeBlock && candidate.retryWindow?.probedThisRun === true && !await sourceRetryPause(PROGRESS_DIR,sourceId)) {
       let productsCandidate:MarketplaceRefreshCandidate;
       try {
         productsCandidate=await collectFarfetchMuleCandidate({directory:join(PROGRESS_DIR,'farfetch-mule-products'),budgetMs:12*60_000,concurrency:2,

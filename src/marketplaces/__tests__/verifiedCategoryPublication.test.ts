@@ -107,3 +107,14 @@ describe('verified category publication',()=>{
   expect(text).not.toContain('0 ürün incelemede');
  });
 });
+
+it('names the individual complete Level Shoes and 24S categories in Turkish', () => {
+  const refreshedCategories = [
+    'https://www.levelshoes.com/women/shoes/sneakers/high-tops',
+    'https://www.levelshoes.com/women/shoes/sports-performance/racquet-sports',
+    'https://www.24s.com/en-us/women/shoes/mary-janes',
+  ].map(url => ({ url, products: 1, checkedAt: '2026-01-01T09:00:00Z' }));
+  const text = marketplaceCoverageText({ status: 'PARTIAL', ready: 3, pending: 0, refreshedCategories });
+  expect(text).toContain('Bilekli sneaker, Raket sporları, Mary Jane');
+  expect(text).toContain('Kısmen güncellendi');
+});
