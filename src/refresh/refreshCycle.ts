@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { convertUniverseToRegistryEntries } from "../registry/build/convertBrandUniverse";
-import { buildCloudRefreshPlan, CLOUD_REFRESH_TRACKED_DATA_PATHS } from "./refreshPolicy";
+import { buildCloudRefreshPlan, CLOUD_REFRESH_TRACKED_DATA_PATHS, DEDICATED_OFFICIAL_REFRESH_IDS } from "./refreshPolicy";
 import { buildBrandAutomationPlan } from "../brands/automation/plan";
 import { loadAdapterFile } from "../onboarding/adapterStore";
 import { loadQueueFile } from "../onboarding/queue";
@@ -60,9 +60,11 @@ export async function buildRefreshCyclePlan(root: string) {
   });
   const active = (ids: readonly string[]) => ids.filter((id) => activeBrands.includes(id));
   const cloudBrands = buildCloudRefreshPlan({ brands: brandEntries, includeMarketplaces: false }).brands.map((brand) => brand.id);
-  const automaticBrands = automation.candidates.map((brand) => brand.slug).filter((id) => !cloudBrands.includes(id));
+  const automaticBrands = automation.candidates.map((brand) => brand.slug)
+    .filter((id) => !cloudBrands.includes(id) && !DEDICATED_OFFICIAL_REFRESH_IDS.has(id));
   const lanes: RefreshLane[] = [
-    { id: "official-brands", brands: automaticBrands, marketplaces: [], scripts: [["run-brand-automation.ts", "--refresh-only", "--only", automaticBrands.join(",")]], reports: ["data/registry/brand-automation-report.json"] },
+    // An empty --only argument would make the generic runner select every candidate.
+    { id: "official-brands", brands: automaticBrands, marketplaces: [], scripts: automaticBrands.length ? [["run-brand-automation.ts", "--refresh-only", "--only", automaticBrands.join(",")]] : [], reports: ["data/registry/brand-automation-report.json"] },
     { id: "cloud-brands", brands: cloudBrands, marketplaces: [], scripts: [["refresh-cloud.ts"]], reports: ["logs/cloud-refresh-report.json", "data/multibrand/collection-report.json"] },
     { id: "official-shopify", brands: active(OFFICIAL_SHOPIFY_BRAND_TARGETS.map((brand) => brand.slug)).filter((id) => !["sergio-rossi", "margaux"].includes(id)), marketplaces: [], scripts: [["collect-official-shopify.ts", "--refresh-only", "--exclude", "sergio-rossi,margaux"]], reports: ["data/registry/issue-91-brand-connections.json"] },
     { id: "official-shopify-next", brands: active(NEXT_OFFICIAL_SHOPIFY_BRAND_TARGETS.map((brand) => brand.slug)).filter((id) => !["sergio-rossi", "margaux"].includes(id)), marketplaces: [], scripts: [["collect-official-shopify-next.ts", "--refresh-only", "--exclude", "sergio-rossi,margaux"]], reports: ["data/registry/issue-91-next-brands.json"] },
@@ -73,6 +75,9 @@ export async function buildRefreshCyclePlan(root: string) {
     { id: "aquazzura", brands: active(["aquazzura"]), marketplaces: [], scripts: [["refresh-aquazzura.ts"]], reports: ["data/registry/aquazzura-staging-report.json"] },
     { id: "reike-nen", brands: active(["reike-nen"]), marketplaces: [], scripts: [["refresh-reike-nen.ts"]], reports: ["data/registry/reike-nen-staging-report.json"] },
     { id: "gianvito-rossi", brands: active(["gianvito-rossi"]), marketplaces: [], scripts: [["refresh-gianvito-rossi.ts"]], reports: ["data/registry/gianvito-rossi-staging-report.json"] },
+    ...(activeBrands.includes("essen-the-label") ? [
+      { id: "essen-the-label", brands: ["essen-the-label"], marketplaces: [], scripts: [["refresh-essen.ts"]], reports: ["data/registry/essen-the-label-staging-report.json"] },
+    ] : []),
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
     {
       id: BRAND_ONBOARDING_LANE_ID,

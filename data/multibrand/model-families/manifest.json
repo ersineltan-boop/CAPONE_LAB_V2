@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-16T10:40:58.721Z",
-  "totalFamilies": 22089,
-  "shardCount": 72,
+  "generatedAt": "2026-12-16T13:07:55.225Z",
+  "totalFamilies": 22109,
+  "shardCount": 73,
   "shards": [
     {
       "file": "part-000.json",
@@ -114,6 +114,11 @@
       "file": "brands/emme-parsons.json",
       "familyCount": 86,
       "bytes": 376210
+    },
+    {
+      "file": "brands/essen-the-label.json",
+      "familyCount": 20,
+      "bytes": 245373
     },
     {
       "file": "brands/exe.json",

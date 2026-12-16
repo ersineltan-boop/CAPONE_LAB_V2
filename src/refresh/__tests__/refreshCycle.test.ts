@@ -57,8 +57,37 @@ describe("complete automatic refresh", () => {
       scripts: [["refresh-gianvito-rossi.ts"]],
       reports: ["data/registry/gianvito-rossi-staging-report.json"],
     });
+    expect(plan.lanes.filter((lane) => lane.brands.includes("essen-the-label"))).toEqual([{
+      id: "essen-the-label",
+      brands: ["essen-the-label"],
+      marketplaces: [],
+      scripts: [["refresh-essen.ts"]],
+      reports: ["data/registry/essen-the-label-staging-report.json"],
+    }]);
     expect(() => assertRefreshCoverage([...plan.activeBrands, "future-brand"], plan.activeMarketplaces, plan.lanes)).toThrow("brand:future-brand");
     expect(() => assertRefreshCoverage(plan.activeBrands, [...plan.activeMarketplaces, "future-marketplace"], plan.lanes)).toThrow("marketplace:future-marketplace");
+  });
+  it("keeps ESSĒN in its dedicated lane even with a stale approved Shopify queue entry", async () => {
+    const root = await mkdtemp(join(tmpdir(), "capone-essen-lane-"));
+    try {
+      for (const dir of ["data/registry", "data/brands/wave50/last-good", "data/onboarding"]) {
+        await mkdir(join(root, dir), { recursive: true });
+      }
+      const slug = "essen-the-label";
+      const entry = registryEntryToUniverseEntry(brandEntries.find(brand => brand.id === slug)!);
+      await writeFile(join(root, "data/registry/brand-universe.json"), JSON.stringify({ version: 1, brands: [entry] }));
+      await writeFile(join(root, "data/registry/marketplace-pilot.json"), JSON.stringify({ activeMarketplaceIds: [] }));
+      await writeFile(join(root, "data/registry/brand-onboarding-queue.json"), JSON.stringify({
+        version: 1, entries: [{ slug, status: "ACTIVE", sourceUrl: entry.officialUrl }],
+      }));
+      await writeFile(join(root, "data/onboarding/brand-adapters.json"), JSON.stringify({
+        version: 1, adapters: { [slug]: { strategy: "shopify-public", sourceUrl: entry.officialUrl } },
+      }));
+      const plan = await buildRefreshCyclePlan(root);
+      expect(plan.lanes.filter(lane => lane.brands.includes(slug)).map(lane => lane.id)).toEqual([slug]);
+      expect(plan.lanes.find(lane => lane.id === "official-brands")?.scripts).toEqual([]);
+      expect(plan.lanes.flatMap(lane => lane.scripts).filter(([script]) => script === "refresh-essen.ts")).toHaveLength(1);
+    } finally { await rm(root, { recursive: true, force: true }); }
   });
   it("scans a bounded candidate queue after active sources and stages its reports", async () => {
     const plan = await buildRefreshCyclePlan(process.cwd());
