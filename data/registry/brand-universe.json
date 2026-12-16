@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T13:50:20.420Z",
+  "generatedAt": "2026-12-16T16:48:55.247Z",
   "brands": [
     {
       "id": "schutz",
@@ -2741,7 +2741,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=738. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=755. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3299,7 +3299,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Verified PARTIAL official catalog: 518 products. Dedicated priority-source collector; full coverage not confirmed.",
+      "notes": "Verified PARTIAL official catalog: 526 products. Dedicated priority-source collector; full coverage not confirmed.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3551,7 +3551,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=277. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=293. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3559,7 +3559,7 @@
       "collectionPaths": [
         "/collections/catalogue-femme-chaussures"
       ],
-      "productLimit": 277,
+      "productLimit": 293,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -3573,7 +3573,7 @@
         "catalogue-femme-chaussures"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 277
+      "backfillLimit": 293
     },
     {
       "id": "nomasei",
