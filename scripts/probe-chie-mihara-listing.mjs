@@ -1,9 +1,8 @@
-// Read-only listing census for #287. Never writes or activates a catalog.
+// Read-only public detail check for #287. Never writes or activates a catalog.
 import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
 
 const origin = "https://www.chiemihara.com";
-const root = origin + "/en/footwear-57";
 let requests = 0;
 async function load(url) {
   assert.equal(new URL(url).origin, origin);
@@ -15,82 +14,31 @@ async function load(url) {
   if (/<title[^>]*>\s*(?:Just a moment|Access denied|Attention required|Security check|Verify|Vercel security checkpoint)|cf-chl-|verify (?:that )?you are (?:a )?human/i.test(html)) throw new Error("STOP_HUMAN_VERIFICATION");
   return html;
 }
-function parse(html) {
-  const text = html.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/g," ").replace(/\s+/g," ");
-  const ranges = [...text.matchAll(/Showing\s+([\d,]+)\s*[-–]\s*([\d,]+)\s+of\s+([\d,]+)/gi)].map(m=>m.slice(1).map(v=>Number(v.replace(/,/g,""))));
-  assert.ok(ranges.length, "Missing official range");
-  for (const r of ranges) assert.deepEqual(r, ranges[0]);
-  const [start,end,total] = ranges[0];
-  const rawLinks = new Map();
-  const pages = new Map();
-  for (const match of html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)) {
-    let url;
-    try { url = new URL(match[1].replace(/&amp;/g,"&"), root); } catch { continue; }
-    if (url.origin !== origin) continue;
-    if (url.pathname === "/en/footwear-57" && /^\d+$/.test(url.searchParams.get("page")??"") && [...url.searchParams].length===1) pages.set(Number(url.searchParams.get("page")),url.href);
-    const m = url.pathname.match(/^\/en\/[^/]+\/(\d+)(?:-(\d+))?-[^/]+\.html$/i);
-    if (m) rawLinks.set(url.origin + url.pathname, { id:m[1], combination:m[2]??null });
-  }
-  // Labels may add a second link without the default combination ID.
-  // A title-only tile must be confirmed independently on the official product page.
-  // Never collapse two combination URLs or infer a color from the listing ID.
-  const links = new Map();
-  const baseLinks = new Set();
-  for (const [url, entry] of rawLinks) {
-    if (!entry.combination) continue;
-    const base = url.replace("/" + entry.id + "-" + entry.combination + "-", "/" + entry.id + "-");
-    assert.ok(![...links.values()].some(v => v.id === entry.id), "Multiple combinations for one listing");
-    const paired = rawLinks.get(base)?.id === entry.id;
-    if (paired) baseLinks.add(base);
-    else console.log("VERIFY_SINGLE",url);
-    links.set(url,{...entry,paired});
-  }
-  console.log(JSON.stringify({start,end,total,raw:rawLinks.size,uniqueLinks:links.size,pages:[...pages.keys()]}));
-  assert.equal(rawLinks.size, baseLinks.size + links.size, "Unmatched base URL");
-  assert.equal(links.size, end-start+1, "Listing needs tighter URL scoping");
-  return {start,end,total,links,pages};
+// Inspection pass uses only five previously verified public product URLs.
+const samples = [
+  "https://www.chiemihara.com/en/chie-mihara-sandals/15257-182198-lorvina-lavender-top-10.html",
+  "https://www.chiemihara.com/en/chie-mihara-shoes/14549-195642-quesin-black-and-grape.html",
+  "https://www.chiemihara.com/en/see-full-collection/17740-214564-bri-dedua_off_white.html",
+  "https://www.chiemihara.com/en/chie-mihara-sandals/16943-206195-utrile-yellow.html",
+  "https://www.chiemihara.com/en/see-full-collection/17676-213910-ryejo_off_white.html"
+];
+
+const decode = s => (s??"").replace(/&quot;|&#34;/g,'"').replace(/&#039;|&apos;/g,"'").replace(/&amp;/g,'&');
+const text = s => decode(s).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+for(const url of samples) {
+ const html=await load(url);
+ const tags=[...html.matchAll(/<[^<>]+?\sdata-product\s*=\s*(["'])(.*?)\1[^>]*>/gis)];
+ const id=url.match(/\/(\d+)-\d+-/)[1];
+ const products=tags.flatMap(m=>{try {const p=JSON.parse(decode(m[2]));return p.id_product==id||p.id==id?[p]:[]}catch{return[]}});
+ const p=products[0]??{};
+ const details=Object.fromEntries(['id','id_product','id_product_attribute','reference','name','category','category_name','attributes','main_variants','variants','images','cover','link_rewrite','features','quantity_all_versions','attributes_small','product_url','canonical_url','minimal_quantity'].filter(k=>p[k]!=null).map(k=>[k,Array.isArray(p[k])?p[k].slice(0,1):p[k]]));
+ console.log("PUBLIC_FIELDS",id,tags.length,products.length,Object.keys(p).join(","),JSON.stringify(details).slice(0,3400));
+ const visible=html.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ");
+ console.log("H1",text(visible.match(/<h1[^>]*>[\s\S]*?<\/h1>/i)?.[0]));
+ console.log("FORM",JSON.stringify([...visible.matchAll(/<(?:select|input|option)\b[^>]*(?:group\[|data-product-attribute|title=|id_product|data-quantity)[^>]*>/gi)].slice(0,5).map(m=>m[0].replace(/\s+/g,' ').slice(0,230))));
+ console.log("SIZES",JSON.stringify([...visible.matchAll(/<select[^>]*group\[[\s\S]*?<\/select>/gi)].slice(0,2).map(m=>m[0].replace(/\s+/g,' ').slice(0,550))));
+ console.log("IMG",JSON.stringify([...visible.matchAll(/<img\b[^>]*\/\d+-large_default\/[^>]*>/gi)].slice(0,2).map(m=>m[0].replace(/\s+/g,' ').slice(0,540))));
+ const pos=visible.indexOf('name="group[');
+ if(pos>0)console.log("VARIANT",visible.slice(pos-280,pos+670).replace(/\s+/g," "));
+ console.log("PUBLIC_LABELS",text(visible.match(/<h1.*?<\/h1>([\s\S]{1,9500})/i)?.[1]).slice(0,450));
 }
-const first = parse(await load(root));
-assert.equal(first.start,1);
-const all = new Map();
-let page = first, number = 1;
-while (true) {
-  assert.equal(page.total,first.total);
-  assert.equal(page.start,all.size+1);
-  for (const [url,ids] of page.links) {
-    assert.ok(!all.has(url), "Repeated product URL");
-    all.set(url,ids);
-  }
-  assert.equal(page.end,all.size);
-  if (page.end === page.total) {
-    assert.ok(!page.pages.has(number+1), "Unexpected next page");
-    break;
-  }
-  assert.ok(number < 30 && page.pages.has(number+1), "Missing next page or safety limit");
-  page = parse(await load(page.pages.get(++number)));
-}
-const final = parse(await load(root));
-assert.equal(final.total,first.total);
-assert.deepEqual([...final.links], [...first.links]);
-const urls = [...all.keys()];
-console.log("LISTING_ONLY",JSON.stringify({pages:number, total:all.size, uniqueIds:new Set([...all.values()].map(v=>v.id)).size, withCombination:[...all.values()].filter(v=>v.combination).length}));
-const singles = urls.flatMap((u,i) => all.get(u).paired ? [] : [i]);
-assert.equal(new Set([...all.values()].map(v=>v.id)).size,all.size,"Repeated listing ID across pages");
-assert.ok(singles.length<=12,"Manual review needed for unexpectedly many unpaired URLs");
-for (const idx of new Set([...singles,0,Math.floor(urls.length/2),urls.length-1])) {
-  const url = urls[idx], html = await load(url);
-  if (!all.get(url).paired) {
-    const id = all.get(url).id;
-    const productForm = [...html.matchAll(/<input\b[^>]+>/gi)].some(([tag]) =>
-      /\bname=["']id_product["']/i.test(tag) && tag.match(/\bvalue=["'](\d+)["']/)?.[1] === id);
-    const ownMetadata = html.includes(url + "#/shoe_size-") || html.includes(url + "#/colour-");
-    const confirmed = productForm || ownMetadata;
-    console.log("SINGLE_CONFIRMATION", { id, productForm, ownMetadata, confirmed });
-    assert.ok(confirmed, "Cannot confirm single URL on its official product page");
-  }
-  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
-  const schema = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>{ try {const o=JSON.parse(m[1]);return o["@graph"]??[o]} catch {return []} });
-  const product=schema.find(s=>s?.["@type"]==="Product");
-  console.log("SAMPLE_ONLY", JSON.stringify({id:all.get(url).id,canonical,productSchema:!!product,fields:Object.keys(product??{}),sizesForm:/group\[\d+\]/.test(html),hasDataProduct:/data-product=["']/.test(html),galleryImageIds:new Set([...html.matchAll(/\/(\d+)-large_default\//g)].map(m=>m[1])).size}));
-}
-console.log("NO_ACTIVATION: individual color, size, gallery and scope validation still required");
