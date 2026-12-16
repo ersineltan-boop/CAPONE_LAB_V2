@@ -1,0 +1,31 @@
+name: Compare verified brands against the released archive
+on:
+  push:
+    branches: ["staging/archive-qa-322-v1"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Match model identities, variants, genuine galleries, links and product evidence
+        env:
+          SOURCES: '["christen","dries-van-noten","proenza-schouler","cecilie-bahnsen","gia-borghini","paloma-wool","margaux","4ccccees"]'
+          NODE_OPTIONS: --max-old-space-size=5100
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "99402cc4e94096927d27ff228264422b979b3ea9"
+          test "$(git rev-parse HEAD^^)" = "484a99a16a67973beac43be321349720cb4a90dc"
+          mkdir before
+          git archive HEAD^^ data/multibrand/model-families data/multibrand/source-archive | tar -x -C before
+          npm ci --ignore-scripts
+          node --import tsx scripts/offline-tested-archive.ts
