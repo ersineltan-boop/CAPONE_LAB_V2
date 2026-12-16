@@ -410,6 +410,7 @@ describe("startup architecture", () => {
       "PAZARYERLERİ",
       "All Styles",
       "KAYDETTİKLERİM",
+      "TREND TAKİBİ",
       "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);
