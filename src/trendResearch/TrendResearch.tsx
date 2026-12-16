@@ -1,4 +1,5 @@
-import { researchDate, seasons, trends, type TrendEvidence } from "./trends";
+import { useState } from "react";
+import { researchDate, seasons, trends, type TrendEvidence, type TrendVisual } from "./trends";
 
 const KIND_CLASS: Record<TrendEvidence["kind"], string> = {
   "Öngörü": "bg-stone-100 text-stone-700",
@@ -7,6 +8,31 @@ const KIND_CLASS: Record<TrendEvidence["kind"], string> = {
   "Talep": "bg-emerald-50 text-emerald-900",
 };
 
+function SourceVisual({ visual }: { visual: TrendVisual }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <figure className="mb-5 overflow-hidden border border-line bg-white">
+      <a href={visual.sourceUrl} target="_blank" rel="noopener noreferrer"
+        className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        aria-label={`${visual.source} görselini kaynağında aç`}>
+        {failed ? (
+          <div className="flex aspect-[4/3] items-center justify-center bg-cream-dark p-6 text-center text-sm text-ink-muted">
+            Görsel yüklenemedi. Kaynak sayfasını aç ↗
+          </div>
+        ) : (
+          <img src={visual.imageUrl} alt={visual.alt} loading="lazy" decoding="async"
+            onError={() => setFailed(true)}
+            className="aspect-[4/3] w-full bg-white object-contain" />
+        )}
+      </a>
+      <figcaption className="border-t border-line px-3 py-2.5 text-xs leading-5 text-ink-muted">
+        <span className="font-semibold text-ink">{visual.type === "product" ? "Ürün örneği" : "Malzeme görseli"} · {visual.source}</span>
+        <span className="block">{visual.caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function TrendResearch() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
@@ -14,7 +40,7 @@ export default function TrendResearch() {
         <p className="text-[10px] uppercase tracking-[0.18em] text-ink-faint">CAPONE LAB · Araştırma kaydı</p>
         <h2 className="mt-2 font-serif text-3xl tracking-wide text-ink sm:text-4xl">Dört Sezon Trend Takibi</h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-muted">
-          Kadın ayakkabısında 2027 için araştırılan yönler. Her kartta neyin görüldüğünü, kanıtın sınırını ve bir sonraki kontrolü birlikte tutuyoruz.
+          Kadın ayakkabısında 2027 için araştırılan yönler. Her kartta görsel örnek, kaynak, kanıtın sınırı ve bir sonraki kontrol birlikte yer alır.
         </p>
         <p className="mt-3 text-xs text-ink-muted">Araştırma tarihi: <strong className="font-medium text-ink">{researchDate}</strong> · Bu ilk kayıt; haftalık araştırma sonuçları henüz siteye otomatik aktarılmıyor.</p>
       </div>
@@ -31,7 +57,7 @@ export default function TrendResearch() {
       <div className="mt-8 grid gap-3 border-y border-line py-5 text-xs leading-5 text-ink-muted sm:grid-cols-3">
         <p><strong className="block text-sm text-ink">Kaynak türü</strong> Öngörü, defile, malzeme ve talep ayrı değerlendirilir.</p>
         <p><strong className="block text-sm text-ink">Sezon ayrımı</strong> SS27 ile AW27/28 yayınlarını dört ticari sezona ayırmak CAPONE yorumudur.</p>
-        <p><strong className="block text-sm text-ink">Ürün kararı</strong> Bu kartlar numune siparişi veya satış tahmini değildir. Ürün fotoğrafları ayrıca doğrulanır.</p>
+        <p><strong className="block text-sm text-ink">Görselin anlamı</strong> Mevcut ürün fotoğrafları form örneğidir; 2027 koleksiyonunu veya talebi kanıtlamaz. Malzeme görselleri bitmiş ayakkabı değildir.</p>
       </div>
 
       {seasons.map((season) => (
@@ -45,9 +71,10 @@ export default function TrendResearch() {
             </div>
             <p className="text-[10px] uppercase tracking-widest text-ink-faint">{trends.filter((trend) => trend.season === season.id).length} araştırma notu</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid items-start gap-4 md:grid-cols-2">
             {trends.filter((trend) => trend.season === season.id).map((trend) => (
               <article key={trend.id} id={trend.id} className="border border-line bg-white/40 p-5 sm:p-6">
+                <SourceVisual visual={trend.visual} />
                 <p className="text-[10px] font-medium uppercase tracking-[0.13em] text-ink-muted">{trend.assessment}</p>
                 <h4 className="mt-2 font-serif text-xl leading-snug text-ink sm:text-2xl">{trend.title}</h4>
                 <p className="mt-3 text-sm leading-6 text-ink">{trend.detail}</p>
@@ -76,7 +103,7 @@ export default function TrendResearch() {
         </section>
       ))}
       <p className="py-6 text-xs leading-5 text-ink-muted">
-        Kaynaklar aynı veriyi aktarıyorsa ayrı talep kanıtı sayılmaz. MICAM × Livetrend rehberindeki ürün ve moodboard görselleri yapay zekâ üretimidir; burada resmî ürün fotoğrafı olarak kullanılmaz.
+        Kaynaklar aynı veriyi aktarıyorsa ayrı talep kanıtı sayılmaz. Future Snoops'un tam görselli raporu platform üyeliği gerektirir. MICAM × Livetrend rehberindeki yapay zekâ görselleri resmî ürün fotoğrafı olarak kullanılmaz.
       </p>
     </section>
   );
