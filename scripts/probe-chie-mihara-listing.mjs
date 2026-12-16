@@ -31,18 +31,19 @@ function parse(html) {
     const m = url.pathname.match(/^\/en\/[^/]+\/(\d+)(?:-(\d+))?-[^/]+\.html$/i);
     if (m) rawLinks.set(url.origin + url.pathname, { id:m[1], combination:m[2]??null });
   }
-  // The tile and the title point at the same style with and without a
-  // default combination ID. Require a unique, exact directory/ID/slug pair.
-  // Never collapse two combination URLs or infer color from the listing ID.
+  // Labels may add a second link without the default combination ID.
+  // A title-only tile must be confirmed independently on the official product page.
+  // Never collapse two combination URLs or infer a color from the listing ID.
   const links = new Map();
   const baseLinks = new Set();
   for (const [url, entry] of rawLinks) {
     if (!entry.combination) continue;
     const base = url.replace("/" + entry.id + "-" + entry.combination + "-", "/" + entry.id + "-");
-    assert.equal(rawLinks.get(base)?.id, entry.id, "Missing matching title URL");
-    assert.ok(!baseLinks.has(base), "Multiple combinations share a title URL");
-    baseLinks.add(base);
-    links.set(url,entry);
+    assert.ok(![...links.values()].some(v => v.id === entry.id), "Multiple combinations for one listing");
+    const paired = rawLinks.get(base)?.id === entry.id;
+    if (paired) baseLinks.add(base);
+    else console.log("VERIFY_SINGLE",url);
+    links.set(url,{...entry,paired});
   }
   console.log(JSON.stringify({start,end,total,raw:rawLinks.size,uniqueLinks:links.size,pages:[...pages.keys()]}));
   assert.equal(rawLinks.size, baseLinks.size + links.size, "Unmatched base URL");
@@ -73,8 +74,20 @@ assert.equal(final.total,first.total);
 assert.deepEqual([...final.links], [...first.links]);
 const urls = [...all.keys()];
 console.log("LISTING_ONLY",JSON.stringify({pages:number, total:all.size, uniqueIds:new Set([...all.values()].map(v=>v.id)).size, withCombination:[...all.values()].filter(v=>v.combination).length}));
-for (const idx of new Set([0,Math.floor(urls.length/2), urls.length-1])) {
+const singles = urls.flatMap((u,i) => all.get(u).paired ? [] : [i]);
+assert.equal(new Set([...all.values()].map(v=>v.id)).size,all.size,"Repeated listing ID across pages");
+assert.ok(singles.length<=12,"Manual review needed for unexpectedly many unpaired URLs");
+for (const idx of new Set([...singles,0,Math.floor(urls.length/2),urls.length-1])) {
   const url = urls[idx], html = await load(url);
+  if (!all.get(url).paired) {
+    const id = all.get(url).id;
+    const productForm = [...html.matchAll(/<input\b[^>]+>/gi)].some(([tag]) =>
+      /\bname=["']id_product["']/i.test(tag) && tag.match(/\bvalue=["'](\d+)["']/)?.[1] === id);
+    const ownMetadata = html.includes(url + "#/shoe_size-") || html.includes(url + "#/colour-");
+    const confirmed = productForm || ownMetadata;
+    console.log("SINGLE_CONFIRMATION", { id, productForm, ownMetadata, confirmed });
+    assert.ok(confirmed, "Cannot confirm single URL on its official product page");
+  }
   const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
   const schema = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>{ try {const o=JSON.parse(m[1]);return o["@graph"]??[o]} catch {return []} });
   const product=schema.find(s=>s?.["@type"]==="Product");
