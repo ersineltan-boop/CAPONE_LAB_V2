@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseWeeklySelections, weeklySelections } from "../selections";
+import { parseWeeklySelections, selectionKey, weeklySelections } from "../selections";
 
 describe("weekly sample selections", () => {
   it("keeps each weekly delivery complete and traceable", () => {
@@ -24,6 +24,14 @@ describe("weekly sample selections", () => {
     ]);
 
     expect(parsed.map((selection) => selection.date)).toEqual(["2026-12-02", "2026-11-25"]);
+  });
+
+  it("keeps two editions of the same week independently selectable", () => {
+    const published = weeklySelections.find((item) => item.date === "2026-12-16" && !item.edition)!;
+    const trial = weeklySelections.find((item) => item.edition === "deneme")!;
+    expect(selectionKey(published)).toBe("2026-12-16");
+    expect(selectionKey(trial)).toBe("2026-12-16:deneme");
+    expect(() => parseWeeklySelections([trial, trial])).toThrow();
   });
 
   it("requires a named curator and two independent sources for each new idea", () => {
