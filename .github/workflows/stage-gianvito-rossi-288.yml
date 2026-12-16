@@ -1,51 +1,52 @@
-name: Gianvito Rossi staging for PR 288
+name: Gianvito Rossi published catalog verification
 on:
   push:
     branches: ["staging/gianvito-rossi-288-0436639"]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  stage:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    if: github.run_attempt == 1
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 043663982d41d6ad69cacefb6b4d76e05ee2ec10
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - name: Check exact PR and main revisions before collecting
+      - name: Compare the published CAPONE LAB catalog with the official staging results
         run: |
-          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
-          test "$(git rev-parse HEAD)" = "043663982d41d6ad69cacefb6b4d76e05ee2ec10"
-          test "$(git rev-parse origin/main)" = "13428e99a0aabe71c14edbfcbeaf2cd968012132"
-          test "$(git ls-remote origin refs/heads/cursor/gianvito-rossi-activation-71e4 | cut -f1)" = "043663982d41d6ad69cacefb6b4d76e05ee2ec10"
-          npm ci
-      - name: Collect the official women's shoes once into a temporary directory
-        run: |
-          node --import tsx scripts/refresh-gianvito-rossi.ts --stage-only "$RUNNER_TEMP/gianvito"
-      - name: Validate against the staged digest in this checkout only
-        run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "13428e99a0aabe71c14edbfcbeaf2cd968012132"
-          test "$(git ls-remote origin refs/heads/cursor/gianvito-rossi-activation-71e4 | cut -f1)" = "043663982d41d6ad69cacefb6b4d76e05ee2ec10"
-          node --import tsx scripts/publish-gianvito-rossi.ts "$RUNNER_TEMP/gianvito"
-          cd "$GITHUB_WORKSPACE"
-          cp data/registry/gianvito-rossi-release-report.json data/multibrand/model-families/{manifest.json,brands/gianvito-rossi.json} "$RUNNER_TEMP/gianvito/"
-          sha256sum "$RUNNER_TEMP/gianvito/"*.json
-      - name: Show the result including any source blocker
-        if: always()
-        run: |
-          if test -f "$RUNNER_TEMP/gianvito/report.json"; then
-            cat "$RUNNER_TEMP/gianvito/report.json"
-          fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gianvito-rossi-288-staging
-          path: ${{ runner.temp }}/gianvito/*.json
-          retention-days: 2
-          if-no-files-found: error
+          node --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto';
+          import assert from 'node:assert/strict';
+          async function get(path) {
+            const response = await fetch('https://capone-lab-v2.vercel.app/data/catalog/' + path, {
+              redirect: 'error', signal: AbortSignal.timeout(25000),
+            });
+            console.log(path, response.status, response.headers.get('content-type'));
+            assert.equal(response.status, 200);
+            return response.json();
+          }
+          const catalog = await get('summary.json');
+          const counts = Object.fromEntries(catalog.brands.map(b => [b.brandId, b.productCount]));
+          console.log({ generatedAt: catalog.generatedAt, brands: catalog.brands.length, marketplaces: catalog.marketplaces.length,
+            gianvito: counts['gianvito-rossi'], reike: counts['reike-nen'], aquazzura: counts.aquazzura });
+          assert.equal(catalog.brands.length, 91);
+          assert.equal(catalog.marketplaces.length, 8);
+          assert.equal(counts['gianvito-rossi'], 204);
+          assert.equal(counts['reike-nen'], 35);
+          assert.equal(counts.aquazzura, 204);
+          assert.equal(catalog.brands.find(b => b.brandId === 'gianvito-rossi').verifiedNewCount, 0);
+          const visual = await get('visual-summary.json');
+          console.log('All Styles', visual.totalCount);
+          assert.equal(visual.totalCount, 55121);
+          const brand = await get('brands/gianvito-rossi.json');
+          const list = brand.families;
+          const rows = list.flatMap(f => f.variants.map(v => [f.modelFamilyId, v.sku, v.url, v.color,
+            v.sourceSizes.map(s => [s.size, s.sku, s.selectable]),
+            v.images.map(src => new URL(src).pathname.split('/').pop()).sort()
+          ])).sort((a,b) => a[1].localeCompare(b[1], 'en'));
+          const digest = createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+          console.log({ families: list.length, colorways: rows.length, urls: new Set(rows.map(row=>row[2])).size,
+            sizes: rows.reduce((a,r)=>a+r[4].length,0), images: rows.reduce((a,r)=>a+r[5].length,0),
+            digest, freshness: brand.brandFreshness });
+          assert.equal(brand.id, 'gianvito-rossi');
+          assert.equal(list.length, 204);
+          assert.equal(rows.length, 390);
+          assert.equal(digest, '5ffd8340827c901c2f6af32126107b8efd840ec228614831be7a77837a43485b');
+          console.log('Production catalog matches official staging for every model, color, size, URL and image filename.');
+          NODE
