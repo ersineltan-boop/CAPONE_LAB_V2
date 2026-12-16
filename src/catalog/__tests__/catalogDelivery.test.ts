@@ -178,6 +178,7 @@ describe("catalog delivery", () => {
     const freshness = { kind: "official-product-check", at: fallBack.lastSeenAt };
     expect(marketplaceShards[0]?.marketplaceFreshness).toEqual(freshness);
     expect(summary.marketplaces[0]?.marketplaceFreshness).toEqual(freshness);
+    expect(summary.marketplaces[0]).not.toHaveProperty("previewModels");
   });
 
   it("keeps the marketplace delivery date and partial coverage on the published catalog", () => {
@@ -231,6 +232,10 @@ describe("catalog delivery", () => {
     const card = artifacts.summary.brands[0]!;
     expect(card.images.length).toBeGreaterThan(0);
     expect(card.images.length).toBeLessThanOrEqual(MAX_BRAND_CARD_IMAGES);
+    expect(card.previewModels).toEqual([
+      { name: "Pump", image: card.images[0] },
+      { name: "Boot", image: "https://cdn.shopify.com/s/files/1/1/products/boot.jpg" },
+    ]);
     expect(card.productCount).toBe(2);
     expect(artifacts.brandShards).toHaveLength(1);
     expect(artifacts.brandShards[0]?.families.every((item) => item.taxonomy === undefined)).toBe(
@@ -239,6 +244,40 @@ describe("catalog delivery", () => {
     expect(artifacts.brandShards[0]?.families[0]?.basicCategory).toBe("topuklu");
     expect(artifacts.brandShards[0]?.families[0]?.sourceCategoryRefs?.length).toBeGreaterThan(0);
     expect(JSON.stringify(artifacts.summary)).not.toContain('"variants"');
+  });
+
+  it("previews four distinct official models, preferring variety and filling from the same category", () => {
+    const model = (id: string, name: string, primaryCategory: ModelFamily["primaryCategory"] = "PUMP") =>
+      family({
+        modelFamilyId: id,
+        canonicalName: name,
+        primaryCategory,
+        representativeImage: `https://example.org/${id}.jpg`,
+        representativeImages: [`https://example.org/${id}-side.jpg`],
+      });
+    const { summary } = buildCatalogDelivery({
+      families: [
+        model("ava", "Ava Black"),
+        model("ava-red", "Ava Red"),
+        { ...model("alternate", "Alternate"), modelFamilyId: "ava" },
+        { ...model("same", "Same"), representativeImage: "https://example.org/ava.jpg?v=2" },
+        { ...model("foreign", "Other"), brand: "OTHER" },
+        model("placeholder", "Placeholder"),
+        model("pia", "Pia"),
+        model("mia", "Mia"),
+        model("fay", "Fay", "BOOT"),
+        model("ada", "Ada", "LOAFER"),
+      ],
+      brands: [{ id: "jeffrey-campbell", brand: "JEFFREY CAMPBELL", country: "USA", isActive: true }],
+      marketplaces: [],
+    });
+    expect(summary.brands[0]?.images).toEqual(["https://example.org/ava.jpg"]);
+    expect(summary.brands[0]?.previewModels).toEqual([
+      { name: "Ava Black", image: "https://example.org/ava.jpg" },
+      { name: "Fay", image: "https://example.org/fay.jpg" },
+      { name: "Ada", image: "https://example.org/ada.jpg" },
+      { name: "Pia", image: "https://example.org/pia.jpg" },
+    ]);
   });
 
   it("selects a higher-scoring cover instead of gallery image 0", () => {

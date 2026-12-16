@@ -33,6 +33,29 @@ export function brandSummariesForIndex(
     .filter((brand) => matchesBrandPriceSegment(segment, brand.brandId, brand.brandName)));
 }
 
+const directoryOrder = new Intl.Collator("tr", {
+  sensitivity: "base",
+  ignorePunctuation: true,
+  numeric: true,
+});
+
+function searchableBrandName(value: string): string {
+  return value.toLocaleLowerCase("tr")
+    .replaceAll("ı", "i")
+    .normalize("NFKD")
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+export function brandDirectoryEntries(
+  cards: readonly CatalogBrandSummary[],
+  query: string,
+): CatalogBrandSummary[] {
+  const search = searchableBrandName(query);
+  return cards
+    .filter((card) => !search || searchableBrandName(card.brandName).includes(search))
+    .sort((a, b) => directoryOrder.compare(a.brandName, b.brandName));
+}
+
 export function countryOptionsFromSummary(summary: CatalogSummary) {
   return buildCountryFilterOptions(summary.brands.map((brand) => ({ country: brand.country })));
 }
