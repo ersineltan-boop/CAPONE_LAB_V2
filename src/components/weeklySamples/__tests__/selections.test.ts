@@ -62,6 +62,24 @@ describe("weekly sample selections", () => {
     }])).toThrow();
   });
 
+  it("rejects related links without an explicit shared detail or a distinct product", () => {
+    const selection = weeklySelections[0]!;
+    const idea = selection.ideas[0]!;
+    const related = {
+      brand: "Örnek", model: "Kare burunlu düz ayakkabı",
+      sourceUrl: "https://example.com/products/square-flat",
+      imageUrl: "https://example.com/images/square-flat.jpg",
+      sharedDetail: "Kare burun ve düz taban",
+    };
+    const withRelated = (model: typeof related) => [{
+      ...selection,
+      ideas: [{ ...idea, relatedModels: [model] }, ...selection.ideas.slice(1)],
+    }];
+    expect(parseWeeklySelections(withRelated(related))).toHaveLength(1);
+    expect(() => parseWeeklySelections(withRelated({ ...related, sharedDetail: "" }))).toThrow();
+    expect(() => parseWeeklySelections(withRelated({ ...related, sourceUrl: idea.sourceUrl }))).toThrow();
+  });
+
   it("fails closed when a weekly delivery is incomplete", () => {
     expect(() =>
       parseWeeklySelections([{ ...weeklySelections[0], ideas: weeklySelections[0]!.ideas.slice(0, 9) }]),
