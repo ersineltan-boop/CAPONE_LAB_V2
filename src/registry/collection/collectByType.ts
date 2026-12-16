@@ -233,6 +233,11 @@ export async function collectBrandByCollectorType(
     return collectGanni();
   }
 
+  if (entry.id === "manolo-blahnik") {
+    const { collectManoloBlahnik } = await import("../../collector/manoloBlahnik");
+    return collectManoloBlahnik();
+  }
+
   if (entry.id === "reike-nen") {
     const { collectReikeNen } = await import("../../collector/reikeNen");
     return collectReikeNen();

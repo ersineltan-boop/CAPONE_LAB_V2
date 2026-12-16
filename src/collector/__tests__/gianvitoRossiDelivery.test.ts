@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, writeFile, mkdir } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -231,6 +231,38 @@ describe("Gianvito Rossi last-good delivery", () => {
     ]);
   });
 
+  it.each([true, false])("rolls back a failed manifest write (previous shard: %s)", async (hasPrevious) => {
+    const root = await fixtureRoot();
+    try {
+      const dir = join(root, "data/multibrand/model-families");
+      const shard = join(dir, "brands/gianvito-rossi.json");
+      const manifest = join(dir, "manifest.json");
+      if (!hasPrevious) {
+        await rm(shard);
+        const index = JSON.parse(await readFile(manifest, "utf8"));
+        index.shards = index.shards.filter((entry: { file: string }) => entry.file !== "brands/gianvito-rossi.json");
+        index.shardCount--;
+        index.totalFamilies--;
+        await writeFile(manifest, JSON.stringify(index));
+      }
+      const before = await readFile(manifest);
+      const previous = hasPrevious ? await readFile(shard) : null;
+      const other = await readFile(join(dir, "brands/other.json"));
+      // Make only the manifest's temporary file unwritable, after the shard rename.
+      await mkdir(manifest + "." + process.pid + ".tmp");
+      const catalog = acceptedCatalog();
+      await expect(applyGianvitoRossiDelivery({
+        root, catalog, evidence: evidenceFor(catalog), gitHead: HEAD, mainSha: MAIN,
+      })).rejects.toMatchObject({ code: "EISDIR" });
+      expect(await readFile(manifest)).toEqual(before);
+      if (hasPrevious) expect(await readFile(shard)).toEqual(previous);
+      else await expect(readFile(shard)).rejects.toMatchObject({ code: "ENOENT" });
+      expect(await readFile(join(dir, "brands/other.json"))).toEqual(other);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("keeps every prior family and gallery when the run is partial, blocked, denied, or mismatched", async () => {
     const root = await fixtureRoot();
     const shardBefore = await readFile(join(root, "data/multibrand/model-families/brands/gianvito-rossi.json"), "utf8");
@@ -398,6 +430,22 @@ describe("manual Gianvito Rossi staging evidence", () => {
     expect(gates.baselineNewZero).toBe(true);
     expect(gates.unclassifiedWomenShoes).toBe(true);
     expect(gates.ownGallery100).toBe(true);
+  });
+
+  it("binds the collection time and source category references to the staged evidence", () => {
+    const catalog = acceptedCatalog();
+    const report = evidenceFor(catalog);
+    for (const change of [
+      (c: GianvitoRossiCatalog) => { c.collectedAt = "2026-12-16T00:00:00Z"; },
+      (c: GianvitoRossiCatalog) => { c.products[0]!.sourceCategoryPath = "/changed/"; },
+      (c: GianvitoRossiCatalog) => { c.products[0]!.sourceCategoryUrl = "https://example.com/changed/"; },
+    ]) {
+      const changed = structuredClone(catalog);
+      change(changed);
+      expect(() => assertGianvitoRossiStagingEvidence({
+        catalog: changed, report, gitHead: HEAD, mainSha: MAIN,
+      })).toThrow("GIANVITO_ROSSI_CATALOG_DIGEST_MISMATCH");
+    }
   });
 
   it("rejects a catalog, commit, or main that does not match the staged evidence", () => {

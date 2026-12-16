@@ -40,14 +40,20 @@ describe("complete automatic refresh", () => {
     expect(plan.activeMarketplaces).toEqual(pilot.activeMarketplaceIds);
     expect(plan.lanes.flatMap((lane) => lane.scripts).some((args) => args.includes("--refresh-only"))).toBe(true);
     expect(plan.lanes.find((lane) => lane.id === "cloud-brands")?.brands).not.toContain("aquazzura");
+    expect(plan.lanes.find((lane) => lane.id === "cloud-brands")?.brands).not.toContain("reike-nen");
     expect(plan.lanes.find((lane) => lane.id === "cloud-brands")?.brands).not.toContain("gianvito-rossi");
     expect(plan.lanes.find((lane) => lane.id === "aquazzura")).toMatchObject({
       brands: ["aquazzura"],
       scripts: [["refresh-aquazzura.ts"]],
       reports: ["data/registry/aquazzura-staging-report.json"],
     });
+    expect(plan.lanes.find((lane) => lane.id === "reike-nen")).toMatchObject({
+      brands: ["reike-nen"],
+      scripts: [["refresh-reike-nen.ts"]],
+      reports: ["data/registry/reike-nen-staging-report.json"],
+    });
     expect(plan.lanes.find((lane) => lane.id === "gianvito-rossi")).toMatchObject({
-      brands: plan.activeBrands.filter((id) => id === "gianvito-rossi"),
+      brands: ["gianvito-rossi"],
       scripts: [["refresh-gianvito-rossi.ts"]],
       reports: ["data/registry/gianvito-rossi-staging-report.json"],
     });

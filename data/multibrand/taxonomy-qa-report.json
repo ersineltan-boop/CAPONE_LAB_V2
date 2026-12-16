@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-15T09:58:28.620Z",
-  "totalFamilies": 21811,
+  "generatedAt": "2026-12-15T14:07:20.309Z",
+  "totalFamilies": 21885,
   "completeness": {
-    "totalFamilies": 21811,
-    "categoryKnownCount": 21198,
+    "totalFamilies": 21885,
+    "categoryKnownCount": 21272,
     "categoryKnownPercent": 97.2,
     "unclassifiedCount": 613,
     "toeShapeKnown": 1306,
@@ -12,7 +12,7 @@
     "backConstructionUnknown": 13866,
     "heelTypeKnown": 4520,
     "heelTypeUnknown": 11682,
-    "criticalCompletenessPercent": 33.7,
+    "criticalCompletenessPercent": 33.6,
     "averageFeatureCompletenessPercent": 8.3
   },
   "categoryProvenance": {
@@ -368,15 +368,15 @@
   ],
   "valueDistributions": {
     "primaryCategory": {
-      "BOOT": 4670,
+      "BOOT": 4680,
       "SNEAKER": 1690,
-      "PUMP": 3320,
-      "SANDAL": 5795,
+      "PUMP": 3325,
+      "SANDAL": 5827,
       "CLOG": 115,
-      "BALLET_FLAT": 2122,
-      "LOAFER": 1596,
+      "BALLET_FLAT": 2141,
+      "LOAFER": 1600,
       "UNCLASSIFIED": 613,
-      "MULE": 1655,
+      "MULE": 1659,
       "ESPADRILLE": 190,
       "OXFORD_DERBY": 45
     },
@@ -429,7 +429,7 @@
   "invalidKnownFeatures": 0,
   "newArrivalsDates": {
     "earliestModelFamilyFirstSeenAt": "2026-08-18T10:03:26.763Z",
-    "latestModelFamilyFirstSeenAt": "2026-12-15T09:47:14.599Z",
+    "latestModelFamilyFirstSeenAt": "2026-12-15T13:57:09.644Z",
     "countByDate": {
       "2026-09-28": 1662,
       "2026-08-24": 1138,
@@ -469,7 +469,7 @@
       "2026-12-02": 718,
       "2026-12-12": 228,
       "2026-12-06": 70,
-      "2026-12-15": 217,
+      "2026-12-15": 291,
       "2026-11-02": 365,
       "2026-11-29": 4,
       "2026-12-03": 54,
@@ -477,15 +477,15 @@
       "2026-10-04": 2,
       "2026-08-18": 56
     },
-    "countLast24H": 217,
-    "countLast7D": 445,
-    "countLast30D": 3679,
-    "countLast90D": 9908,
+    "countLast24H": 291,
+    "countLast7D": 519,
+    "countLast30D": 3753,
+    "countLast90D": 9982,
     "bulkBackfillDates": [
       {
         "date": "2026-08-22",
         "count": 4947,
-        "sharePercent": 22.7
+        "sharePercent": 22.6
       },
       {
         "date": "2026-08-21",

@@ -85,6 +85,8 @@
     "verify:petite-jolie-adapter": "node --import tsx scripts/verify-petite-jolie-adapter.ts",
     "verify:ganni-adapter": "node --import tsx scripts/verify-ganni-live.ts",
     "verify:reike-nen-adapter": "node --import tsx scripts/verify-reike-nen-adapter.ts",
+    "collect:reike-nen-staging": "tsx scripts/collect-reike-nen-staging.ts",
+    "refresh:reike-nen": "tsx scripts/refresh-reike-nen.ts",
     "verify:gianvito-rossi-adapter": "node --import tsx scripts/verify-gianvito-rossi-adapter.ts",
     "postinstall": "node scripts/hydrate-existing-brand-delivery.mjs"
   },

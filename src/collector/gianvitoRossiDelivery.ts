@@ -5,7 +5,7 @@
  * The catalog digest, git HEAD, and origin/main are checked before any write.
  */
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 import { auditFootwearLeakage } from "../onboarding/validate";
@@ -222,6 +222,8 @@ export function gianvitoRossiCatalogDigest(catalog: GianvitoRossiCatalog): strin
     collectionPath: product.collectionPath ?? null,
     sourceCategoryId: product.sourceCategoryId ?? null,
     sourceCategoryName: product.sourceCategoryName ?? null,
+    sourceCategoryPath: product.sourceCategoryPath ?? null,
+    sourceCategoryUrl: product.sourceCategoryUrl ?? null,
     hasNewBadge: product.hasNewBadge === true,
     isNewArrivalsCollection: product.isNewArrivalsCollection === true,
     sizes: [...(product.sourceSizes ?? [])].map(canonicalSize).sort((left, right) => left.size.localeCompare(right.size, "en")),
@@ -238,6 +240,7 @@ export function gianvitoRossiCatalogDigest(catalog: GianvitoRossiCatalog): strin
     reason: item.reason,
   })).sort((left, right) => left.productId.localeCompare(right.productId, "en"));
   return sha256(JSON.stringify({
+    collectedAt: catalog.collectedAt,
     categoryTotal: catalog.categoryTotal,
     sourceReportedProductCount: catalog.sourceReportedProductCount,
     pagesTraversed: catalog.pagesTraversed,
@@ -658,13 +661,15 @@ export async function applyGianvitoRossiDelivery(input: {
   const nextManifestText = `${JSON.stringify(nextManifest, null, 2)}${manifestText.endsWith("\n") ? "\n" : ""}`;
 
   await atomicReplace(shardPath, body);
+  let manifestReplaced = false;
   try {
     await atomicReplace(manifestPath, nextManifestText);
+    manifestReplaced = true;
     await assertOtherShardsUnchanged(dir, otherHashes);
   } catch (error) {
     if (previousShard) await atomicReplace(shardPath, previousShard);
-    else await rename(shardPath, `${shardPath}.rejected`).catch(() => undefined);
-    await atomicReplace(manifestPath, manifestText);
+    else await rm(shardPath, { force: true });
+    if (manifestReplaced) await atomicReplace(manifestPath, manifestText);
     throw error;
   }
 

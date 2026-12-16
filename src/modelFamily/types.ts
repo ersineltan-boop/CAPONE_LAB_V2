@@ -28,6 +28,9 @@ export interface ModelFamilyVariant {
   sku?: string;
   styleCode?: string;
   modelCode?: string;
+  /** Official size rows. `selectable` is stock and is not catalog membership. */
+  sizes?: Array<{ size: string; sku: string; selectable: boolean }>;
+  soldOut?: boolean;
   /** Present when the official collect proved a size run. Omitted by older shards. */
   sourceSizes?: ModelFamilySourceSize[];
 }
