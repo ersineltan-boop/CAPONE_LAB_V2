@@ -64,6 +64,7 @@ describe("primary navigation", () => {
     ]);
     expect(SECONDARY_NAV_ITEMS.map((item) => item.label)).toEqual([
       "KAYDETTİKLERİM",
+      "TREND TAKİBİ",
       "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);
@@ -80,6 +81,11 @@ describe("primary navigation", () => {
   it("keeps the weekly sample route parseable", () => {
     expect(parseNavigationFromSearch("?view=weekly-samples").view).toBe("weekly-samples");
     expect(isPrimaryNavView("weekly-samples")).toBe(true);
+  });
+
+  it("keeps the trend research route parseable", () => {
+    expect(parseNavigationFromSearch("?view=trend-research").view).toBe("trend-research");
+    expect(isPrimaryNavView("trend-research")).toBe(true);
   });
 
   it("keeps the automatic brand loading route parseable", () => {
