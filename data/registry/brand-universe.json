@@ -2503,23 +2503,29 @@
       "segment": "UNCLASSIFIED",
       "influenceRole": "UNCLASSIFIED",
       "trackingPriority": "P2",
-      "isActive": false,
-      "collectorType": "UNSUPPORTED",
-      "collectionStatus": "NEEDS_CUSTOM_ADAPTER",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Wave 1 — NEEDS_CUSTOM_ADAPTER: Shopify products JSON erişilemedi",
+      "notes": "Official mt_en WOMAN_SHOES. Scheduled refresh replaces only this brand shard when the collect is FULL; a partial, blocked, access-denied, or gallery-mismatch collect keeps the previous families and galleries. Baseline verified new is 0. Ambiguous women's shoes stay OTHER_FOOTWEAR.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
       "collectionUrl": null,
-      "collectionPaths": [],
-      "productLimit": 20,
-      "supportsMultipleImages": false,
+      "collectionPaths": [
+        "/mt_en/woman/shoes/"
+      ],
+      "productLimit": 800,
+      "supportsMultipleImages": true,
       "discoverySources": [],
       "classificationStatus": "UNREVIEWED",
-      "radarEligible": false
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "/mt_en/woman/shoes/"
+      ]
     },
     {
       "id": "manolo-blahnik",

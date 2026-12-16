@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-15T14:06:29.645Z",
-  "totalFamilies": 21885,
-  "shardCount": 71,
+  "generatedAt": "2026-12-16T10:40:58.721Z",
+  "totalFamilies": 22089,
+  "shardCount": 72,
   "shards": [
     {
       "file": "part-000.json",
@@ -139,6 +139,11 @@
       "file": "brands/freda-salvador.json",
       "familyCount": 131,
       "bytes": 1083084
+    },
+    {
+      "file": "brands/gianvito-rossi.json",
+      "familyCount": 204,
+      "bytes": 1758202
     },
     {
       "file": "brands/hereu.json",
