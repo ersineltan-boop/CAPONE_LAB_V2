@@ -320,6 +320,7 @@ async function paginateShopifyProductsJson(
 
 export async function listShopifyCollections(
   baseUrl: string,
+  deadline?: number,
 ): Promise<{
   collections: Array<{ handle: string; title: string; productsCount: number }>;
   errors: string[];
@@ -328,6 +329,7 @@ export async function listShopifyCollections(
   const errors: string[] = [];
   const seen = new Set<string>();
   for (let page = 1; page <= 20; page += 1) {
+    if (deadline !== undefined && Date.now() >= deadline) throw new Error("Collection listing deadline reached");
     const url = `${baseUrl.replace(/\/$/, "")}/collections.json?limit=250&page=${page}`;
     const result = await fetchJson<ShopifyCollectionsResponse>(url, 800);
     if (!result.ok || !result.data) {
