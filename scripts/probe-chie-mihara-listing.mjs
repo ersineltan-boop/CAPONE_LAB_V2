@@ -21,7 +21,7 @@ function parse(html) {
   assert.ok(ranges.length, "Missing official range");
   for (const r of ranges) assert.deepEqual(r, ranges[0]);
   const [start,end,total] = ranges[0];
-  const links = new Map();
+  const rawLinks = new Map();
   const pages = new Map();
   for (const match of html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)) {
     let url;
@@ -29,9 +29,23 @@ function parse(html) {
     if (url.origin !== origin) continue;
     if (url.pathname === "/en/footwear-57" && /^\d+$/.test(url.searchParams.get("page")??"") && [...url.searchParams].length===1) pages.set(Number(url.searchParams.get("page")),url.href);
     const m = url.pathname.match(/^\/en\/[^/]+\/(\d+)(?:-(\d+))?-[^/]+\.html$/i);
-    if (m) links.set(url.origin + url.pathname, { id:m[1], combination:m[2]??null });
+    if (m) rawLinks.set(url.origin + url.pathname, { id:m[1], combination:m[2]??null });
   }
-  console.log(JSON.stringify({start,end,total,uniqueLinks:links.size,pages:[...pages.keys()],examples:[...links.keys()].slice(0,2)}));
+  // The tile and the title point at the same style with and without a
+  // default combination ID. Require a unique, exact directory/ID/slug pair.
+  // Never collapse two combination URLs or infer color from the listing ID.
+  const links = new Map();
+  const baseLinks = new Set();
+  for (const [url, entry] of rawLinks) {
+    if (!entry.combination) continue;
+    const base = url.replace("/" + entry.id + "-" + entry.combination + "-", "/" + entry.id + "-");
+    assert.equal(rawLinks.get(base)?.id, entry.id, "Missing matching title URL");
+    assert.ok(!baseLinks.has(base), "Multiple combinations share a title URL");
+    baseLinks.add(base);
+    links.set(url,entry);
+  }
+  console.log(JSON.stringify({start,end,total,raw:rawLinks.size,uniqueLinks:links.size,pages:[...pages.keys()]}));
+  assert.equal(rawLinks.size, baseLinks.size + links.size, "Unmatched base URL");
   assert.equal(links.size, end-start+1, "Listing needs tighter URL scoping");
   return {start,end,total,links,pages};
 }
