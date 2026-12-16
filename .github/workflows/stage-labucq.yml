@@ -1,0 +1,42 @@
+name: Validate official LABUCQ shoe catalog for delivery
+on:
+  push:
+    branches: ["staging/labucq-full-287"]
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Verify versions and validate delivery logic
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = "73ac93640b6f03921e58aaff2b4c2d307d09cd27"
+          npm ci
+          npx --no-install vitest run src/collector/__tests__/labucq.test.ts src/collector/__tests__/labucqDelivery.test.ts src/collector/__tests__/premiumDelivery.test.ts
+      - name: Stage a fresh official collection and check the same snapshot before delivery
+        run: |
+          D="$RUNNER_TEMP/labucq"
+          node --import tsx scripts/refresh-labucq.ts --stage-only "$D"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "73ac93640b6f03921e58aaff2b4c2d307d09cd27"
+          test "$(git ls-remote origin refs/heads/staging/labucq-full-287 | cut -f1)" = "$GITHUB_SHA"
+          node --import tsx scripts/refresh-labucq.ts --publish-staged "$D"
+          cp data/registry/labucq-staging-report.json data/multibrand/model-families/{manifest.json,brands/labucq.json} "$D/"
+          sha256sum "$D/"*.json
+          git status --porcelain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labucq-snapshot
+          path: ${{ runner.temp }}/labucq/*.json
+          if-no-files-found: error
+          retention-days: 2
