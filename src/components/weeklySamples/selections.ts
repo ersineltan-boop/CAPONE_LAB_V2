@@ -23,6 +23,7 @@ export interface WeeklySelection {
   title: string;
   catalogDate: string;
   selectedBy?: string;
+  edition?: string;
   ideas: SampleIdea[];
 }
 
@@ -82,6 +83,7 @@ function isWeeklySelection(value: unknown): value is WeeklySelection {
     /^\d{4}-\d{2}-\d{2}$/.test(selection.date) &&
     typeof selection.title === "string" &&
     typeof selection.catalogDate === "string" &&
+    (selection.edition === undefined || (typeof selection.edition === "string" && /^[a-z0-9-]+$/.test(selection.edition))) &&
     Array.isArray(selection.ideas) &&
     selection.ideas.length === 10 &&
     selection.ideas.every(isSampleIdea) &&
@@ -91,8 +93,17 @@ function isWeeklySelection(value: unknown): value is WeeklySelection {
   );
 }
 
+export function selectionKey(selection: WeeklySelection): string {
+  return selection.edition ? `${selection.date}:${selection.edition}` : selection.date;
+}
+
 export function parseWeeklySelections(value: unknown): WeeklySelection[] {
   if (!Array.isArray(value) || !value.every(isWeeklySelection)) {
+    throw new Error("Haftalık numune seçkisi verisi geçersiz.");
+  }
+
+  const keys = value.map(selectionKey);
+  if (new Set(keys).size !== keys.length) {
     throw new Error("Haftalık numune seçkisi verisi geçersiz.");
   }
 
