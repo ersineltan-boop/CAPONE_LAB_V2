@@ -1,0 +1,51 @@
+name: Gianvito Rossi staging for PR 288
+on:
+  push:
+    branches: ["staging/gianvito-rossi-288-0436639"]
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 043663982d41d6ad69cacefb6b4d76e05ee2ec10
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Check exact PR and main revisions before collecting
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse HEAD)" = "043663982d41d6ad69cacefb6b4d76e05ee2ec10"
+          test "$(git rev-parse origin/main)" = "13428e99a0aabe71c14edbfcbeaf2cd968012132"
+          test "$(git ls-remote origin refs/heads/cursor/gianvito-rossi-activation-71e4 | cut -f1)" = "043663982d41d6ad69cacefb6b4d76e05ee2ec10"
+          npm ci
+      - name: Collect the official women's shoes once into a temporary directory
+        run: |
+          node --import tsx scripts/refresh-gianvito-rossi.ts --stage-only "$RUNNER_TEMP/gianvito"
+      - name: Validate against the staged digest in this checkout only
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "13428e99a0aabe71c14edbfcbeaf2cd968012132"
+          test "$(git ls-remote origin refs/heads/cursor/gianvito-rossi-activation-71e4 | cut -f1)" = "043663982d41d6ad69cacefb6b4d76e05ee2ec10"
+          node --import tsx scripts/publish-gianvito-rossi.ts "$RUNNER_TEMP/gianvito"
+          cd "$GITHUB_WORKSPACE"
+          cp data/registry/gianvito-rossi-release-report.json data/multibrand/model-families/{manifest.json,brands/gianvito-rossi.json} "$RUNNER_TEMP/gianvito/"
+          sha256sum "$RUNNER_TEMP/gianvito/"*.json
+      - name: Show the result including any source blocker
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/gianvito/report.json"; then
+            cat "$RUNNER_TEMP/gianvito/report.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gianvito-rossi-288-staging
+          path: ${{ runner.temp }}/gianvito/*.json
+          retention-days: 2
+          if-no-files-found: error
