@@ -1,5 +1,5 @@
 import { collectModaOperandiCandidate } from "../src/marketplaces/modaOperandiCandidate";
-import { appendFile, mkdir, rename, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +23,7 @@ import {
 } from "../src/marketplaces/automation";
 import { isExcludedMarketplaceBrand } from "../src/marketplaces/marketplacePolicy";
 import { collectNetAPorterCandidate } from "../src/marketplaces/netAPorterCandidate";
+import { MARKETPLACE_REFRESH_STATUS_PATH, type MarketplaceRefreshAttempt } from "../src/catalog/types";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ARTIFACT_DIR = join(ROOT, "data", "onboarding", "staging", "marketplace-refresh");
@@ -135,6 +136,12 @@ async function main(): Promise<void> {
   const startedAt = new Date().toISOString();
   const gates: MarketplaceGateReport[] = [];
   let supplementalChanged = false;
+  const publishedAttempts = await readFile(join(ROOT, MARKETPLACE_REFRESH_STATUS_PATH), "utf8")
+    .then(body => JSON.parse(body) as Record<string, MarketplaceRefreshAttempt>)
+    .catch(error => {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return {} as Record<string, MarketplaceRefreshAttempt>;
+      throw error;
+    });
 
   await mkdir(ARTIFACT_DIR, { recursive: true });
   console.log("=== CAPONE approved marketplace refresh ===");
@@ -170,7 +177,9 @@ async function main(): Promise<void> {
     let verifiedBeforeBlock: MarketplaceRefreshCandidate | undefined;
     const usesCooldown = supportsSourceRetry(sourceId);
     try {
-      const paused = usesCooldown && !process.argv.includes('--retry-blocked') ? await sourceRetryPause(PROGRESS_DIR, sourceId) : null;
+      const lastPublishedAt = publishedAttempts[sourceId]?.outcome === "updated" ? publishedAttempts[sourceId].at : undefined;
+      const paused = usesCooldown && !process.argv.includes('--retry-blocked')
+        ? await sourceRetryPause(PROGRESS_DIR, sourceId, Date.now(), lastPublishedAt) : null;
       if (paused) {
         candidate = failedCandidate(sourceId, `SOURCE_ACCESS_PAUSED: last check ${paused.checkedAt}; retry allowed from ${paused.retryAt}; ${paused.reason}`);
         candidate.retryWindow = {...paused, probedThisRun:false};

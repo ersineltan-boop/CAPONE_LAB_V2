@@ -9,10 +9,14 @@ export function supportsSourceRetry(sourceId: string): boolean {
 const pathFor = (directory: string, sourceId: string) => {
   if (!supportsSourceRetry(sourceId)) throw new Error('Unsupported retry source'); return join(directory, `${sourceId}-retry.json`);
 };
-export async function sourceRetryPause(directory: string, sourceId: string, now = Date.now()): Promise<Pause | null> {
+export async function sourceRetryPause(directory: string, sourceId: string, now = Date.now(), lastPublishedAt?: string): Promise<Pause | null> {
   try {
     const state = JSON.parse(await readFile(pathFor(directory, sourceId), 'utf8')) as Pause;
     const retry = Date.parse(state.retryAt), checked = Date.parse(state.checkedAt);
+    const published = Date.parse(lastPublishedAt ?? '');
+    // A verified delivery after the denial proves this cached pause is stale.
+    // A later denial still wins over an earlier successful publication.
+    if (Number.isFinite(published) && Number.isFinite(checked) && published > checked && published <= now) return null;
     return typeof state.reason === 'string' && Number.isFinite(retry) && Number.isFinite(checked) &&
       checked <= now && retry - checked <= 7 * 86400_000 && retry > now ? state : null;
   } catch (error) {if ((error as NodeJS.ErrnoException).code === 'ENOENT' || error instanceof SyntaxError) return null; throw error;}
