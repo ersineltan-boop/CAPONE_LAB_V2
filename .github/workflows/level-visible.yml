@@ -1,0 +1,30 @@
+name: Validate Level Shoes visible IDs
+on:
+  push:
+    branches: ["staging/level-visible-ids-dec17"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Compare existing and refreshed Level IDs offline
+        env:
+          NODE_OPTIONS: --max-old-space-size=5100
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "abdb5ae4517bb864ecf1c296492fa19580a9be0c"
+          test "$(git rev-parse HEAD^^)" = "0c8e8c1d86a89756556c759f71c924679ba15f24"
+          mkdir before
+          git archive HEAD^^ data/multibrand/model-families/marketplaces/level-shoes.json data/multibrand/model-families/marketplaces/level-shoes | tar -x -C before
+          npm ci --ignore-scripts
+          node --import tsx scripts/audit-level-visible.ts

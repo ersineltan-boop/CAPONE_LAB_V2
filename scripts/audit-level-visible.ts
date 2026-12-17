@@ -1,0 +1,13 @@
+import { loadModelFamilies } from '../src/modelFamily/dataset';
+import { loadMarketplaceDeliveries, applyMarketplaceDeliveries, readMarketplaceDelivery } from '../src/collector/marketplaceDelivery';
+import {filterFamiliesForMarketplaceSource} from '../src/source/sourceProductQuery';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const core=await loadModelFamilies({rootDir:'data/multibrand',allowMonolithFallback:false});
+assert(core.length>0);
+const current=await loadMarketplaceDeliveries(process.cwd());
+const oldLevel=await readMarketplaceDelivery('before/data/multibrand/model-families/marketplaces/level-shoes.json');
+const visible=(sources:typeof current)=>filterFamiliesForMarketplaceSource(applyMarketplaceDeliveries(core,sources),'level-shoes').map(f=>f.modelFamilyId).sort();
+const old=visible(current.map(d=>d.sourceId==='level-shoes'?oldLevel:d)); const ids=visible(current);const unique=new Set(ids);const missing=old.filter(id=>!unique.has(id));
+const digest=(data:string[])=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
+console.log("LEVEL verified",JSON.stringify({before:old.length,oldHash:digest(old),now:ids.length,newHash:digest(ids),unique:unique.size,missing:missing.length,added:ids.length-old.length}));assert.equal(old.length,1211);assert.equal(digest(old),'62297644a34fcdebb76416dc7c1a493a6eab6dc8b32dae93c24ea96c6d74a3f2');assert.equal(ids.length,6641);assert.equal(unique.size,ids.length);assert.equal(missing.length,0);
