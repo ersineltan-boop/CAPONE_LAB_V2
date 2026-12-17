@@ -6,6 +6,8 @@ import { CatalogErrorState, CatalogLoadingState } from "../../catalog/CatalogSta
 import type { CatalogSourceFreshness } from "../../catalog/types";
 import { useCatalogResource } from "../../catalog/useCatalogResource";
 import { getMarketplaceById } from "../../registry/data/marketplaces";
+import { queryDiscoveredNewArrivals } from "../../newArrivals/discoveredQuery";
+import type { NewArrivalsPeriod } from "../../newArrivals/query";
 import {
   extractMarketplaceBrands,
   marketplaceBrowsePresentation,
@@ -15,11 +17,12 @@ import {
   countFamiliesByBasicCategory,
   filterFamiliesByBasicCategory,
 } from "../../visual/basicCategories";
-import { UI_COPY } from "../../presentation/turkishLabels";
+import { getPeriodLabel, UI_COPY } from "../../presentation/turkishLabels";
 import { marketplaceCoverageText } from "../../presentation/marketplaceCoverage";
 import SourceProductBrowse from "../source/SourceProductBrowse";
 
-type MarketplaceMode = "all" | "verified-new" | "categories" | "brands";
+type MarketplaceMode = "all" | "catalog-added" | "verified-new" | "categories" | "brands";
+const ADDITION_PERIODS: NewArrivalsPeriod[] = ["24H", "7D", "30D", "90D"];
 
 interface MarketplaceDetailProps {
   marketplaceId: string;
@@ -36,6 +39,7 @@ export default function MarketplaceDetail({
 }: MarketplaceDetailProps) {
   const marketplace = getMarketplaceById(marketplaceId);
   const [mode, setMode] = useState<MarketplaceMode>("all");
+  const [additionPeriod, setAdditionPeriod] = useState<NewArrivalsPeriod>("7D");
   const [localCategoryId, setLocalCategoryId] = useState<string | null>(selectedCategoryFromNav);
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const selectedCategoryId = onSelectCategory ? selectedCategoryFromNav : localCategoryId;
@@ -59,6 +63,17 @@ export default function MarketplaceDetail({
     [shardFamilies, marketplaceId, selectedBrand],
   );
   const marketplaceFamilies = marketplacePresentation.families;
+
+  const recentlyAddedFamilies = useMemo(() => {
+    const byId = new Map(marketplaceFamilies.map((family) => [family.modelFamilyId, family]));
+    return queryDiscoveredNewArrivals(marketplaceFamilies, {
+      scope: { type: "SOURCE", sourceId: marketplaceId },
+      period: additionPeriod,
+    }).flatMap((item) => {
+      const family = byId.get(item.modelFamilyId);
+      return family ? [family] : [];
+    });
+  }, [marketplaceFamilies, marketplaceId, additionPeriod]);
 
   const categories = useMemo(
     () => countFamiliesByBasicCategory(shardFamilies).filter((item) => item.id !== "tumu"),
@@ -120,6 +135,7 @@ export default function MarketplaceDetail({
               {(
                 [
                   ["all", UI_COPY.allProducts],
+                  ["catalog-added", UI_COPY.marketplaceCatalogAdded],
                   ["verified-new", UI_COPY.categoryNewArrivals],
                   ["categories", UI_COPY.sourceCategories],
                   ["brands", UI_COPY.marketplaceBrands],
@@ -146,6 +162,29 @@ export default function MarketplaceDetail({
 
             {mode === "verified-new" && !hasVerifiedNew && (
               <p className="text-[10px] text-ink-muted">{UI_COPY.noVerifiedNewAtSource}</p>
+            )}
+
+            {mode === "catalog-added" && (
+              <div className="space-y-2">
+                <p className="text-xs text-ink-muted">{UI_COPY.marketplaceCatalogAddedInfo}</p>
+                <div className="flex flex-wrap gap-2" aria-label="Kataloğa eklenme dönemi">
+                  {ADDITION_PERIODS.map((period) => (
+                    <button
+                      key={period}
+                      type="button"
+                      onClick={() => setAdditionPeriod(period)}
+                      aria-pressed={additionPeriod === period}
+                      className={`border px-2.5 py-1.5 text-[10px] tracking-widest transition-colors ${
+                        additionPeriod === period
+                          ? "border-ink bg-ink text-cream"
+                          : "border-line text-ink-muted hover:border-ink"
+                      }`}
+                    >
+                      {getPeriodLabel(period)}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
 
             {mode === "brands" ? (
@@ -215,14 +254,18 @@ export default function MarketplaceDetail({
                   </div>
                 ) : null}
                 <SourceProductBrowse
+                  key={mode === "catalog-added" ? `catalog-added-${additionPeriod}` : mode}
                   sourceId={marketplaceId}
                   sourceLabel={marketplace.name}
                   mode={mode === "verified-new" ? "verified-new" : "all"}
                   baseFamilies={
-                    mode === "categories"
+                    mode === "catalog-added"
+                      ? recentlyAddedFamilies
+                      : mode === "categories"
                       ? filterFamiliesByBasicCategory(marketplaceFamilies, selectedCategoryId)
                       : marketplaceFamilies
                   }
+                  emptyBaseMessage={mode === "catalog-added" ? UI_COPY.emptyMarketplaceCatalogAdded : undefined}
                   selectedCategoryId={null}
                   showCategorySidebar={false}
                   hideSourceCategoryLabel

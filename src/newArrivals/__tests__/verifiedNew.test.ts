@@ -121,6 +121,33 @@ describe("true new arrivals", () => {
     expect(results).toHaveLength(1);
   });
 
+  it("shows a newly observed marketplace source without claiming source-verified newness", () => {
+    const sourceSighting = {
+      sourceId: "farfetch",
+      sourceLabel: "Farfetch",
+      firstSeenAt: "2026-12-16T00:00:00.000Z",
+      lastSeenAt: "2026-12-17T00:00:00.000Z",
+      newness: createNotVerifiedNewness(),
+    };
+    const newToSource = baseFamily({
+      modelFamilyId: "new-to-farfetch",
+      sourceSightings: [sourceSighting],
+    });
+    const alreadyKnown = baseFamily({
+      modelFamilyId: "already-known",
+      sourceSightings: [{ ...sourceSighting, firstSeenAt: "2026-10-01T00:00:00.000Z" }],
+    });
+    const query = {
+      scope: { type: "SOURCE" as const, sourceId: "farfetch" },
+      period: "7D" as const,
+      referenceDate: "2026-12-17T10:00:00.000Z",
+    };
+
+    expect(queryDiscoveredNewArrivals([alreadyKnown, newToSource], query).map((item) => item.modelFamilyId))
+      .toEqual(["new-to-farfetch"]);
+    expect(queryVerifiedNewArrivals([alreadyKnown, newToSource], query)).toHaveLength(0);
+  });
+
   it("preserves FORMERLY_NEW when evidence disappears", () => {
     const verified = buildNewnessFromProductHints(
       { hasNewBadge: true, productUrl: "https://example.com/p" },
