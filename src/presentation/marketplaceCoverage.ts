@@ -10,6 +10,13 @@ const labels:Record<string,string> = {
 export function marketplaceCoverageText(coverage:NonNullable<CatalogShard['coverage']>): string {
   if(coverage.verifiedProductCount)return `Kısmen güncellendi. Ürün sayfasından doğrulanan Mule kayıtları: ${coverage.verifiedProductCount}. Önceki kayıtlar korunuyor.${coverage.pending ? ` ${coverage.pending} ürün incelemede.` : ''}`;
   if (coverage.refreshedCategories?.length) {
+    const designers = new Set(coverage.refreshedCategories.flatMap(({url}) => {
+      const match = /^https:\/\/www\.levelshoes\.com\/women\/brands\/([a-z0-9-]+)\/shoes(?:\/|$)/.exec(url);
+      return match ? [match[1]] : [];
+    }));
+    if (designers.size) {
+      return `Kısmen güncellendi. ${designers.size} markanın kadın ayakkabısı listelerinden ürünler doğrulandı. Önceki kayıtlar korunuyor.${coverage.pending ? ` ${coverage.pending} ürün incelemede.` : ''}`;
+    }
     const names=coverage.refreshedCategories.map(category=>{
       try {
         const url = new URL(category.url);
