@@ -4,10 +4,12 @@ import {NET_A_PORTER_VERIFIED_CATEGORY_URLS} from '../collector/netAPorter';
 import {isLevelShoesProductUrl, LEVEL_SHOES_VERIFIED_CATEGORY_URLS} from './levelShoesCandidate';
 import {has24SCategoryIdentity, VERIFIED_24S_URLS} from '../collector/twentyFourS';
 import {normalizeProductUrl} from '../collector/mergeProducts';
+import {labelKey, validDesignerScope, type LevelDesignerScope} from './levelShoesDesigners';
 import type {PilotProduct} from '../collector/types';
 
 export interface VerifiedCategoryScope {
   url: string;
+  levelDesigner?: LevelDesignerScope;
   sourceTotal: number;
   rawCollected: number;
   productUrls: string[];
@@ -35,9 +37,32 @@ export function validateVerifiedCategoryScopes(input: {
   if (!input.scopes.length) errors.push('verified category evidence is missing');
   const products = new Map(input.products.map(product => [normalizeProductUrl(product.productUrl), product]));
   const now = input.now ?? Date.now();
+  const designers = new Map<string, {name: string; count: number; urls: Set<string>}>();
+  const designersByProduct = new Map<string, string>();
   for (const scope of input.scopes) {
     const farfetchKey = input.sourceId === 'farfetch' ? farfetchCategoryKey(scope.url) : null;
-    const validScope = levelShoes ? LEVEL_SHOES_VERIFIED_CATEGORY_URLS.has(scope.url)
+    const designer = scope.levelDesigner;
+    if (designer && !levelShoes) errors.push('designer outside the Level Shoes listing');
+    if (levelShoes && designer) {
+      const prior = designers.get(designer.slug);
+      if (prior && (prior.name !== designer.name || prior.count !== designer.count)) {
+        errors.push('designer changed between verified scopes');
+      }
+      const urls = prior?.urls ?? new Set<string>();
+      for (const url of scope.productUrls.map(normalizeProductUrl)) {
+        const owner = designersByProduct.get(url);
+        if (owner && owner !== designer.slug) errors.push('product has conflicting designers');
+        designersByProduct.set(url, designer.slug);
+        urls.add(url);
+      }
+      designers.set(designer.slug, {name: designer.name, count: designer.count, urls});
+      if (urls.size > designer.count || Date.parse(scope.epochStartedAt ?? '') > Date.parse(scope.checkedAt)) {
+        errors.push('invalid designer coverage or check time');
+      }
+    }
+    const validScope = levelShoes ? (designer
+      ? !!scope.epochStartedAt && validDesignerScope(designer, scope.url, scope.sourceTotal)
+      : LEVEL_SHOES_VERIFIED_CATEGORY_URLS.has(scope.url))
       : twentyFourS ? VERIFIED_24S_URLS.has(scope.url) && !!scope.epochStartedAt
       : netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url)
       : modaOperandi ? [MODA_OPERANDI_NEW_IN_URL, MODA_OPERANDI_ALL_SHOES_URL].includes(scope.url)
@@ -58,7 +83,7 @@ export function validateVerifiedCategoryScopes(input: {
       union.add(url);
       const product = products.get(url);
       const validIdentity = levelShoes
-        ? isLevelShoesProductUrl(url) && !product?.hasNewBadge && !product?.isNewArrivalsCollection
+        ? isLevelShoesProductUrl(url) && (!designer || labelKey(product?.brand) === labelKey(designer.name)) && !product?.hasNewBadge && !product?.isNewArrivalsCollection
         : twentyFourS ? !!product && has24SCategoryIdentity(product,scope.url)
         : url.startsWith(productPrefix);
       if (!validIdentity || !product ||
