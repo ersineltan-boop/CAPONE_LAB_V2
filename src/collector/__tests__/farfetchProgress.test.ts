@@ -231,6 +231,16 @@ describe('source retry windows',()=>{
   const dir=await directory(),now=Date.parse('2026-10-05T13:00:00Z');await recordSourceRetry(dir,'level-shoes',['API HTTP 403'],now);
   expect(await sourceRetryPause(dir,'level-shoes',now+86400_000)).not.toBeNull();expect(await sourceRetryPause(dir,'level-shoes',now+7*86400_000)).toBeNull();
  });
+ it('retries 24S after a verified publication supersedes a cached denial', async()=>{
+  const dir=await directory(), blocked=Date.parse('2026-12-13T17:52:46Z'), now=Date.parse('2026-12-17T02:15:48Z');
+  await recordSourceRetry(dir,'24s',['page 1: HTTP 403'],blocked);
+  expect(await sourceRetryPause(dir,'24s',now)).not.toBeNull();
+  expect(await sourceRetryPause(dir,'24s',now,'2026-12-16T16:09:04Z')).toBeNull();
+  expect(await sourceRetryPause(dir,'24s',now,'2026-12-12T16:09:04Z')).not.toBeNull();
+  expect(await sourceRetryPause(dir,'24s',now,'2026-12-18T16:09:04Z')).not.toBeNull();
+  await recordSourceRetry(dir,'24s',['page 1: HTTP 403'],now);
+  expect(await sourceRetryPause(dir,'24s',now+60_000,'2026-12-16T16:09:04Z')).not.toBeNull();
+ });
  it('distinguishes temporary429 from access403 and does not pause ordinary schema failures',async()=>{
   const dir=await directory(),now=Date.now();await recordSourceRetry(dir,'farfetch',['HTTP 429'],now);
   expect(await sourceRetryPause(dir,'farfetch',now+30*60_000)).not.toBeNull();expect(await sourceRetryPause(dir,'farfetch',now+3600_000)).toBeNull();
