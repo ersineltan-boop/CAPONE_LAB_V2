@@ -2,8 +2,8 @@
   "slug": "neous",
   "brand": "NEOUS",
   "officialUrl": "https://www.neous.co.uk",
-  "snapshotId": "neous:2026-12-16T14:27:40.666Z",
-  "collectedAt": "2026-12-16T14:27:40.666Z",
+  "snapshotId": "neous:2026-12-17T15:53:48.740Z",
+  "collectedAt": "2026-12-17T15:53:48.740Z",
   "catalogPaths": [
     "/collections/pre-order-aw24-shoes",
     "/collections/autumn-winter-26-shoes",
@@ -39,7 +39,7 @@
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 49,
+  "newArrivalsFootwear": 50,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -748,8 +748,8 @@
           "category": "SNEAKER",
           "productType": "SNEAKERS",
           "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://www.neous.co.uk/products/berenices-suede-leather-sneakers-sand-cream",
@@ -1849,12 +1849,12 @@
           ],
           "category": "SLINGBACK",
           "productType": "65MM SLINGBACK",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
