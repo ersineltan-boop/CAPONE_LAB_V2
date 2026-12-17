@@ -4,10 +4,12 @@ import {NET_A_PORTER_VERIFIED_CATEGORY_URLS} from '../collector/netAPorter';
 import {isLevelShoesProductUrl, LEVEL_SHOES_VERIFIED_CATEGORY_URLS} from './levelShoesCandidate';
 import {has24SCategoryIdentity, VERIFIED_24S_URLS} from '../collector/twentyFourS';
 import {normalizeProductUrl} from '../collector/mergeProducts';
+import {labelKey, validDesignerScope, type LevelDesignerScope} from './levelShoesDesigners';
 import type {PilotProduct} from '../collector/types';
 
 export interface VerifiedCategoryScope {
   url: string;
+  levelDesigner?: LevelDesignerScope;
   sourceTotal: number;
   rawCollected: number;
   productUrls: string[];
@@ -37,7 +39,11 @@ export function validateVerifiedCategoryScopes(input: {
   const now = input.now ?? Date.now();
   for (const scope of input.scopes) {
     const farfetchKey = input.sourceId === 'farfetch' ? farfetchCategoryKey(scope.url) : null;
-    const validScope = levelShoes ? LEVEL_SHOES_VERIFIED_CATEGORY_URLS.has(scope.url)
+    const designer = scope.levelDesigner;
+    if (designer && !levelShoes) errors.push('designer outside the Level Shoes listing');
+    const validScope = levelShoes ? (designer
+      ? !!scope.epochStartedAt && validDesignerScope(designer, scope.url, scope.sourceTotal)
+      : LEVEL_SHOES_VERIFIED_CATEGORY_URLS.has(scope.url))
       : twentyFourS ? VERIFIED_24S_URLS.has(scope.url) && !!scope.epochStartedAt
       : netAPorter ? NET_A_PORTER_VERIFIED_CATEGORY_URLS.has(scope.url)
       : modaOperandi ? [MODA_OPERANDI_NEW_IN_URL, MODA_OPERANDI_ALL_SHOES_URL].includes(scope.url)
@@ -58,7 +64,7 @@ export function validateVerifiedCategoryScopes(input: {
       union.add(url);
       const product = products.get(url);
       const validIdentity = levelShoes
-        ? isLevelShoesProductUrl(url) && !product?.hasNewBadge && !product?.isNewArrivalsCollection
+        ? isLevelShoesProductUrl(url) && (!designer || labelKey(product?.brand) === labelKey(designer.name)) && !product?.hasNewBadge && !product?.isNewArrivalsCollection
         : twentyFourS ? !!product && has24SCategoryIdentity(product,scope.url)
         : url.startsWith(productPrefix);
       if (!validIdentity || !product ||

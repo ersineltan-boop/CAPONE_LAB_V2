@@ -1,0 +1,46 @@
+name: Validate Level Shoes only
+on:
+  push:
+    branches: ["staging/level-only-dec17-v1"]
+permissions:
+  contents: write
+jobs:
+  level:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=5100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Restore current production catalogs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "4a617b9f65e5a4cb5dc113a1a26d91b07ef7c359"
+          git reset --mixed "4a617b9f65e5a4cb5dc113a1a26d91b07ef7c359"
+          npm ci
+          node --import tsx scripts/refresh-archive-handoff.ts hydrate
+      - name: Check only public Level Shoes listings and preserve prior data
+        run: node --import tsx scripts/verify-level-delivery.ts
+      - name: Retain product evidence for separate offline checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level-public-evidence
+          path: level-evidence.json
+          retention-days: 1
+          if-no-files-found: warn
+      - name: Save verified Level data for review only
+        run: |
+          set -euo pipefail
+          if git diff --cached --name-only --no-renames | grep -vE '^data/multibrand/model-families/(marketplace-refresh-status.json|marketplaces/level-shoes(\.json|/(products|families)-[0-9]+-[a-f0-9]+\.json))$'; then exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record verified Level Shoes listings and preserve existing catalog'
+          git push origin HEAD:refs/heads/review/level-dec17-v1
+          echo "DELIVERY=$(git rev-parse HEAD)"

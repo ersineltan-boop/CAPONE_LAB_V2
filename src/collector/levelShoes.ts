@@ -274,7 +274,19 @@ interface LevelShoesListingProduct {
   color?: string;
 }
 
+interface LevelShoesOption {
+  name?: string;
+  value?: string;
+  count?: number;
+  selected?: boolean;
+  navigationUrl?: string;
+  nested?: { options?: LevelShoesOption[] };
+}
+
 export interface LevelShoesListing {
+  title?: string;
+  facets?: { key?: string; options?: LevelShoesOption[] }[];
+  breadCrumbs?: { url?: string }[];
   products: LevelShoesListingProduct[];
   pagination?: { page?: number; size?: number; totalCount?: number };
   urlPath?: string;
@@ -585,6 +597,7 @@ export async function collectLevelShoes(options?: {
   maxDetailPages?: number;
   maxDurationMs?: number;
   requireStorefront?: boolean;
+  onStorefrontRoot?: (state: LevelShoesListing) => void;
 }): Promise<LevelShoesCollectResult> {
   const discoveredAt = new Date().toISOString();
   const maxPages = options?.maxPagesPerListing ?? MAX_PAGES_PER_LISTING;
@@ -605,6 +618,7 @@ export async function collectLevelShoes(options?: {
     return emptyFailed("Level Shoes unexpected storefront URL", method, "Women's shoes root was not verified.", 1);
   }
   if (listingState?.pagination && Number.isInteger(listingState.pagination.totalCount)) {
+    options?.onStorefrontRoot?.(listingState);
     return collectLevelShoesStorefrontPages(listingState, discoveredAt, maxPages, options?.maxDurationMs ?? 20 * 60_000);
   }
   if (options?.requireStorefront) {
