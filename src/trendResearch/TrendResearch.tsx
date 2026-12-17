@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { researchDate, seasons, trends, type TrendEvidence, type TrendVisual } from "./trends";
 import { deepDive } from "./deepDive";
+import SeasonReportCard from "./SeasonReportCard";
+import { seasonReports } from "./seasonReports";
 
 const KIND_CLASS: Record<TrendEvidence["kind"], string> = {
   "Öngörü": "bg-stone-100 text-stone-700",
@@ -43,7 +45,7 @@ export default function TrendResearch() {
         <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-muted">
           Kadın ayakkabısında 2027 için araştırılan yönler. Her başlıkta farklı kalıp ve yüzey örnekleri, renk yönü, CAPONE kombin denemesi ve kaynaklar yer alır.
         </p>
-        <p className="mt-3 text-xs text-ink-muted">Araştırma tarihi: <strong className="font-medium text-ink">{researchDate}</strong> · Bu ilk kayıt; haftalık araştırma sonuçları henüz siteye otomatik aktarılmıyor.</p>
+        <p className="mt-3 text-xs text-ink-muted">Araştırma tarihi: <strong className="font-medium text-ink">{researchDate}</strong> · Sezon dosyaları tarihli araştırma kayıtlarıdır; haftalık sonuçlar henüz otomatik aktarılmıyor.</p>
       </div>
 
       <nav aria-label="Sezonlara geç" className="mt-5 flex flex-wrap gap-2">
@@ -54,6 +56,17 @@ export default function TrendResearch() {
           </a>
         ))}
       </nav>
+
+      <div className="mt-9">
+        <p className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">CAPONE LAB · özel araştırma dosyaları</p>
+        <h3 className="mt-1 font-serif text-2xl text-ink">Dört mevsim, dört görsel dosya</h3>
+        <p className="mt-2 max-w-3xl text-xs leading-5 text-ink-muted">
+          Fotoğraflar kaynağına bağlanır. PDF’ler yalnız doğrulanmış CAPONE üyelerine indirilir; İlkbahar ve Yaz SS27, Sonbahar ve Kış ise AW27/28 erken araştırmasıdır.
+        </p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {seasonReports.map((report) => <SeasonReportCard key={report.id} report={report} />)}
+        </div>
+      </div>
 
       <div className="mt-8 grid gap-3 border-y border-line py-5 text-xs leading-5 text-ink-muted sm:grid-cols-3">
         <p><strong className="block text-sm text-ink">Kaynak türü</strong> Öngörü, defile, malzeme ve talep ayrı değerlendirilir.</p>

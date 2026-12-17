@@ -30,7 +30,7 @@ export interface TrendNote {
   evidence: TrendEvidence[];
 }
 
-export const researchDate = "16 Aralık 2026";
+export const researchDate = "17 Aralık 2026";
 
 export const seasons: { id: SeasonId; title: string; sourceSeason: string; context: string }[] = [
   {
@@ -156,11 +156,11 @@ export const trends: TrendNote[] = [
     limitation: "Açık raporlar bot boyu, kalıp veya topuk için yeterli ürün kanıtı vermiyor.",
     nextCheck: "2027 Şubat/Mart kadın defileleri ve ardından resmî ürünlerle siluet düzeyini yeniden değerlendir.",
     visual: {
-      imageUrl: "https://cloud.camper.com/is/image/JGVzaG9wMDNtYmlnZ3JleSQ=/K400231-001_LF.jpg",
-      sourceUrl: "https://www.camper.com/en_TR/women/shoes/wanda/camper-wanda-K400231-001",
-      source: "Camper · Wanda GORE-TEX",
-      alt: "Siyah deri, hava koşullarına uygun kadın bilek botu",
-      caption: "Zarif üst yapı ve su geçirmezlik için mevcut ürün örneği; AW27/28 modeli değildir.",
+      imageUrl: "https://global.ecco.com/-/media/import/catalog/263/03/010102/450463/51052/450463-51052-m.jpg?mw=788",
+      sourceUrl: "https://global.ecco.com/en/ladies/product-types/boots/ecco%2Bsoft%2B7%2Btred%2Bw-450463-51052",
+      source: "ECCO · Soft 7 Tred Chelsea",
+      alt: "Siyah nubuk, teknik tabanlı kadın Chelsea bot",
+      caption: "Şehir ve hava koşulu için mevcut yapı örneği; AW27/28 modeli değildir.",
       type: "product",
     },
     evidence: [
