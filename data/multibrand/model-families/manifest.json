@@ -1,24 +1,24 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-16T21:59:04.736Z",
-  "totalFamilies": 22563,
+  "generatedAt": "2026-12-17T00:45:19.702Z",
+  "totalFamilies": 22630,
   "shardCount": 76,
   "shards": [
     {
       "file": "part-000.json",
-      "familyCount": 2820,
-      "bytes": 16775440
+      "familyCount": 2811,
+      "bytes": 16775165
     },
     {
       "file": "part-001.json",
-      "familyCount": 2137,
-      "bytes": 16771097
+      "familyCount": 2051,
+      "bytes": 16773638
     },
     {
       "file": "part-002.json",
-      "familyCount": 2121,
-      "bytes": 13357208
+      "familyCount": 2282,
+      "bytes": 14344172
     },
     {
       "file": "brands/4ccccees.json",
@@ -108,12 +108,12 @@
     {
       "file": "brands/dear-frances.json",
       "familyCount": 65,
-      "bytes": 407250
+      "bytes": 407252
     },
     {
       "file": "brands/dolce-vita.json",
       "familyCount": 765,
-      "bytes": 8032214
+      "bytes": 8032216
     },
     {
       "file": "brands/emme-parsons.json",
@@ -167,8 +167,8 @@
     },
     {
       "file": "brands/jeffrey-campbell.json",
-      "familyCount": 967,
-      "bytes": 6156084
+      "familyCount": 968,
+      "bytes": 6162245
     },
     {
       "file": "brands/jude.json",
@@ -183,7 +183,7 @@
     {
       "file": "brands/khaite.json",
       "familyCount": 148,
-      "bytes": 868032
+      "bytes": 869982
     },
     {
       "file": "brands/labucq.json",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:45:13.285Z",
+  "generatedAt": "2026-12-17T01:31:02.572Z",
   "entries": [
     {
       "sourceId": "schutz",
@@ -1027,7 +1027,7 @@
       "rawProductUrlsDiscovered": 786,
       "productsDiscovered": 786,
       "uniqueProductsAfterDedupe": 786,
-      "modelFamilyCount": 967,
+      "modelFamilyCount": 968,
       "duplicateCount": 0,
       "estimatedCoveragePercent": null,
       "sourceCategoryCount": 62,
@@ -4827,33 +4827,31 @@
         "Transitional Barefoot",
         "Wallabee"
       ],
-      "sourceReportedProductCount": null,
-      "observedExpectedProductCount": null,
-      "collectedProductCount": 283,
-      "rawProductUrlsDiscovered": 283,
-      "productsDiscovered": 283,
-      "uniqueProductsAfterDedupe": 283,
-      "modelFamilyCount": 114,
-      "duplicateCount": 169,
-      "estimatedCoveragePercent": null,
+      "sourceReportedProductCount": 288,
+      "observedExpectedProductCount": 288,
+      "collectedProductCount": 292,
+      "rawProductUrlsDiscovered": 292,
+      "productsDiscovered": 292,
+      "uniqueProductsAfterDedupe": 292,
+      "modelFamilyCount": 118,
+      "duplicateCount": 174,
+      "estimatedCoveragePercent": 100,
       "sourceCategoryCount": 18,
-      "productsWithCategoryMembership": 283,
+      "productsWithCategoryMembership": 292,
       "galleryCoverage": 100,
-      "pagesTraversed": null,
-      "paginationStatus": "READY_AUTOMATIC",
+      "pagesTraversed": 13,
+      "paginationStatus": "success",
       "newArrivalsSourceDiscovered": false,
       "verifiedNewProductCount": 0,
       "verifiedNewCount": 0,
       "collectionStatus": "READY_AUTOMATIC",
-      "coverageStatus": "PARTIAL",
+      "coverageStatus": "FULL",
       "evidence": [
-        "Pagination not proven exhausted",
+        "Pagination exhausted",
         "1 footwear collection path(s) crawled",
-        "283 / 283 products have source category membership"
+        "292 / 292 products have source category membership"
       ],
-      "limitations": [
-        "FULL requires exhausted pagination and agreement with the source women's footwear total"
-      ],
+      "limitations": [],
       "errors": [],
       "warnings": []
     },
@@ -4873,34 +4871,35 @@
       "categoryNames": [
         "Women's Shoes"
       ],
-      "sourceReportedProductCount": null,
-      "observedExpectedProductCount": null,
+      "sourceReportedProductCount": 751,
+      "observedExpectedProductCount": 751,
       "collectedProductCount": 773,
       "rawProductUrlsDiscovered": 773,
       "productsDiscovered": 773,
       "uniqueProductsAfterDedupe": 773,
       "modelFamilyCount": 291,
       "duplicateCount": 482,
-      "estimatedCoveragePercent": null,
+      "estimatedCoveragePercent": 100,
       "sourceCategoryCount": 1,
       "productsWithCategoryMembership": 773,
       "galleryCoverage": 86.5,
-      "pagesTraversed": null,
-      "paginationStatus": "READY_AUTOMATIC",
+      "pagesTraversed": 25,
+      "paginationStatus": "partial",
       "newArrivalsSourceDiscovered": false,
       "verifiedNewProductCount": 0,
       "verifiedNewCount": 0,
       "collectionStatus": "READY_AUTOMATIC",
-      "coverageStatus": "PARTIAL",
+      "coverageStatus": "FULL",
       "evidence": [
-        "Pagination not proven exhausted",
+        "Pagination exhausted",
         "1 footwear collection path(s) crawled",
         "773 / 773 products have source category membership"
       ],
-      "limitations": [
-        "FULL requires exhausted pagination and agreement with the source women's footwear total"
+      "limitations": [],
+      "errors": [
+        "WAVE_SOURCE_COUNT_MISMATCH:879/878",
+        "WAVE_STOREFRONT_URL_IDENTITY_MISMATCH"
       ],
-      "errors": [],
       "warnings": []
     },
     {
@@ -5671,7 +5670,7 @@
         "/collections/shoes"
       ],
       "footwearRootDiscovered": true,
-      "footwearCategoryCount": 120,
+      "footwearCategoryCount": 122,
       "categoryNames": [
         "Almond Ballerinas",
         "Almond Flats",
@@ -5736,11 +5735,13 @@
         "Low Heels",
         "Low-Top Sneakers",
         "MaryJanes",
+        "Metallic Heels",
         "Mid Heels",
         "Moccasins",
         "Mules",
         "New Arrivals",
         "Open Toe Shoes",
+        "Party Heels",
         "Patent Leather Shoes",
         "Pink Ballerinas",
         "Pink Flats",
@@ -5794,29 +5795,29 @@
         "Woven Shoes",
         "Yellow Shoes"
       ],
-      "sourceReportedProductCount": 572,
-      "observedExpectedProductCount": 572,
-      "collectedProductCount": 744,
-      "rawProductUrlsDiscovered": 744,
-      "productsDiscovered": 744,
-      "uniqueProductsAfterDedupe": 744,
-      "modelFamilyCount": 363,
-      "duplicateCount": 381,
+      "sourceReportedProductCount": 585,
+      "observedExpectedProductCount": 585,
+      "collectedProductCount": 763,
+      "rawProductUrlsDiscovered": 763,
+      "productsDiscovered": 763,
+      "uniqueProductsAfterDedupe": 763,
+      "modelFamilyCount": 371,
+      "duplicateCount": 392,
       "estimatedCoveragePercent": 100,
-      "sourceCategoryCount": 120,
-      "productsWithCategoryMembership": 744,
+      "sourceCategoryCount": 122,
+      "productsWithCategoryMembership": 763,
       "galleryCoverage": 100,
       "pagesTraversed": 6,
       "paginationStatus": "success",
       "newArrivalsSourceDiscovered": true,
-      "verifiedNewProductCount": 41,
-      "verifiedNewCount": 83,
+      "verifiedNewProductCount": 40,
+      "verifiedNewCount": 82,
       "collectionStatus": "READY_AUTOMATIC",
       "coverageStatus": "PARTIAL",
       "evidence": [
         "Pagination exhausted",
         "1 footwear collection path(s) crawled",
-        "744 / 744 products have source category membership"
+        "763 / 763 products have source category membership"
       ],
       "limitations": [
         "FULL requires exhausted pagination and agreement with the source women's footwear total"
@@ -5862,15 +5863,15 @@
       ],
       "sourceReportedProductCount": null,
       "observedExpectedProductCount": null,
-      "collectedProductCount": 823,
-      "rawProductUrlsDiscovered": 743,
-      "productsDiscovered": 823,
-      "uniqueProductsAfterDedupe": 823,
-      "modelFamilyCount": 786,
+      "collectedProductCount": 878,
+      "rawProductUrlsDiscovered": 798,
+      "productsDiscovered": 878,
+      "uniqueProductsAfterDedupe": 878,
+      "modelFamilyCount": 839,
       "duplicateCount": 0,
       "estimatedCoveragePercent": null,
       "sourceCategoryCount": 10,
-      "productsWithCategoryMembership": 823,
+      "productsWithCategoryMembership": 878,
       "galleryCoverage": 100,
       "pagesTraversed": 13,
       "paginationStatus": "success",
@@ -5882,7 +5883,7 @@
       "evidence": [
         "Pagination exhausted",
         "12 footwear collection path(s) crawled",
-        "823 / 823 products have source category membership"
+        "878 / 878 products have source category membership"
       ],
       "limitations": [
         "FULL requires exhausted pagination and agreement with the source women's footwear total"
@@ -6011,17 +6012,17 @@
         "Sneakers",
         "Women's Shoes"
       ],
-      "sourceReportedProductCount": 142,
-      "observedExpectedProductCount": 142,
-      "collectedProductCount": 245,
-      "rawProductUrlsDiscovered": 245,
-      "productsDiscovered": 245,
-      "uniqueProductsAfterDedupe": 245,
+      "sourceReportedProductCount": 141,
+      "observedExpectedProductCount": 141,
+      "collectedProductCount": 246,
+      "rawProductUrlsDiscovered": 246,
+      "productsDiscovered": 246,
+      "uniqueProductsAfterDedupe": 246,
       "modelFamilyCount": 115,
-      "duplicateCount": 130,
+      "duplicateCount": 131,
       "estimatedCoveragePercent": 100,
       "sourceCategoryCount": 12,
-      "productsWithCategoryMembership": 245,
+      "productsWithCategoryMembership": 246,
       "galleryCoverage": 100,
       "pagesTraversed": 9,
       "paginationStatus": "success",
@@ -6033,7 +6034,7 @@
       "evidence": [
         "Pagination exhausted",
         "1 footwear collection path(s) crawled",
-        "245 / 245 products have source category membership"
+        "246 / 246 products have source category membership"
       ],
       "limitations": [
         "FULL requires exhausted pagination and agreement with the source women's footwear total"
@@ -6606,8 +6607,8 @@
         "Wedding Bridal Shoes",
         "Women Shoes"
       ],
-      "sourceReportedProductCount": 306,
-      "observedExpectedProductCount": 306,
+      "sourceReportedProductCount": 308,
+      "observedExpectedProductCount": 308,
       "collectedProductCount": 788,
       "rawProductUrlsDiscovered": 660,
       "productsDiscovered": 788,
@@ -6796,17 +6797,17 @@
         "Wedges",
         "Women's shoes"
       ],
-      "sourceReportedProductCount": 996,
-      "observedExpectedProductCount": 996,
-      "collectedProductCount": 1002,
-      "rawProductUrlsDiscovered": 1002,
-      "productsDiscovered": 1002,
-      "uniqueProductsAfterDedupe": 1002,
-      "modelFamilyCount": 703,
+      "sourceReportedProductCount": 997,
+      "observedExpectedProductCount": 997,
+      "collectedProductCount": 1003,
+      "rawProductUrlsDiscovered": 1003,
+      "productsDiscovered": 1003,
+      "uniqueProductsAfterDedupe": 1003,
+      "modelFamilyCount": 704,
       "duplicateCount": 299,
       "estimatedCoveragePercent": 100,
       "sourceCategoryCount": 13,
-      "productsWithCategoryMembership": 1002,
+      "productsWithCategoryMembership": 1003,
       "galleryCoverage": 100,
       "pagesTraversed": 17,
       "paginationStatus": "success",
@@ -6818,7 +6819,7 @@
       "evidence": [
         "Pagination exhausted",
         "17 footwear collection path(s) crawled",
-        "1002 / 1002 products have source category membership"
+        "1003 / 1003 products have source category membership"
       ],
       "limitations": [],
       "errors": [],

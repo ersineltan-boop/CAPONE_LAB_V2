@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:45:25.027Z",
+  "generatedAt": "2026-12-17T01:31:21.580Z",
   "brands": [
     {
       "brandId": "schutz",
@@ -6737,7 +6737,7 @@
     {
       "brandId": "jeffrey-campbell",
       "brandName": "JEFFREY CAMPBELL",
-      "modelFamilyCount": 967,
+      "modelFamilyCount": 968,
       "sourceProductCount": 786,
       "sourceFootwearCategoryCount": 69,
       "categories": [
@@ -17087,8 +17087,8 @@
     {
       "brandId": "hispanitas",
       "brandName": "HISPANITAS",
-      "modelFamilyCount": 114,
-      "sourceProductCount": 283,
+      "modelFamilyCount": 118,
+      "sourceProductCount": 292,
       "sourceFootwearCategoryCount": 18,
       "categories": [
         {
@@ -17102,14 +17102,14 @@
           "categoryId": "sneaker",
           "categoryName": "Sneaker",
           "categoryPath": "/en/shoes/ladies/sneaker",
-          "productCount": 44,
+          "productCount": 48,
           "generic": false
         },
         {
           "categoryId": "boot",
           "categoryName": "Boot",
           "categoryPath": "/en/shoes/ladies/boot",
-          "productCount": 21,
+          "productCount": 24,
           "generic": false
         },
         {
@@ -17162,6 +17162,13 @@
           "generic": false
         },
         {
+          "categoryId": "t-strap",
+          "categoryName": "T-Strap",
+          "categoryPath": "/en/shoes/ladies/t-strap",
+          "productCount": 7,
+          "generic": false
+        },
+        {
           "categoryId": "flat-shoe",
           "categoryName": "Flat shoe",
           "categoryPath": "/en/shoes/ladies/flat-shoe",
@@ -17172,13 +17179,6 @@
           "categoryId": "slingback-pumps",
           "categoryName": "Slingback Pumps",
           "categoryPath": "/en/shoes/ladies/slingback-pumps",
-          "productCount": 6,
-          "generic": false
-        },
-        {
-          "categoryId": "t-strap",
-          "categoryName": "T-Strap",
-          "categoryPath": "/en/shoes/ladies/t-strap",
           "productCount": 6,
           "generic": false
         },
@@ -17214,11 +17214,11 @@
           "categoryId": "mary-jane",
           "categoryName": "Mary Jane",
           "categoryPath": "/en/shoes/ladies/mary-jane",
-          "productCount": 2,
+          "productCount": 3,
           "generic": false
         }
       ],
-      "productsWithMeaningfulCategory": 283,
+      "productsWithMeaningfulCategory": 292,
       "productsWithNoMeaningfulCategory": 0,
       "categoryCoveragePercent": 100,
       "productsOnlyGenericCategory": 0,
@@ -18458,105 +18458,105 @@
     {
       "brandId": "pazzion",
       "brandName": "PAZZION",
-      "modelFamilyCount": 363,
-      "sourceProductCount": 744,
-      "sourceFootwearCategoryCount": 121,
+      "modelFamilyCount": 371,
+      "sourceProductCount": 763,
+      "sourceFootwearCategoryCount": 123,
       "categories": [
         {
           "categoryId": "shoes",
           "categoryName": "Shoes",
           "categoryPath": "/collections/shoes",
-          "productCount": 668,
+          "productCount": 687,
           "generic": true
         },
         {
           "categoryId": "women-s-shoes",
           "categoryName": "Women's Shoes",
           "categoryPath": "/collections/shoes",
-          "productCount": 656,
+          "productCount": 675,
           "generic": true
         },
         {
           "categoryId": "casual-shoes",
           "categoryName": "Casual Shoes",
           "categoryPath": "/collections/casual",
-          "productCount": 502,
+          "productCount": 518,
           "generic": false
         },
         {
           "categoryId": "round-toe-shoes",
           "categoryName": "Round Toe Shoes",
           "categoryPath": "/collections/round-toe-shoes",
-          "productCount": 301,
+          "productCount": 308,
           "generic": false
         },
         {
           "categoryId": "flats",
           "categoryName": "Flats",
           "categoryPath": "/collections/flats",
-          "productCount": 243,
+          "productCount": 249,
           "generic": false
         },
         {
           "categoryId": "black-shoes",
           "categoryName": "Black Shoes",
           "categoryPath": "/collections/black-shoes",
-          "productCount": 185,
+          "productCount": 193,
           "generic": false
         },
         {
           "categoryId": "heels",
           "categoryName": "Heels",
           "categoryPath": "/collections/heels",
-          "productCount": 177,
+          "productCount": 184,
           "generic": false
         },
         {
           "categoryId": "bow-shoes",
           "categoryName": "Bow Shoes",
           "categoryPath": "/collections/bow-shoes",
-          "productCount": 161,
-          "generic": false
-        },
-        {
-          "categoryId": "diamante-shoes",
-          "categoryName": "Diamante Shoes",
-          "categoryPath": "/collections/diamante-shoes",
-          "productCount": 150,
+          "productCount": 163,
           "generic": false
         },
         {
           "categoryId": "open-toe-shoes",
           "categoryName": "Open Toe Shoes",
           "categoryPath": "/collections/open-toe-shoes",
-          "productCount": 149,
+          "productCount": 153,
+          "generic": false
+        },
+        {
+          "categoryId": "diamante-shoes",
+          "categoryName": "Diamante Shoes",
+          "categoryPath": "/collections/diamante-shoes",
+          "productCount": 152,
           "generic": false
         },
         {
           "categoryId": "beige-shoes",
           "categoryName": "Beige Shoes",
           "categoryPath": "/collections/beige-shoes",
-          "productCount": 131,
+          "productCount": 136,
           "generic": false
         },
         {
           "categoryId": "sandals",
           "categoryName": "Sandals",
           "categoryPath": "/collections/sandals",
-          "productCount": 128,
-          "generic": false
-        },
-        {
-          "categoryId": "ballerinas",
-          "categoryName": "Ballerinas",
-          "categoryPath": "/collections/ballerinas",
-          "productCount": 127,
+          "productCount": 132,
           "generic": false
         },
         {
           "categoryId": "pointed-toe-shoes",
           "categoryName": "Pointed-Toe Shoes",
           "categoryPath": "/collections/pointed-toe-shoes",
+          "productCount": 129,
+          "generic": false
+        },
+        {
+          "categoryId": "ballerinas",
+          "categoryName": "Ballerinas",
+          "categoryPath": "/collections/ballerinas",
           "productCount": 127,
           "generic": false
         },
@@ -18571,41 +18571,62 @@
           "categoryId": "best-seller-flats",
           "categoryName": "Best Seller - Flats",
           "categoryPath": "/collections/best-seller-flats",
-          "productCount": 102,
+          "productCount": 104,
           "generic": false
         },
         {
           "categoryId": "arch-support-shoes",
           "categoryName": "Arch Support Shoes",
           "categoryPath": "/collections/arch-support-shoes",
-          "productCount": 98,
+          "productCount": 101,
           "generic": false
         },
         {
           "categoryId": "suede-leather-shoes",
           "categoryName": "Suede Leather Shoes",
           "categoryPath": "/collections/suede-shoes",
-          "productCount": 90,
-          "generic": false
-        },
-        {
-          "categoryId": "new-arrivals",
-          "categoryName": "New Arrivals",
-          "categoryPath": "/collections/new-arrivals",
-          "productCount": 83,
+          "productCount": 91,
           "generic": false
         },
         {
           "categoryId": "pumps",
           "categoryName": "Pumps",
           "categoryPath": "/collections/pumps",
+          "productCount": 85,
+          "generic": false
+        },
+        {
+          "categoryId": "new-arrivals",
+          "categoryName": "New Arrivals",
+          "categoryPath": "/collections/new-arrivals",
           "productCount": 82,
+          "generic": false
+        },
+        {
+          "categoryId": "almond-shoes",
+          "categoryName": "Almond Shoes",
+          "categoryPath": "/collections/almond-shoes",
+          "productCount": 78,
+          "generic": false
+        },
+        {
+          "categoryId": "black-formal-shoes",
+          "categoryName": "Black Formal Shoes",
+          "categoryPath": "/collections/black-formal-shoes",
+          "productCount": 75,
           "generic": false
         },
         {
           "categoryId": "maryjanes",
           "categoryName": "MaryJanes",
           "categoryPath": "/collections/maryjanes",
+          "productCount": 75,
+          "generic": false
+        },
+        {
+          "categoryId": "flat-maryjanes",
+          "categoryName": "Flat Maryjanes",
+          "categoryPath": "/collections/flat-maryjanes",
           "productCount": 73,
           "generic": false
         },
@@ -18617,9 +18638,9 @@
           "generic": false
         },
         {
-          "categoryId": "almond-shoes",
-          "categoryName": "Almond Shoes",
-          "categoryPath": "/collections/almond-shoes",
+          "categoryId": "black-flats",
+          "categoryName": "Black Flats",
+          "categoryPath": "/collections/black-flats",
           "productCount": 72,
           "generic": false
         },
@@ -18631,30 +18652,16 @@
           "generic": false
         },
         {
-          "categoryId": "flat-maryjanes",
-          "categoryName": "Flat Maryjanes",
-          "categoryPath": "/collections/flat-maryjanes",
-          "productCount": 71,
-          "generic": false
-        },
-        {
-          "categoryId": "black-flats",
-          "categoryName": "Black Flats",
-          "categoryPath": "/collections/black-flats",
-          "productCount": 69,
-          "generic": false
-        },
-        {
-          "categoryId": "black-formal-shoes",
-          "categoryName": "Black Formal Shoes",
-          "categoryPath": "/collections/black-formal-shoes",
-          "productCount": 69,
-          "generic": false
-        },
-        {
           "categoryId": "almond-toe-shoes",
           "categoryName": "Almond Toe Shoes",
           "categoryPath": "/collections/almond-toe-shoes",
+          "productCount": 68,
+          "generic": false
+        },
+        {
+          "categoryId": "heeled-sandals",
+          "categoryName": "Heeled Sandals",
+          "categoryPath": "/collections/heeled-sandals",
           "productCount": 62,
           "generic": false
         },
@@ -18666,17 +18673,10 @@
           "generic": false
         },
         {
-          "categoryId": "heeled-sandals",
-          "categoryName": "Heeled Sandals",
-          "categoryPath": "/collections/heeled-sandals",
-          "productCount": 60,
-          "generic": false
-        },
-        {
           "categoryId": "low-heels",
           "categoryName": "Low Heels",
           "categoryPath": "/collections/low-heels",
-          "productCount": 60,
+          "productCount": 61,
           "generic": false
         },
         {
@@ -18694,10 +18694,24 @@
           "generic": false
         },
         {
+          "categoryId": "high-heels",
+          "categoryName": "High Heels",
+          "categoryPath": "/collections/high-heels",
+          "productCount": 50,
+          "generic": false
+        },
+        {
           "categoryId": "woven-shoes",
           "categoryName": "Woven Shoes",
           "categoryPath": "/collections/woven-shoes",
           "productCount": 50,
+          "generic": false
+        },
+        {
+          "categoryId": "black-heels",
+          "categoryName": "Black Heels",
+          "categoryPath": "/collections/black-heels",
+          "productCount": 49,
           "generic": false
         },
         {
@@ -18708,24 +18722,24 @@
           "generic": false
         },
         {
-          "categoryId": "black-heels",
-          "categoryName": "Black Heels",
-          "categoryPath": "/collections/black-heels",
-          "productCount": 46,
-          "generic": false
-        },
-        {
-          "categoryId": "high-heels",
-          "categoryName": "High Heels",
-          "categoryPath": "/collections/high-heels",
-          "productCount": 46,
-          "generic": false
-        },
-        {
           "categoryId": "loafers",
           "categoryName": "Loafers",
           "categoryPath": "/collections/loafers",
           "productCount": 46,
+          "generic": false
+        },
+        {
+          "categoryId": "party-heels",
+          "categoryName": "Party Heels",
+          "categoryPath": "/collections/party-heels",
+          "productCount": 45,
+          "generic": false
+        },
+        {
+          "categoryId": "beige-flats",
+          "categoryName": "Beige Flats",
+          "categoryPath": "/collections/beige-flats",
+          "productCount": 42,
           "generic": false
         },
         {
@@ -18736,31 +18750,24 @@
           "generic": false
         },
         {
-          "categoryId": "beige-flats",
-          "categoryName": "Beige Flats",
-          "categoryPath": "/collections/beige-flats",
-          "productCount": 41,
-          "generic": false
-        },
-        {
           "categoryId": "beige-heels",
           "categoryName": "Beige Heels",
           "categoryPath": "/collections/beige-heels",
-          "productCount": 40,
+          "productCount": 41,
           "generic": false
         },
         {
           "categoryId": "best-seller-pumps",
           "categoryName": "Best Seller - Pumps",
           "categoryPath": "/collections/best-seller-pumps",
-          "productCount": 39,
+          "productCount": 40,
           "generic": false
         },
         {
           "categoryId": "black-sandals",
           "categoryName": "Black Sandals",
           "categoryPath": "/collections/black-sandals",
-          "productCount": 38,
+          "productCount": 39,
           "generic": false
         },
         {
@@ -18768,6 +18775,13 @@
           "categoryName": "Black Ballerinas",
           "categoryPath": "/collections/black-ballerinas",
           "productCount": 35,
+          "generic": false
+        },
+        {
+          "categoryId": "beige-sandals",
+          "categoryName": "Beige Sandals",
+          "categoryPath": "/collections/beige-sandals",
+          "productCount": 32,
           "generic": false
         },
         {
@@ -18792,13 +18806,6 @@
           "generic": false
         },
         {
-          "categoryId": "beige-sandals",
-          "categoryName": "Beige Sandals",
-          "categoryPath": "/collections/beige-sandals",
-          "productCount": 31,
-          "generic": false
-        },
-        {
           "categoryId": "low-top-sneakers",
           "categoryName": "Low-Top Sneakers",
           "categoryPath": "/collections/low-top-sneakers",
@@ -18813,6 +18820,13 @@
           "generic": false
         },
         {
+          "categoryId": "almond-flats",
+          "categoryName": "Almond Flats",
+          "categoryPath": "/collections/almond-flats",
+          "productCount": 29,
+          "generic": false
+        },
+        {
           "categoryId": "silver-flats",
           "categoryName": "Silver Flats",
           "categoryPath": "/collections/silver-flats",
@@ -18820,16 +18834,16 @@
           "generic": false
         },
         {
-          "categoryId": "almond-flats",
-          "categoryName": "Almond Flats",
-          "categoryPath": "/collections/almond-flats",
-          "productCount": 27,
-          "generic": false
-        },
-        {
           "categoryId": "black-mary-janes",
           "categoryName": "Black Mary Janes",
           "categoryPath": "/collections/black-mary-janes",
+          "productCount": 28,
+          "generic": false
+        },
+        {
+          "categoryId": "black-pumps",
+          "categoryName": "Black Pumps",
+          "categoryPath": "/collections/black-pumps",
           "productCount": 27,
           "generic": false
         },
@@ -18841,9 +18855,9 @@
           "generic": false
         },
         {
-          "categoryId": "black-pumps",
-          "categoryName": "Black Pumps",
-          "categoryPath": "/collections/black-pumps",
+          "categoryId": "espadrilles",
+          "categoryName": "Espadrilles",
+          "categoryPath": "/collections/espadrilles",
           "productCount": 26,
           "generic": false
         },
@@ -18859,13 +18873,6 @@
           "categoryName": "Casual Sneakers",
           "categoryPath": "/collections/casual-sneakers",
           "productCount": 25,
-          "generic": false
-        },
-        {
-          "categoryId": "espadrilles",
-          "categoryName": "Espadrilles",
-          "categoryPath": "/collections/espadrilles",
-          "productCount": 24,
           "generic": false
         },
         {
@@ -18911,6 +18918,13 @@
           "generic": false
         },
         {
+          "categoryId": "metallic-heels",
+          "categoryName": "Metallic Heels",
+          "categoryPath": "/collections/metallic-heels",
+          "productCount": 21,
+          "generic": false
+        },
+        {
           "categoryId": "pink-shoes",
           "categoryName": "Pink Shoes",
           "categoryPath": "/collections/pink-shoes",
@@ -18925,10 +18939,31 @@
           "generic": false
         },
         {
+          "categoryId": "almond-heels",
+          "categoryName": "Almond Heels",
+          "categoryPath": "/collections/almond-heels",
+          "productCount": 20,
+          "generic": false
+        },
+        {
           "categoryId": "silver-heels",
           "categoryName": "Silver Heels",
           "categoryPath": "/collections/silver-heels",
           "productCount": 20,
+          "generic": false
+        },
+        {
+          "categoryId": "wedges",
+          "categoryName": "Wedges",
+          "categoryPath": "/collections/wedges",
+          "productCount": 20,
+          "generic": false
+        },
+        {
+          "categoryId": "beige-wedding-shoes",
+          "categoryName": "Beige Wedding Shoes",
+          "categoryPath": "/collections/beige-wedding-shoes",
+          "productCount": 19,
           "generic": false
         },
         {
@@ -18950,27 +18985,6 @@
           "categoryName": "Wine Shoes",
           "categoryPath": "/collections/wine-shoes",
           "productCount": 19,
-          "generic": false
-        },
-        {
-          "categoryId": "beige-wedding-shoes",
-          "categoryName": "Beige Wedding Shoes",
-          "categoryPath": "/collections/beige-wedding-shoes",
-          "productCount": 18,
-          "generic": false
-        },
-        {
-          "categoryId": "wedges",
-          "categoryName": "Wedges",
-          "categoryPath": "/collections/wedges",
-          "productCount": 18,
-          "generic": false
-        },
-        {
-          "categoryId": "almond-heels",
-          "categoryName": "Almond Heels",
-          "categoryPath": "/collections/almond-heels",
-          "productCount": 17,
           "generic": false
         },
         {
@@ -19023,6 +19037,20 @@
           "generic": false
         },
         {
+          "categoryId": "wedge-sandals",
+          "categoryName": "Wedge Sandals",
+          "categoryPath": "/collections/wedge-sandals",
+          "productCount": 14,
+          "generic": false
+        },
+        {
+          "categoryId": "almond-sandals",
+          "categoryName": "Almond Sandals",
+          "categoryPath": "/collections/almond-sandals",
+          "productCount": 13,
+          "generic": false
+        },
+        {
           "categoryId": "mules",
           "categoryName": "Mules",
           "categoryPath": "/collections/mules",
@@ -19034,20 +19062,6 @@
           "categoryName": "Sales - Pumps",
           "categoryPath": "/collections/sales-pumps",
           "productCount": 13,
-          "generic": false
-        },
-        {
-          "categoryId": "wedge-sandals",
-          "categoryName": "Wedge Sandals",
-          "categoryPath": "/collections/wedge-sandals",
-          "productCount": 12,
-          "generic": false
-        },
-        {
-          "categoryId": "almond-sandals",
-          "categoryName": "Almond Sandals",
-          "categoryPath": "/collections/almond-sandals",
-          "productCount": 11,
           "generic": false
         },
         {
@@ -19114,6 +19128,13 @@
           "generic": false
         },
         {
+          "categoryId": "almond-mary-janes",
+          "categoryName": "Almond Mary Janes",
+          "categoryPath": "/collections/almond-mary-janes",
+          "productCount": 8,
+          "generic": false
+        },
+        {
           "categoryId": "beige-loafers",
           "categoryName": "Beige Loafers",
           "categoryPath": "/collections/beige-loafers",
@@ -19142,13 +19163,6 @@
           "generic": false
         },
         {
-          "categoryId": "almond-mary-janes",
-          "categoryName": "Almond Mary Janes",
-          "categoryPath": "/collections/almond-mary-janes",
-          "productCount": 7,
-          "generic": false
-        },
-        {
           "categoryId": "blue-shoes",
           "categoryName": "Blue Shoes",
           "categoryPath": "/collections/blue-shoes",
@@ -19159,6 +19173,13 @@
           "categoryId": "pink-flats",
           "categoryName": "Pink Flats",
           "categoryPath": "/collections/pink-flats",
+          "productCount": 7,
+          "generic": false
+        },
+        {
+          "categoryId": "platform-sandals",
+          "categoryName": "Platform Sandals",
+          "categoryPath": "/collections/platform-sandals",
           "productCount": 7,
           "generic": false
         },
@@ -19198,16 +19219,16 @@
           "generic": false
         },
         {
-          "categoryId": "platform-sandals",
-          "categoryName": "Platform Sandals",
-          "categoryPath": "/collections/platform-sandals",
+          "categoryId": "red-ballerinas",
+          "categoryName": "Red Ballerinas",
+          "categoryPath": "/collections/red-ballerinas",
           "productCount": 5,
           "generic": false
         },
         {
-          "categoryId": "red-ballerinas",
-          "categoryName": "Red Ballerinas",
-          "categoryPath": "/collections/red-ballerinas",
+          "categoryId": "slingback-flats",
+          "categoryName": "Slingback Flats",
+          "categoryPath": "/collections/slingback-flats",
           "productCount": 5,
           "generic": false
         },
@@ -19275,13 +19296,6 @@
           "generic": false
         },
         {
-          "categoryId": "slingback-flats",
-          "categoryName": "Slingback Flats",
-          "categoryPath": "/collections/slingback-flats",
-          "productCount": 3,
-          "generic": false
-        },
-        {
           "categoryId": "white-sneakers",
           "categoryName": "White Sneakers",
           "categoryPath": "/collections/white-sneakers",
@@ -19310,7 +19324,7 @@
           "generic": false
         }
       ],
-      "productsWithMeaningfulCategory": 744,
+      "productsWithMeaningfulCategory": 763,
       "productsWithNoMeaningfulCategory": 0,
       "categoryCoveragePercent": 100,
       "productsOnlyGenericCategory": 0,
@@ -19323,78 +19337,78 @@
     {
       "brandId": "zara",
       "brandName": "ZARA",
-      "modelFamilyCount": 786,
-      "sourceProductCount": 823,
+      "modelFamilyCount": 839,
+      "sourceProductCount": 878,
       "sourceFootwearCategoryCount": 11,
       "categories": [
         {
           "categoryId": "view-all",
           "categoryName": "VIEW ALL",
           "categoryPath": "/us/en/woman-shoes-l1251.html",
-          "productCount": 823,
+          "productCount": 878,
           "generic": true
         },
         {
           "categoryId": "shoes",
           "categoryName": "SHOES",
           "categoryPath": "/us/en/woman-shoes-l1251.html",
-          "productCount": 746,
+          "productCount": 822,
           "generic": true
         },
         {
           "categoryId": "leather",
           "categoryName": "LEATHER",
           "categoryPath": "/us/en/woman-shoes-leather-l1275.html",
-          "productCount": 359,
+          "productCount": 404,
           "generic": false
         },
         {
           "categoryId": "sandals",
           "categoryName": "SANDALS",
           "categoryPath": "/us/en/woman-shoes-sandals-l1280.html",
-          "productCount": 193,
+          "productCount": 204,
           "generic": false
         },
         {
           "categoryId": "flats",
           "categoryName": "FLATS",
           "categoryPath": "/us/en/woman-shoes-flat-l1269.html",
-          "productCount": 175,
+          "productCount": 187,
           "generic": false
         },
         {
           "categoryId": "high-heels",
           "categoryName": "HIGH HEELS",
           "categoryPath": "/us/en/woman-shoes-heeled-l1271.html",
-          "productCount": 124,
+          "productCount": 147,
           "generic": false
         },
         {
           "categoryId": "ankle-boots",
           "categoryName": "ANKLE BOOTS",
           "categoryPath": "/us/en/woman-shoes-ankle-boots-l1259.html",
-          "productCount": 107,
+          "productCount": 127,
           "generic": false
         },
         {
           "categoryId": "boots",
           "categoryName": "BOOTS",
           "categoryPath": "/us/en/woman-shoes-boots-l1263.html",
-          "productCount": 85,
+          "productCount": 98,
           "generic": false
         },
         {
           "categoryId": "sneakers",
           "categoryName": "SNEAKERS",
           "categoryPath": "/us/en/woman-shoes-sneakers-l1287.html",
-          "productCount": 52,
+          "productCount": 56,
           "generic": false
         },
         {
           "categoryId": "special-occasion",
           "categoryName": "SPECIAL OCCASION",
           "categoryPath": "/us/en/woman-shoes-party-l1278.html",
-          "productCount": 50,
+          "productCount": 55,
           "generic": false
         },
         {
@@ -19405,10 +19419,10 @@
           "generic": false
         }
       ],
-      "productsWithMeaningfulCategory": 733,
-      "productsWithNoMeaningfulCategory": 90,
-      "categoryCoveragePercent": 89.1,
-      "productsOnlyGenericCategory": 90,
+      "productsWithMeaningfulCategory": 808,
+      "productsWithNoMeaningfulCategory": 70,
+      "categoryCoveragePercent": 92,
+      "productsOnlyGenericCategory": 70,
       "collectionUrlsCrawled": [],
       "collectionUrlsDiscoveredNotCrawled": [],
       "needsRecrawl": false
@@ -19513,7 +19527,7 @@
       "brandId": "moon-boot",
       "brandName": "MOON BOOT",
       "modelFamilyCount": 115,
-      "sourceProductCount": 245,
+      "sourceProductCount": 246,
       "sourceFootwearCategoryCount": 14,
       "categories": [
         {
@@ -19527,7 +19541,7 @@
           "categoryId": "low-boots",
           "categoryName": "Low Boots",
           "categoryPath": "/collections/man-low-boots",
-          "productCount": 101,
+          "productCount": 102,
           "generic": false
         },
         {
@@ -19580,6 +19594,13 @@
           "generic": false
         },
         {
+          "categoryId": "ballerinas",
+          "categoryName": "Ballerinas",
+          "categoryPath": "/collections/woman-ballerinas",
+          "productCount": 7,
+          "generic": false
+        },
+        {
           "categoryId": "slipper",
           "categoryName": "Slipper",
           "categoryPath": "/collections/woman-slipper",
@@ -19591,13 +19612,6 @@
           "categoryName": "Baby Boots",
           "categoryPath": "/collections/baby-boots",
           "productCount": 6,
-          "generic": false
-        },
-        {
-          "categoryId": "ballerinas",
-          "categoryName": "Ballerinas",
-          "categoryPath": "/collections/woman-ballerinas",
-          "productCount": 4,
           "generic": false
         },
         {
@@ -19615,7 +19629,7 @@
           "generic": false
         }
       ],
-      "productsWithMeaningfulCategory": 230,
+      "productsWithMeaningfulCategory": 231,
       "productsWithNoMeaningfulCategory": 15,
       "categoryCoveragePercent": 93.9,
       "productsOnlyGenericCategory": 15,
@@ -20407,7 +20421,7 @@
           "categoryId": "geometric-heel",
           "categoryName": "Geometric Heel",
           "categoryPath": "/collections/geometric-heel",
-          "productCount": 45,
+          "productCount": 46,
           "generic": false
         },
         {
@@ -20661,8 +20675,8 @@
     {
       "brandId": "unisa",
       "brandName": "UNISA",
-      "modelFamilyCount": 703,
-      "sourceProductCount": 1002,
+      "modelFamilyCount": 704,
+      "sourceProductCount": 1003,
       "sourceFootwearCategoryCount": 13,
       "categories": [
         {
@@ -20725,7 +20739,7 @@
           "categoryId": "slingbacks",
           "categoryName": "Slingbacks",
           "categoryPath": "/en-GB/women-shoes/Slingbacks/",
-          "productCount": 35,
+          "productCount": 36,
           "generic": false
         },
         {
@@ -20757,7 +20771,7 @@
           "generic": false
         }
       ],
-      "productsWithMeaningfulCategory": 978,
+      "productsWithMeaningfulCategory": 979,
       "productsWithNoMeaningfulCategory": 24,
       "categoryCoveragePercent": 97.6,
       "productsOnlyGenericCategory": 24,

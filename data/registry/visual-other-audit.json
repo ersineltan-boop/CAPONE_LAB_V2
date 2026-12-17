@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T22:45:25.027Z",
+  "generatedAt": "2026-12-17T01:31:21.580Z",
   "digerCount": 409,
-  "totalFamilies": 22563,
+  "totalFamilies": 22630,
   "reasonCounts": {
     "MISSING_SOURCE_CATEGORY": 30,
     "GENERIC_SOURCE_CATEGORY": 149,
@@ -1522,10 +1522,10 @@
         "Best Seller - Flats",
         "Casual Shoes",
         "Flats",
-        "New Arrivals",
         "Shoes",
         "Square Toe Shoes",
-        "Women's Shoes"
+        "Women's Shoes",
+        "New Arrivals"
       ],
       "primaryCategory": "UNCLASSIFIED",
       "reason": "UNMAPPED_SOURCE_CATEGORY"
@@ -1620,6 +1620,24 @@
       "sourceCategories": [
         "Round Toe Shoes",
         "Silver Shoes"
+      ],
+      "primaryCategory": "UNCLASSIFIED",
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
+    },
+    {
+      "modelFamilyId": "pazzion--name-pazzion-piper-lace-up-flat-unclassified-laceup",
+      "brand": "PAZZION",
+      "sourceCategories": [
+        "Beige Flats",
+        "Beige Shoes",
+        "Black Flats",
+        "Black Shoes",
+        "Casual Shoes",
+        "Flats",
+        "New Arrivals",
+        "Round Toe Shoes",
+        "Shoes",
+        "Women's Shoes"
       ],
       "primaryCategory": "UNCLASSIFIED",
       "reason": "UNMAPPED_SOURCE_CATEGORY"
@@ -2747,17 +2765,6 @@
       "reason": "UNMAPPED_SOURCE_CATEGORY"
     },
     {
-      "modelFamilyId": "zara--id-zara-14220810-unclassified-base",
-      "brand": "ZARA",
-      "sourceCategories": [
-        "LEATHER",
-        "SHOES",
-        "VIEW ALL"
-      ],
-      "primaryCategory": "UNCLASSIFIED",
-      "reason": "UNMAPPED_SOURCE_CATEGORY"
-    },
-    {
       "modelFamilyId": "zara--id-zara-14503810-unclassified-base",
       "brand": "ZARA",
       "sourceCategories": [
@@ -2791,6 +2798,7 @@
       "modelFamilyId": "zara--id-zara-40226762-unclassified-base",
       "brand": "ZARA",
       "sourceCategories": [
+        "SHOES",
         "VIEW ALL"
       ],
       "primaryCategory": "UNCLASSIFIED",
@@ -3980,7 +3988,7 @@
     },
     {
       "sourceCategory": "Flats",
-      "count": 21,
+      "count": 22,
       "brands": [
         "CHRISTEN",
         "MARGAUX",
@@ -3991,18 +3999,18 @@
       "proposedMapping": null
     },
     {
-      "sourceCategory": "VIEW ALL SHOES",
+      "sourceCategory": "Casual Shoes",
       "count": 17,
       "brands": [
-        "AMINA MUADDI"
+        "PAZZION"
       ],
       "proposedMapping": null
     },
     {
-      "sourceCategory": "Casual Shoes",
-      "count": 16,
+      "sourceCategory": "VIEW ALL SHOES",
+      "count": 17,
       "brands": [
-        "PAZZION"
+        "AMINA MUADDI"
       ],
       "proposedMapping": null
     },
@@ -4040,18 +4048,18 @@
       "proposedMapping": null
     },
     {
-      "sourceCategory": "LEATHER",
-      "count": 11,
+      "sourceCategory": "Round Toe Shoes",
+      "count": 10,
       "brands": [
-        "ZARA"
+        "PAZZION"
       ],
       "proposedMapping": null
     },
     {
-      "sourceCategory": "Round Toe Shoes",
-      "count": 9,
+      "sourceCategory": "LEATHER",
+      "count": 10,
       "brands": [
-        "PAZZION"
+        "ZARA"
       ],
       "proposedMapping": null
     },
@@ -4072,6 +4080,22 @@
       "proposedMapping": null
     },
     {
+      "sourceCategory": "Black Flats",
+      "count": 8,
+      "brands": [
+        "PAZZION"
+      ],
+      "proposedMapping": null
+    },
+    {
+      "sourceCategory": "Black Shoes",
+      "count": 8,
+      "brands": [
+        "PAZZION"
+      ],
+      "proposedMapping": null
+    },
+    {
       "sourceCategory": "Pointed-Toe Shoes",
       "count": 8,
       "brands": [
@@ -4081,22 +4105,6 @@
     },
     {
       "sourceCategory": "Silver Shoes",
-      "count": 7,
-      "brands": [
-        "PAZZION"
-      ],
-      "proposedMapping": null
-    },
-    {
-      "sourceCategory": "Black Flats",
-      "count": 7,
-      "brands": [
-        "PAZZION"
-      ],
-      "proposedMapping": null
-    },
-    {
-      "sourceCategory": "Black Shoes",
       "count": 7,
       "brands": [
         "PAZZION"
@@ -4160,6 +4168,22 @@
       "proposedMapping": null
     },
     {
+      "sourceCategory": "Beige Flats",
+      "count": 4,
+      "brands": [
+        "PAZZION"
+      ],
+      "proposedMapping": null
+    },
+    {
+      "sourceCategory": "Beige Shoes",
+      "count": 4,
+      "brands": [
+        "PAZZION"
+      ],
+      "proposedMapping": null
+    },
+    {
       "sourceCategory": "Bow Shoes",
       "count": 3,
       "brands": [
@@ -4184,17 +4208,10 @@
       "proposedMapping": null
     },
     {
-      "sourceCategory": "Beige Flats",
+      "sourceCategory": "New Arrivals",
       "count": 3,
       "brands": [
-        "PAZZION"
-      ],
-      "proposedMapping": null
-    },
-    {
-      "sourceCategory": "Beige Shoes",
-      "count": 3,
-      "brands": [
+        "LUIS ONOFRE",
         "PAZZION"
       ],
       "proposedMapping": null
@@ -4281,15 +4298,6 @@
       "proposedMapping": null
     },
     {
-      "sourceCategory": "New Arrivals",
-      "count": 2,
-      "brands": [
-        "LUIS ONOFRE",
-        "PAZZION"
-      ],
-      "proposedMapping": null
-    },
-    {
       "sourceCategory": "Black Formal Shoes",
       "count": 2,
       "brands": [
@@ -4299,15 +4307,15 @@
     }
   ],
   "visualCounts": {
-    "tumu": 22563,
-    "babet": 2196,
-    "loafer": 1668,
-    "topuklu": 3449,
-    "sandal": 5998,
-    "mule": 1829,
-    "bot-cizme": 4919,
-    "sneaker": 1739,
-    "espadril": 193,
+    "tumu": 22630,
+    "babet": 2203,
+    "loafer": 1671,
+    "topuklu": 3462,
+    "sandal": 6007,
+    "mule": 1831,
+    "bot-cizme": 4946,
+    "sneaker": 1743,
+    "espadril": 195,
     "oxford-derby": 48,
     "clog": 115,
     "diger": 409

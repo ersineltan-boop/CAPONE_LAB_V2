@@ -1,44 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T22:45:45.607Z",
+  "generatedAt": "2026-12-17T01:31:44.663Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 95,
     "activeBrandsAfter": 95,
-    "attempted": 5,
+    "attempted": 4,
     "activated": 0,
     "partial": 0,
-    "blocked": 5,
-    "customAdapterRequired": 0,
+    "blocked": 3,
+    "customAdapterRequired": 1,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "FERRAGAMO",
-      "slug": "ferragamo",
-      "attemptedAt": "2026-12-16T22:45:45.607Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 15,
-        "levelShoes": 6
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "INTENTIONALLY BLANK",
-      "slug": "intentionally-blank",
-      "attemptedAt": "2026-12-16T22:45:45.607Z",
+      "brand": "MELISSA",
+      "slug": "melissa",
+      "attemptedAt": "2026-12-17T01:31:44.663Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -51,15 +30,15 @@
       "blocker": "Official-source probe exceeded its time budget; retry later",
       "marketplaceCoverage": {
         "farfetch": 8,
-        "levelShoes": 49
+        "levelShoes": 11
       },
       "activationDecision": "blocked",
       "notes": "Probe threw; recorded as blocked and continuing"
     },
     {
-      "brand": "JORGE BISCHOFF",
-      "slug": "jorge-bischoff",
-      "attemptedAt": "2026-12-16T22:45:45.607Z",
+      "brand": "MICHAEL KORS",
+      "slug": "michael-kors",
+      "attemptedAt": "2026-12-17T01:31:44.663Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -69,18 +48,18 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 14,
+        "farfetch": 4,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "KATE SPADE",
-      "slug": "kate-spade",
-      "attemptedAt": "2026-12-16T22:45:45.607Z",
+      "brand": "NOMASEI",
+      "slug": "nomasei",
+      "attemptedAt": "2026-12-17T01:31:44.663Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -99,25 +78,25 @@
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "MIISTA",
-      "slug": "miista",
-      "attemptedAt": "2026-12-16T22:45:45.607Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
+      "brand": "PEDRO",
+      "slug": "pedro",
+      "attemptedAt": "2026-12-17T01:31:44.663Z",
+      "detectedPlatform": "SALESFORCE COMMERCE",
+      "sourceStrategy": "salesforce-public",
+      "status": "CUSTOM_ADAPTER_REQUIRED",
       "productsFound": 0,
       "families": null,
       "realMultiColorFamilies": null,
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "homepage HTTP 429",
+      "blocker": "Public storefront fingerprint found, but generic CAPONE collectors cannot safely model this catalog yet",
       "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
+        "farfetch": 3,
+        "levelShoes": 4
       },
       "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+      "notes": "salesforce, jsonld"
     }
   ]
 }
