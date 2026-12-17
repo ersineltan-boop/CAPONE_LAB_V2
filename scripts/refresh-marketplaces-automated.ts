@@ -92,12 +92,13 @@ async function collectCandidate(
   }
 
   if (sourceId === FREE_PEOPLE_ID) {
-    const result = await collectFreePeopleWith  if (sourceId === FREE_PEOPLE_ID) {
     // The storefront disallows automated extraction. Resume this source only
     // after the authorized Product Catalog feed and its usage terms are approved.
     return failedCandidate(sourceId, "AUTHORIZATION_PENDING: Free People Product Catalog access is not approved; no storefront requests made");
   }
-ppedProducts, checkedAt } = await collectTheWebsterSubset();
+
+  if (process.argv.includes('--the-webster-subset')) {
+    const { candidate, unmappedProducts, checkedAt } = await collectTheWebsterSubset();
     await writeJson(join(ARTIFACT_DIR, 'the-webster-unmapped.json'), { checkedAt, products: unmappedProducts });
     return candidate;
   }
