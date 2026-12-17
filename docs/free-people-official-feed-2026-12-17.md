@@ -13,9 +13,9 @@ Free People's [affiliate page](https://www.freepeople.com/help/affiliates/) dire
 
 Rakuten's [Product Catalog implementation guide](https://pubhelp.rakutenadvertising.com/hc/en-us/articles/11258487715981-Product-Catalog-Data-Feed-Implementation-Guidelines) describes three separate steps:
 
-1. Register a publisher account with an accurate company, country, website, traffic description, and accepted publisher terms. The account owner supplies legal, tax, and payment information as required; see Rakuten's [publisher signup process](https://pubhelp.rakutenadvertising.com/hc/en-us/articles/20898125890573-Publisher-Sign-Up-Process).
+1. Register a free **individual publisher** account with the person's country of residence, CAPONE LAB website, truthful traffic description, and accepted publisher terms; see Rakuten's [publisher signup process](https://pubhelp.rakutenadvertising.com/hc/en-us/articles/20898125890573-Publisher-Sign-Up-Process). Payment details concern any commission Rakuten would pay the publisher, not a registration charge. Tax and payment details are handled in the account when applicable to payouts.
 2. Obtain Rakuten Product Catalog technical access, including a publisher SFTP account.
-3. Confirm in the publisher dashboard that Free People participates in Product Catalog, form the advertiser partnership, and request separate approval for its feed and intended CAPONE LAB display use. An affiliate link partnership alone is insufficient for feed access.
+3. Confirm in the publisher dashboard that Free People participates in Product Catalog, form the advertiser partnership, and request separate approval for its feed and intended CAPONE LAB display use. An affiliate link partnership alone is insufficient for feed access. Check whether a trend-research site without a commission goal is an approved use before importing any data.
 
 The feed format can be compressed XML or pipe-delimited text, with a header timestamp, product rows, and a trailer record count. Rakuten documents optional delta files for changed products. Feed freshness depends on the advertiser's update frequency, so a daily download is not proof of daily new products.
 
