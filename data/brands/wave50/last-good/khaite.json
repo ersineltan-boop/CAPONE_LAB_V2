@@ -2,8 +2,8 @@
   "slug": "khaite",
   "brand": "KHAITE",
   "officialUrl": "https://khaite.com",
-  "snapshotId": "khaite:2026-12-16T14:27:40.666Z",
-  "collectedAt": "2026-12-16T14:27:40.666Z",
+  "snapshotId": "khaite:2026-12-16T23:00:47.008Z",
+  "collectedAt": "2026-12-16T23:00:47.008Z",
   "catalogPaths": [
     "/collections/shoes",
     "/collections/sale-shoes"
@@ -12,13 +12,13 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 160,
-    "collected": 160,
+    "sourceTotal": 158,
+    "collected": 158,
     "missing": 0,
     "coverage": 100,
     "excluded": 48,
     "paginationExhausted": true,
-    "galleryComplete": 160,
+    "galleryComplete": 158,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
@@ -94,11 +94,11 @@
           "category": "OTHER_FOOTWEAR",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -352,39 +352,41 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--jane-flat-dusty",
+      "modelFamilyId": "khaite--sophie-kitten-heel-sandal-cigar",
       "brand": "KHAITE",
-      "canonicalName": "Jane Flat Dusty",
-      "category": "OTHER_FOOTWEAR",
+      "canonicalName": "Sophie Kitten Heel Sandal Cigar",
+      "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_A.jpg?v=1769622934",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_B.jpg?v=1769622934",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_D.jpg?v=1769622934",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_F.jpg?v=1769622934",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.08.30PM.png?v=1769622934"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_A.jpg?v=1790265118",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_B.jpg?v=1790265118",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_C.jpg?v=1790265118",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_D.jpg?v=1790265118",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_E.jpg?v=1790265118",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.35.13PM_c36ff222-d7a3-4485-843d-8e49dcf4fcc8.png?v=1792467325"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/jane-flat-in-dusty-pink-suede",
-          "handle": "jane-flat-in-dusty-pink-suede",
-          "title": "Jane Flat in Dusty Pink Suede",
-          "color": "DUSTY PINK",
-          "sku": "F4058-964-541",
+          "productUrl": "https://khaite.com/products/sophie-kitten-heel-sandal-in-cigar",
+          "handle": "sophie-kitten-heel-sandal-in-cigar",
+          "title": "Sophie Kitten Heel Sandal in Cigar",
+          "color": "CIGAR",
+          "sku": "F3129-857-741",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_A.jpg?v=1769622934",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_B.jpg?v=1769622934",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_D.jpg?v=1769622934",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/JANE-FLAT_DUSTY-PINK_F4058-964-541_F.jpg?v=1769622934",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.08.30PM.png?v=1769622934"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_A.jpg?v=1790265118",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_B.jpg?v=1790265118",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_C.jpg?v=1790265118",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_D.jpg?v=1790265118",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_E.jpg?v=1790265118",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.35.13PM_c36ff222-d7a3-4485-843d-8e49dcf4fcc8.png?v=1792467325"
           ],
-          "category": "OTHER_FOOTWEAR",
+          "category": "SANDAL",
           "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -426,109 +428,43 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--sophie-sandal",
+      "modelFamilyId": "khaite--sophie-kitten-heel-sandal-haircalf",
       "brand": "KHAITE",
-      "canonicalName": "Sophie Sandal",
+      "canonicalName": "Sophie Kitten Heel Sandal Haircalf",
       "category": "SANDAL",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_A.jpg?v=1790265134",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_B.jpg?v=1790265134",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_C.jpg?v=1790265134",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_D.jpg?v=1790265134",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_E.jpg?v=1790265134",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.38.37PM.png?v=1792467527",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_A.jpg?v=1790265146",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_B.jpg?v=1790265146",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_C.jpg?v=1790265146",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_D.jpg?v=1790265146",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_E.jpg?v=1790265146",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-15at12.30.00PM.png?v=1792081804"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_A.jpg?v=1797455574",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_B.jpg?v=1797455573",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_C.jpg?v=1797455573",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_D.jpg?v=1797455574",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-12-16at4.13.45PM.png?v=1797455631"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/sophie-sandal-in-taupe",
-          "handle": "sophie-sandal-in-taupe",
-          "title": "Sophie Sandal in Taupe",
-          "color": "TAUPE",
-          "sku": "F3128-857-461",
+          "productUrl": "https://khaite.com/products/sophie-kitten-heel-sandal-in-beige-haircalf",
+          "handle": "sophie-kitten-heel-sandal-in-beige-haircalf",
+          "title": "Sophie Kitten Heel Sandal in Beige Haircalf",
+          "color": "BEIGE",
+          "sku": "F3129-1097-963",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_A.jpg?v=1790265134",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_B.jpg?v=1790265134",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_C.jpg?v=1790265134",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_D.jpg?v=1790265134",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_E.jpg?v=1790265134",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.38.37PM.png?v=1792467527"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_A.jpg?v=1797455574",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_B.jpg?v=1797455573",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_C.jpg?v=1797455573",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_BEIGE_F3129-1097-963_D.jpg?v=1797455574",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-12-16at4.13.45PM.png?v=1797455631"
           ],
           "category": "SANDAL",
           "productType": "Shoes",
-          "inNewArrivals": true,
+          "inNewArrivals": false,
           "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        },
-        {
-          "productUrl": "https://khaite.com/products/sophie-sandal-in-black-patent-leather",
-          "handle": "sophie-sandal-in-black-patent-leather",
-          "title": "Sophie Sandal in Black Patent Leather",
-          "color": "BLACK",
-          "sku": "F3128-938-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_A.jpg?v=1790265146",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_B.jpg?v=1790265146",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_C.jpg?v=1790265146",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_D.jpg?v=1790265146",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_E.jpg?v=1790265146",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-15at12.30.00PM.png?v=1792081804"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "khaite--sophie-kitten-heel-sandal-cigar",
-      "brand": "KHAITE",
-      "canonicalName": "Sophie Kitten Heel Sandal Cigar",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_A.jpg?v=1790265118",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_B.jpg?v=1790265118",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_C.jpg?v=1790265118",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_D.jpg?v=1790265118",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_E.jpg?v=1790265118",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.35.13PM_c36ff222-d7a3-4485-843d-8e49dcf4fcc8.png?v=1792467325"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/sophie-kitten-heel-sandal-in-cigar",
-          "handle": "sophie-kitten-heel-sandal-in-cigar",
-          "title": "Sophie Kitten Heel Sandal in Cigar",
-          "color": "CIGAR",
-          "sku": "F3129-857-741",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_A.jpg?v=1790265118",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_B.jpg?v=1790265118",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_C.jpg?v=1790265118",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_D.jpg?v=1790265118",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-55_CIGAR_F3129-857-741_E.jpg?v=1790265118",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.35.13PM_c36ff222-d7a3-4485-843d-8e49dcf4fcc8.png?v=1792467325"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
       "isNew": true,
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--sophie-kitten-heel-sandal-haircalf",
+      "modelFamilyId": "khaite--sophie-kitten-heel-sandal-haircalf--sophie-kitten-heel-sandal-in-mustard-haircalf",
       "brand": "KHAITE",
       "canonicalName": "Sophie Kitten Heel Sandal Haircalf",
       "category": "SANDAL",
@@ -1022,11 +958,11 @@
           "category": "ANKLE_BOOT",
           "productType": "Shoes",
           "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -1280,6 +1216,70 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "khaite--sophie-sandal",
+      "brand": "KHAITE",
+      "canonicalName": "Sophie Sandal",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_A.jpg?v=1790265146",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_B.jpg?v=1790265146",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_C.jpg?v=1790265146",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_D.jpg?v=1790265146",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_E.jpg?v=1790265146",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-15at12.30.00PM.png?v=1792081804",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_A.jpg?v=1790265134",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_B.jpg?v=1790265134",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_C.jpg?v=1790265134",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_D.jpg?v=1790265134",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_E.jpg?v=1790265134",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.38.37PM.png?v=1792467527"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/sophie-sandal-in-black-patent-leather",
+          "handle": "sophie-sandal-in-black-patent-leather",
+          "title": "Sophie Sandal in Black Patent Leather",
+          "color": "BLACK",
+          "sku": "F3128-938-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_A.jpg?v=1790265146",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_B.jpg?v=1790265146",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_C.jpg?v=1790265146",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_D.jpg?v=1790265146",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_BLACK_F3128-938-200_E.jpg?v=1790265146",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-15at12.30.00PM.png?v=1792081804"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://khaite.com/products/sophie-sandal-in-taupe",
+          "handle": "sophie-sandal-in-taupe",
+          "title": "Sophie Sandal in Taupe",
+          "color": "TAUPE",
+          "sku": "F3128-857-461",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_A.jpg?v=1790265134",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_B.jpg?v=1790265134",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_C.jpg?v=1790265134",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_D.jpg?v=1790265134",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SOPHIE-SANDAL-85_TAUPE_F3128-857-461_E.jpg?v=1790265134",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-10-19at11.38.37PM.png?v=1792467527"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "khaite--mila-kitten-heel-sandal",
       "brand": "KHAITE",
       "canonicalName": "Mila Kitten Heel Sandal",
@@ -1413,6 +1413,82 @@
         }
       ],
       "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--valerie-low-pump-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Valerie Low Pump Glazed",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
+          "handle": "valerie-low-pump-in-butter-glazed-leather",
+          "title": "Valerie Low Pump in Butter Glazed Leather",
+          "color": "BUTTER",
+          "sku": "F2058-1027-102",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--valerie-low-pump-glazed--valerie-low-pump-in-black-glazed-leather",
+      "brand": "KHAITE",
+      "canonicalName": "Valerie Low Pump Glazed",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
+          "handle": "valerie-low-pump-in-black-glazed-leather",
+          "title": "Valerie Low Pump in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F2058-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -2426,120 +2502,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--sadie-kitten-heel-sandal-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Sadie Kitten Heel Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_A_3a0d1fd8-9686-4d41-a9ed-0852854b16e9.jpg?v=1784754052",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_B_2f3fde2f-0f18-4809-9bae-9488dbb05341.jpg?v=1784754052",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_C_b5c94f1d-d6d2-444a-a06e-9e9524252d32.jpg?v=1784754052",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_D_fb474f72-87a6-4222-8579-1a8cbb3105a3.jpg?v=1784754052",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_E_11067b82-2b06-4037-b518-3c1f9df553dc.jpg?v=1784754052",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_SWATCH_3abcabfb-b172-45cd-b965-b4de93091f6f.png?v=1786721435"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/sadie-kitten-heel-sandal-in-black-glazed-leather",
-          "handle": "sadie-kitten-heel-sandal-in-black-glazed-leather",
-          "title": "Sadie Kitten Heel Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3127-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_A_3a0d1fd8-9686-4d41-a9ed-0852854b16e9.jpg?v=1784754052",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_B_2f3fde2f-0f18-4809-9bae-9488dbb05341.jpg?v=1784754052",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_C_b5c94f1d-d6d2-444a-a06e-9e9524252d32.jpg?v=1784754052",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_D_fb474f72-87a6-4222-8579-1a8cbb3105a3.jpg?v=1784754052",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_E_11067b82-2b06-4037-b518-3c1f9df553dc.jpg?v=1784754052",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_SWATCH_3abcabfb-b172-45cd-b965-b4de93091f6f.png?v=1786721435"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--sadie-kitten-heel-sandal-glazed--sadie-kitten-heel-sandal-in-butter",
-      "brand": "KHAITE",
-      "canonicalName": "Sadie Kitten Heel Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_A.jpg?v=1784754041",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_B.jpg?v=1784754041",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_C.jpg?v=1784754041",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_D.jpg?v=1784754041",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_E.jpg?v=1784754041",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-14at11.58.03AM.png?v=1786723087"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/sadie-kitten-heel-sandal-in-butter",
-          "handle": "sadie-kitten-heel-sandal-in-butter",
-          "title": "Sadie Kitten Heel Sandal in Butter Glazed Leather",
-          "color": "BUTTER",
-          "sku": "F3127-1027-102",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_A.jpg?v=1784754041",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_B.jpg?v=1784754041",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_C.jpg?v=1784754041",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_D.jpg?v=1784754041",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_E.jpg?v=1784754041",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-14at11.58.03AM.png?v=1786723087"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--sadie-sandal-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Sadie Sandal Glazed",
-      "category": "SANDAL",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_A.jpg?v=1784754025",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_B.jpg?v=1784754025",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_C.jpg?v=1784754025",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_D.jpg?v=1784754025",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_E.jpg?v=1784754025",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_SWATCH_67466c1e-905d-4054-a735-cdad05847006.png?v=1786721416"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/sadie-sandal-in-black-glazed-leather",
-          "handle": "sadie-sandal-in-black-glazed-leather",
-          "title": "Sadie Sandal in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F3126-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_A.jpg?v=1784754025",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_B.jpg?v=1784754025",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_C.jpg?v=1784754025",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_D.jpg?v=1784754025",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_E.jpg?v=1784754025",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_SWATCH_67466c1e-905d-4054-a735-cdad05847006.png?v=1786721416"
-          ],
-          "category": "SANDAL",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--clive-ankle-boot-ebano",
       "brand": "KHAITE",
       "canonicalName": "Clive Ankle Boot Ebano",
@@ -2830,6 +2792,158 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/MARLENE-PUMP-85_BLACK_F2054-1027-200_SWATCH_292a74e9-70b2-43d2-8868-36a4fe2807df.png?v=1786717806"
           ],
           "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--valerie-low-pump-golden-haircalf",
+      "brand": "KHAITE",
+      "canonicalName": "Valerie Low Pump Golden Haircalf",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
+          "handle": "valerie-pump-55-in-golden-olive-haircalf",
+          "title": "Valerie Low Pump in Golden Olive Haircalf",
+          "color": "GOLDEN OLIVE",
+          "sku": "F2058-760-794",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--sadie-kitten-heel-sandal-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Sadie Kitten Heel Sandal Glazed",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_A.jpg?v=1784754041",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_B.jpg?v=1784754041",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_C.jpg?v=1784754041",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_D.jpg?v=1784754041",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_E.jpg?v=1784754041",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-14at11.58.03AM.png?v=1786723087"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/sadie-kitten-heel-sandal-in-butter",
+          "handle": "sadie-kitten-heel-sandal-in-butter",
+          "title": "Sadie Kitten Heel Sandal in Butter Glazed Leather",
+          "color": "BUTTER",
+          "sku": "F3127-1027-102",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_A.jpg?v=1784754041",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_B.jpg?v=1784754041",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_C.jpg?v=1784754041",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_D.jpg?v=1784754041",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BUTTER_F3127-1027-102_E.jpg?v=1784754041",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-08-14at11.58.03AM.png?v=1786723087"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--sadie-kitten-heel-sandal-glazed--sadie-kitten-heel-sandal-in-black-glazed-leather",
+      "brand": "KHAITE",
+      "canonicalName": "Sadie Kitten Heel Sandal Glazed",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_A_3a0d1fd8-9686-4d41-a9ed-0852854b16e9.jpg?v=1784754052",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_B_2f3fde2f-0f18-4809-9bae-9488dbb05341.jpg?v=1784754052",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_C_b5c94f1d-d6d2-444a-a06e-9e9524252d32.jpg?v=1784754052",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_D_fb474f72-87a6-4222-8579-1a8cbb3105a3.jpg?v=1784754052",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_E_11067b82-2b06-4037-b518-3c1f9df553dc.jpg?v=1784754052",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_SWATCH_3abcabfb-b172-45cd-b965-b4de93091f6f.png?v=1786721435"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/sadie-kitten-heel-sandal-in-black-glazed-leather",
+          "handle": "sadie-kitten-heel-sandal-in-black-glazed-leather",
+          "title": "Sadie Kitten Heel Sandal in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F3127-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_A_3a0d1fd8-9686-4d41-a9ed-0852854b16e9.jpg?v=1784754052",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_B_2f3fde2f-0f18-4809-9bae-9488dbb05341.jpg?v=1784754052",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_C_b5c94f1d-d6d2-444a-a06e-9e9524252d32.jpg?v=1784754052",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_D_fb474f72-87a6-4222-8579-1a8cbb3105a3.jpg?v=1784754052",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_E_11067b82-2b06-4037-b518-3c1f9df553dc.jpg?v=1784754052",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-55_BLACK_F3127-1027-200_SWATCH_3abcabfb-b172-45cd-b965-b4de93091f6f.png?v=1786721435"
+          ],
+          "category": "SANDAL",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--sadie-sandal-glazed",
+      "brand": "KHAITE",
+      "canonicalName": "Sadie Sandal Glazed",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_A.jpg?v=1784754025",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_B.jpg?v=1784754025",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_C.jpg?v=1784754025",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_D.jpg?v=1784754025",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_E.jpg?v=1784754025",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_SWATCH_67466c1e-905d-4054-a735-cdad05847006.png?v=1786721416"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/sadie-sandal-in-black-glazed-leather",
+          "handle": "sadie-sandal-in-black-glazed-leather",
+          "title": "Sadie Sandal in Black Glazed Leather",
+          "color": "BLACK",
+          "sku": "F3126-1027-200",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_A.jpg?v=1784754025",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_B.jpg?v=1784754025",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_C.jpg?v=1784754025",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_D.jpg?v=1784754025",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_E.jpg?v=1784754025",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/SADIE-MULTI-STRAP-SANDAL-85_BLACK_F3126-1027-200_SWATCH_67466c1e-905d-4054-a735-cdad05847006.png?v=1786721416"
+          ],
+          "category": "SANDAL",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -3172,180 +3286,6 @@
       ],
       "isNew": false,
       "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--valerie-low-pump-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Valerie Low Pump Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
-          "handle": "valerie-low-pump-in-butter-glazed-leather",
-          "title": "Valerie Low Pump in Butter Glazed Leather",
-          "color": "BUTTER",
-          "sku": "F2058-1027-102",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_A.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_B.jpg?v=1784753951",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_C.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_D.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_E.jpg?v=1784753950",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BUTTER_F2058-1027-102_SWATCH_e51a6343-f8df-4bd4-98f3-6df072d1939c.png?v=1786717806"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--valerie-low-pump-golden-haircalf",
-      "brand": "KHAITE",
-      "canonicalName": "Valerie Low Pump Golden Haircalf",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
-          "handle": "valerie-pump-55-in-golden-olive-haircalf",
-          "title": "Valerie Low Pump in Golden Olive Haircalf",
-          "color": "GOLDEN OLIVE",
-          "sku": "F2058-760-794",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_A.jpg?v=1788882976",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_B.jpg?v=1788882977",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_C.jpg?v=1788882977",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-760-794_D.jpg?v=1788882977",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_E.jpg?v=1785271447",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_GOLDEN-OLIVE_F2058-1065-794_SWATCH_90c8580d-4cd8-4e1d-b591-ef6bbd14f875.png?v=1786717808"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--valerie-low-pump-glazed--valerie-low-pump-in-black-glazed-leather",
-      "brand": "KHAITE",
-      "canonicalName": "Valerie Low Pump Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
-          "handle": "valerie-low-pump-in-black-glazed-leather",
-          "title": "Valerie Low Pump in Black Glazed Leather",
-          "color": "BLACK",
-          "sku": "F2058-1027-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_A_9442cb2b-1ca6-490c-974a-c6a7acee97cd.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_B_32139275-9a78-4fb1-98c3-f1d4ebe06f8d.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_C_894abbdc-f0ee-42cc-a703-5c8329eb035e.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_D_52f7f15a-7929-4d64-89b7-a71612459753.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_E_0f2afed9-21b7-42c5-82df-b4436e035840.jpg?v=1784753962",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/VALERIE-PUMP-55_BLACK_F2058-1027-200_SWATCH_6136d22c-831d-4933-bab2-42bb07d273af.png?v=1786717806"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--cecilia-pump",
-      "brand": "KHAITE",
-      "canonicalName": "Cecilia Pump",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_A_jpg.jpg?v=1752850690",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_B_jpg.jpg?v=1752850690",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_D_jpg.jpg?v=1754328493",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_C_jpg.jpg?v=1754328493",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.27.56PM.png?v=1754328481",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_A_jpg.jpg?v=1752850675",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_B_jpg.jpg?v=1752850675",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_D_jpg.jpg?v=1754328572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_C_jpg.jpg?v=1754328572",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.29.06PM.png?v=1754328553"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/cecilia-pump-50-in-black",
-          "handle": "cecilia-pump-50-in-black",
-          "title": "Cecilia Pump in Black Leather",
-          "color": "BLACK",
-          "sku": "F2044-966-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_A_jpg.jpg?v=1752850690",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_B_jpg.jpg?v=1752850690",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_D_jpg.jpg?v=1754328493",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_C_jpg.jpg?v=1754328493",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.27.56PM.png?v=1754328481"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://khaite.com/products/cecilia-pump-50-in-grey",
-          "handle": "cecilia-pump-50-in-grey",
-          "title": "Cecilia Pump in Grey Suede",
-          "color": "DARK GREY",
-          "sku": "F2044-964-191",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_A_jpg.jpg?v=1752850675",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_B_jpg.jpg?v=1752850675",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_D_jpg.jpg?v=1754328572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_C_jpg.jpg?v=1754328572",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.29.06PM.png?v=1754328553"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "khaite--sybil-ankle-boot-cacao",
@@ -4700,34 +4640,54 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--marcy-pump-ebano",
+      "modelFamilyId": "khaite--cecilia-pump",
       "brand": "KHAITE",
-      "canonicalName": "Marcy Pump Ebano",
+      "canonicalName": "Cecilia Pump",
       "category": "PUMP",
       "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_A_jpg.jpg?v=1752850690",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_B_jpg.jpg?v=1752850690",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_D_jpg.jpg?v=1754328493",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_C_jpg.jpg?v=1754328493",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.27.56PM.png?v=1754328481",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_A_jpg.jpg?v=1752850675",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_B_jpg.jpg?v=1752850675",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_D_jpg.jpg?v=1754328572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_C_jpg.jpg?v=1754328572",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.29.06PM.png?v=1754328553"
       ],
       "variants": [
         {
-          "productUrl": "https://khaite.com/products/marcy-pump-30-in-ebano",
-          "handle": "marcy-pump-30-in-ebano",
-          "title": "Marcy Pump in Ebano Suede",
-          "color": "EBANO",
-          "sku": "F2056-1046-893",
+          "productUrl": "https://khaite.com/products/cecilia-pump-50-in-black",
+          "handle": "cecilia-pump-50-in-black",
+          "title": "Cecilia Pump in Black Leather",
+          "color": "BLACK",
+          "sku": "F2044-966-200",
           "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_A_jpg.jpg?v=1752850690",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_B_jpg.jpg?v=1752850690",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_D_jpg.jpg?v=1754328493",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_BLACK_F2044-966-200_C_jpg.jpg?v=1754328493",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.27.56PM.png?v=1754328481"
+          ],
+          "category": "PUMP",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://khaite.com/products/cecilia-pump-50-in-grey",
+          "handle": "cecilia-pump-50-in-grey",
+          "title": "Cecilia Pump in Grey Suede",
+          "color": "DARK GREY",
+          "sku": "F2044-964-191",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_A_jpg.jpg?v=1752850675",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_B_jpg.jpg?v=1752850675",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_D_jpg.jpg?v=1754328572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/CECILIA-PUMP-50_GREY_F2044-964-191_C_jpg.jpg?v=1754328572",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at1.29.06PM.png?v=1754328553"
           ],
           "category": "PUMP",
           "productType": "Shoes",
@@ -4737,7 +4697,7 @@
         }
       ],
       "isNew": false,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "khaite--cecilia-pump-sable",
@@ -4806,6 +4766,46 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot_2024-09-10_at_10.53.43_PM.png?v=1747859990"
           ],
           "category": "BOOT",
+          "productType": "Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "khaite--marcy-pump-ebano",
+      "brand": "KHAITE",
+      "canonicalName": "Marcy Pump Ebano",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
+        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://khaite.com/products/marcy-pump-30-in-ebano",
+          "handle": "marcy-pump-30-in-ebano",
+          "title": "Marcy Pump in Ebano Suede",
+          "color": "EBANO",
+          "sku": "F2056-1046-893",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_A.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_B.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_C.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_D.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_F.jpg?v=1777501377",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/MARCY-PUMP-30_EBANO_F2056-1046-893_E.jpg?v=1777501376",
+            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-05-07at5.11.37PM.png?v=1778188301"
+          ],
+          "category": "PUMP",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -5130,42 +5130,6 @@
             "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-04-23at4.06.12PM.png?v=1747936683"
           ],
           "category": "BOOT",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "khaite--miles-loafer",
-      "brand": "KHAITE",
-      "canonicalName": "Miles Loafer",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_A_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_B_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_D_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_E_jpg.jpg?v=1752850631",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.59.45PM.png?v=1754337591"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/miles-loafer-35-in-black-leather",
-          "handle": "miles-loafer-35-in-black-leather",
-          "title": "Miles Loafer in Black Leather",
-          "color": "BLACK",
-          "sku": "F4060-965-200",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_A_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_B_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_D_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/MILES-LOAFER-35_BLACK_F4060-965-200_E_jpg.jpg?v=1752850631",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2025-08-04at3.59.45PM.png?v=1754337591"
-          ],
-          "category": "LOAFER",
           "productType": "Shoes",
           "inNewArrivals": false,
           "isNew": false,
@@ -5586,44 +5550,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "khaite--bella-low-pump-cuoio-glazed",
-      "brand": "KHAITE",
-      "canonicalName": "Bella Low Pump Cuoio Glazed",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_A.jpg?v=1768486299",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_B.jpg?v=1768486298",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_C.jpg?v=1768486298",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_D.jpg?v=1768486298",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_E.jpg?v=1768486298",
-        "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.11.59PM.png?v=1768594323"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://khaite.com/products/bella-pump-55-in-cuoio-leather",
-          "handle": "bella-pump-55-in-cuoio-leather",
-          "title": "Bella Low Pump in Cuoio Glazed Leather",
-          "color": "CUOIO",
-          "sku": "F2049-1027-889",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_A.jpg?v=1768486299",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_B.jpg?v=1768486298",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_C.jpg?v=1768486298",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_D.jpg?v=1768486298",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/BELLA-PUMP-55_CUOIO_F2049-1027-889_E.jpg?v=1768486298",
-            "https://cdn.shopify.com/s/files/1/1519/7996/files/Screenshot2026-01-16at3.11.59PM.png?v=1768594323"
-          ],
-          "category": "PUMP",
-          "productType": "Shoes",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "khaite--liria-kitten-heel-sandal-dattero",
       "brand": "KHAITE",
       "canonicalName": "Liria Kitten Heel Sandal Dattero",
@@ -5741,9 +5667,9 @@
     }
   ],
   "productUrls": [
-    "https://khaite.com/products/sophie-kitten-heel-sandal-in-black-patent-leather",
-    "https://khaite.com/products/sophie-sandal-in-taupe",
     "https://khaite.com/products/sophie-kitten-heel-sandal-in-cigar",
+    "https://khaite.com/products/sophie-kitten-heel-sandal-in-black-patent-leather",
+    "https://khaite.com/products/sophie-kitten-heel-sandal-in-beige-haircalf",
     "https://khaite.com/products/sophie-kitten-heel-sandal-in-mustard-haircalf",
     "https://khaite.com/products/vivien-pump-in-taupe",
     "https://khaite.com/products/vivien-pump-in-black-patent-leather",
@@ -5765,10 +5691,14 @@
     "https://khaite.com/products/marla-flatform-boot-in-chocolate-leather",
     "https://khaite.com/products/petra-ankle-boot-in-black",
     "https://khaite.com/products/apollo-lace-up-boot-in-black",
+    "https://khaite.com/products/sophie-sandal-in-black-patent-leather",
+    "https://khaite.com/products/sophie-sandal-in-taupe",
     "https://khaite.com/products/mila-sandal-35-in-bordeaux",
     "https://khaite.com/products/mila-sandal-35-in-black",
     "https://khaite.com/products/vivien-low-pump-in-black-and-white-pinstripe",
     "https://khaite.com/products/vivien-low-pump-in-black-patent-leather",
+    "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
+    "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
     "https://khaite.com/products/colt-slip-on-loafer-in-black",
     "https://khaite.com/products/colt-mule-50-in-black",
     "https://khaite.com/products/marlene-ballerina-in-black",
@@ -5801,10 +5731,6 @@
     "https://khaite.com/products/miriam-low-pump-in-rust",
     "https://khaite.com/products/miriam-pump-50-in-cacao",
     "https://khaite.com/products/miriam-pump-50-in-black",
-    "https://khaite.com/products/sadie-kitten-heel-sandal-in-black-glazed-leather",
-    "https://khaite.com/products/sadie-kitten-heel-sandal-in-butter",
-    "https://khaite.com/products/sophie-sandal-in-black-patent-leather",
-    "https://khaite.com/products/sadie-sandal-in-black-glazed-leather",
     "https://khaite.com/products/clive-ankle-boot-35-in-ebano-suede",
     "https://khaite.com/products/clive-ankle-boot-35-in-caramel",
     "https://khaite.com/products/clive-ankle-boot-in-olive",
@@ -5813,6 +5739,10 @@
     "https://khaite.com/products/colt-pump-in-olive-ostrich",
     "https://khaite.com/products/marlene-pump-in-red-mahogany-haircalf",
     "https://khaite.com/products/marlene-pump-in-black-glazed-leather",
+    "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
+    "https://khaite.com/products/sadie-kitten-heel-sandal-in-butter",
+    "https://khaite.com/products/sadie-kitten-heel-sandal-in-black-glazed-leather",
+    "https://khaite.com/products/sadie-sandal-in-black-glazed-leather",
     "https://khaite.com/products/valerie-mid-calf-boot-in-chocolate",
     "https://khaite.com/products/valerie-mid-calf-boot-in-black",
     "https://khaite.com/products/marlene-boot-in-rouge-noir",
@@ -5825,10 +5755,6 @@
     "https://khaite.com/products/jane-flat-in-black-white",
     "https://khaite.com/products/zoe-patchwork-flat-in-chocolate",
     "https://khaite.com/products/jane-flat-in-natural-python",
-    "https://khaite.com/products/valerie-low-pump-in-butter-glazed-leather",
-    "https://khaite.com/products/valerie-pump-55-in-golden-olive-haircalf",
-    "https://khaite.com/products/valerie-low-pump-in-black-glazed-leather",
-    "https://khaite.com/products/cecilia-pump-50-in-black",
     "https://khaite.com/products/sybil-ankle-boot-40-in-cacao",
     "https://khaite.com/products/sybil-ankle-boot-40-in-rouge-noir",
     "https://khaite.com/products/sybil-ankle-boot-40-in-black",
@@ -5867,10 +5793,11 @@
     "https://khaite.com/products/arizona-ankle-boot-40-in-black",
     "https://khaite.com/products/loop-kitten-heel-sandal-35-in-black",
     "https://khaite.com/products/loop-sandal-75-in-black",
-    "https://khaite.com/products/marcy-pump-30-in-ebano",
+    "https://khaite.com/products/cecilia-pump-50-in-black",
     "https://khaite.com/products/cecilia-pump-50-in-sable",
     "https://khaite.com/products/nevada-boot-in-black-natural",
     "https://khaite.com/products/clive-boot-35-in-black",
+    "https://khaite.com/products/marcy-pump-30-in-ebano",
     "https://khaite.com/products/jett-dorsay-pump-45-in-black",
     "https://khaite.com/products/cecilia-pump-50-in-grey",
     "https://khaite.com/products/liria-ankle-strap-sandal-75-in-black-leather",
@@ -5883,7 +5810,6 @@
     "https://khaite.com/products/harvey-otk-boot-85-in-black-white",
     "https://khaite.com/products/fallon-otk-boot-35-in-black",
     "https://khaite.com/products/colt-otk-boot-in-black",
-    "https://khaite.com/products/miles-loafer-35-in-black-leather",
     "https://khaite.com/products/marlene-ballerina-in-pale-yellow",
     "https://khaite.com/products/archer-sandal-55-in-black-leather",
     "https://khaite.com/products/archer-sandal-in-black-natural",
@@ -5895,9 +5821,7 @@
     "https://khaite.com/products/marlow-mule-in-chalk",
     "https://khaite.com/products/marlow-mule-55-in-cuoio-leather",
     "https://khaite.com/products/marlow-mule-55-in-black-leather",
-    "https://khaite.com/products/bella-pump-55-in-cuoio-leather",
     "https://khaite.com/products/ona-ankle-boot-55-in-black-suede",
-    "https://khaite.com/products/jane-flat-in-dusty-pink-suede",
     "https://khaite.com/products/liria-kitten-heel-sandal-35-in-dattero",
     "https://khaite.com/products/marlene-pump-50-in-pale-yellow",
     "https://khaite.com/products/bella-pump-55-in-natural-python-embossed-leather"
