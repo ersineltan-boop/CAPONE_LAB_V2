@@ -4,7 +4,7 @@ import { LEVEL_SHOES_BASE as base, LEVEL_SHOES_FOOTWEAR_ROOT as root, type Level
 import { marketplaceCoverageText } from "../../presentation/marketplaceCoverage";
 import { evaluateMarketplaceCandidate, type MarketplaceRefreshCandidate } from "../automation";
 import { collectLevelShoesCandidate, LEVEL_SHOES_VERIFIED_CATEGORY_URLS } from "../levelShoesCandidate";
-import { levelDesignerLeaves, levelDesigners } from "../levelShoesDesigners";
+import { designerDirectoryUrl, levelDesignerLeaves, levelDesigners, resolveLevelDesignerRoutes } from "../levelShoesDesigners";
 
 vi.mock("../../collector/http", () => ({ fetchText: vi.fn() }));
 
@@ -30,7 +30,18 @@ function sample(total = 3): LevelShoesListing {
   };
 }
 const facet = (value: string, count: number) => ({ value, count, navigationUrl: base + "/women/" + value });
+function entry(slug: string, name = brand.name) {
+  const urlPath = "women/brands/" + slug + ".html";
+  return { name, action: { type: "plp", genderType: "women", urlPath, url: base + "/" + urlPath } };
+}
+function directory(brandsList: ReturnType<typeof entry>[], countryCode = "ae") {
+  return '<script id="__NEXT_DATA__" type="application/json">' +
+    JSON.stringify({props:{pageProps:{countryCode,languageCode:"en",brandsList}}}) + '</script>';
+}
 function simulate(options: {
+  directoryStatus?: number;
+  alias?: string;
+  shortParent?: boolean;
   total?: number;
   change?: (listing: LevelShoesListing, replay: boolean) => void;
   status?: number;
@@ -42,13 +53,19 @@ function simulate(options: {
   mock.mockImplementation(async url => {
     const total = options.total ?? 3;
     const canonical = url.split("?")[0]!;
+    const slug = options.alias ?? "sample-brand";
+    if (canonical === designerDirectoryUrl) {
+      const status = options.directoryStatus ?? 200;
+      return { url, status, ok: status === 200, text: directory([entry(slug)]) };
+    }
     let listing = sample(total);
     let status = 200;
     if (canonical !== root) {
-      const designer = canonical === parent || canonical === leaf;
-      const large = total > 100 && canonical === parent;
-      const count = designer ? large ? 100 : 3 : 1;
-      const path = designer ? "brands/sample-brand" : new URL(canonical).pathname.slice(1);
+      const brandParent = parent.replace("sample-brand",slug);
+      const designer = canonical === brandParent || canonical === brandParent + "/flat-shoes";
+      const large = total > 100 && canonical === brandParent;
+      const count = designer ? large ? (options.shortParent ? 27 : 100) : 3 : 1;
+      const path = designer ? "brands/" + slug : new URL(canonical).pathname.slice(1);
       const index = [...LEVEL_SHOES_VERIFIED_CATEGORY_URLS].indexOf(canonical);
       if (!designer && index === -1) throw new Error("unexpected URL " + url);
       listing = {
@@ -165,5 +182,46 @@ describe("Level Shoes designer fallback", () => {
     expect(description).toContain("2 markanın");
     expect(description).toContain("1 ürün incelemede");
     expect(description).toContain("Kısmen güncellendi");
+  });
+});
+
+describe("Level Shoes women's designer directory", () => {
+  it("looks up a designer by exact name and rechecks the public path before admission", async () => {
+    const mock = simulate({alias:"named-house"});
+    const result = await collectLevelShoesCandidate({designerSlugs: new Set([brand.value])});
+    expect(mock.mock.calls.map(([url])=>url)).toEqual([root,root+"?page=2",designerDirectoryUrl,
+      base+"/women/brands/named-house/shoes?page=2",base+"/women/brands/named-house/shoes?page=2"]);
+    expect(scopes(result)[0]?.levelDesigner?.slug).toBe("named-house");
+    expect(report(result).accepted).toBe(true);
+  });
+  it("does not visit an unsolicited, foreign or ambiguous route", () => {
+    const original = levelDesigners(sample());
+    const list = entry("alias");
+    const foreign = {...list, action:{...list.action,url:"https://other.example/women/brands/alias.html"}};
+    const wrongGender = {...list, action:{...list.action,genderType:"men"}};
+    for (const html of [directory([foreign]),directory([wrongGender]),directory([list,entry("second")]),
+        directory([list],"gb"),directory([entry("../unsafe")]),directory([entry("alias","Other")])]) {
+      expect(resolveLevelDesignerRoutes(html,original)).toEqual(original);
+    }
+  });
+  it("never treats a short parent as merchandise, but can verify its exact child list", async () => {
+    simulate({total:132,shortParent:true});
+    const result = await collectLevelShoesCandidate({designerSlugs:new Set([brand.value])});
+    expect(result.rawCollected).toBe(3);
+    expect(scopes(result).map(s=>s.url)).toEqual([leaf]);
+    expect(report(result).accepted).toBe(true);
+  });
+  it("makes no designer requests for empty recovery selections", async () => {
+    const mock=simulate();
+    const result=await collectLevelShoesCandidate({designerSlugs:new Set()});
+    expect(mock.mock.calls.map(([url])=>url)).toEqual([root,root+"?page=2"]);
+    expect(report(result).accepted).toBe(false);
+  });
+  it("stops on a directory challenge and never publishes old windows as a success", async () => {
+    const mock=simulate({directoryStatus:403});
+    const result=await collectLevelShoesCandidate();
+    expect(mock.mock.calls.at(-1)?.[0]).toBe(designerDirectoryUrl);
+    expect(result.products).toHaveLength(0);
+    expect(report(result).accepted).toBe(false);
   });
 });
