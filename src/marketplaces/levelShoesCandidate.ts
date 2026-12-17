@@ -7,7 +7,8 @@ import type { PilotProduct } from "../collector/types";
 import type { MarketplaceRefreshCandidate } from "./automation";
 import { isExcludedMarketplaceBrand } from "./marketplacePolicy";
 import {
-  assertDesignerListing, designerCategoryId, designerUrl, labelKey, levelDesignerLeaves, levelDesigners,
+  assertDesignerListing, designerCategoryId, designerDirectoryUrl, designerUrl, labelKey, levelDesignerLeaves,
+  levelDesigners, resolveLevelDesignerRoutes,
   type LevelDesigner, type LevelDesignerScope,
 } from "./levelShoesDesigners";
 import type { VerifiedCategoryScope } from "./verifiedCategoryScopes";
@@ -37,15 +38,20 @@ const designerWindow = (designer: LevelDesignerScope): Window => {
   return { url, request: url + "?page=2", designer };
 };
 
-async function listing(scope: Window) {
-  const response = await fetchText(scope.request, { delayMs: 1000 });
+async function storefront(request: string) {
+  const response = await fetchText(request, { delayMs: 1000 });
   if ((response.ok || response.status === 503) && levelShoesAccessChallenge(response.text)) {
     throw new Error("access blocked by a challenge");
   }
   if (!response.ok) throw new Error("HTTP " + response.status);
-  const state = levelShoesListing(response.text);
-  if (response.url !== scope.request || !state) throw new Error("unverified storefront URL or country");
-  if (scope.designer) assertDesignerListing(state, scope.designer);
+  if (response.url !== request) throw new Error("unexpected public listing URL");
+  return response.text;
+}
+
+async function listing(scope: Window, navigationOnly = false) {
+  const state = levelShoesListing(await storefront(scope.request));
+  if (!state) throw new Error("unverified storefront URL or country");
+  if (scope.designer) assertDesignerListing(state, scope.designer, navigationOnly);
   return state;
 }
 
@@ -94,7 +100,11 @@ async function readScope(scope: Window, at: string) {
   });
 }
 
-export async function collectLevelShoesCandidate(options: {designerBudgetMs?: number} = {}): Promise<MarketplaceRefreshCandidate> {
+export async function collectLevelShoesCandidate(options: {
+  designerBudgetMs?: number;
+  // Optional recovery run restricted to selected root facet values.
+  designerSlugs?: ReadonlySet<string>;
+} = {}): Promise<MarketplaceRefreshCandidate> {
   let designers: LevelDesigner[] = [];
   const start = Date.now();
   const root = await collectLevelShoes({
@@ -152,13 +162,19 @@ export async function collectLevelShoesCandidate(options: {designerBudgetMs?: nu
       coverageStatus: "FULL", paginationExhausted: true,
     });
   }
-  for (const scope of scopes) {
+  for (const scope of options.designerSlugs ? [] : scopes) {
     try { await admit(scope); }
     catch (error) { if (failed(scope.url, error)) break; }
   }
 
-  const deadline = start + Math.min(27 * 60_000, options.designerBudgetMs ?? 16 * 60_000);
-  const eligibleDesigners = designers.filter(d => !isExcludedMarketplaceBrand(d.name));
+  const deadline = start + Math.min(27 * 60_000, options.designerBudgetMs ?? 22 * 60_000);
+  const selected = designers.filter(d => !isExcludedMarketplaceBrand(d.name) &&
+    (!options.designerSlugs || options.designerSlugs.has(d.slug)));
+  let eligibleDesigners = selected;
+  if (selected.length && !errors.some(e=>blocked.test(e)) && Date.now() < deadline) {
+    try { eligibleDesigners = resolveLevelDesignerRoutes(await storefront(designerDirectoryUrl), selected); }
+    catch (error) { failed(designerDirectoryUrl, error); }
+  }
   let attempted = 0;
   let stopped = errors.some(e => blocked.test(e));
   // Rotate the first designer between runs so a bounded cycle never starves
@@ -170,8 +186,17 @@ export async function collectLevelShoesCandidate(options: {designerBudgetMs?: nu
     attempted++;
     const url = designerUrl(parent);
     try {
-      const leaves = designer.count <= 100 ? [parent] :
-        levelDesignerLeaves(await listing(designerWindow(parent)), designer);
+      if (designer.count <= 100) {
+        try { await admit(designerWindow(parent)); continue; }
+        catch (error) {
+          if (failed(url, error)) { stopped = true; break; }
+          // An unavailable/changed page cannot supply safe navigation.
+          if (!(error instanceof Error) ||
+              !/incomplete designer window|unexpected designer|unverified or repeated product identity|missing source product or gallery/.test(error.message)) continue;
+        }
+      }
+      if (Date.now() >= deadline) break;
+      const leaves = levelDesignerLeaves(await listing(designerWindow(parent), true), designer);
       if (!leaves.length) throw new Error("no complete footwear subcategories");
       for (const leaf of leaves.sort((a,b) => b.expected - a.expected)) {
         if (Date.now() >= deadline) break outer;
