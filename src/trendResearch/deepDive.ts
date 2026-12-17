@@ -56,7 +56,7 @@ export const deepDive: Record<string, TrendDeepDive> = {
     styling: "CAPONE kombin fikri: ince siyah botu takım pantolonla, kahve teknik botu uzun kaban ve denimle dene. AW27/28 için kalıp kararı henüz verilmemeli.",
     stylingSource: "https://www.premierevision.com/en/articles/350327a8-515e-f111-8fca-000d3a3a75fd/aw-27-28-color-preview-when-color-reveals-a-living-materiality",
     examples: [
-      { imageUrl: "https://cloud.camper.com/is/image/YnJldW5pbmdlcjAx/K400266-003_LF.avif", sourceUrl: "https://www.camper.com/en_TR/women/shoes/brutus/camper-brutus-K400266-003", source: "Camper · Brutus GORE-TEX", alt: "Siyah deri, dişli hafif tabanlı su geçirmez kadın bilek botu", caption: "Daha kalın taban ve GORE-TEX ile şehir botundan farklı çözüm.", type: "product" },
+      { imageUrl: "https://cloud.camper.com/is/image/YnJldW5pbmdlcjAx/K400645-002_LF.avif", sourceUrl: "https://www.camper.com/en_TR/women/shoes/brutus/camper-brutus_trek-K400645-002", source: "Camper · Brutus Trek GORE-TEX", alt: "Kahverengi deri, dişli tabanlı kadın bilek botu", caption: "Daha yüksek koruma ve teknik tabanla şehir botundan farklı çözüm.", type: "product" },
       { imageUrl: "https://global.ecco.com/-/media/import/catalog/263/03/010102/450463/51052/450463-51052-m.jpg?mw=788", sourceUrl: "https://global.ecco.com/en/ladies/product-types/boots/ecco%2Bsoft%2B7%2Btred%2Bw-450463-51052", source: "ECCO · Soft 7 Tred Chelsea", alt: "Siyah nubuk, su geçirmez kadın Chelsea bot", caption: "Nubuk, iç fermuar ve teknik tabanlı Chelsea kalıbı.", type: "product" },
     ],
   },
