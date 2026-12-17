@@ -175,6 +175,8 @@ describe("complete automatic refresh", () => {
   it("has one twice-weekly schedule and one publication gate", async () => {
     const workflow = await readFile(".github/workflows/capone-refresh-cycle.yml", "utf8");
     expect(workflow).toContain('cron: "0 3 * * 0,3"');
+    expect(workflow).not.toMatch(/^  push:/m);
+    expect(workflow).toContain("  workflow_dispatch:");
     expect(workflow.match(/run: npm test/g)).toHaveLength(1);
     expect(workflow.match(/run: npm run build/g)).toHaveLength(1);
     expect(workflow).toContain("bash scripts/publish-validated-automation-pr.sh");
