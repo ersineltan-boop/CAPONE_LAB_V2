@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-17T16:47:51.750Z",
-  "totalFamilies": 22656,
+  "generatedAt": "2026-12-17T19:40:27.829Z",
+  "totalFamilies": 22658,
   "completeness": {
-    "totalFamilies": 22656,
-    "categoryKnownCount": 22029,
+    "totalFamilies": 22658,
+    "categoryKnownCount": 22031,
     "categoryKnownPercent": 97.2,
     "unclassifiedCount": 627,
     "toeShapeKnown": 1339,
-    "toeShapeUnknown": 15013,
+    "toeShapeUnknown": 15014,
     "backConstructionKnown": 2353,
-    "backConstructionUnknown": 13999,
+    "backConstructionUnknown": 14000,
     "heelTypeKnown": 4588,
-    "heelTypeUnknown": 11764,
+    "heelTypeUnknown": 11765,
     "criticalCompletenessPercent": 33.4,
     "averageFeatureCompletenessPercent": 8.1
   },
   "categoryProvenance": {
-    "PRODUCT_EVIDENCE": 13371,
+    "PRODUCT_EVIDENCE": 13372,
     "SOURCE_CATEGORY": 116,
     "LEGACY_CATEGORY": 2235,
     "INSUFFICIENT": 630
@@ -27,7 +27,7 @@
       "field": "global.backConstruction",
       "status": {
         "KNOWN": 2353,
-        "UNKNOWN": 13999,
+        "UNKNOWN": 14000,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -45,7 +45,7 @@
       "field": "global.closureFeatures",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -62,7 +62,7 @@
     {
       "field": "global.colorFamily",
       "status": {
-        "KNOWN": 11095,
+        "KNOWN": 11096,
         "UNKNOWN": 5257,
         "NOT_APPLICABLE": 0
       },
@@ -71,7 +71,7 @@
         "STRUCTURED_DATA": 0,
         "PRODUCT_TEXT": 0,
         "COLLECTION_TAG": 0,
-        "DERIVED": 11095,
+        "DERIVED": 11096,
         "IMAGE": 0,
         "UNKNOWN": 0
       },
@@ -81,7 +81,7 @@
       "field": "global.embellishmentFeatures",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -99,7 +99,7 @@
       "field": "global.hardwareIntensity",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -117,7 +117,7 @@
       "field": "global.hardwareType",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -135,7 +135,7 @@
       "field": "global.heelHeightClass",
       "status": {
         "KNOWN": 3034,
-        "UNKNOWN": 13318,
+        "UNKNOWN": 13319,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -153,7 +153,7 @@
       "field": "global.heelHeightMm",
       "status": {
         "KNOWN": 643,
-        "UNKNOWN": 15709,
+        "UNKNOWN": 15710,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -171,7 +171,7 @@
       "field": "global.heelType",
       "status": {
         "KNOWN": 4588,
-        "UNKNOWN": 11764,
+        "UNKNOWN": 11765,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -188,7 +188,7 @@
     {
       "field": "global.materialFamily",
       "status": {
-        "KNOWN": 9685,
+        "KNOWN": 9686,
         "UNKNOWN": 6667,
         "NOT_APPLICABLE": 0
       },
@@ -197,7 +197,7 @@
         "STRUCTURED_DATA": 0,
         "PRODUCT_TEXT": 0,
         "COLLECTION_TAG": 0,
-        "DERIVED": 9685,
+        "DERIVED": 9686,
         "IMAGE": 0,
         "UNKNOWN": 0
       },
@@ -207,7 +207,7 @@
       "field": "global.platformConstruction",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -225,7 +225,7 @@
       "field": "global.sideConstruction",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -243,7 +243,7 @@
       "field": "global.soleProfile",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -261,7 +261,7 @@
       "field": "global.strapFeatures",
       "status": {
         "KNOWN": 1015,
-        "UNKNOWN": 15337,
+        "UNKNOWN": 15338,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -279,7 +279,7 @@
       "field": "global.surfacePattern",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -297,7 +297,7 @@
       "field": "global.toeLength",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -315,7 +315,7 @@
       "field": "global.toeOpening",
       "status": {
         "KNOWN": 590,
-        "UNKNOWN": 15762,
+        "UNKNOWN": 15763,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -333,7 +333,7 @@
       "field": "global.toeShape",
       "status": {
         "KNOWN": 1339,
-        "UNKNOWN": 15013,
+        "UNKNOWN": 15014,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -351,7 +351,7 @@
       "field": "global.vampHeight",
       "status": {
         "KNOWN": 0,
-        "UNKNOWN": 16352,
+        "UNKNOWN": 16353,
         "NOT_APPLICABLE": 0
       },
       "knownSourceBreakdown": {
@@ -369,40 +369,40 @@
   "valueDistributions": {
     "primaryCategory": {
       "BOOT": 4919,
-      "SNEAKER": 1738,
+      "SNEAKER": 1739,
       "PUMP": 3452,
       "SANDAL": 5992,
       "CLOG": 115,
       "BALLET_FLAT": 2195,
-      "LOAFER": 1672,
+      "LOAFER": 1673,
       "UNCLASSIFIED": 627,
       "MULE": 1709,
       "ESPADRILLE": 192,
       "OXFORD_DERBY": 45
     },
     "backConstruction": {
-      "UNKNOWN": 13999,
+      "UNKNOWN": 14000,
       "SLINGBACK": 745,
       "BACKLESS": 1608
     },
     "toeShape": {
-      "UNKNOWN": 15013,
+      "UNKNOWN": 15014,
       "POINTED": 424,
       "ROUND": 671,
       "SQUARE": 244
     },
     "toeLength": {
-      "UNKNOWN": 16352
+      "UNKNOWN": 16353
     },
     "heelHeightClass": {
-      "UNKNOWN": 13318,
+      "UNKNOWN": 13319,
       "LOW": 766,
       "MID": 754,
       "HIGH": 1091,
       "FLAT": 423
     },
     "heelType": {
-      "UNKNOWN": 11764,
+      "UNKNOWN": 11765,
       "OTHER": 1225,
       "NONE": 1493,
       "STILETTO": 428,
@@ -412,10 +412,10 @@
       "KITTEN": 189
     },
     "soleProfile": {
-      "UNKNOWN": 16352
+      "UNKNOWN": 16353
     },
     "platformConstruction": {
-      "UNKNOWN": 16352
+      "UNKNOWN": 16353
     },
     "shaftHeight": {
       "UNKNOWN": 2148,
@@ -429,7 +429,7 @@
   "invalidKnownFeatures": 0,
   "newArrivalsDates": {
     "earliestModelFamilyFirstSeenAt": "2026-08-18T10:03:26.763Z",
-    "latestModelFamilyFirstSeenAt": "2026-12-17T16:03:27.709Z",
+    "latestModelFamilyFirstSeenAt": "2026-12-17T19:01:05.600Z",
     "countByDate": {
       "2026-09-28": 1662,
       "2026-08-24": 1138,
@@ -466,7 +466,7 @@
       "2026-08-21": 3517,
       "2026-09-13": 5,
       "2026-09-30": 1856,
-      "2026-12-17": 536,
+      "2026-12-17": 538,
       "2026-10-05": 9,
       "2026-12-02": 718,
       "2026-12-12": 228,
@@ -479,10 +479,10 @@
       "2026-10-04": 2,
       "2026-08-18": 56
     },
-    "countLast24H": 633,
-    "countLast7D": 1289,
-    "countLast30D": 4524,
-    "countLast90D": 10753,
+    "countLast24H": 607,
+    "countLast7D": 1291,
+    "countLast30D": 4526,
+    "countLast90D": 10755,
     "bulkBackfillDates": [
       {
         "date": "2026-08-22",
@@ -531,7 +531,7 @@
       },
       {
         "date": "2026-12-17",
-        "count": 536,
+        "count": 538,
         "sharePercent": 2.4
       }
     ],
