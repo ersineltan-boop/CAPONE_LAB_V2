@@ -1,102 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T01:31:44.663Z",
+  "generatedAt": "2026-12-17T04:22:29.948Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 95,
     "activeBrandsAfter": 95,
-    "attempted": 4,
+    "attempted": 0,
     "activated": 0,
     "partial": 0,
-    "blocked": 3,
-    "customAdapterRequired": 1,
+    "blocked": 0,
+    "customAdapterRequired": 0,
     "failed": 0,
     "storageStatus": "ok"
   },
-  "attempts": [
-    {
-      "brand": "MELISSA",
-      "slug": "melissa",
-      "attemptedAt": "2026-12-17T01:31:44.663Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
-      "marketplaceCoverage": {
-        "farfetch": 8,
-        "levelShoes": 11
-      },
-      "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
-    },
-    {
-      "brand": "MICHAEL KORS",
-      "slug": "michael-kors",
-      "attemptedAt": "2026-12-17T01:31:44.663Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 4,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "NOMASEI",
-      "slug": "nomasei",
-      "attemptedAt": "2026-12-17T01:31:44.663Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
-      "marketplaceCoverage": {
-        "farfetch": 0,
-        "levelShoes": 0
-      },
-      "activationDecision": "blocked",
-      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
-    },
-    {
-      "brand": "PEDRO",
-      "slug": "pedro",
-      "attemptedAt": "2026-12-17T01:31:44.663Z",
-      "detectedPlatform": "SALESFORCE COMMERCE",
-      "sourceStrategy": "salesforce-public",
-      "status": "CUSTOM_ADAPTER_REQUIRED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Public storefront fingerprint found, but generic CAPONE collectors cannot safely model this catalog yet",
-      "marketplaceCoverage": {
-        "farfetch": 3,
-        "levelShoes": 4
-      },
-      "activationDecision": "blocked",
-      "notes": "salesforce, jsonld"
-    }
-  ]
+  "attempts": []
 }
