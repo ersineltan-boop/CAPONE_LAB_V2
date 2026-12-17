@@ -10,7 +10,6 @@ import {recordSourceRetry, sourceRetryPause, supportsSourceRetry} from "../src/c
 import { publishMarketplaceDelivery,loadMarketplaceDeliveries } from "../src/collector/marketplaceDelivery";
 import { collect24SCandidate } from "../src/collector/twentyFourS";
 import { FREE_PEOPLE_ID } from "../src/collector/freePeople";
-import { collectFreePeopleWithBrowser } from "../src/collector/freePeopleBrowser";
 import { LEVEL_SHOES_ID } from "../src/collector/levelShoes";
 import { collectLevelShoesCandidate } from "../src/marketplaces/levelShoesCandidate";
 import { collectTheWebster, collectTheWebsterSubset, THE_WEBSTER_ID } from "../src/collector/theWebster";
@@ -93,27 +92,9 @@ async function collectCandidate(
   }
 
   if (sourceId === FREE_PEOPLE_ID) {
-    const result = await collectFreePeopleWithBrowser({ headless: true, allowHeadedRetry: false });
-    await writeJson(join(ARTIFACT_DIR, "free-people-collection-diagnostics.json"), {...result, products: undefined});
-    const excluded = excludedCount(result.products);
-    const full =
-      result.status === "COLLECTED" &&
-      result.paginationExhausted &&
-      result.sourceReportedProductCount !== null &&
-      result.products.length >= result.sourceReportedProductCount &&
-      result.errors.length === 0;
-    return {
-      sourceId,
-      products: result.products,
-      coverageStatus: full ? "FULL" : result.products.length > 0 ? "PARTIAL" : "FAILED",
-      sourceTotal: result.sourceReportedProductCount,
-      rawCollected: result.products.length,
-      eligibleTotal: result.sourceReportedProductCount === null
-        ? null
-        : Math.max(0, result.sourceReportedProductCount - excluded),
-      paginationExhausted: result.paginationExhausted,
-      errors: result.errors,
-    };
+    // The storefront disallows automated extraction. Resume this source only
+    // after the authorized Product Catalog feed and its usage terms are approved.
+    return failedCandidate(sourceId, "AUTHORIZATION_PENDING: Free People Product Catalog access is not approved; no storefront requests made");
   }
 
   if (process.argv.includes('--the-webster-subset')) {
