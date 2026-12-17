@@ -1,6 +1,6 @@
 import { slugifyCategoryId } from "../source/sourceCategories";
 import type { LevelShoesListing } from "../collector/levelShoes";
-import { LEVEL_SHOES_BASE } from "../collector/levelShoes";
+import { LEVEL_SHOES_BASE, parseNextDataJson } from "../collector/levelShoes";
 
 export type LevelDesigner = { slug: string; name: string; count: number };
 export type LevelDesignerScope = LevelDesigner & { path: string; expected: number };
@@ -9,6 +9,34 @@ const shoes = /^shoes(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$/;
 const positive = (n?: number): n is number => Number.isSafeInteger(n) && (n ?? 0) > 0;
 export function labelKey(value?: string) {
   return value?.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase() ?? "";
+}
+
+export const designerDirectoryUrl = LEVEL_SHOES_BASE + "/women/brands";
+const titleKey = (value?: string) => labelKey(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+// Designer filters use names such as aquazzura, while the public women's
+// index may link to a different canonical route (aquazzura-firenze).
+export function resolveLevelDesignerRoutes(html: string, designers: LevelDesigner[]): LevelDesigner[] {
+  type Entry = { name?: string; action?: { type?: string; url?: string; urlPath?: string; genderType?: string } };
+  const props = parseNextDataJson(html)?.props as {
+    pageProps?: {countryCode?: string; languageCode?: string; brandsList?: Entry[]}
+  } | undefined;
+  const page = props?.pageProps;
+  if (page?.countryCode !== "ae" || page.languageCode !== "en" || !Array.isArray(page.brandsList)) return designers;
+  const routes = new Map<string,string>();
+  for (const entry of page.brandsList) {
+    const action = entry?.action;
+    if (!action || action.type !== "plp" || action.genderType !== "women" ||
+        !action.urlPath || action.url !== LEVEL_SHOES_BASE + "/" + action.urlPath ||
+        typeof entry.name !== "string" || !entry.name.trim()) continue;
+    const route = /^women\/brands\/([a-z0-9-]+)\.html$/.exec(action.urlPath)?.[1];
+    if (!route || !slug.test(route)) continue;
+    const key = labelKey(entry.name);
+    routes.set(key, routes.has(key) ? "" : route);
+  }
+  const chosen = designers.map(d => ({...d, slug: routes.get(labelKey(d.name)) || d.slug}));
+  // An alias cannot be shared between different designers.
+  return new Set(chosen.map(d => d.slug)).size === designers.length ? chosen : designers;
 }
 
 // Only use designers offered on the UAE women's footwear page. Each product
@@ -49,16 +77,20 @@ export function validDesignerScope(scope: LevelDesignerScope, url: string, total
     (scope.path === "shoes" ? total === scope.count : total <= scope.count) && designerUrl(scope) === url;
 }
 
-export function assertDesignerListing(state: LevelShoesListing, scope: LevelDesignerScope) {
+export function assertDesignerListing(state: LevelShoesListing, scope: LevelDesignerScope, navigationOnly = false) {
   const brandPath = "brands/" + scope.slug;
   const link = state.breadCrumbs?.at(-1)?.url;
   const page = state.pagination;
   if (state.urlPath !== brandPath + ".html" || state.analytics?.categoryPath !== brandPath ||
-      !labelKey(scope.name) || labelKey(state.title) !== labelKey(scope.name) ||
+      !labelKey(scope.name) || titleKey(state.title) !== titleKey(scope.name) ||
       link !== designerUrl(scope) || !page || page.page !== 0 || page.totalCount !== scope.expected ||
-      page.size !== Math.min(100, scope.expected) || state.products.length !== page.size) {
+      !positive(page.size) || page.size > Math.min(100, scope.expected) || state.products.length !== page.size) {
     throw new Error("designer, footwear filter or count does not match the parent listing");
   }
+  // Navigation only reads the advertised child counts. Every child still
+  // needs its own complete replay. No incomplete parent's cards are returned.
+  if (navigationOnly) return;
+  if (page.size !== scope.expected) throw new Error("incomplete designer window");
   if (state.products.some(item => labelKey(item.brandName) !== labelKey(scope.name) ||
       labelKey(item.analytics?.brand) !== labelKey(scope.name))) {
     throw new Error("unexpected designer in filtered shoes");
