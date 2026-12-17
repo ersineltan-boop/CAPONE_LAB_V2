@@ -1,5 +1,4 @@
 # Sunday and Wednesday 06:00 Türkiye. One complete cycle; one guarded publication.
-# Operational retry after the Vagabond identity fix on 2026-12-12.
 name: CAPONE twice-weekly complete refresh
 
 on:
@@ -11,15 +10,6 @@ on:
         description: "Collect and validate without publishing"
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/capone-refresh-cycle.yml"
-      - "scripts/run-refresh-cycle.ts"
-      - "scripts/refresh-marketplaces-automated.ts"
-      - "src/refresh/refreshCycle.ts"
-      - "src/registry/build/convertBrandUniverse.ts"
-
 concurrency:
   group: capone-catalog-automation
   queue: max
