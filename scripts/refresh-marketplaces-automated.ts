@@ -28,6 +28,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ARTIFACT_DIR = join(ROOT, "data", "onboarding", "staging", "marketplace-refresh");
 const REPORT_PATH = join(ARTIFACT_DIR, "report.json");
 const PROGRESS_DIR = join(ROOT, "logs/marketplace-progress");
+const FREE_PEOPLE_FEED_PENDING = "AUTHORIZATION_PENDING: Free People Product Catalog access is not approved; no storefront requests made";
 
 interface MarketplaceAutomationReport {
   schemaVersion: 1;
@@ -94,7 +95,7 @@ async function collectCandidate(
   if (sourceId === FREE_PEOPLE_ID) {
     // The storefront disallows automated extraction. Resume this source only
     // after the authorized Product Catalog feed and its usage terms are approved.
-    return failedCandidate(sourceId, "AUTHORIZATION_PENDING: Free People Product Catalog access is not approved; no storefront requests made");
+    return failedCandidate(sourceId, FREE_PEOPLE_FEED_PENDING);
   }
 
   if (process.argv.includes('--the-webster-subset')) {
@@ -155,6 +156,15 @@ async function main(): Promise<void> {
   };
 
   for (const sourceId of AUTOMATED_MARKETPLACE_IDS) {
+    if (sourceId === FREE_PEOPLE_ID) {
+      console.log(`\nAwaiting authorized Product Catalog feed for ${sourceId}...`);
+      const candidate = failedCandidate(sourceId, FREE_PEOPLE_FEED_PENDING);
+      // No source check happened. Preserve the last real attempt time and the
+      // existing access retry state instead of inventing a new probe.
+      candidate.retryWindow = {probedThisRun: false, reason: "AUTHORIZATION_PENDING"};
+      await publish(candidate);
+      continue;
+    }
     console.log(`\nCollecting ${sourceId}...`);
     let candidate: MarketplaceRefreshCandidate;
     let verifiedBeforeBlock: MarketplaceRefreshCandidate | undefined;

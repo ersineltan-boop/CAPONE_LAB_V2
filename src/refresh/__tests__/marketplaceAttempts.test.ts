@@ -21,6 +21,15 @@ describe("marketplace attempt history", () => {
     const paused = { ...gate, retryWindow: { probedThisRun: false } };
     expect(mergeMarketplaceAttempts({}, { gates: [paused], finishedAt }, true)).toEqual({});
   });
+  it("keeps Free People's real check date while Product Catalog access is pending", () => {
+    const existing = { "free-people": { at, outcome: "access" as const } };
+    const pending = {
+      sourceId: "free-people", accepted: false, coverageStatus: "FAILED" as const,
+      collectorErrors: ["AUTHORIZATION_PENDING"],
+      retryWindow: { probedThisRun: false, reason: "AUTHORIZATION_PENDING" },
+    };
+    expect(mergeMarketplaceAttempts(existing, { gates: [pending], finishedAt }, true)).toEqual(existing);
+  });
   it("keeps the timestamp of an accepted category before later access denial", () => {
     const accepted = { ...gate, accepted: true, coverageStatus: "PARTIAL" as const, retryWindow: { probedThisRun: true, checkedAt: at } };
     const blocked = { ...gate, retryWindow: { probedThisRun: true, checkedAt: finishedAt }, collectorErrors: ["HTTP 403"] };

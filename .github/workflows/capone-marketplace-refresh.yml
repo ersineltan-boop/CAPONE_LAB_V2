@@ -42,8 +42,6 @@ jobs:
           restore-keys: capone-marketplace-progress-v1-${{ github.ref_name }}-
       - name: Verify marketplace policy
         run: npm test -- src/marketplaces/__tests__/marketplaceAutomation.test.ts src/marketplaces/__tests__/marketplacePolicy.test.ts
-      - name: Install Free People browser runtime
-        run: npx playwright install --with-deps chromium
       - name: Collect and gate approved adapters
         id: collect
         env:
@@ -129,7 +127,8 @@ jobs:
         run: |
           {
             echo "## CAPONE marketplace automation"
-            echo "- Approved: Level Shoes, Farfetch, Free People, The Webster, 24S"
+            echo "- Configured sources: Level Shoes, Farfetch, Free People, The Webster, 24S, NET-A-PORTER, Moda Operandi"
+            echo "- Free People: authorization pending; no storefront check; last-good archive preserved"
             echo "- Discovery: disabled"
             echo "- Validated proposal: ${ACCEPTED:-none}"
             echo "- Last-good preserved: ${PRESERVED:-none}"
