@@ -1,24 +1,24 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-17T21:02:33.765Z",
-  "totalFamilies": 22658,
+  "generatedAt": "2026-12-20T12:17:26.816Z",
+  "totalFamilies": 22824,
   "shardCount": 76,
   "shards": [
     {
       "file": "part-000.json",
       "familyCount": 2809,
-      "bytes": 16774229
+      "bytes": 16775067
     },
     {
       "file": "part-001.json",
-      "familyCount": 2047,
-      "bytes": 16777100
+      "familyCount": 1848,
+      "bytes": 16774020
     },
     {
       "file": "part-002.json",
-      "familyCount": 2289,
-      "bytes": 14407737
+      "familyCount": 2613,
+      "bytes": 16315216
     },
     {
       "file": "brands/4ccccees.json",
@@ -38,7 +38,7 @@
     {
       "file": "brands/agl.json",
       "familyCount": 119,
-      "bytes": 881080
+      "bytes": 881113
     },
     {
       "file": "brands/ala-a.json",
@@ -58,7 +58,7 @@
     {
       "file": "brands/alohas.json",
       "familyCount": 268,
-      "bytes": 1811657
+      "bytes": 1811649
     },
     {
       "file": "brands/amina-muaddi.json",
@@ -67,8 +67,8 @@
     },
     {
       "file": "brands/ancient-greek-sandals.json",
-      "familyCount": 468,
-      "bytes": 3145193
+      "familyCount": 469,
+      "bytes": 3148472
     },
     {
       "file": "brands/aquazzura.json",
@@ -93,12 +93,12 @@
     {
       "file": "brands/by-far.json",
       "familyCount": 84,
-      "bytes": 693529
+      "bytes": 693971
     },
     {
       "file": "brands/carel.json",
       "familyCount": 106,
-      "bytes": 813740
+      "bytes": 813760
     },
     {
       "file": "brands/cult-gaia.json",
@@ -113,22 +113,22 @@
     {
       "file": "brands/dolce-vita.json",
       "familyCount": 766,
-      "bytes": 8036705
+      "bytes": 8038647
     },
     {
       "file": "brands/emme-parsons.json",
       "familyCount": 86,
-      "bytes": 376210
+      "bytes": 376557
     },
     {
       "file": "brands/essen-the-label.json",
       "familyCount": 20,
-      "bytes": 245372
+      "bytes": 245440
     },
     {
       "file": "brands/exe.json",
       "familyCount": 304,
-      "bytes": 1418321
+      "bytes": 1418322
     },
     {
       "file": "brands/flabelus.json",
@@ -153,22 +153,22 @@
     {
       "file": "brands/gianvito-rossi.json",
       "familyCount": 205,
-      "bytes": 1763334
+      "bytes": 1759601
     },
     {
       "file": "brands/hereu.json",
-      "familyCount": 119,
-      "bytes": 826421
+      "familyCount": 120,
+      "bytes": 830712
     },
     {
       "file": "brands/isabel-marant.json",
-      "familyCount": 82,
-      "bytes": 742753
+      "familyCount": 83,
+      "bytes": 747096
     },
     {
       "file": "brands/jeffrey-campbell.json",
-      "familyCount": 969,
-      "bytes": 6169315
+      "familyCount": 983,
+      "bytes": 6235148
     },
     {
       "file": "brands/jude.json",
@@ -183,27 +183,27 @@
     {
       "file": "brands/khaite.json",
       "familyCount": 148,
-      "bytes": 869952
+      "bytes": 868674
     },
     {
       "file": "brands/labucq.json",
       "familyCount": 36,
-      "bytes": 291880
+      "bytes": 291890
     },
     {
       "file": "brands/larroude.json",
       "familyCount": 443,
-      "bytes": 3607368
+      "bytes": 3607449
     },
     {
       "file": "brands/le-monde-beryl.json",
-      "familyCount": 151,
-      "bytes": 922845
+      "familyCount": 152,
+      "bytes": 925272
     },
     {
       "file": "brands/le-silla.json",
-      "familyCount": 140,
-      "bytes": 1934484
+      "familyCount": 141,
+      "bytes": 1944024
     },
     {
       "file": "brands/lemaire.json",
@@ -213,7 +213,7 @@
     {
       "file": "brands/loeffler-randall.json",
       "familyCount": 216,
-      "bytes": 1438892
+      "bytes": 1436448
     },
     {
       "file": "brands/luis-onofre.json",
@@ -227,8 +227,8 @@
     },
     {
       "file": "brands/malone-souliers.json",
-      "familyCount": 226,
-      "bytes": 1530712
+      "familyCount": 227,
+      "bytes": 1537800
     },
     {
       "file": "brands/manu-atelier.json",
@@ -272,8 +272,8 @@
     },
     {
       "file": "brands/nine-west.json",
-      "familyCount": 200,
-      "bytes": 1808148
+      "familyCount": 201,
+      "bytes": 1814052
     },
     {
       "file": "brands/nodaleto.json",
@@ -287,18 +287,18 @@
     },
     {
       "file": "brands/pavement.json",
-      "familyCount": 153,
-      "bytes": 835991
+      "familyCount": 154,
+      "bytes": 839003
     },
     {
       "file": "brands/prada.json",
-      "familyCount": 165,
-      "bytes": 1045916
+      "familyCount": 166,
+      "bytes": 1052866
     },
     {
       "file": "brands/pretty-ballerinas.json",
-      "familyCount": 258,
-      "bytes": 967067
+      "familyCount": 269,
+      "bytes": 1003346
     },
     {
       "file": "brands/reike-nen.json",
@@ -323,7 +323,7 @@
     {
       "file": "brands/schutz.json",
       "familyCount": 856,
-      "bytes": 7709675
+      "bytes": 7712193
     },
     {
       "file": "brands/sophia-webster.json",
@@ -338,17 +338,17 @@
     {
       "file": "brands/st-agni.json",
       "familyCount": 137,
-      "bytes": 928631
+      "bytes": 928645
     },
     {
       "file": "brands/staud.json",
-      "familyCount": 238,
-      "bytes": 1697799
+      "familyCount": 240,
+      "bytes": 1705184
     },
     {
       "file": "brands/steve-madden.json",
-      "familyCount": 960,
-      "bytes": 7314891
+      "familyCount": 963,
+      "bytes": 7326585
     },
     {
       "file": "brands/studio-amelia.json",
@@ -372,8 +372,8 @@
     },
     {
       "file": "brands/tony-bianco.json",
-      "familyCount": 186,
-      "bytes": 1628513
+      "familyCount": 188,
+      "bytes": 1636208
     },
     {
       "file": "brands/toteme.json",

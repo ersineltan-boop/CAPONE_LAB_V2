@@ -2,8 +2,8 @@
   "slug": "hereu",
   "brand": "HEREU",
   "officialUrl": "https://hereustudio.com",
-  "snapshotId": "hereu:2026-12-17T15:53:48.740Z",
-  "collectedAt": "2026-12-17T15:53:48.740Z",
+  "snapshotId": "hereu:2026-12-20T09:00:25.536Z",
+  "collectedAt": "2026-12-20T09:00:25.536Z",
   "catalogPaths": [
     "/collections/womens-shoes"
   ],
@@ -14,18 +14,18 @@
     "/collections/womens-new-in-shoes"
   ],
   "coverage": {
-    "sourceTotal": 183,
-    "collected": 183,
+    "sourceTotal": 185,
+    "collected": 185,
     "missing": 0,
     "coverage": 100,
     "excluded": 2,
     "paginationExhausted": true,
-    "galleryComplete": 183,
+    "galleryComplete": 185,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 63,
+  "newArrivalsFootwear": 64,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -5870,6 +5870,76 @@
       ],
       "isNew": true,
       "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "hereu--caoma-elastic-flat-pump",
+      "brand": "HEREU",
+      "canonicalName": "Caoma Elastic Flat Pump",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CAOMWFS27.005.6_Oat.jpg?v=1790853916",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CF0A7255.jpg?v=1740663570",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CF0A7192.jpg?v=1740663570",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/PLEGADA_f4b6c5ce-0530-4ec4-be68-02e0d63a66ff.jpg?v=1786526732",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CF0A9843.jpg?v=1740663570"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://hereustudio.com/products/caoma-elastic-flat-leather-pump-oat",
+          "handle": "caoma-elastic-flat-leather-pump-oat",
+          "title": "CAOMA - Elastic Flat Leather Pump",
+          "color": "Oat",
+          "sku": "CAOMWFS27.005.6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CAOMWFS27.005.6_Oat.jpg?v=1790853916",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CF0A7255.jpg?v=1740663570",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CF0A7192.jpg?v=1740663570",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/PLEGADA_f4b6c5ce-0530-4ec4-be68-02e0d63a66ff.jpg?v=1786526732",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/files/CF0A9843.jpg?v=1740663570"
+          ],
+          "category": "PUMP",
+          "productType": "SHOES",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "hereu--alber-crinkled-glossy-t-bar-loafer",
+      "brand": "HEREU",
+      "canonicalName": "Alber Crinkled Glossy T Bar Loafer",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A2551.png?v=1740662460",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A4916_b94ed4d6-e034-41fe-bc7a-66929b498d10.jpg?v=1740662460",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A4829_d15e0637-666e-40f0-b7ed-f803742d6859.jpg?v=1740662461",
+        "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A4889_1_62f14c50-6fed-40c3-b293-09bd6bf3b884.jpg?v=1740662461"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://hereustudio.com/products/alber-crinkled-glossy-womens-t-bar-loafer-black",
+          "handle": "alber-crinkled-glossy-womens-t-bar-loafer-black",
+          "title": "ALBER CRINKLED GLOSSY - T-bar Loafer",
+          "color": "Black",
+          "sku": "WFALCG",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A2551.png?v=1740662460",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A4916_b94ed4d6-e034-41fe-bc7a-66929b498d10.jpg?v=1740662460",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A4829_d15e0637-666e-40f0-b7ed-f803742d6859.jpg?v=1740662461",
+            "https://cdn.shopify.com/s/files/1/0637/5794/3000/products/CF0A4889_1_62f14c50-6fed-40c3-b293-09bd6bf3b884.jpg?v=1740662461"
+          ],
+          "category": "LOAFER",
+          "productType": "SHOES",
+          "inNewArrivals": false,
+          "isNew": true,
+          "newnessEvidence": "SOURCE_BADGE"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     }
   ],
   "productUrls": [
@@ -6055,6 +6125,8 @@
     "https://hereustudio.com/products/soller-womens-t-bar-moccasin-dark-brown",
     "https://hereustudio.com/products/alber-t-bar-loafer-dark-brown",
     "https://hereustudio.com/products/nombela-suede-interwoven-detail-slip-on-loafer-dark-brown",
-    "https://hereustudio.com/products/tabella-boot-woven-saddle-ankle-boot-dark-brown"
+    "https://hereustudio.com/products/tabella-boot-woven-saddle-ankle-boot-dark-brown",
+    "https://hereustudio.com/products/caoma-elastic-flat-leather-pump-oat",
+    "https://hereustudio.com/products/alber-crinkled-glossy-womens-t-bar-loafer-black"
   ]
 }

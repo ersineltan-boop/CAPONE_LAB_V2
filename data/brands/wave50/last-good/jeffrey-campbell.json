@@ -2,8 +2,8 @@
   "slug": "jeffrey-campbell",
   "brand": "JEFFREY CAMPBELL",
   "officialUrl": "https://jeffreycampbellshoes.com",
-  "snapshotId": "jeffrey-campbell:2026-12-17T18:48:53.089Z",
-  "collectedAt": "2026-12-17T18:48:53.089Z",
+  "snapshotId": "jeffrey-campbell:2026-12-20T09:00:25.536Z",
+  "collectedAt": "2026-12-20T09:00:25.536Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,18 +11,18 @@
     "/collections/new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 814,
-    "collected": 814,
+    "sourceTotal": 826,
+    "collected": 826,
     "missing": 0,
     "coverage": 100,
     "excluded": 159,
     "paginationExhausted": true,
-    "galleryComplete": 814,
+    "galleryComplete": 826,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 119,
+  "newArrivalsFootwear": 100,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -752,12 +752,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -966,6 +966,40 @@
           ],
           "category": "MULE",
           "productType": "Flat Mule",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--adornment",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Adornment",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-gold-6-223031.jpg?v=1793219326",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-491947.jpg?v=1793219265",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-884660.jpg?v=1793219291",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-375430.jpg?v=1793219369"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/adornment",
+          "handle": "adornment",
+          "title": "ADORNMENT",
+          "color": "Gold",
+          "sku": "ADORNMENT-711-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-gold-6-223031.jpg?v=1793219326",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-491947.jpg?v=1793219265",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-884660.jpg?v=1793219291",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/adornment-st-375430.jpg?v=1793219369"
+          ],
+          "category": "PUMP",
+          "productType": "Pump",
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
@@ -1485,6 +1519,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-829824.jpg?v=1790284648",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-509213.jpg?v=1790284699",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-yellow-multi-combo-6-909037.jpg?v=1790284625",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-heeled-sandal-dv-521689.jpg?v=1797755635",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-241953.jpg?v=1790284750",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-278361.jpg?v=1790284718",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-946668.jpg?v=1790284608"
@@ -1502,6 +1537,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-829824.jpg?v=1790284648",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-509213.jpg?v=1790284699",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-yellow-multi-combo-6-909037.jpg?v=1790284625",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-heeled-sandal-dv-521689.jpg?v=1797755635",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-241953.jpg?v=1790284750",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-278361.jpg?v=1790284718",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-2-dv-946668.jpg?v=1790284608"
@@ -1738,9 +1774,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-928787.jpg?v=1788935812",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-225478.jpg?v=1788935801",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-935582.jpg?v=1788935803",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-837587.jpg?v=1797756045",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-201343.jpg?v=1790627066",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-829740.jpg?v=1788935816",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-217187.jpg?v=1788935798",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-234642.jpg?v=1797755631",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-730975.jpg?v=1788935795",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-banana-wild-combo-6-525543.jpg?v=1790051846",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-845530.jpg?v=1790627160",
@@ -1772,9 +1810,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-928787.jpg?v=1788935812",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-225478.jpg?v=1788935801",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-935582.jpg?v=1788935803",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-837587.jpg?v=1797756045",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-201343.jpg?v=1790627066",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-829740.jpg?v=1788935816",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-217187.jpg?v=1788935798",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-234642.jpg?v=1797755631",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-730975.jpg?v=1788935795",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-banana-wild-combo-6-525543.jpg?v=1790051846",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-st-heeled-sandal-dv-845530.jpg?v=1790627160",
@@ -1826,12 +1866,54 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--agent-v--agent-v-1",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Agent V",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-beige-suede-cheetah-6-606387.jpg?v=1793033838",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-340709.jpg?v=1793033746",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-403913.jpg?v=1793033828",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-734085.jpg?v=1793033806",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-brown-leopard-6-756137.jpg?v=1793033774",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-287191.jpg?v=1793033777",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-627354.jpg?v=1793033850",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-674118.jpg?v=1793033865"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/agent-v-1",
+          "handle": "agent-v-1",
+          "title": "AGENT-V",
+          "color": "AGENT-V",
+          "sku": "AGENT-V-257-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-beige-suede-cheetah-6-606387.jpg?v=1793033838",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-340709.jpg?v=1793033746",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-403913.jpg?v=1793033828",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-734085.jpg?v=1793033806",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-brown-leopard-6-756137.jpg?v=1793033774",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-287191.jpg?v=1793033777",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-627354.jpg?v=1793033850",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/agent-v-dv-674118.jpg?v=1793033865"
+          ],
+          "category": "SANDAL",
+          "productType": "Heeled Sandal",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -2757,6 +2839,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-106534.jpg?v=1787768004",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-719676.jpg?v=1787767947",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-brown-6-288323.jpg?v=1787767863",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-642492.jpg?v=1797755692",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-375649.jpg?v=1787767912",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-382230.jpg?v=1787767865",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-569877.jpg?v=1787767965",
@@ -2767,9 +2850,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-471172.jpg?v=1787767987",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-turquoise-6-169232.jpg?v=1787767931",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-942751.jpg?v=1793752011",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-716338.jpg?v=1797755802",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-618273.jpg?v=1787767945",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-385768.jpg?v=1787768002",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-663730.jpg?v=1787767968",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-346881.jpg?v=1797755916",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-wine-6-903770.jpg?v=1787767959",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-471549.jpg?v=1793751814",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-945777.jpg?v=1787767861",
@@ -2789,6 +2874,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-106534.jpg?v=1787768004",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-719676.jpg?v=1787767947",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-brown-6-288323.jpg?v=1787767863",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-642492.jpg?v=1797755692",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-375649.jpg?v=1787767912",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-382230.jpg?v=1787767865",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-569877.jpg?v=1787767965",
@@ -2799,9 +2885,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-471172.jpg?v=1787767987",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-turquoise-6-169232.jpg?v=1787767931",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-942751.jpg?v=1793752011",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-716338.jpg?v=1797755802",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-618273.jpg?v=1787767945",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-385768.jpg?v=1787768002",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-663730.jpg?v=1787767968",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-346881.jpg?v=1797755916",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-wine-6-903770.jpg?v=1787767959",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-slingback-heel-st-471549.jpg?v=1793751814",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/arlow-msh-st-945777.jpg?v=1787767861",
@@ -3024,12 +3112,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -3203,9 +3291,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-965297.jpg?v=1773951320",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-732044.jpg?v=1773951320",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-mint-6-937048.jpg?v=1794526865",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-641449.jpg?v=1797756072",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-428554.jpg?v=1794527240",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-838656.jpg?v=1794527070",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-167396.jpg?v=1794527155",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-135856.jpg?v=1797756122",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-yellow-6-768569.jpg?v=1794526875",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-237437.jpg?v=1794526962",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-323116.jpg?v=1794526862",
@@ -3224,9 +3314,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-965297.jpg?v=1773951320",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-732044.jpg?v=1773951320",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-mint-6-937048.jpg?v=1794526865",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-641449.jpg?v=1797756072",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-428554.jpg?v=1794527240",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-838656.jpg?v=1794527070",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-167396.jpg?v=1794527155",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-135856.jpg?v=1797756122",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-yellow-6-768569.jpg?v=1794526875",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-237437.jpg?v=1794526962",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-323116.jpg?v=1794526862",
@@ -3253,9 +3345,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-614390.jpg?v=1794527053",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-408677.jpg?v=1794526790",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-pink-white-combo-6-218245.jpg?v=1794527169",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-848905.jpg?v=1797755959",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-402472.jpg?v=1794527073",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-949807.jpg?v=1794527024",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-225413.jpg?v=1794526809"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-225413.jpg?v=1794526809",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-544235.jpg?v=1797755848"
       ],
       "variants": [
         {
@@ -3270,9 +3364,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-614390.jpg?v=1794527053",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-408677.jpg?v=1794526790",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-pink-white-combo-6-218245.jpg?v=1794527169",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-848905.jpg?v=1797755959",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-402472.jpg?v=1794527073",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-949807.jpg?v=1794527024",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-225413.jpg?v=1794526809"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-dv-225413.jpg?v=1794526809",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/astria-2-platform-sandal-dv-544235.jpg?v=1797755848"
           ],
           "category": "SANDAL",
           "productType": "Platform Sandal",
@@ -3292,9 +3388,11 @@
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_1.jpg?v=1788389221",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-926425.jpg?v=1788409305",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-831362.jpg?v=1797755782",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_3.jpg?v=1788389237",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_4.jpg?v=1788389244",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_5.jpg?v=1788389250",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-934324.jpg?v=1797755648",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-blue-brush-wild-combo-6-697130.jpg?v=1787251715",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-634307.jpg?v=1787251705",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-546856.jpg?v=1787251685",
@@ -3305,9 +3403,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-373382.jpg?v=1787251645",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-526032.jpg?v=1788409289",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-banana-wild-combo-6-850916.jpg?v=1788409489",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-472996.jpg?v=1797756063",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-991903.jpg?v=1788409245",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-836454.jpg?v=1788409482",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-485716.jpg?v=1788409270"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-485716.jpg?v=1788409270",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-291421.jpg?v=1797755812"
       ],
       "variants": [
         {
@@ -3319,9 +3419,11 @@
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_1.jpg?v=1788389221",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-926425.jpg?v=1788409305",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-831362.jpg?v=1797755782",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_3.jpg?v=1788389237",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_4.jpg?v=1788389244",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/AUDACIOUS_Black_Wild_Combo_5.jpg?v=1788389250",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-934324.jpg?v=1797755648",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-blue-brush-wild-combo-6-697130.jpg?v=1787251715",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-634307.jpg?v=1787251705",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-546856.jpg?v=1787251685",
@@ -3332,9 +3434,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-373382.jpg?v=1787251645",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-526032.jpg?v=1788409289",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-banana-wild-combo-6-850916.jpg?v=1788409489",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-472996.jpg?v=1797756063",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-991903.jpg?v=1788409245",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-836454.jpg?v=1788409482",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-485716.jpg?v=1788409270"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-dv-485716.jpg?v=1788409270",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/audacious-platform-sandal-dv-291421.jpg?v=1797755812"
           ],
           "category": "SANDAL",
           "productType": "Platform Sandal",
@@ -4202,14 +4306,17 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-961596.jpg?v=1787251620",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-blue-brush-wild-combo-6-718846.jpg?v=1787251612",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-239361.jpg?v=1790627190",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-477238.jpg?v=1797755881",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-178730.jpg?v=1787251652",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-870964.jpg?v=1787251640",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-907854.jpg?v=1797755990",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-174016.jpg?v=1787251761",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-brown-brush-wild-combo-6-615983.jpg?v=1787251601",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-794685.jpg?v=1790627041",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-632096.jpg?v=1787251783",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-514475.jpg?v=1787251695",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-954197.jpg?v=1787251656",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-264378.jpg?v=1797756022",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-fuchsia-wild-combo-6-708027.jpg?v=1787251641",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-334945.jpg?v=1790627255",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-172420.jpg?v=1787251637",
@@ -4236,14 +4343,17 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-961596.jpg?v=1787251620",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-blue-brush-wild-combo-6-718846.jpg?v=1787251612",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-239361.jpg?v=1790627190",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-477238.jpg?v=1797755881",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-178730.jpg?v=1787251652",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-870964.jpg?v=1787251640",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-907854.jpg?v=1797755990",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-174016.jpg?v=1787251761",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-brown-brush-wild-combo-6-615983.jpg?v=1787251601",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-794685.jpg?v=1790627041",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-632096.jpg?v=1787251783",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-514475.jpg?v=1787251695",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-954197.jpg?v=1787251656",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-264378.jpg?v=1797756022",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-fuchsia-wild-combo-6-708027.jpg?v=1787251641",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-mid-calf-boot-dv-334945.jpg?v=1790627255",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/be-bold-st-dv-172420.jpg?v=1787251637",
@@ -4270,9 +4380,9 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-850400.jpg?v=1796077972",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-808934.jpg?v=1796078078",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-506321.jpg?v=1796077807",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_1.jpg?v=1773703736",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_2.jpg?v=1773703736",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_3.jpg?v=1773703736",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-tortoise-6-408074.jpg?v=1797666791",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-170738.jpg?v=1797666858",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-666784.jpg?v=1797666790",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_4.jpg?v=1773703736"
       ],
       "variants": [
@@ -4287,9 +4397,9 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-850400.jpg?v=1796077972",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-808934.jpg?v=1796078078",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-506321.jpg?v=1796077807",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_1.jpg?v=1773703736",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_2.jpg?v=1773703736",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_3.jpg?v=1773703736",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-tortoise-6-408074.jpg?v=1797666791",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-170738.jpg?v=1797666858",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/beach-day-flat-sandal-jeffrey-campbell-666784.jpg?v=1797666790",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BEACH-DAY_Tortoise_4.jpg?v=1773703736"
           ],
           "category": "SANDAL",
@@ -4797,9 +4907,12 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-298118.jpg?v=1790702361",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-530133.jpg?v=1790702364",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-white-combo-6-868095.jpg?v=1790702282",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-heeled-sandal-yyh-388803.jpg?v=1797756115",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-781441.jpg?v=1790702318",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-heeled-sandal-yyh-426490.jpg?v=1797755747",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-476789.jpg?v=1790702336",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-976390.jpg?v=1790702330"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-976390.jpg?v=1790702330",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-heeled-sandal-yyh-538502.jpg?v=1797755914"
       ],
       "variants": [
         {
@@ -4814,9 +4927,12 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-298118.jpg?v=1790702361",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-530133.jpg?v=1790702364",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-white-combo-6-868095.jpg?v=1790702282",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-heeled-sandal-yyh-388803.jpg?v=1797756115",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-781441.jpg?v=1790702318",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-heeled-sandal-yyh-426490.jpg?v=1797755747",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-476789.jpg?v=1790702336",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-976390.jpg?v=1790702330"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-yyh-976390.jpg?v=1790702330",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/bellissima-heeled-sandal-yyh-538502.jpg?v=1797755914"
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
@@ -4960,6 +5076,40 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--betrayal--betrayal-1",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Betrayal",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-silver-gold-combo-6-343732.jpg?v=1792430767",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-190470.jpg?v=1792430727",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-505368.jpg?v=1792430757",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-791047.jpg?v=1792430746"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/betrayal-1",
+          "handle": "betrayal-1",
+          "title": "BETRAYAL",
+          "color": "Silver Gold Combo",
+          "sku": "BETRAYAL-048-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-silver-gold-combo-6-343732.jpg?v=1792430767",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-190470.jpg?v=1792430727",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-505368.jpg?v=1792430757",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/betrayal-dv-791047.jpg?v=1792430746"
+          ],
+          "category": "PUMP",
+          "productType": "Pump",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -5162,6 +5312,8 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-356101.jpg?v=1775880546",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-yyh-turquoise-satin-combo-6-645789.jpg?v=1773950301",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-279615.jpg?v=1790892909",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-836468.jpg?v=1797755953",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-299045.jpg?v=1797756035",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-184691.jpg?v=1790892939",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-461524.jpg?v=1790892962",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-450186.jpg?v=1790892988",
@@ -5188,6 +5340,8 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-356101.jpg?v=1775880546",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-yyh-turquoise-satin-combo-6-645789.jpg?v=1773950301",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-279615.jpg?v=1790892909",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-836468.jpg?v=1797755953",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-299045.jpg?v=1797756035",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-184691.jpg?v=1790892939",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-461524.jpg?v=1790892962",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/bienvenue-heeled-sandal-yyh-450186.jpg?v=1790892988",
@@ -5198,12 +5352,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -5214,6 +5368,7 @@
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_1.jpg?v=1788900828",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-387313.jpg?v=1788906284",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-697906.jpg?v=1797755919",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_3.jpg?v=1788900843",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_4.jpg?v=1788900850",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_5.jpg?v=1788900857",
@@ -5227,6 +5382,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-yyh-404661.jpg?v=1785271514",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_1.jpg?v=1788900880",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-787562.jpg?v=1788906202",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-889974.jpg?v=1797755750",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_3.jpg?v=1788900896",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_4.jpg?v=1788900903",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_5.jpg?v=1788900912"
@@ -5241,6 +5397,7 @@
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_1.jpg?v=1788900828",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-387313.jpg?v=1788906284",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-697906.jpg?v=1797755919",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_3.jpg?v=1788900843",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_4.jpg?v=1788900850",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Beige_5.jpg?v=1788900857",
@@ -5254,6 +5411,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-yyh-404661.jpg?v=1785271514",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_1.jpg?v=1788900880",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-787562.jpg?v=1788906202",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/big-mama-f-heeled-sandal-yyh-889974.jpg?v=1797755750",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_3.jpg?v=1788900896",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_4.jpg?v=1788900903",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/BIG-MAMA-F_Mustard_5.jpg?v=1788900912"
@@ -5296,12 +5454,12 @@
           ],
           "category": "ANKLE_BOOT",
           "productType": "Ankle boot",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -5941,40 +6099,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "jeffrey-campbell--boxing-lo",
-      "brand": "JEFFREY CAMPBELL",
-      "canonicalName": "Boxing Lo",
-      "category": "SNEAKER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-black-white-6-509829.jpg?v=1737242099",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-500458.jpg?v=1737242076",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-881801.jpg?v=1737242026",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-136427.jpg?v=1737242072"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://jeffreycampbellshoes.com/products/boxing-lo-1",
-          "handle": "boxing-lo-1",
-          "title": "BOXING-LO",
-          "color": "Black White",
-          "sku": "BOXING-LO-014-6",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-black-white-6-509829.jpg?v=1737242099",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-500458.jpg?v=1737242076",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-881801.jpg?v=1737242026",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/boxing-lo-dv-136427.jpg?v=1737242072"
-          ],
-          "category": "SNEAKER",
-          "productType": "Sneaker",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "jeffrey-campbell--brackish",
       "brand": "JEFFREY CAMPBELL",
       "canonicalName": "Brackish",
@@ -6310,12 +6434,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -6344,12 +6468,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -7953,9 +8077,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-837614.jpg?v=1795038488",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-278008.jpg?v=1795038317",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-yellow-fuchsia-combo-6-113289.jpg?v=1795038545",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-platform-sandal-cj-544485.jpg?v=1797755871",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-980494.jpg?v=1795038399",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-564079.jpg?v=1795038401",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-260087.jpg?v=1795038565"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-260087.jpg?v=1795038565",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-platform-sandal-cj-851747.jpg?v=1797755615"
       ],
       "variants": [
         {
@@ -7978,9 +8104,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-837614.jpg?v=1795038488",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-278008.jpg?v=1795038317",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-yellow-fuchsia-combo-6-113289.jpg?v=1795038545",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-platform-sandal-cj-544485.jpg?v=1797755871",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-980494.jpg?v=1795038399",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-564079.jpg?v=1795038401",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-260087.jpg?v=1795038565"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-cj-260087.jpg?v=1795038565",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/chill-pill-platform-sandal-cj-851747.jpg?v=1797755615"
           ],
           "category": "SANDAL",
           "productType": "Platform Sandal",
@@ -8076,12 +8204,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -8118,12 +8246,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -9980,12 +10108,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -11040,12 +11168,12 @@
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -11295,6 +11423,40 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-550115.jpg?v=1791484877",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-574528.jpg?v=1791484829",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-601055.jpg?v=1791484935"
+          ],
+          "category": "MULE",
+          "productType": "Heeled Mule",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--destinee--destinee-2",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Destinee",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-gold-mirror-6-119346.jpg?v=1792430750",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-919239.jpg?v=1792430684",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-284113.jpg?v=1792430781",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-234561.jpg?v=1792430730"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/destinee-2",
+          "handle": "destinee-2",
+          "title": "DESTINEE",
+          "color": "Gold Mirror",
+          "sku": "DESTINEE-763-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-gold-mirror-6-119346.jpg?v=1792430750",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-919239.jpg?v=1792430684",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-284113.jpg?v=1792430781",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/destinee-dv-234561.jpg?v=1792430730"
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
@@ -12201,6 +12363,74 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "jeffrey-campbell--enchanting",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Enchanting",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-beige-suede-cheetah-6-101553.jpg?v=1793135410",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-298466.jpg?v=1793135391",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-257763.jpg?v=1793135360",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-304109.jpg?v=1793135432"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/enchanting",
+          "handle": "enchanting",
+          "title": "ENCHANTING",
+          "color": "Beige Suede Cheetah",
+          "sku": "ENCHANTING-257-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-beige-suede-cheetah-6-101553.jpg?v=1793135410",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-298466.jpg?v=1793135391",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-257763.jpg?v=1793135360",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-304109.jpg?v=1793135432"
+          ],
+          "category": "SANDAL",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--enchanting--enchanting-1",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Enchanting",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-beige-suede-clear-6-220218.jpg?v=1793135384",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-552590.jpg?v=1793135353",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-366271.jpg?v=1793135371",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-211765.jpg?v=1793135364"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/enchanting-1",
+          "handle": "enchanting-1",
+          "title": "ENCHANTING",
+          "color": "Beige Suede Clear",
+          "sku": "ENCHANTING-258-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-beige-suede-clear-6-220218.jpg?v=1793135384",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-552590.jpg?v=1793135353",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-366271.jpg?v=1793135371",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/enchanting-dv-211765.jpg?v=1793135364"
+          ],
+          "category": "SANDAL",
+          "productType": "Heeled Sandal",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "jeffrey-campbell--escob",
       "brand": "JEFFREY CAMPBELL",
       "canonicalName": "Escob",
@@ -12450,12 +12680,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -12740,6 +12970,14 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-st-627387.jpg?v=1787767902",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-st-708595.jpg?v=1787767971",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-st-545715.jpg?v=1787767896",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-black-6-968828.jpg?v=1797666825",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-ruby-wax-6-497249.jpg?v=1797666886",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-384229.jpg?v=1797666877",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-474801.jpg?v=1797666871",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-151503.jpg?v=1797666885",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-123776.jpg?v=1797666868",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-639896.jpg?v=1797666823",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-279700.jpg?v=1797666861",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773"
       ],
       "variants": [
@@ -12754,6 +12992,14 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-st-627387.jpg?v=1787767902",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-st-708595.jpg?v=1787767971",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-st-545715.jpg?v=1787767896",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-black-6-968828.jpg?v=1797666825",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-ruby-wax-6-497249.jpg?v=1797666886",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-384229.jpg?v=1797666877",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-474801.jpg?v=1797666871",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-151503.jpg?v=1797666885",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-123776.jpg?v=1797666868",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-639896.jpg?v=1797666823",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/everynite2-mid-calf-boot-st-279700.jpg?v=1797666861",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773"
           ],
           "category": "BOOT",
@@ -13256,12 +13502,12 @@
           ],
           "category": "PUMP",
           "productType": "Flat",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -13702,12 +13948,12 @@
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -14101,42 +14347,6 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-336762.jpg?v=1781221223",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-326981.jpg?v=1781221268",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-346115.jpg?v=1781221251"
-          ],
-          "category": "MULE",
-          "productType": "Heeled Mule",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "jeffrey-campbell--fresa--fresa-copy",
-      "brand": "JEFFREY CAMPBELL",
-      "canonicalName": "Fresa",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-black-6-484398.jpg?v=1781221270",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-957413.jpg?v=1785453017",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-628476.jpg?v=1781221188",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-442446.jpg?v=1781221225",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-108921.jpg?v=1781221234"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://jeffreycampbellshoes.com/products/fresa-copy",
-          "handle": "fresa-copy",
-          "title": "FRESA",
-          "color": "Black",
-          "sku": "FRESA-004-6",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-black-6-484398.jpg?v=1781221270",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-957413.jpg?v=1785453017",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-628476.jpg?v=1781221188",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-442446.jpg?v=1781221225",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/fresa-heeled-mule-yyh-108921.jpg?v=1781221234"
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
@@ -15907,6 +16117,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-351516.jpg?v=1791306446",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-945346.jpg?v=1791306403",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-481762.jpg?v=1791306594",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-slingback-heel-st-231813.jpg?v=1797755602",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-634680.jpg?v=1791306571",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-234454.jpg?v=1791306559",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-894866.jpg?v=1791306504"
@@ -15928,6 +16139,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-351516.jpg?v=1791306446",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-945346.jpg?v=1791306403",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-481762.jpg?v=1791306594",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-slingback-heel-st-231813.jpg?v=1797755602",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-634680.jpg?v=1791306571",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-234454.jpg?v=1791306559",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/grl-pwr-st-894866.jpg?v=1791306504"
@@ -16631,6 +16843,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "jeffrey-campbell--hildy-v",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Hildy V",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-natural-satin-clear-6-253048.jpg?v=1793033759",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-379213.jpg?v=1793033798",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-660107.jpg?v=1793033858",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-570397.jpg?v=1793033796"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/hildy-v",
+          "handle": "hildy-v",
+          "title": "HILDY-V",
+          "color": "Natural Satin Clear",
+          "sku": "HILDY-V-280-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-natural-satin-clear-6-253048.jpg?v=1793033759",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-379213.jpg?v=1793033798",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-660107.jpg?v=1793033858",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/hildy-v-dv-570397.jpg?v=1793033796"
+          ],
+          "category": "SANDAL",
+          "productType": "Heeled Sandal",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "jeffrey-campbell--hinted",
       "brand": "JEFFREY CAMPBELL",
       "canonicalName": "Hinted",
@@ -17264,12 +17510,12 @@
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -17298,12 +17544,12 @@
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -17546,14 +17792,18 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-244216.jpg?v=1789429609",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-738059.jpg?v=1789429706",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-green-satin-6-806979.jpg?v=1789429597",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-620023.jpg?v=1797755890",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-694898.jpg?v=1789429549",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-526001.jpg?v=1789429708",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-197809.jpg?v=1789429557",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-668152.jpg?v=1797755978",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-natural-satin-6-510121.jpg?v=1789429670",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-426343.jpg?v=1794526775",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-783330.jpg?v=1797755838",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-330312.jpg?v=1789429523",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-280207.jpg?v=1789429668",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-411088.jpg?v=1789429677",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-914852.jpg?v=1797755909",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-black-satin-6-762773.jpg?v=1789429685",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-137159.jpg?v=1794526933",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-317399.jpg?v=1789429504",
@@ -17574,14 +17824,18 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-244216.jpg?v=1789429609",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-738059.jpg?v=1789429706",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-green-satin-6-806979.jpg?v=1789429597",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-620023.jpg?v=1797755890",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-694898.jpg?v=1789429549",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-526001.jpg?v=1789429708",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-197809.jpg?v=1789429557",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-668152.jpg?v=1797755978",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-natural-satin-6-510121.jpg?v=1789429670",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-426343.jpg?v=1794526775",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-783330.jpg?v=1797755838",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-330312.jpg?v=1789429523",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-280207.jpg?v=1789429668",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-411088.jpg?v=1789429677",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-914852.jpg?v=1797755909",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-black-satin-6-762773.jpg?v=1789429685",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-heeled-sandal-dv-137159.jpg?v=1794526933",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/illustria-dv-317399.jpg?v=1789429504",
@@ -17706,12 +17960,12 @@
           ],
           "category": "MULE",
           "productType": "Flat Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -17968,12 +18222,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -18154,12 +18408,12 @@
           ],
           "category": "PUMP",
           "productType": "Oxford",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -18466,12 +18720,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -18508,12 +18762,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -22145,9 +22399,11 @@
       "category": "SANDAL",
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-black-satin-6-535036.jpg?v=1792453097",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-heeled-sandal-st-953647.jpg?v=1797756118",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-566854.jpg?v=1792453198",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-727024.jpg?v=1792453104",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-562955.jpg?v=1792453084",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-heeled-sandal-st-680174.jpg?v=1797755628",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-blue-satin-6-107035.jpg?v=1792453018",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-434022.jpg?v=1792453213",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-636573.jpg?v=1792452982",
@@ -22174,9 +22430,11 @@
           "sku": "MONEYMAKER-009-6",
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-black-satin-6-535036.jpg?v=1792453097",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-heeled-sandal-st-953647.jpg?v=1797756118",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-566854.jpg?v=1792453198",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-727024.jpg?v=1792453104",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-562955.jpg?v=1792453084",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-heeled-sandal-st-680174.jpg?v=1797755628",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-blue-satin-6-107035.jpg?v=1792453018",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-434022.jpg?v=1792453213",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/moneymaker-st-636573.jpg?v=1792452982",
@@ -22619,6 +22877,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "jeffrey-campbell--mysterio",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Mysterio",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-khaki-patent-combo-6-783695.jpg?v=1793033825",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-699536.jpg?v=1793033809",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-356025.jpg?v=1793033792",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-972974.jpg?v=1793033871"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/mysterio-1",
+          "handle": "mysterio-1",
+          "title": "MYSTERIO",
+          "color": "Khaki Patent Combo",
+          "sku": "MYSTERIO-370-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-khaki-patent-combo-6-783695.jpg?v=1793033825",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-699536.jpg?v=1793033809",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-356025.jpg?v=1793033792",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/mysterio-dv-972974.jpg?v=1793033871"
+          ],
+          "category": "PUMP",
+          "productType": "Flat",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "jeffrey-campbell--nac-nac",
       "brand": "JEFFREY CAMPBELL",
       "canonicalName": "Nac Nac",
@@ -22770,6 +23062,82 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--order",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Order",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-beige-leopard-multi-6-762645.jpg?v=1793219330",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-311272.jpg?v=1793219305",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-648811.jpg?v=1793219343",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-881780.jpg?v=1793219318",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-black-white-zebra-multi-6-360082.jpg?v=1793219314",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-957035.jpg?v=1793219312",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-540436.jpg?v=1793219278",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-518437.jpg?v=1793219376"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/new-order",
+          "handle": "new-order",
+          "title": "NEW-ORDER",
+          "color": "NEW-",
+          "sku": "NEW-ORDER-268-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-beige-leopard-multi-6-762645.jpg?v=1793219330",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-311272.jpg?v=1793219305",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-648811.jpg?v=1793219343",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-881780.jpg?v=1793219318",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-black-white-zebra-multi-6-360082.jpg?v=1793219314",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-957035.jpg?v=1793219312",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-540436.jpg?v=1793219278",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-518437.jpg?v=1793219376"
+          ],
+          "category": "MULE",
+          "productType": "Heeled Mule",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--order--new-order-1",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Order",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-coffee-pink-multi-combo-6-856856.jpg?v=1793642139",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-986256.jpg?v=1793642134",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-214671.jpg?v=1793642137",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-565438.jpg?v=1793642141"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/new-order-1",
+          "handle": "new-order-1",
+          "title": "NEW-ORDER",
+          "color": "Coffee Pink Multi Combo",
+          "sku": "NEW-ORDER-228-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-coffee-pink-multi-combo-6-856856.jpg?v=1793642139",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-986256.jpg?v=1793642134",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-214671.jpg?v=1793642137",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/new-order-st-565438.jpg?v=1793642141"
+          ],
+          "category": "MULE",
+          "productType": "",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -23105,6 +23473,48 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "jeffrey-campbell--notable-m",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Notable M",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-pink-wine-patent-6-872913.jpg?v=1793219295",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-695341.jpg?v=1793219274",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-120872.jpg?v=1793219241",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-769030.jpg?v=1793219272",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-white-black-patent-6-621252.jpg?v=1793219248",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-136036.jpg?v=1793219243",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-137559.jpg?v=1793219246",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-122032.jpg?v=1793219358"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/notable-m",
+          "handle": "notable-m",
+          "title": "NOTABLE-M",
+          "color": "NOTABLE-M",
+          "sku": "NOTABLE-M-681-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-pink-wine-patent-6-872913.jpg?v=1793219295",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-695341.jpg?v=1793219274",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-120872.jpg?v=1793219241",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-769030.jpg?v=1793219272",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-white-black-patent-6-621252.jpg?v=1793219248",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-136036.jpg?v=1793219243",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-137559.jpg?v=1793219246",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/notable-m-st-122032.jpg?v=1793219358"
+          ],
+          "category": "PUMP",
+          "productType": "Pump",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "jeffrey-campbell--nouvelle",
       "brand": "JEFFREY CAMPBELL",
       "canonicalName": "Nouvelle",
@@ -23328,6 +23738,48 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--obsessive",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Obsessive",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-black-suede-combo-6-391936.jpg?v=1793751877",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-496051.jpg?v=1793751964",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-456181.jpg?v=1793752087",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-417400.jpg?v=1793752026",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-ivory-suede-white-6-243289.jpg?v=1793751911",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-672121.jpg?v=1793752071",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-354178.jpg?v=1793751811",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-223067.jpg?v=1793752007"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/obsessive",
+          "handle": "obsessive",
+          "title": "OBSESSIVE",
+          "color": null,
+          "sku": "OBSESSIVE-975-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-black-suede-combo-6-391936.jpg?v=1793751877",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-496051.jpg?v=1793751964",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-456181.jpg?v=1793752087",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-417400.jpg?v=1793752026",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-ivory-suede-white-6-243289.jpg?v=1793751911",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-672121.jpg?v=1793752071",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-354178.jpg?v=1793751811",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/obsessive-st-223067.jpg?v=1793752007"
+          ],
+          "category": "PUMP",
+          "productType": "Pump",
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
@@ -24025,6 +24477,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-861519.jpg?v=1791484844",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-483650.jpg?v=1791484889",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-brown-pink-combo-6-600881.jpg?v=1791484806",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-slingback-heel-dv-404419.jpg?v=1797755682",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-366436.jpg?v=1791484803",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-510994.jpg?v=1791484836",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-412800.jpg?v=1791484901",
@@ -24050,6 +24503,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-861519.jpg?v=1791484844",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-483650.jpg?v=1791484889",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-brown-pink-combo-6-600881.jpg?v=1791484806",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-slingback-heel-dv-404419.jpg?v=1797755682",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-366436.jpg?v=1791484803",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-510994.jpg?v=1791484836",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/packaged-dv-412800.jpg?v=1791484901",
@@ -24848,12 +25302,12 @@
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -25539,6 +25993,48 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "jeffrey-campbell--pigeon-msh",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Pigeon Msh",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-beige-brown-patent-6-196353.jpg?v=1793033762",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-902929.jpg?v=1793033767",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-522870.jpg?v=1793033764",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-950176.jpg?v=1793033788",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-pink-wine-patent-6-706929.jpg?v=1793033834",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-355412.jpg?v=1793033832",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-253675.jpg?v=1793033844",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-217534.jpg?v=1793033842"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/pigeon-msh",
+          "handle": "pigeon-msh",
+          "title": "PIGEON-MSH",
+          "color": "PIGEON-MSH",
+          "sku": "PIGEON-MSH-252-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-beige-brown-patent-6-196353.jpg?v=1793033762",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-902929.jpg?v=1793033767",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-522870.jpg?v=1793033764",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-950176.jpg?v=1793033788",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-pink-wine-patent-6-706929.jpg?v=1793033834",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-355412.jpg?v=1793033832",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-253675.jpg?v=1793033844",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pigeon-msh-dv-217534.jpg?v=1793033842"
+          ],
+          "category": "PUMP",
+          "productType": "Flat",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "jeffrey-campbell--pillowtalk",
       "brand": "JEFFREY CAMPBELL",
       "canonicalName": "Pillowtalk",
@@ -25588,12 +26084,12 @@
           ],
           "category": "THONG",
           "productType": "Thong Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -25876,12 +26372,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -25952,6 +26448,10 @@
       "canonicalName": "Pollitt",
       "category": "ANKLE_BOOT",
       "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-799312.jpg?v=1796856588",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-341408.jpg?v=1796856616",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-464827.jpg?v=1796856600",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-770951.jpg?v=1796856603",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-yyh-black-6-432501.jpg?v=1787102008",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-yyh-566184.jpg?v=1787101977",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-yyh-590048.jpg?v=1787101961",
@@ -25959,11 +26459,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-wine-6-266965.jpg?v=1789169790",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-245710.jpg?v=1789169879",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-600680.jpg?v=1789169797",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-103693.jpg?v=1789169818",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-799312.jpg?v=1796856588",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-341408.jpg?v=1796856616",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-464827.jpg?v=1796856600",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-770951.jpg?v=1796856603"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-103693.jpg?v=1789169818"
       ],
       "variants": [
         {
@@ -25971,8 +26467,12 @@
           "handle": "pollitt",
           "title": "POLLITT",
           "color": null,
-          "sku": "POLLITT-004-6",
+          "sku": "POLLITT-275-6",
           "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-799312.jpg?v=1796856588",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-341408.jpg?v=1796856616",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-464827.jpg?v=1796856600",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-770951.jpg?v=1796856603",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-yyh-black-6-432501.jpg?v=1787102008",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-yyh-566184.jpg?v=1787101977",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-yyh-590048.jpg?v=1787101961",
@@ -25980,20 +26480,16 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-wine-6-266965.jpg?v=1789169790",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-245710.jpg?v=1789169879",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-600680.jpg?v=1789169797",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-103693.jpg?v=1789169818",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-799312.jpg?v=1796856588",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-341408.jpg?v=1796856616",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-464827.jpg?v=1796856600",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-770951.jpg?v=1796856603"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pollitt-ankle-boot-yyh-103693.jpg?v=1789169818"
           ],
           "category": "ANKLE_BOOT",
           "productType": "Ankle boot",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -26069,9 +26565,11 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-yyh-602869.jpg?v=1789429560",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-yyh-168251.jpg?v=1789429695",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-992609.jpg?v=1790269851",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-972696.jpg?v=1797756066",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-461291.jpg?v=1790269849",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-227350.jpg?v=1790269815",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-495528.jpg?v=1790269804",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-950673.jpg?v=1797756003",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-689058.jpg?v=1792006005",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-869669.jpg?v=1792006080",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-759692.jpg?v=1792006057",
@@ -26090,9 +26588,11 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-yyh-602869.jpg?v=1789429560",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-yyh-168251.jpg?v=1789429695",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-992609.jpg?v=1790269851",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-972696.jpg?v=1797756066",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-461291.jpg?v=1790269849",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-227350.jpg?v=1790269815",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-495528.jpg?v=1790269804",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-950673.jpg?v=1797756003",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-689058.jpg?v=1792006005",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-869669.jpg?v=1792006080",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/price-f-heeled-sandal-yyh-759692.jpg?v=1792006057",
@@ -26278,9 +26778,13 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-475864.jpg?v=1791329500",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-184753.jpg?v=1791329511",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-498266.jpg?v=1791329353",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-445455.jpg?v=1797755673",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-731030.jpg?v=1791329417",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-150946.jpg?v=1791329546",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-312528.jpg?v=1791329490"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-312528.jpg?v=1791329490",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-201265.jpg?v=1797755724",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-844693.jpg?v=1797755760",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-995505.jpg?v=1797755738"
       ],
       "variants": [
         {
@@ -26300,18 +26804,22 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-475864.jpg?v=1791329500",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-184753.jpg?v=1791329511",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-498266.jpg?v=1791329353",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-445455.jpg?v=1797755673",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-731030.jpg?v=1791329417",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-150946.jpg?v=1791329546",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-312528.jpg?v=1791329490"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-312528.jpg?v=1791329490",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-201265.jpg?v=1797755724",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-844693.jpg?v=1797755760",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/problem-ms-heeled-mule-st-995505.jpg?v=1797755738"
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -26941,11 +27449,15 @@
       "category": "SLINGBACK",
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-green-white-zebra-6-151790.jpg?v=1787868458",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-335441.jpg?v=1797755855",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-368764.jpg?v=1790627209",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-769785.jpg?v=1787868514",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-632019.jpg?v=1787868505",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-716363.jpg?v=1797755663",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-175280.jpg?v=1797756106",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-464935.jpg?v=1787868440",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-pink-white-zebra-6-843610.jpg?v=1787868446",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-588692.jpg?v=1797755786",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-975972.jpg?v=1787868419",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-455855.jpg?v=1787868422",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-232383.jpg?v=1787868495"
@@ -26959,11 +27471,15 @@
           "sku": "PUCKER-SF-315-6",
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-green-white-zebra-6-151790.jpg?v=1787868458",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-335441.jpg?v=1797755855",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-368764.jpg?v=1790627209",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-769785.jpg?v=1787868514",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-632019.jpg?v=1787868505",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-716363.jpg?v=1797755663",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-175280.jpg?v=1797756106",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-464935.jpg?v=1787868440",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-pink-white-zebra-6-843610.jpg?v=1787868446",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-slingback-heel-st-588692.jpg?v=1797755786",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-975972.jpg?v=1787868419",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-455855.jpg?v=1787868422",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/pucker-sf-st-232383.jpg?v=1787868495"
@@ -27226,12 +27742,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -28545,9 +29061,13 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-390978.jpg?v=1792025862",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-657057.jpg?v=1792025878",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-beige-zebra-6-481558.jpg?v=1790892951",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-248415.jpg?v=1797755934",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-713686.jpg?v=1790892921",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-117035.jpg?v=1790892965",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-642166.jpg?v=1790892935"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-642166.jpg?v=1790892935",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-511418.jpg?v=1797755825",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-272024.jpg?v=1797756019",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-781840.jpg?v=1797755609"
       ],
       "variants": [
         {
@@ -28562,9 +29082,13 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-390978.jpg?v=1792025862",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-657057.jpg?v=1792025878",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-beige-zebra-6-481558.jpg?v=1790892951",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-248415.jpg?v=1797755934",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-713686.jpg?v=1790892921",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-117035.jpg?v=1790892965",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-642166.jpg?v=1790892935"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-yyh-642166.jpg?v=1790892935",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-511418.jpg?v=1797755825",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-272024.jpg?v=1797756019",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/robyn-f2-heeled-mule-yyh-781840.jpg?v=1797755609"
           ],
           "category": "MULE",
           "productType": "Heeled Mule",
@@ -29135,8 +29659,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-white-black-spot-red-6-754798.jpg?v=1796792214",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-488754.jpg?v=1796792129",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-250038.jpg?v=1796792169",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-446520.jpg?v=1796792133",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-446520.jpg?v=1796792133"
       ],
       "variants": [
         {
@@ -29157,8 +29680,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-white-black-spot-red-6-754798.jpg?v=1796792214",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-488754.jpg?v=1796792129",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-250038.jpg?v=1796792169",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-446520.jpg?v=1796792133",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/scout-f-sneaker-dv-446520.jpg?v=1796792133"
           ],
           "category": "SNEAKER",
           "productType": "Sneaker",
@@ -29610,12 +30132,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -29644,12 +30166,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -30307,11 +30829,13 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-yyh-934252.jpg?v=1787688359",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-tan-suede-6-907236.jpg?v=1789000067",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-126708.jpg?v=1793751844",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-442363.jpg?v=1797756006",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-884181.jpg?v=1788999971",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-809621.jpg?v=1789000014",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-221752.jpg?v=1789000007",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-700158.jpg?v=1789000116",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-380590.jpg?v=1789000137"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-380590.jpg?v=1789000137",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-910985.jpg?v=1797756103"
       ],
       "variants": [
         {
@@ -30334,11 +30858,13 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-yyh-934252.jpg?v=1787688359",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-tan-suede-6-907236.jpg?v=1789000067",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-126708.jpg?v=1793751844",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-442363.jpg?v=1797756006",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-884181.jpg?v=1788999971",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-809621.jpg?v=1789000014",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-221752.jpg?v=1789000007",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-700158.jpg?v=1789000116",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-380590.jpg?v=1789000137"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-380590.jpg?v=1789000137",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/slay-knee-high-boot-yyh-910985.jpg?v=1797756103"
           ],
           "category": "BOOT",
           "productType": "Knee-High Boot",
@@ -30752,12 +31278,12 @@
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -32843,9 +33369,11 @@
       "category": "BOOT",
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-black-suede-6-561001.jpg?v=1787251594",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-197318.jpg?v=1797756075",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-612168.jpg?v=1787251660",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-151194.jpg?v=1787251737",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-678551.jpg?v=1787251757",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-570528.jpg?v=1797755773",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-676632.jpg?v=1791306583",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-122055.jpg?v=1791306590",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-703333.jpg?v=1791306608",
@@ -32864,9 +33392,11 @@
           "sku": "TAUNTING-005-6",
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-black-suede-6-561001.jpg?v=1787251594",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-197318.jpg?v=1797756075",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-612168.jpg?v=1787251660",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-151194.jpg?v=1787251737",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-st-678551.jpg?v=1787251757",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-570528.jpg?v=1797755773",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-676632.jpg?v=1791306583",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-122055.jpg?v=1791306590",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-knee-high-boot-st-703333.jpg?v=1791306608",
@@ -32878,6 +33408,50 @@
           ],
           "category": "BOOT",
           "productType": "Knee-High Boot",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "jeffrey-campbell--taunting-f",
+      "brand": "JEFFREY CAMPBELL",
+      "canonicalName": "Taunting F",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-black-brown-zebra-6-645051.jpg?v=1793219365",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-751289.jpg?v=1793219334",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-772333.jpg?v=1793219350",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-860924.jpg?v=1793219384",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-565314.jpg?v=1794971769",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-502941.jpg?v=1794971799",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-409990.jpg?v=1794971790",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-983387.jpg?v=1794971759"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://jeffreycampbellshoes.com/products/taunting-f",
+          "handle": "taunting-f",
+          "title": "TAUNTING-F",
+          "color": "TAUNTING-F",
+          "sku": "TAUNTING-F-179-6",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-black-brown-zebra-6-645051.jpg?v=1793219365",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-751289.jpg?v=1793219334",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-772333.jpg?v=1793219350",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-860924.jpg?v=1793219384",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-565314.jpg?v=1794971769",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-502941.jpg?v=1794971799",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-409990.jpg?v=1794971790",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/taunting-f-st-983387.jpg?v=1794971759"
+          ],
+          "category": "BOOT",
+          "productType": "",
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
@@ -34404,12 +34978,12 @@
           ],
           "category": "BOOT",
           "productType": "Mid-Calf Boot",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -34423,6 +34997,7 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-723355.jpg?v=1792453048",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-727309.jpg?v=1792453144",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-red-patent-red-6-309145.jpg?v=1792453179",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-heeled-sandal-st-284938.jpg?v=1797755669",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-239275.jpg?v=1792452996",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-941118.jpg?v=1792453255",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-992137.jpg?v=1792453041"
@@ -34440,6 +35015,7 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-723355.jpg?v=1792453048",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-727309.jpg?v=1792453144",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-red-patent-red-6-309145.jpg?v=1792453179",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-heeled-sandal-st-284938.jpg?v=1797755669",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-239275.jpg?v=1792452996",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-941118.jpg?v=1792453255",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/trauma-st-992137.jpg?v=1792453041"
@@ -34663,9 +35239,11 @@
       "category": "SANDAL",
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich.jpg?v=1770882192",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/triomphe-heeled-sandal-yyh-455587.jpg?v=1797755972",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich_hover.jpg?v=1770882192",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich_2.jpg?v=1770882192",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich_4.jpg?v=1770882192",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/triomphe-heeled-sandal-yyh-542607.jpg?v=1797756079",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Wine_Ostrich.jpg?v=1770882192",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Wine_Ostrich_2.jpg?v=1770882192",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Wine_Ostrich_3.jpg?v=1770882192",
@@ -34674,7 +35252,8 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/triomphe-heeled-sandal-yyh-773210.jpg?v=1770882192",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_hover.jpg?v=1770882192",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_2.jpg?v=1770882192",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_4.jpg?v=1770882192"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_4.jpg?v=1770882192",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773"
       ],
       "variants": [
         {
@@ -34685,9 +35264,11 @@
           "sku": "TRIOMPHE-255-6",
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich.jpg?v=1770882192",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/triomphe-heeled-sandal-yyh-455587.jpg?v=1797755972",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich_hover.jpg?v=1770882192",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich_2.jpg?v=1770882192",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Tan_Ostrich_4.jpg?v=1770882192",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/triomphe-heeled-sandal-yyh-542607.jpg?v=1797756079",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Wine_Ostrich.jpg?v=1770882192",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Wine_Ostrich_2.jpg?v=1770882192",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Wine_Ostrich_3.jpg?v=1770882192",
@@ -34696,7 +35277,8 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/triomphe-heeled-sandal-yyh-773210.jpg?v=1770882192",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_hover.jpg?v=1770882192",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_2.jpg?v=1770882192",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_4.jpg?v=1770882192"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/TRIOMPHE_Light_Brown_Ostrich_4.jpg?v=1770882192",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/PLACEHOLDER.jpg?v=1781652773"
           ],
           "category": "SANDAL",
           "productType": "Heeled Sandal",
@@ -35116,12 +35698,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
-      "isNew": false,
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -35336,12 +35918,12 @@
           ],
           "category": "PUMP",
           "productType": "Flat",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -35581,6 +36163,8 @@
         "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Brown_3.jpg?v=1774652040",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Brown_4.jpg?v=1774652040",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_1.jpg?v=1774652040",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/unleashed-platform-boot-yyh-149197.jpg?v=1797756135",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/unleashed-platform-boot-yyh-611646.jpg?v=1797755844",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_2.jpg?v=1774652040",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_3.jpg?v=1774652040",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_4.jpg?v=1774652040"
@@ -35604,6 +36188,8 @@
             "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Brown_3.jpg?v=1774652040",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Brown_4.jpg?v=1774652040",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_1.jpg?v=1774652040",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/unleashed-platform-boot-yyh-149197.jpg?v=1797756135",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/unleashed-platform-boot-yyh-611646.jpg?v=1797755844",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_2.jpg?v=1774652040",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_3.jpg?v=1774652040",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/UNLEASHED_Wine_4.jpg?v=1774652040"
@@ -36968,12 +37554,12 @@
           ],
           "category": "PUMP",
           "productType": "Pump",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -37267,9 +37853,12 @@
       "category": "SLINGBACK",
       "images": [
         "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-orange-metallic-lizard-6-968118.jpg?v=1790892968",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-slingback-heel-yyh-496212.jpg?v=1797755805",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-273017.jpg?v=1790892958",
         "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-752069.jpg?v=1790892932",
-        "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-527790.jpg?v=1790892984"
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-527790.jpg?v=1790892984",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-slingback-heel-yyh-988287.jpg?v=1797755642",
+        "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-slingback-heel-yyh-169384.jpg?v=1797755903"
       ],
       "variants": [
         {
@@ -37280,18 +37869,21 @@
           "sku": "YOU-WISH-895-6",
           "images": [
             "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-orange-metallic-lizard-6-968118.jpg?v=1790892968",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-slingback-heel-yyh-496212.jpg?v=1797755805",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-273017.jpg?v=1790892958",
             "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-752069.jpg?v=1790892932",
-            "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-527790.jpg?v=1790892984"
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-yyh-527790.jpg?v=1790892984",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-slingback-heel-yyh-988287.jpg?v=1797755642",
+            "https://cdn.shopify.com/s/files/1/1439/1602/files/you-wish-slingback-heel-yyh-169384.jpg?v=1797755903"
           ],
           "category": "SLINGBACK",
           "productType": "Slingback Heel",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -37528,6 +38120,7 @@
     "https://jeffreycampbellshoes.com/products/admission",
     "https://jeffreycampbellshoes.com/products/admission-1",
     "https://jeffreycampbellshoes.com/products/adorable",
+    "https://jeffreycampbellshoes.com/products/adornment",
     "https://jeffreycampbellshoes.com/products/adriatica",
     "https://jeffreycampbellshoes.com/products/advocate",
     "https://jeffreycampbellshoes.com/products/agent-1",
@@ -37546,6 +38139,7 @@
     "https://jeffreycampbellshoes.com/products/agent-st",
     "https://jeffreycampbellshoes.com/products/agent-st-2",
     "https://jeffreycampbellshoes.com/products/agent-v",
+    "https://jeffreycampbellshoes.com/products/agent-v-1",
     "https://jeffreycampbellshoes.com/products/alexis",
     "https://jeffreycampbellshoes.com/products/alinea",
     "https://jeffreycampbellshoes.com/products/allocate",
@@ -37615,6 +38209,7 @@
     "https://jeffreycampbellshoes.com/products/bellissima-1",
     "https://jeffreycampbellshoes.com/products/bergamot",
     "https://jeffreycampbellshoes.com/products/betrayal",
+    "https://jeffreycampbellshoes.com/products/betrayal-1",
     "https://jeffreycampbellshoes.com/products/betrayal-m",
     "https://jeffreycampbellshoes.com/products/betsan",
     "https://jeffreycampbellshoes.com/products/bienven-f",
@@ -37638,7 +38233,6 @@
     "https://jeffreycampbellshoes.com/products/bordeaux",
     "https://jeffreycampbellshoes.com/products/bordeaux-1",
     "https://jeffreycampbellshoes.com/products/botita",
-    "https://jeffreycampbellshoes.com/products/boxing-lo-1",
     "https://jeffreycampbellshoes.com/products/brackish",
     "https://jeffreycampbellshoes.com/products/bratty-k",
     "https://jeffreycampbellshoes.com/products/bratty-lo",
@@ -37751,6 +38345,7 @@
     "https://jeffreycampbellshoes.com/products/desolation",
     "https://jeffreycampbellshoes.com/products/destinee",
     "https://jeffreycampbellshoes.com/products/destinee-1",
+    "https://jeffreycampbellshoes.com/products/destinee-2",
     "https://jeffreycampbellshoes.com/products/diffuse",
     "https://jeffreycampbellshoes.com/products/doheny",
     "https://jeffreycampbellshoes.com/products/dollface",
@@ -37770,6 +38365,8 @@
     "https://jeffreycampbellshoes.com/products/elite-c-1",
     "https://jeffreycampbellshoes.com/products/eloquent",
     "https://jeffreycampbellshoes.com/products/eloquent-f",
+    "https://jeffreycampbellshoes.com/products/enchanting",
+    "https://jeffreycampbellshoes.com/products/enchanting-1",
     "https://jeffreycampbellshoes.com/products/escob",
     "https://jeffreycampbellshoes.com/products/escob-3",
     "https://jeffreycampbellshoes.com/products/esposa-j",
@@ -37811,7 +38408,6 @@
     "https://jeffreycampbellshoes.com/products/freeform",
     "https://jeffreycampbellshoes.com/products/freestyle",
     "https://jeffreycampbellshoes.com/products/fresa",
-    "https://jeffreycampbellshoes.com/products/fresa-copy",
     "https://jeffreycampbellshoes.com/products/fresa-bow",
     "https://jeffreycampbellshoes.com/products/fresa-f",
     "https://jeffreycampbellshoes.com/products/full-out",
@@ -37866,6 +38462,7 @@
     "https://jeffreycampbellshoes.com/products/shopaholic",
     "https://jeffreycampbellshoes.com/products/highlight",
     "https://jeffreycampbellshoes.com/products/highlight-copy-1",
+    "https://jeffreycampbellshoes.com/products/hildy-v",
     "https://jeffreycampbellshoes.com/products/hinted-1",
     "https://jeffreycampbellshoes.com/products/hints-3",
     "https://jeffreycampbellshoes.com/products/hokeypokey",
@@ -38001,9 +38598,12 @@
     "https://jeffreycampbellshoes.com/products/murmur",
     "https://jeffreycampbellshoes.com/products/mwah",
     "https://jeffreycampbellshoes.com/products/my-dear",
+    "https://jeffreycampbellshoes.com/products/mysterio-1",
     "https://jeffreycampbellshoes.com/products/nac-nac",
     "https://jeffreycampbellshoes.com/products/narrows",
     "https://jeffreycampbellshoes.com/products/nesting",
+    "https://jeffreycampbellshoes.com/products/new-order",
+    "https://jeffreycampbellshoes.com/products/new-order-1",
     "https://jeffreycampbellshoes.com/products/nicoise",
     "https://jeffreycampbellshoes.com/products/nicoise-copy-1",
     "https://jeffreycampbellshoes.com/products/night-tick",
@@ -38013,12 +38613,14 @@
     "https://jeffreycampbellshoes.com/products/nimora",
     "https://jeffreycampbellshoes.com/products/no-time",
     "https://jeffreycampbellshoes.com/products/nocturnal",
+    "https://jeffreycampbellshoes.com/products/notable-m",
     "https://jeffreycampbellshoes.com/products/nouvelle",
     "https://jeffreycampbellshoes.com/products/obliged",
     "https://jeffreycampbellshoes.com/products/observa",
     "https://jeffreycampbellshoes.com/products/observable",
     "https://jeffreycampbellshoes.com/products/obsess-st",
     "https://jeffreycampbellshoes.com/products/obsessed2",
+    "https://jeffreycampbellshoes.com/products/obsessive",
     "https://jeffreycampbellshoes.com/products/ecom6473",
     "https://jeffreycampbellshoes.com/products/oh-behave",
     "https://jeffreycampbellshoes.com/products/olafur",
@@ -38064,6 +38666,7 @@
     "https://jeffreycampbellshoes.com/products/phases-1",
     "https://jeffreycampbellshoes.com/products/phases-f",
     "https://jeffreycampbellshoes.com/products/pieds-nus",
+    "https://jeffreycampbellshoes.com/products/pigeon-msh",
     "https://jeffreycampbellshoes.com/products/pillowtalk",
     "https://jeffreycampbellshoes.com/products/pinacolada",
     "https://jeffreycampbellshoes.com/products/pipper",
@@ -38224,6 +38827,7 @@
     "https://jeffreycampbellshoes.com/products/tanked-4",
     "https://jeffreycampbellshoes.com/products/tanya-f",
     "https://jeffreycampbellshoes.com/products/taunting",
+    "https://jeffreycampbellshoes.com/products/taunting-f",
     "https://jeffreycampbellshoes.com/products/technical",
     "https://jeffreycampbellshoes.com/products/telegram",
     "https://jeffreycampbellshoes.com/products/tempers",

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T21:38:13.040Z",
+  "generatedAt": "2026-12-20T12:17:41.253Z",
   "digerCount": 409,
-  "totalFamilies": 22658,
+  "totalFamilies": 22824,
   "reasonCounts": {
     "MISSING_SOURCE_CATEGORY": 30,
-    "GENERIC_SOURCE_CATEGORY": 149,
+    "GENERIC_SOURCE_CATEGORY": 148,
     "CONFLICTING_SOURCE_CATEGORIES": 2,
-    "UNMAPPED_SOURCE_CATEGORY": 228,
+    "UNMAPPED_SOURCE_CATEGORY": 229,
     "NO_SAFE_FALLBACK": 0
   },
   "items": [
@@ -2789,10 +2789,12 @@
       "modelFamilyId": "zara--id-zara-14507710-unclassified-base",
       "brand": "ZARA",
       "sourceCategories": [
+        "FLATS",
+        "SHOES",
         "VIEW ALL"
       ],
       "primaryCategory": "UNCLASSIFIED",
-      "reason": "GENERIC_SOURCE_CATEGORY"
+      "reason": "UNMAPPED_SOURCE_CATEGORY"
     },
     {
       "modelFamilyId": "zara--id-zara-40226762-unclassified-base",
@@ -4016,7 +4018,7 @@
     },
     {
       "sourceCategory": "FLATS",
-      "count": 15,
+      "count": 16,
       "brands": [
         "PARIS TEXAS",
         "ZARA"
@@ -4307,17 +4309,17 @@
     }
   ],
   "visualCounts": {
-    "tumu": 22658,
-    "babet": 2203,
-    "loafer": 1673,
-    "topuklu": 3466,
-    "sandal": 6010,
-    "mule": 1834,
-    "bot-cizme": 4960,
-    "sneaker": 1745,
+    "tumu": 22824,
+    "babet": 2212,
+    "loafer": 1679,
+    "topuklu": 3476,
+    "sandal": 6132,
+    "mule": 1839,
+    "bot-cizme": 4970,
+    "sneaker": 1748,
     "espadril": 195,
     "oxford-derby": 48,
-    "clog": 115,
+    "clog": 116,
     "diger": 409
   }
 }

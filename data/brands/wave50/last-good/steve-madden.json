@@ -2,8 +2,8 @@
   "slug": "steve-madden",
   "brand": "STEVE MADDEN",
   "officialUrl": "https://www.stevemadden.com",
-  "snapshotId": "steve-madden:2026-12-17T15:53:48.740Z",
-  "collectedAt": "2026-12-17T15:53:48.740Z",
+  "snapshotId": "steve-madden:2026-12-20T09:00:25.536Z",
+  "collectedAt": "2026-12-20T09:00:25.536Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -13,18 +13,18 @@
     "/collections/womens-new-arrivals"
   ],
   "coverage": {
-    "sourceTotal": 1183,
-    "collected": 1183,
+    "sourceTotal": 1189,
+    "collected": 1189,
     "missing": 0,
     "coverage": 100,
-    "excluded": 1297,
+    "excluded": 1299,
     "paginationExhausted": true,
-    "galleryComplete": 1183,
+    "galleryComplete": 1189,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 235,
+  "newArrivalsFootwear": 239,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -7894,6 +7894,12 @@
       "canonicalName": "Daley",
       "category": "ANKLE_BOOT",
       "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER01.jpg?v=1790801991",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_DALEY_BLACK-LEATHER_01.jpg?v=1792678750",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER02.jpg?v=1790801991",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER05.jpg?v=1790801991",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER04.jpg?v=1790801991",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER03.jpg?v=1790801991",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER01.jpg?v=1790802006",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER02.jpg?v=1790802006",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER05.jpg?v=1790802006",
@@ -7901,6 +7907,26 @@
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_COGNAC-LEATHER03.jpg?v=1790802006"
       ],
       "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/daley-black-leather",
+          "handle": "daley-black-leather",
+          "title": "DALEY BLACK LEATHER",
+          "color": "BLACK LEATHER",
+          "sku": "DALEY",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER01.jpg?v=1790801991",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_DALEY_BLACK-LEATHER_01.jpg?v=1792678750",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER02.jpg?v=1790801991",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER05.jpg?v=1790801991",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER04.jpg?v=1790801991",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DALEY_BLACK-LEATHER03.jpg?v=1790801991"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Women's Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
         {
           "productUrl": "https://www.stevemadden.com/products/daley-cognac-leather",
           "handle": "daley-cognac-leather",
@@ -7922,7 +7948,7 @@
         }
       ],
       "isNew": false,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "steve-madden--danika",
@@ -10481,6 +10507,42 @@
       ],
       "isNew": true,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--drelia--drelia-mesh-bone",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Drelia",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_01.jpg?v=1797278242",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_02.jpg?v=1797278242",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_03.jpg?v=1797278242",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_04.jpg?v=1797278242",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_05.jpg?v=1797278241"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/drelia-mesh-bone",
+          "handle": "drelia-mesh-bone",
+          "title": "DRELIA BONE",
+          "color": "BONE",
+          "sku": "DRELIA-MESH",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_01.jpg?v=1797278242",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_02.jpg?v=1797278242",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_03.jpg?v=1797278242",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_04.jpg?v=1797278242",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_DRELIA-MESH_BONE-SUEDE_05.jpg?v=1797278241"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "steve-madden--drelia-spearmint",
@@ -28701,6 +28763,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "steve-madden--pruu",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Pruu",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_01.jpg?v=1797458101",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_02.jpg?v=1797458101",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_03.jpg?v=1797458101",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_04.jpg?v=1797458101",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_05.jpg?v=1797458101"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/pruu-black-leather",
+          "handle": "pruu-black-leather",
+          "title": "PRUU BLACK LEATHER",
+          "color": "BLACK LEATHER",
+          "sku": "PRUU",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_01.jpg?v=1797458101",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_02.jpg?v=1797458101",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_03.jpg?v=1797458101",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_04.jpg?v=1797458101",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_PRUU_BLACK-LEATHER_05.jpg?v=1797458101"
+          ],
+          "category": "LOAFER",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "steve-madden--pulse",
       "brand": "STEVE MADDEN",
       "canonicalName": "Pulse",
@@ -35647,6 +35745,42 @@
       "canonicalName": "Tango",
       "category": "PUMP",
       "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_01.jpg?v=1797438025",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_02.jpg?v=1797438025",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_03.jpg?v=1797438025",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_04.jpg?v=1797438025",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_05.jpg?v=1797438025"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/tango-denim-multi",
+          "handle": "tango-denim-multi",
+          "title": "TANGO DENIM MULTI",
+          "color": "DENIM MULTI",
+          "sku": "TANGO",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_01.jpg?v=1797438025",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_02.jpg?v=1797438025",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_03.jpg?v=1797438025",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_04.jpg?v=1797438025",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO_DENIM-MULTI_05.jpg?v=1797438025"
+          ],
+          "category": "PUMP",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--tango--tango-leopard-gold",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Tango",
+      "category": "PUMP",
+      "images": [
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO-TAMALA_LEOPARD-GOLD-LEOPARD_01.jpg?v=1792350917",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO-TAMALA_LEOPARD-GOLD-LEOPARD_02.jpg?v=1792350916",
         "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TANGO-TAMALA_LEOPARD-GOLD-LEOPARD_05.jpg?v=1792350916",
@@ -37514,6 +37648,80 @@
       ],
       "isNew": false,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "steve-madden--truce",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Truce",
+      "category": "ANKLE_BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_01.jpg?v=1785444409",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_02.jpg?v=1785444409",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_05.jpg?v=1785444409",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_04.jpg?v=1785444409",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_03.jpg?v=1785444409",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_TRUCE_TAN-LEATHER_01_ba503e75-69e7-4d6b-b8b7-249a2c0f0312.jpg?v=1792679584"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/truce-black-leather",
+          "handle": "truce-black-leather",
+          "title": "TRUCE BLACK LEATHER",
+          "color": "BLACK LEATHER",
+          "sku": "TRUCE",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_01.jpg?v=1785444409",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_02.jpg?v=1785444409",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_05.jpg?v=1785444409",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_04.jpg?v=1785444409",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRUCE_BLACK-LEATHER_03.jpg?v=1785444409",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_LEGSDOWN_TRUCE_TAN-LEATHER_01_ba503e75-69e7-4d6b-b8b7-249a2c0f0312.jpg?v=1792679584"
+          ],
+          "category": "ANKLE_BOOT",
+          "productType": "Women's Shoes",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "steve-madden--tryst-rhinestones",
+      "brand": "STEVE MADDEN",
+      "canonicalName": "Tryst Rhinestones",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_01.jpg?v=1797280756",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_02.jpg?v=1797280756",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_03.jpg?v=1797280756",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_04.jpg?v=1797280756",
+        "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_05.jpg?v=1797280756"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.stevemadden.com/products/tryst-r-denim-rhinestones",
+          "handle": "tryst-r-denim-rhinestones",
+          "title": "TRYST DENIM RHINESTONES",
+          "color": "DENIM RHINESTONES",
+          "sku": "TRYST-R",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_01.jpg?v=1797280756",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_02.jpg?v=1797280756",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_03.jpg?v=1797280756",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_04.jpg?v=1797280756",
+            "https://cdn.shopify.com/s/files/1/2170/8465/files/STEVEMADDEN_SHOES_TRYST_DENIM_05.jpg?v=1797280756"
+          ],
+          "category": "SANDAL",
+          "productType": "Women's Shoes",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "steve-madden--tulum-raffia",
@@ -39924,6 +40132,7 @@
     "https://www.stevemadden.com/products/cyntra-woven-champagne",
     "https://www.stevemadden.com/products/cyra-black-leather",
     "https://www.stevemadden.com/products/daciana-black-leather",
+    "https://www.stevemadden.com/products/daley-black-leather",
     "https://www.stevemadden.com/products/daley-cognac-leather",
     "https://www.stevemadden.com/products/danika-cognac-leather",
     "https://www.stevemadden.com/products/darelis-black-box",
@@ -39997,6 +40206,7 @@
     "https://www.stevemadden.com/products/drazer-tortoise",
     "https://www.stevemadden.com/products/drazer-white",
     "https://www.stevemadden.com/products/drelia-blush",
+    "https://www.stevemadden.com/products/drelia-mesh-bone",
     "https://www.stevemadden.com/products/drelia-brown",
     "https://www.stevemadden.com/products/drelia-gold",
     "https://www.stevemadden.com/products/drelia-pink",
@@ -40552,6 +40762,7 @@
     "https://www.stevemadden.com/products/provoque-red",
     "https://www.stevemadden.com/products/prowler-black-black",
     "https://www.stevemadden.com/products/prowler-w-black-black",
+    "https://www.stevemadden.com/products/pruu-black-leather",
     "https://www.stevemadden.com/products/pulse-black-white",
     "https://www.stevemadden.com/products/pulse-bone",
     "https://www.stevemadden.com/products/pulse-white-red",
@@ -40766,6 +40977,7 @@
     "https://www.stevemadden.com/products/taki-taupe-suede",
     "https://www.stevemadden.com/products/talia-brown-suede",
     "https://www.stevemadden.com/products/talis-black-leather",
+    "https://www.stevemadden.com/products/tango-denim-multi",
     "https://www.stevemadden.com/products/tango-leopard-gold",
     "https://www.stevemadden.com/products/tarina-gold-leather",
     "https://www.stevemadden.com/products/tarina-taupe-suede",
@@ -40822,6 +41034,8 @@
     "https://www.stevemadden.com/products/trippy-cr-natural",
     "https://www.stevemadden.com/products/trixx-black-leather",
     "https://www.stevemadden.com/products/trixx-cognac-leather",
+    "https://www.stevemadden.com/products/truce-black-leather",
+    "https://www.stevemadden.com/products/tryst-r-denim-rhinestones",
     "https://www.stevemadden.com/products/tulum-bone-raffia",
     "https://www.stevemadden.com/products/tulum-brown-raffia",
     "https://www.stevemadden.com/products/tulum-raffia-multi",
