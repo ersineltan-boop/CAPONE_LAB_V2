@@ -1,17 +1,81 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T21:38:37.884Z",
+  "generatedAt": "2026-12-20T12:18:01.000Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 95,
     "activeBrandsAfter": 95,
-    "attempted": 0,
+    "attempted": 3,
     "activated": 0,
     "partial": 0,
-    "blocked": 0,
+    "blocked": 3,
     "customAdapterRequired": 0,
     "failed": 0,
     "storageStatus": "ok"
   },
-  "attempts": []
+  "attempts": [
+    {
+      "brand": "SAINT LAURENT",
+      "slug": "saint-laurent",
+      "attemptedAt": "2026-12-20T12:18:01.000Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 7,
+        "levelShoes": 27
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "GUCCI",
+      "slug": "gucci",
+      "attemptedAt": "2026-12-20T12:18:01.000Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "marketplaceCoverage": {
+        "farfetch": 2,
+        "levelShoes": 29
+      },
+      "activationDecision": "blocked",
+      "notes": "Probe threw; recorded as blocked and continuing"
+    },
+    {
+      "brand": "ROGER VIVIER",
+      "slug": "roger-vivier",
+      "attemptedAt": "2026-12-20T12:18:01.000Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 5,
+        "levelShoes": 21
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    }
+  ]
 }

@@ -2,8 +2,8 @@
   "slug": "pavement",
   "brand": "PAVEMENT",
   "officialUrl": "https://pavement-official.com",
-  "snapshotId": "pavement:2026-12-17T15:53:48.740Z",
-  "collectedAt": "2026-12-17T15:53:48.740Z",
+  "snapshotId": "pavement:2026-12-20T09:00:25.536Z",
+  "collectedAt": "2026-12-20T09:00:25.536Z",
   "catalogPaths": [
     "/collections/flats",
     "/collections/biker-boots",
@@ -35,7 +35,7 @@
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 65,
+  "newArrivalsFootwear": 66,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -2186,66 +2186,6 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "pavement--panord",
-      "brand": "PAVEMENT",
-      "canonicalName": "Panord",
-      "category": "BOOT",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067.jpg?v=1789376815",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-1.jpg?v=1789376815",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-2.jpg?v=1789376815",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-3.jpg?v=1789376815",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-4.jpg?v=1789376815",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020.jpg?v=1786110041",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-1.jpg?v=1786110042",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-2.jpg?v=1786110041",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-3.jpg?v=1786110041",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-4.jpg?v=1786110042"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://pavement-official.com/products/panord-boots-brown",
-          "handle": "panord-boots-brown",
-          "title": "PANord - Brown",
-          "color": "Brown",
-          "sku": "25547\\067\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067.jpg?v=1789376815",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-1.jpg?v=1789376815",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-2.jpg?v=1789376815",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-3.jpg?v=1789376815",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Brown_067-4.jpg?v=1789376815"
-          ],
-          "category": "BOOT",
-          "productType": "Boots",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        },
-        {
-          "productUrl": "https://pavement-official.com/products/panord-boots-black",
-          "handle": "panord-boots-black",
-          "title": "PANord - Black",
-          "color": "Black",
-          "sku": "25547\\020\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020.jpg?v=1786110041",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-1.jpg?v=1786110042",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-2.jpg?v=1786110041",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-3.jpg?v=1786110041",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-4.jpg?v=1786110042"
-          ],
-          "category": "BOOT",
-          "productType": "Boots",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "handle-family"
-    },
-    {
       "modelFamilyId": "pavement--jenny",
       "brand": "PAVEMENT",
       "canonicalName": "Jenny",
@@ -2543,6 +2483,42 @@
         }
       ],
       "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "pavement--panord",
+      "brand": "PAVEMENT",
+      "canonicalName": "Panord",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020.jpg?v=1786110041",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-1.jpg?v=1786110042",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-2.jpg?v=1786110041",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-3.jpg?v=1786110041",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-4.jpg?v=1786110042"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://pavement-official.com/products/panord-boots-black",
+          "handle": "panord-boots-black",
+          "title": "PANord - Black",
+          "color": "Black",
+          "sku": "25547\\020\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020.jpg?v=1786110041",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-1.jpg?v=1786110042",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-2.jpg?v=1786110041",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-3.jpg?v=1786110041",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PANord-Boots-25547-Black_020-4.jpg?v=1786110042"
+          ],
+          "category": "BOOT",
+          "productType": "Boots",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -4694,6 +4670,66 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "pavement--pafine",
+      "brand": "PAVEMENT",
+      "canonicalName": "Pafine",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020.jpg?v=1786109996",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-1.jpg?v=1786109996",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-2.jpg?v=1786109997",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-3.jpg?v=1786109997",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-4.jpg?v=1786109997",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067.jpg?v=1788247777",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-1.jpg?v=1788247777",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-2.jpg?v=1788247777",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-3.jpg?v=1788247777",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-4.jpg?v=1788247777"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://pavement-official.com/products/pafine-loafers-black",
+          "handle": "pafine-loafers-black",
+          "title": "PAFine - Black",
+          "color": "Black",
+          "sku": "25597\\020\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020.jpg?v=1786109996",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-1.jpg?v=1786109996",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-2.jpg?v=1786109997",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-3.jpg?v=1786109997",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-4.jpg?v=1786109997"
+          ],
+          "category": "LOAFER",
+          "productType": "Loafers",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://pavement-official.com/products/pafine-loafers-brown",
+          "handle": "pafine-loafers-brown",
+          "title": "PAFine - Brown",
+          "color": "Brown",
+          "sku": "25597\\067\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067.jpg?v=1788247777",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-1.jpg?v=1788247777",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-2.jpg?v=1788247777",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-3.jpg?v=1788247777",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-4.jpg?v=1788247777"
+          ],
+          "category": "LOAFER",
+          "productType": "Loafers",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "pavement--pahelios--helios-loafers-black",
       "brand": "PAVEMENT",
       "canonicalName": "Pahelios",
@@ -4848,66 +4884,6 @@
       ],
       "isNew": false,
       "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "pavement--pafine",
-      "brand": "PAVEMENT",
-      "canonicalName": "Pafine",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020.jpg?v=1786109996",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-1.jpg?v=1786109996",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-2.jpg?v=1786109997",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-3.jpg?v=1786109997",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-4.jpg?v=1786109997",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067.jpg?v=1788247777",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-1.jpg?v=1788247777",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-2.jpg?v=1788247777",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-3.jpg?v=1788247777",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-4.jpg?v=1788247777"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://pavement-official.com/products/pafine-loafers-black",
-          "handle": "pafine-loafers-black",
-          "title": "PAFine - Black",
-          "color": "Black",
-          "sku": "25597\\020\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020.jpg?v=1786109996",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-1.jpg?v=1786109996",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-2.jpg?v=1786109997",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-3.jpg?v=1786109997",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Black_020-4.jpg?v=1786109997"
-          ],
-          "category": "LOAFER",
-          "productType": "Loafers",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        },
-        {
-          "productUrl": "https://pavement-official.com/products/pafine-loafers-brown",
-          "handle": "pafine-loafers-brown",
-          "title": "PAFine - Brown",
-          "color": "Brown",
-          "sku": "25597\\067\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067.jpg?v=1788247777",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-1.jpg?v=1788247777",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-2.jpg?v=1788247777",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-3.jpg?v=1788247777",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAFine-Loafers-25597-Brown_067-4.jpg?v=1788247777"
-          ],
-          "category": "LOAFER",
-          "productType": "Loafers",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "pavement--pashelly",
@@ -5306,6 +5282,78 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "pavement--pamagda--marin-loafers-taupe-suede-1",
+      "brand": "PAVEMENT",
+      "canonicalName": "Pamagda",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174.jpg?v=1796648944",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-1.jpg?v=1796648944",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-2.jpg?v=1796648945",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-3.jpg?v=1796648945",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-4.jpg?v=1796648945"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://pavement-official.com/products/marin-loafers-taupe-suede-1",
+          "handle": "marin-loafers-taupe-suede-1",
+          "title": "PAMagda - Taupe suede",
+          "color": "Taupe suede",
+          "sku": "24416\\174\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174.jpg?v=1796648944",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-1.jpg?v=1796648944",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-2.jpg?v=1796648945",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-3.jpg?v=1796648945",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-4.jpg?v=1796648945"
+          ],
+          "category": "LOAFER",
+          "productType": "Loafers",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "pavement--pamarin-lace--marin-lace-loafers-brown-blue",
+      "brand": "PAVEMENT",
+      "canonicalName": "Pamarin Lace",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799.jpg?v=1796218549",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-1.jpg?v=1796218549",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-2.jpg?v=1796218549",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-3.jpg?v=1796218548",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-4.jpg?v=1796218549"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://pavement-official.com/products/marin-lace-loafers-brown-blue",
+          "handle": "marin-lace-loafers-brown-blue",
+          "title": "PAMarin Lace - Brown /blue",
+          "color": "Brown /blue",
+          "sku": "24128-2\\799\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799.jpg?v=1796218549",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-1.jpg?v=1796218549",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-2.jpg?v=1796218549",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-3.jpg?v=1796218548",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-4.jpg?v=1796218549"
+          ],
+          "category": "LOAFER",
+          "productType": "Loafers",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "pavement--pamarin--pamarin-loafers-navy-suede",
       "brand": "PAVEMENT",
       "canonicalName": "Pamarin",
@@ -5450,6 +5498,42 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "pavement--paellis",
+      "brand": "PAVEMENT",
+      "canonicalName": "Paellis",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020.jpg?v=1797580924",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-1.jpg?v=1797580924",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-2.jpg?v=1797580924",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-3.jpg?v=1797580924",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-4.jpg?v=1797580924"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://pavement-official.com/products/paellis-loafers-black",
+          "handle": "paellis-loafers-black",
+          "title": "PAEllis - Black",
+          "color": "Black",
+          "sku": "26070\\020\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020.jpg?v=1797580924",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-1.jpg?v=1797580924",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-2.jpg?v=1797580924",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-3.jpg?v=1797580924",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAEllis-Loafers-26070-Black_020-4.jpg?v=1797580924"
+          ],
+          "category": "LOAFER",
+          "productType": "Loafers",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "pavement--pamarin-lace-peru",
       "brand": "PAVEMENT",
       "canonicalName": "Pamarin Lace Peru",
@@ -5580,78 +5664,6 @@
       ],
       "isNew": true,
       "groupingReason": "handle-family"
-    },
-    {
-      "modelFamilyId": "pavement--pamagda--marin-loafers-taupe-suede-1",
-      "brand": "PAVEMENT",
-      "canonicalName": "Pamagda",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174.jpg?v=1796648944",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-1.jpg?v=1796648944",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-2.jpg?v=1796648945",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-3.jpg?v=1796648945",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-4.jpg?v=1796648945"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://pavement-official.com/products/marin-loafers-taupe-suede-1",
-          "handle": "marin-loafers-taupe-suede-1",
-          "title": "PAMagda - Taupe suede",
-          "color": "Taupe suede",
-          "sku": "24416\\174\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174.jpg?v=1796648944",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-1.jpg?v=1796648944",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-2.jpg?v=1796648945",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-3.jpg?v=1796648945",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMagda-Loafers-24416-Taupe_suede_174-4.jpg?v=1796648945"
-          ],
-          "category": "LOAFER",
-          "productType": "Loafers",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "pavement--pamarin-lace--marin-lace-loafers-brown-blue",
-      "brand": "PAVEMENT",
-      "canonicalName": "Pamarin Lace",
-      "category": "LOAFER",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799.jpg?v=1796218549",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-1.jpg?v=1796218549",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-2.jpg?v=1796218549",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-3.jpg?v=1796218548",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-4.jpg?v=1796218549"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://pavement-official.com/products/marin-lace-loafers-brown-blue",
-          "handle": "marin-lace-loafers-brown-blue",
-          "title": "PAMarin Lace - Brown /blue",
-          "color": "Brown /blue",
-          "sku": "24128-2\\799\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799.jpg?v=1796218549",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-1.jpg?v=1796218549",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-2.jpg?v=1796218549",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-3.jpg?v=1796218548",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAMarin_Lace-Loafers-24128-2-Brown_blue_799-4.jpg?v=1796218549"
-          ],
-          "category": "LOAFER",
-          "productType": "Loafers",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "pavement--paelmira-tassel-polido",
@@ -6314,42 +6326,6 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "pavement--payasma",
-      "brand": "PAVEMENT",
-      "canonicalName": "Payasma",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347.jpg?v=1794554946",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-1.jpg?v=1794554946",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-2.jpg?v=1794554946",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-3.jpg?v=1794554946",
-        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-4.jpg?v=1794554946"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://pavement-official.com/products/payasma-loafers-brown-suede",
-          "handle": "payasma-loafers-brown-suede",
-          "title": "PAYasma - Brown suede",
-          "color": "Brown suede",
-          "sku": "25228\\347\\36",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347.jpg?v=1794554946",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-1.jpg?v=1794554946",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-2.jpg?v=1794554946",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-3.jpg?v=1794554946",
-            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-4.jpg?v=1794554946"
-          ],
-          "category": "MULE",
-          "productType": "Mules",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
-        }
-      ],
-      "isNew": true,
-      "groupingReason": "single-product"
-    },
-    {
       "modelFamilyId": "pavement--payasma-lace",
       "brand": "PAVEMENT",
       "canonicalName": "Payasma Lace",
@@ -6374,6 +6350,42 @@
             "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma_Lace-Mules-25228-1-Brown_suede_347-2.png?v=1793267751",
             "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma_Lace-Mules-25228-1-Brown_suede_347-3.jpg?v=1793267519",
             "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma_Lace-Mules-25228-1-Brown_suede_347-4.png?v=1793267751"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "pavement--payasma",
+      "brand": "PAVEMENT",
+      "canonicalName": "Payasma",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347.jpg?v=1794554946",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-1.jpg?v=1794554946",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-2.jpg?v=1794554946",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-3.jpg?v=1794554946",
+        "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-4.jpg?v=1794554946"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://pavement-official.com/products/payasma-loafers-brown-suede",
+          "handle": "payasma-loafers-brown-suede",
+          "title": "PAYasma - Brown suede",
+          "color": "Brown suede",
+          "sku": "25228\\347\\36",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347.jpg?v=1794554946",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-1.jpg?v=1794554946",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-2.jpg?v=1794554946",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-3.jpg?v=1794554946",
+            "https://cdn.shopify.com/s/files/1/1934/2925/files/PAYasma-Mules-25228-Brown_suede_347-4.jpg?v=1794554946"
           ],
           "category": "MULE",
           "productType": "Mules",
@@ -7667,7 +7679,6 @@
     "https://pavement-official.com/products/paalmira-croco-boots-black",
     "https://pavement-official.com/products/pa-tanja-boots-tan-white",
     "https://pavement-official.com/products/paisla-boots-brown-suede",
-    "https://pavement-official.com/products/panord-boots-brown",
     "https://pavement-official.com/products/pinja-boots-brown-suede",
     "https://pavement-official.com/products/pamyrna-boots-black",
     "https://pavement-official.com/products/paisla-boots-black",
@@ -7747,10 +7758,10 @@
     "https://pavement-official.com/products/pahelios-loafers-brown",
     "https://pavement-official.com/products/svea-structure-loafers-brown",
     "https://pavement-official.com/products/elmira-suede-loafers-tan-suede",
+    "https://pavement-official.com/products/pafine-loafers-black",
     "https://pavement-official.com/products/helios-loafers-black",
     "https://pavement-official.com/products/keisa-loafers-tan-suede",
     "https://pavement-official.com/products/cantina-loafers-black-gold",
-    "https://pavement-official.com/products/pafine-loafers-black",
     "https://pavement-official.com/products/shelly-loafers-tan",
     "https://pavement-official.com/products/palilja-loafers-black",
     "https://pavement-official.com/products/helios-loafers-brown",
@@ -7762,6 +7773,8 @@
     "https://pavement-official.com/products/lavita-loafers-tan",
     "https://pavement-official.com/products/inga-loafers-brown-black",
     "https://pavement-official.com/products/soley-loafers-brown-matte",
+    "https://pavement-official.com/products/marin-loafers-taupe-suede-1",
+    "https://pavement-official.com/products/marin-lace-loafers-brown-blue",
     "https://pavement-official.com/products/pamarin-loafers-navy-suede",
     "https://pavement-official.com/products/shelly-nappa-loafers-black",
     "https://pavement-official.com/products/paalvina-suede-loafers-taupe-oil",
@@ -7770,12 +7783,11 @@
     "https://pavement-official.com/products/pacassie-pony-loafers-black-pony",
     "https://pavement-official.com/products/palilja-loafers-brown",
     "https://pavement-official.com/products/shelly-loafers-dark-grey",
+    "https://pavement-official.com/products/paellis-loafers-black",
     "https://pavement-official.com/products/pamarin-lace-loafers-peru-red-suede",
     "https://pavement-official.com/products/pamarin-lace-loafers-dust-yellow-suede776",
     "https://pavement-official.com/products/paelmira-croco-loafers-black",
-    "https://pavement-official.com/products/marin-loafers-taupe-suede-1",
     "https://pavement-official.com/products/pamarin-lace-loafers-light-rose",
-    "https://pavement-official.com/products/marin-lace-loafers-brown-blue",
     "https://pavement-official.com/products/jamila-loafers-brown",
     "https://pavement-official.com/products/pamyrian-loafers-black",
     "https://pavement-official.com/products/paelmira-tassel-loafers-black-polido",
@@ -7802,8 +7814,8 @@
     "https://pavement-official.com/products/mandy-1-long-boots-brown",
     "https://pavement-official.com/products/eline-long-boots-black",
     "https://pavement-official.com/products/finka-long-boots-black-suede",
-    "https://pavement-official.com/products/payasma-loafers-brown-suede",
     "https://pavement-official.com/products/payasma-lace-loafers-brown-suede",
+    "https://pavement-official.com/products/payasma-loafers-brown-suede",
     "https://pavement-official.com/products/payasma-denim-lace-loafers-denim",
     "https://pavement-official.com/products/paelmira-mule-loafers-black",
     "https://pavement-official.com/products/paeja-loafers-taupe-suede",

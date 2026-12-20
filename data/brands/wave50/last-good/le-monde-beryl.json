@@ -2,8 +2,8 @@
   "slug": "le-monde-beryl",
   "brand": "LE MONDE BERYL",
   "officialUrl": "https://lemondeberyl.com",
-  "snapshotId": "le-monde-beryl:2026-12-17T15:53:48.740Z",
-  "collectedAt": "2026-12-17T15:53:48.740Z",
+  "snapshotId": "le-monde-beryl:2026-12-20T09:00:25.536Z",
+  "collectedAt": "2026-12-20T09:00:25.536Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,13 +11,13 @@
     "/collections/newarrivals"
   ],
   "coverage": {
-    "sourceTotal": 268,
-    "collected": 268,
+    "sourceTotal": 269,
+    "collected": 269,
     "missing": 0,
     "coverage": 100,
-    "excluded": 31,
+    "excluded": 30,
     "paginationExhausted": true,
-    "galleryComplete": 268,
+    "galleryComplete": 269,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
@@ -1687,6 +1687,40 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "le-monde-beryl--babouche-slingback",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Babouche Slingback",
+      "category": "SLINGBACK",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-01.jpg?v=1789718820",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-02.jpg?v=1789718820",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-03.jpg?v=1789718820",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-04.jpg?v=1789718820"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/babouche-sling-back-dark-brown-leather",
+          "handle": "babouche-sling-back-dark-brown-leather",
+          "title": "Babouche Slingback / Dark Brown Leather",
+          "color": "Dark Brown Leather",
+          "sku": "BKS-LEA-DBR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-01.jpg?v=1789718820",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-02.jpg?v=1789718820",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-03.jpg?v=1789718820",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-LEA-DBR-04.jpg?v=1789718820"
+          ],
+          "category": "SLINGBACK",
+          "productType": "Heels",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "le-monde-beryl--claudia-slipper-anthracite",
       "brand": "LE MONDE BERYL",
       "canonicalName": "Claudia Slipper Anthracite",
@@ -3303,11 +3337,11 @@
           "category": "BOOT",
           "productType": "Boots",
           "inNewArrivals": false,
-          "isNew": true,
-          "newnessEvidence": "SOURCE_BADGE"
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -8657,6 +8691,7 @@
     "https://lemondeberyl.com/products/babouche-kitten-heel-black-satin-crystal",
     "https://lemondeberyl.com/products/babouche-kitten-heel-plum-leather",
     "https://lemondeberyl.com/products/babouche-sling-back-black-leather-ostrich-effect",
+    "https://lemondeberyl.com/products/babouche-sling-back-dark-brown-leather",
     "https://lemondeberyl.com/products/ballet-claudia-slipper-anthracite-suede",
     "https://lemondeberyl.com/products/ballet-claudia-slipper-ash-velvet",
     "https://lemondeberyl.com/products/ballet-claudia-slipper-black-leather",

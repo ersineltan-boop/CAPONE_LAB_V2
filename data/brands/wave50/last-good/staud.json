@@ -2,8 +2,8 @@
   "slug": "staud",
   "brand": "STAUD",
   "officialUrl": "https://staud.clothing",
-  "snapshotId": "staud:2026-12-12T15:30:14.345Z",
-  "collectedAt": "2026-12-12T15:30:14.345Z",
+  "snapshotId": "staud:2026-12-20T09:00:25.536Z",
+  "collectedAt": "2026-12-20T09:00:25.536Z",
   "catalogPaths": [
     "/collections/shoes",
     "/collections/sale-shoes"
@@ -12,18 +12,18 @@
     "/collections/new-in"
   ],
   "coverage": {
-    "sourceTotal": 274,
-    "collected": 274,
+    "sourceTotal": 276,
+    "collected": 276,
     "missing": 0,
     "coverage": 100,
     "excluded": 0,
     "paginationExhausted": true,
-    "galleryComplete": 274,
+    "galleryComplete": 276,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 109,
+  "newArrivalsFootwear": 112,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -2643,9 +2643,9 @@
           ],
           "category": "SANDAL",
           "productType": "SHOES",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         },
         {
           "productUrl": "https://staud.clothing/products/freja-kitten-heel-black",
@@ -6778,6 +6778,86 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "staud--brigitte-high-wedge-still-life",
+      "brand": "STAUD",
+      "canonicalName": "Brigitte High Wedge Still Life",
+      "category": "WEDGE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_1.jpg?v=1792457926",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_retouch_nail_0435_web.jpg?v=1790803822",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_0400_web_82952b20-da5b-43b9-8003-5f70ce74e6fe.jpg?v=1790816213",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_0374_web_c3cbf4e5-ed83-4431-a9d3-a0a885bb5560.jpg?v=1790816283",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_retouch_nail_0429_web.jpg?v=1790803958",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_2.jpg?v=1792456612",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_3.jpg?v=1792458027",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_4.jpg?v=1792457138",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_5.jpg?v=1792457000"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://staud.clothing/products/brigitte-high-wedge-still-life",
+          "handle": "brigitte-high-wedge-still-life",
+          "title": "Brigitte High Wedge | Still Life",
+          "color": "STILL LIFE",
+          "sku": "F27R8006GB-STLI-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_1.jpg?v=1792457926",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_retouch_nail_0435_web.jpg?v=1790803822",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_0400_web_82952b20-da5b-43b9-8003-5f70ce74e6fe.jpg?v=1790816213",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_0374_web_c3cbf4e5-ed83-4431-a9d3-a0a885bb5560.jpg?v=1790816283",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_retouch_nail_0429_web.jpg?v=1790803958",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_2.jpg?v=1792456612",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_3.jpg?v=1792458027",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_4.jpg?v=1792457138",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R8006GB-STLI-36_5.jpg?v=1792457000"
+          ],
+          "category": "WEDGE",
+          "productType": "SHOES",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "staud--tove-sandal-still-life",
+      "brand": "STAUD",
+      "canonicalName": "Tove Sandal Still Life",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_1.jpg?v=1792457888",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_2.jpg?v=1792456385",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_3.jpg?v=1792457161",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_4.jpg?v=1792458241",
+        "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_5.jpg?v=1792457589"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://staud.clothing/products/tove-sandal-still-life",
+          "handle": "tove-sandal-still-life",
+          "title": "Tove Sandal | Still Life",
+          "color": "STILL LIFE",
+          "sku": "F27R4030BA-STLI-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_1.jpg?v=1792457888",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_2.jpg?v=1792456385",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_3.jpg?v=1792457161",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_4.jpg?v=1792458241",
+            "https://cdn.shopify.com/s/files/1/1689/2633/files/F27R4030BA-STLI-36_5.jpg?v=1792457589"
+          ],
+          "category": "SANDAL",
+          "productType": "SHOES",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "staud--freja-kitten-heel-wood-beads",
       "brand": "STAUD",
       "canonicalName": "Freja Kitten Heel Wood Beads",
@@ -10416,6 +10496,8 @@
     "https://staud.clothing/products/joanna-kitten-heel-mule-black",
     "https://staud.clothing/products/aurora-slingback-pearl",
     "https://staud.clothing/products/miles-zip-ankle-boot-espresso-1",
+    "https://staud.clothing/products/brigitte-high-wedge-still-life",
+    "https://staud.clothing/products/tove-sandal-still-life",
     "https://staud.clothing/products/freja-thong-kitten-heel-wood-beads",
     "https://staud.clothing/products/freja-thong-wood-beads",
     "https://staud.clothing/products/carrie-mule-espresso-citron",

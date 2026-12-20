@@ -1,7 +1,7 @@
 {
-  "runStartedAt": "2026-12-17T21:04:17.556Z",
-  "runFinishedAt": "2026-12-17T21:37:44.379Z",
-  "totalProducts": 25187,
+  "runStartedAt": "2026-12-20T11:21:42.816Z",
+  "runFinishedAt": "2026-12-20T11:54:40.606Z",
+  "totalProducts": 25827,
   "sources": [
     {
       "source": "CHRISTEN",
@@ -47,8 +47,8 @@
       ],
       "sourceReportedProductCount": 134,
       "brandId": "christen",
-      "checkedAt": "2026-12-17T19:43:40.094Z",
-      "verifiedAt": "2026-12-17T19:43:40.094Z"
+      "checkedAt": "2026-12-20T09:56:55.542Z",
+      "verifiedAt": "2026-12-20T09:56:55.542Z"
     },
     {
       "source": "JIL SANDER",
@@ -79,7 +79,7 @@
       ],
       "sourceReportedProductCount": null,
       "brandId": "jil-sander",
-      "checkedAt": "2026-12-17T19:43:40.094Z"
+      "checkedAt": "2026-12-20T09:56:55.542Z"
     },
     {
       "source": "COPERNI",
@@ -110,7 +110,7 @@
       ],
       "sourceReportedProductCount": null,
       "brandId": "coperni",
-      "checkedAt": "2026-12-17T19:43:40.094Z"
+      "checkedAt": "2026-12-20T09:56:55.542Z"
     },
     {
       "source": "DRIES VAN NOTEN",
@@ -132,14 +132,14 @@
       "paginationExhausted": true,
       "sourceReportedProductCount": 63,
       "brandId": "dries-van-noten",
-      "checkedAt": "2026-12-17T19:43:40.094Z",
-      "verifiedAt": "2026-12-17T19:43:40.094Z"
+      "checkedAt": "2026-12-20T09:56:55.542Z",
+      "verifiedAt": "2026-12-20T09:56:55.542Z"
     },
     {
       "source": "PROENZA SCHOULER",
       "status": "success",
       "method": "shopify",
-      "discoveredProductLinks": 258,
+      "discoveredProductLinks": 255,
       "parsedProducts": 193,
       "productsWithImages": 193,
       "productsWithMaterial": 184,
@@ -177,8 +177,8 @@
         "/collections/sorel-mules",
         "/collections/sale-shoes"
       ],
-      "rawProductUrlsDiscovered": 258,
-      "duplicateCount": 65,
+      "rawProductUrlsDiscovered": 255,
+      "duplicateCount": 62,
       "pagesTraversed": 28,
       "paginationExhausted": true,
       "collectionsCrawled": [
@@ -215,8 +215,8 @@
       ],
       "sourceReportedProductCount": 429,
       "brandId": "proenza-schouler",
-      "checkedAt": "2026-12-17T19:43:40.094Z",
-      "verifiedAt": "2026-12-17T19:43:40.094Z"
+      "checkedAt": "2026-12-20T09:56:55.542Z",
+      "verifiedAt": "2026-12-20T09:56:55.542Z"
     },
     {
       "source": "CECILIE BAHNSEN",
@@ -244,8 +244,8 @@
       ],
       "sourceReportedProductCount": 17,
       "brandId": "cecilie-bahnsen",
-      "checkedAt": "2026-12-17T19:54:31.238Z",
-      "verifiedAt": "2026-12-17T19:54:31.238Z"
+      "checkedAt": "2026-12-20T10:02:53.116Z",
+      "verifiedAt": "2026-12-20T10:02:53.116Z"
     },
     {
       "source": "SIMONE ROCHA",
@@ -273,17 +273,17 @@
       ],
       "sourceReportedProductCount": 28,
       "brandId": "simone-rocha",
-      "checkedAt": "2026-12-17T19:54:31.238Z",
-      "verifiedAt": "2026-12-17T19:54:31.238Z"
+      "checkedAt": "2026-12-20T10:02:53.116Z",
+      "verifiedAt": "2026-12-20T10:02:53.116Z"
     },
     {
       "source": "JW ANDERSON",
       "status": "partial",
       "method": "shopify",
-      "discoveredProductLinks": 85,
-      "parsedProducts": 79,
-      "productsWithImages": 79,
-      "productsWithMaterial": 36,
+      "discoveredProductLinks": 89,
+      "parsedProducts": 83,
+      "productsWithImages": 83,
+      "productsWithMaterial": 37,
       "errors": [
         "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-boot-in-chestnut",
         "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-boot-in-military-green",
@@ -291,7 +291,7 @@
         "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-in-military-green",
         "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-in-chestnut",
         "JW_ANDERSON_NON_WOMENS_FOOTWEAR:jw-anderson-x-ugg-loafer-in-tangerine",
-        "JW_ANDERSON_STOREFRONT_MISMATCH:79/85/85"
+        "JW_ANDERSON_STOREFRONT_MISMATCH:83/89/89"
       ],
       "hitLegacyCap": false,
       "footwearRoots": [
@@ -302,9 +302,9 @@
       "collectionsCrawled": [
         "/collections/womens-shoes"
       ],
-      "sourceReportedProductCount": 85,
+      "sourceReportedProductCount": 89,
       "brandId": "jw-anderson",
-      "checkedAt": "2026-12-17T19:54:31.238Z"
+      "checkedAt": "2026-12-20T10:02:53.116Z"
     },
     {
       "source": "SERGIO ROSSI",
@@ -364,7 +364,7 @@
       ],
       "sourceReportedProductCount": 148,
       "brandId": "sergio-rossi",
-      "checkedAt": "2026-12-17T19:54:31.238Z"
+      "checkedAt": "2026-12-20T10:02:53.116Z"
     },
     {
       "source": "CASADEI",
@@ -393,7 +393,7 @@
       ],
       "sourceReportedProductCount": null,
       "brandId": "casadei",
-      "checkedAt": "2026-12-17T19:54:31.238Z"
+      "checkedAt": "2026-12-20T10:02:53.116Z"
     },
     {
       "source": "GIA BORGHINI",
@@ -423,8 +423,8 @@
       ],
       "sourceReportedProductCount": 124,
       "brandId": "gia-borghini",
-      "checkedAt": "2026-12-17T19:54:31.238Z",
-      "verifiedAt": "2026-12-17T19:54:31.238Z"
+      "checkedAt": "2026-12-20T10:02:53.116Z",
+      "verifiedAt": "2026-12-20T10:02:53.116Z"
     },
     {
       "source": "TUAS",
@@ -448,8 +448,8 @@
       ],
       "sourceReportedProductCount": 8,
       "brandId": "tuas",
-      "checkedAt": "2026-12-17T00:07:57.925Z",
-      "verifiedAt": "2026-12-17T00:07:57.925Z"
+      "checkedAt": "2026-12-20T10:14:14.008Z",
+      "verifiedAt": "2026-12-20T10:14:14.008Z"
     },
     {
       "source": "PAZZION",
@@ -471,16 +471,16 @@
       ],
       "sourceReportedProductCount": 585,
       "brandId": "pazzion",
-      "checkedAt": "2026-12-17T00:07:57.925Z",
-      "verifiedAt": "2026-12-17T00:07:57.925Z"
+      "checkedAt": "2026-12-20T10:14:14.008Z",
+      "verifiedAt": "2026-12-20T10:14:14.008Z"
     },
     {
       "source": "ZARA",
       "status": "success",
       "method": "custom-adapter",
-      "discoveredProductLinks": 798,
-      "parsedProducts": 798,
-      "productsWithImages": 798,
+      "discoveredProductLinks": 819,
+      "parsedProducts": 819,
+      "productsWithImages": 819,
       "productsWithMaterial": 0,
       "errors": [],
       "hitLegacyCap": false,
@@ -498,7 +498,7 @@
         "https://www.zara.com/us/en/woman-shoes-heeled-l1271.html",
         "https://www.zara.com/us/en/preowned-woman-shoes2-l16394.html"
       ],
-      "rawProductUrlsDiscovered": 798,
+      "rawProductUrlsDiscovered": 819,
       "duplicateCount": 0,
       "pagesTraversed": 13,
       "paginationExhausted": true,
@@ -518,8 +518,8 @@
       ],
       "sourceReportedProductCount": null,
       "brandId": "zara",
-      "checkedAt": "2026-12-17T00:07:57.925Z",
-      "verifiedAt": "2026-12-17T00:07:57.925Z"
+      "checkedAt": "2026-12-20T10:14:14.008Z",
+      "verifiedAt": "2026-12-20T10:14:14.008Z"
     },
     {
       "source": "MOON BOOT",
@@ -541,16 +541,16 @@
       ],
       "sourceReportedProductCount": 141,
       "brandId": "moon-boot",
-      "checkedAt": "2026-12-17T00:07:57.925Z",
-      "verifiedAt": "2026-12-17T00:07:57.925Z"
+      "checkedAt": "2026-12-20T10:14:14.008Z",
+      "verifiedAt": "2026-12-20T10:14:14.008Z"
     },
     {
       "source": "PALOMA WOOL",
       "status": "success",
       "method": "custom-adapter",
-      "discoveredProductLinks": 76,
-      "parsedProducts": 76,
-      "productsWithImages": 76,
+      "discoveredProductLinks": 73,
+      "parsedProducts": 73,
+      "productsWithImages": 73,
       "productsWithMaterial": 1,
       "errors": [],
       "hitLegacyCap": false,
@@ -562,10 +562,10 @@
       "collectionsCrawled": [
         "/collections/shoes"
       ],
-      "sourceReportedProductCount": 76,
+      "sourceReportedProductCount": 73,
       "brandId": "paloma-wool",
-      "checkedAt": "2026-12-17T20:39:14.921Z",
-      "verifiedAt": "2026-12-17T20:39:14.921Z"
+      "checkedAt": "2026-12-20T10:42:03.722Z",
+      "verifiedAt": "2026-12-20T10:42:03.722Z"
     },
     {
       "source": "MARGAUX",
@@ -597,8 +597,8 @@
       ],
       "sourceReportedProductCount": 279,
       "brandId": "margaux",
-      "checkedAt": "2026-12-17T20:39:14.921Z",
-      "verifiedAt": "2026-12-17T20:39:14.921Z"
+      "checkedAt": "2026-12-20T10:42:03.722Z",
+      "verifiedAt": "2026-12-20T10:42:03.722Z"
     },
     {
       "source": "4CCCCEES",
@@ -648,8 +648,8 @@
       ],
       "sourceReportedProductCount": 71,
       "brandId": "4ccccees",
-      "checkedAt": "2026-12-17T20:39:14.921Z",
-      "verifiedAt": "2026-12-17T20:39:14.921Z"
+      "checkedAt": "2026-12-20T10:42:03.722Z",
+      "verifiedAt": "2026-12-20T10:42:03.722Z"
     },
     {
       "source": "ALEXANDRE BIRMAN",
@@ -781,10 +781,10 @@
         "/collections/boots-on-sale",
         "/collections/platforms-on-sale"
       ],
-      "sourceReportedProductCount": 308,
+      "sourceReportedProductCount": 307,
       "brandId": "alexandre-birman",
-      "checkedAt": "2026-12-17T20:39:14.921Z",
-      "verifiedAt": "2026-12-17T20:39:14.921Z"
+      "checkedAt": "2026-12-20T10:42:03.722Z",
+      "verifiedAt": "2026-12-20T10:42:03.722Z"
     },
     {
       "source": "BATA",
@@ -803,7 +803,7 @@
       ],
       "paginationExhausted": false,
       "brandId": "bata",
-      "checkedAt": "2026-12-17T21:03:42.664Z"
+      "checkedAt": "2026-12-20T11:21:18.769Z"
     },
     {
       "source": "BOBBIES",
@@ -827,7 +827,7 @@
       ],
       "sourceReportedProductCount": null,
       "brandId": "bobbies",
-      "checkedAt": "2026-12-17T19:43:40.094Z"
+      "checkedAt": "2026-12-20T09:56:55.542Z"
     },
     {
       "source": "UNISA",
@@ -886,28 +886,26 @@
     },
     {
       "source": "VAGABOND SHOEMAKERS",
-      "status": "partial",
+      "status": "success",
       "method": "html-listing",
       "discoveredProductLinks": 183,
       "parsedProducts": 183,
       "productsWithImages": 183,
       "productsWithMaterial": 183,
-      "errors": [
-        "VAGABOND_STOREFRONT_CHANGED"
-      ],
+      "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
         "/us/women/footwear/"
       ],
       "pagesTraversed": 185,
-      "paginationExhausted": false,
+      "paginationExhausted": true,
       "collectionsCrawled": [
         "/us/women/footwear/"
       ],
-      "sourceReportedProductCount": null,
+      "sourceReportedProductCount": 183,
       "brandId": "vagabond-shoemakers",
-      "checkedAt": "2026-12-17T21:37:44.379Z",
-      "verifiedAt": "2026-12-17T18:29:23.311Z"
+      "checkedAt": "2026-12-20T11:54:40.606Z",
+      "verifiedAt": "2026-12-20T11:54:40.606Z"
     },
     {
       "source": "HISPANITAS",
@@ -929,33 +927,31 @@
       ],
       "sourceReportedProductCount": 288,
       "brandId": "hispanitas",
-      "checkedAt": "2026-12-17T00:07:57.925Z",
-      "verifiedAt": "2026-12-17T00:07:57.925Z"
+      "checkedAt": "2026-12-20T10:14:14.008Z",
+      "verifiedAt": "2026-12-20T10:14:14.008Z"
     },
     {
       "source": "PEDRO MIRALLES",
-      "status": "partial",
+      "status": "success",
       "method": "custom-adapter",
-      "discoveredProductLinks": 879,
-      "parsedProducts": 752,
-      "productsWithImages": 752,
-      "productsWithMaterial": 32,
-      "errors": [
-        "WAVE_SOURCE_COUNT_MISMATCH:879/878",
-        "WAVE_STOREFRONT_URL_IDENTITY_MISMATCH"
-      ],
+      "discoveredProductLinks": 892,
+      "parsedProducts": 758,
+      "productsWithImages": 758,
+      "productsWithMaterial": 29,
+      "errors": [],
       "hitLegacyCap": false,
       "footwearRoots": [
         "/collections/ver-todo-calzado"
       ],
-      "pagesTraversed": 25,
+      "pagesTraversed": 26,
       "paginationExhausted": true,
       "collectionsCrawled": [
         "/collections/ver-todo-calzado"
       ],
-      "sourceReportedProductCount": 751,
+      "sourceReportedProductCount": 758,
       "brandId": "pedro-miralles",
-      "checkedAt": "2026-12-17T00:07:57.925Z"
+      "checkedAt": "2026-12-20T10:14:14.008Z",
+      "verifiedAt": "2026-12-20T10:14:14.008Z"
     }
   ],
   "failedBrands": [
@@ -981,6 +977,8 @@
     "4CCCCEES",
     "ALEXANDRE BIRMAN",
     "UNISA",
-    "HISPANITAS"
+    "VAGABOND SHOEMAKERS",
+    "HISPANITAS",
+    "PEDRO MIRALLES"
   ]
 }
