@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T12:18:01.000Z",
+  "generatedAt": "2026-12-23T18:45:38.205Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 95,
     "activeBrandsAfter": 95,
-    "attempted": 3,
+    "attempted": 5,
     "activated": 0,
-    "partial": 0,
+    "partial": 1,
     "blocked": 3,
     "customAdapterRequired": 0,
-    "failed": 0,
+    "failed": 1,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "SAINT LAURENT",
-      "slug": "saint-laurent",
-      "attemptedAt": "2026-12-20T12:18:01.000Z",
+      "brand": "JIMMY CHOO",
+      "slug": "jimmy-choo",
+      "attemptedAt": "2026-12-23T18:45:38.205Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -29,37 +29,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 7,
-        "levelShoes": 27
+        "farfetch": 28,
+        "levelShoes": 35
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "GUCCI",
-      "slug": "gucci",
-      "attemptedAt": "2026-12-20T12:18:01.000Z",
-      "detectedPlatform": "UNKNOWN",
-      "sourceStrategy": "none",
-      "status": "PRIORITY_BLOCKED",
-      "productsFound": 0,
-      "families": null,
-      "realMultiColorFamilies": null,
-      "verifiedNewArrivals": null,
-      "galleryImageCoverage": null,
-      "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
-      "marketplaceCoverage": {
-        "farfetch": 2,
-        "levelShoes": 29
-      },
-      "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
-    },
-    {
-      "brand": "ROGER VIVIER",
-      "slug": "roger-vivier",
-      "attemptedAt": "2026-12-20T12:18:01.000Z",
+      "brand": "CHRISTIAN LOUBOUTIN",
+      "slug": "christian-louboutin",
+      "attemptedAt": "2026-12-23T18:45:38.205Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,11 +50,87 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 5,
-        "levelShoes": 21
+        "farfetch": 12,
+        "levelShoes": 34
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "BOTTEGA VENETA",
+      "slug": "bottega-veneta",
+      "attemptedAt": "2026-12-23T18:45:38.205Z",
+      "detectedPlatform": "UNKNOWN",
+      "sourceStrategy": "none",
+      "status": "PRIORITY_BLOCKED",
+      "productsFound": 0,
+      "families": null,
+      "realMultiColorFamilies": null,
+      "verifiedNewArrivals": null,
+      "galleryImageCoverage": null,
+      "categoriesFound": [],
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 20
+      },
+      "activationDecision": "blocked",
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
+    },
+    {
+      "brand": "VINCE CAMUTO",
+      "slug": "vince-camuto",
+      "attemptedAt": "2026-12-23T18:45:38.205Z",
+      "detectedPlatform": "SHOPIFY",
+      "sourceStrategy": "shopify-public",
+      "status": "PARTIAL",
+      "productsFound": 211,
+      "families": 94,
+      "realMultiColorFamilies": 64,
+      "verifiedNewArrivals": 71,
+      "galleryImageCoverage": 1,
+      "categoriesFound": [
+        "Womens Sale Pumps",
+        "Womens Loafers",
+        "Womens Sale Flats",
+        "Shoes Under 100",
+        "Shoes Under 200",
+        "Womens Heels",
+        "Womens Sandals",
+        "Womens Sandals Heel Height Mid",
+        "Womens Kitten Heel Sandals",
+        "Womens Sale Boots Booties",
+        "Womens Sale Sandals",
+        "Womens Sale Loafers"
+      ],
+      "blocker": "Kaynak URL kapsamı eksik: 853/876; Kabul edilen ayakkabı kapsamı eksik: 211/876",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 5
+      },
+      "activationDecision": "partial",
+      "notes": "ACCEPTED FULL: 94 families, 211 products, gallery 100%; coverage not FULL: Kaynak URL kapsamı eksik: 853/876; Kabul edilen ayakkabı kapsamı eksik: 211/876"
+    },
+    {
+      "brand": "PICCADILLY",
+      "slug": "piccadilly",
+      "attemptedAt": "2026-12-23T18:45:38.205Z",
+      "detectedPlatform": "SITEMAP PRODUCT CRAWL",
+      "sourceStrategy": "sitemap-product-crawl",
+      "status": "FAILED",
+      "productsFound": 4,
+      "families": 4,
+      "realMultiColorFamilies": 0,
+      "verifiedNewArrivals": 0,
+      "galleryImageCoverage": 0,
+      "categoriesFound": [],
+      "blocker": "footwear leakage: 4",
+      "marketplaceCoverage": {
+        "farfetch": 0,
+        "levelShoes": 0
+      },
+      "activationDecision": "skip",
+      "notes": "Sitemap exposed 40 product URLs; REJECTED: footwear leakage: 4"
     }
   ]
 }
