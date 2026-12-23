@@ -1,6 +1,6 @@
 {
-  "runStartedAt": "2026-12-20T11:21:42.816Z",
-  "runFinishedAt": "2026-12-20T11:54:40.606Z",
+  "runStartedAt": "2026-12-23T18:28:03.393Z",
+  "runFinishedAt": "2026-12-23T18:28:37.869Z",
   "totalProducts": 25827,
   "sources": [
     {
@@ -803,7 +803,7 @@
       ],
       "paginationExhausted": false,
       "brandId": "bata",
-      "checkedAt": "2026-12-20T11:21:18.769Z"
+      "checkedAt": "2026-12-23T18:28:37.869Z"
     },
     {
       "source": "BOBBIES",
@@ -831,57 +831,23 @@
     },
     {
       "source": "UNISA",
-      "status": "success",
+      "status": "failed",
       "method": "custom-adapter",
-      "discoveredProductLinks": 997,
-      "parsedProducts": 997,
-      "productsWithImages": 997,
-      "productsWithMaterial": 907,
-      "errors": [],
+      "discoveredProductLinks": 0,
+      "parsedProducts": 0,
+      "productsWithImages": 0,
+      "productsWithMaterial": 0,
+      "errors": [
+        "UNISA_UNMAPPED_CATEGORY:/en-GB/women-shoes/Sales/"
+      ],
       "hitLegacyCap": false,
-      "footwearRoots": [
-        "/en-GB/women-shoes/",
-        "/en-GB/women-shoes/Loafers/",
-        "/en-GB/women-shoes/Mary-Jane/",
-        "/en-GB/women-shoes/ballerinas/",
-        "/en-GB/women-shoes/court-shoes/",
-        "/en-GB/women-shoes/Sneakers/",
-        "/en-GB/women-shoes/ankle-boots/",
-        "/en-GB/women-shoes/boots/",
-        "/en-GB/women-shoes/sandals/",
-        "/en-GB/women-shoes/heeled-sandals/",
-        "/en-GB/women-shoes/flat-sandals/",
-        "/en-GB/women-shoes/Espadrilles/",
-        "/en-GB/women-shoes/Wedges/",
-        "/en-GB/women-shoes/Slingbacks/",
-        "/en-GB/women-shoes/Mules/",
-        "/en-GB/hottest/rubber-boots/",
-        "/en-GB/women-shoes/Over-the-knee boots/"
-      ],
-      "pagesTraversed": 17,
-      "paginationExhausted": true,
-      "collectionsCrawled": [
-        "/en-GB/women-shoes/",
-        "/en-GB/women-shoes/Loafers/",
-        "/en-GB/women-shoes/Mary-Jane/",
-        "/en-GB/women-shoes/ballerinas/",
-        "/en-GB/women-shoes/court-shoes/",
-        "/en-GB/women-shoes/Sneakers/",
-        "/en-GB/women-shoes/ankle-boots/",
-        "/en-GB/women-shoes/boots/",
-        "/en-GB/women-shoes/sandals/",
-        "/en-GB/women-shoes/heeled-sandals/",
-        "/en-GB/women-shoes/flat-sandals/",
-        "/en-GB/women-shoes/Espadrilles/",
-        "/en-GB/women-shoes/Wedges/",
-        "/en-GB/women-shoes/Slingbacks/",
-        "/en-GB/women-shoes/Mules/",
-        "/en-GB/hottest/rubber-boots/",
-        "/en-GB/women-shoes/Over-the-knee boots/"
-      ],
-      "sourceReportedProductCount": 997,
+      "footwearRoots": [],
+      "pagesTraversed": 0,
+      "paginationExhausted": false,
+      "collectionsCrawled": [],
+      "sourceReportedProductCount": null,
       "brandId": "unisa",
-      "checkedAt": "2026-12-17T20:53:02.909Z",
+      "checkedAt": "2026-12-23T18:27:26.165Z",
       "verifiedAt": "2026-12-17T20:53:02.909Z"
     },
     {
@@ -959,7 +925,8 @@
     "COPERNI",
     "CASADEI",
     "BATA",
-    "BOBBIES"
+    "BOBBIES",
+    "UNISA"
   ],
   "successfulBrands": [
     "CHRISTEN",
@@ -976,7 +943,6 @@
     "MARGAUX",
     "4CCCCEES",
     "ALEXANDRE BIRMAN",
-    "UNISA",
     "VAGABOND SHOEMAKERS",
     "HISPANITAS",
     "PEDRO MIRALLES"

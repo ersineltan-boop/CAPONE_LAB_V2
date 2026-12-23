@@ -2,8 +2,8 @@
   "slug": "le-monde-beryl",
   "brand": "LE MONDE BERYL",
   "officialUrl": "https://lemondeberyl.com",
-  "snapshotId": "le-monde-beryl:2026-12-20T09:00:25.536Z",
-  "collectedAt": "2026-12-20T09:00:25.536Z",
+  "snapshotId": "le-monde-beryl:2026-12-23T15:15:33.522Z",
+  "collectedAt": "2026-12-23T15:15:33.522Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,18 +11,18 @@
     "/collections/newarrivals"
   ],
   "coverage": {
-    "sourceTotal": 269,
-    "collected": 269,
+    "sourceTotal": 285,
+    "collected": 285,
     "missing": 0,
     "coverage": 100,
-    "excluded": 30,
+    "excluded": 31,
     "paginationExhausted": true,
-    "galleryComplete": 269,
+    "galleryComplete": 285,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 44,
+  "newArrivalsFootwear": 46,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -296,6 +296,40 @@
         }
       ],
       "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--cowboy-boot-black-leather",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Cowboy Boot / Black Leather",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-01.jpg?v=1789667299",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-02.jpg?v=1789667302",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-03.jpg?v=1789667305",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-04.jpg?v=1789667305"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/cowboy-boot-black-leather",
+          "handle": "cowboy-boot-black-leather",
+          "title": "Cowboy Boot / Black Leather",
+          "color": null,
+          "sku": "CBB-VAC-BLA-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-01.jpg?v=1789667299",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-02.jpg?v=1789667302",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-03.jpg?v=1789667305",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CBB-VAC-BLA-04.jpg?v=1789667305"
+          ],
+          "category": "BOOT",
+          "productType": "Boots",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
       "groupingReason": "single-product"
     },
     {
@@ -728,12 +762,12 @@
           ],
           "category": "OTHER_FOOTWEAR",
           "productType": "Flats",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -1118,7 +1152,11 @@
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-LEA-DBR-03_1.jpg?v=1795167867",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-LEA-DBR-04_ab2d576f-1612-41b2-9cc9-7172d1b43e60.jpg?v=1794414735",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-LEA-DBR-03A-DETAIL-CROP.jpg?v=1794414712",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_05_0252_v001_672d4913-dcea-4430-a5f0-92749392ec04.webp?v=1794414812"
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_05_0252_v001_672d4913-dcea-4430-a5f0-92749392ec04.webp?v=1794414812",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-01.jpg?v=1789718529",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-02.jpg?v=1789718529",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-03.jpg?v=1789718529",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-04.jpg?v=1789718529"
       ],
       "variants": [
         {
@@ -1231,6 +1269,24 @@
           "inNewArrivals": true,
           "isNew": true,
           "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
+        {
+          "productUrl": "https://lemondeberyl.com/products/babouche-kitten-boot-rust-suede",
+          "handle": "babouche-kitten-boot-rust-suede",
+          "title": "Babouche Kitten Boot / Rust Suede",
+          "color": "Babouche Kitten Boot / Rust Suede",
+          "sku": "BKB-SUE-RUS-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-01.jpg?v=1789718529",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-02.jpg?v=1789718529",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-03.jpg?v=1789718529",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKB-SUE-RUS-04.jpg?v=1789718529"
+          ],
+          "category": "BOOT",
+          "productType": "Boots",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
         }
       ],
       "isNew": true,
@@ -1263,6 +1319,42 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-MES-BLA-05_9749e6e2-09c2-4f2a-b235-6ad81773f567.jpg?v=1770975085"
           ],
           "category": "MULE",
+          "productType": "Heels",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--babouche-kitten--babouche-kitten-burgundy-calf-hair",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Babouche Kitten",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-01.jpg?v=1789718962",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-02.jpg?v=1789718962",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-03.jpg?v=1789718962",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-04.jpg?v=1789718961",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-05.jpg?v=1793877096"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/babouche-kitten-burgundy-calf-hair",
+          "handle": "babouche-kitten-burgundy-calf-hair",
+          "title": "Babouche Kitten / Burgundy Calf Hair",
+          "color": "Burgundy Calf Hair",
+          "sku": "BKT-PON-BUR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-01.jpg?v=1789718962",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-02.jpg?v=1789718962",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-03.jpg?v=1789718962",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-04.jpg?v=1789718961",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-PON-BUR-05.jpg?v=1793877096"
+          ],
+          "category": "PUMP",
           "productType": "Heels",
           "inNewArrivals": false,
           "isNew": false,
@@ -1365,42 +1457,6 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-LEA-CUS-3.jpg?v=1742323210",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-LEA-CUS-2.jpg?v=1742323239",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-LEA-CUS-4.jpg?v=1729485631"
-          ],
-          "category": "PUMP",
-          "productType": "Heels",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "le-monde-beryl--babouche-kitten-fango-effect",
-      "brand": "LE MONDE BERYL",
-      "canonicalName": "Babouche Kitten Fango Effect",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_01_da996796-9144-467b-9958-3a7f8e41c38f.jpg?v=1782298540",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_02_0ea2fb29-1fdb-4b95-ba47-030d467b0856.jpg?v=1782298537",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_03A.jpg?v=1782298565",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_04_37f0cfc9-f50e-4941-b483-e9fc914e5a28.jpg?v=1782298563",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LE_MONDE_BERYL_PF26_6.jpg?v=1781255763"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://lemondeberyl.com/products/babouche-kitten-heel-fango-leather",
-          "handle": "babouche-kitten-heel-fango-leather",
-          "title": "Babouche Kitten / Fango Leather Snake Effect",
-          "color": "Babouche Kitten / Fango Leather Snake Effect",
-          "sku": "BKT-SNA-FAN-35",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_01_da996796-9144-467b-9958-3a7f8e41c38f.jpg?v=1782298540",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_02_0ea2fb29-1fdb-4b95-ba47-030d467b0856.jpg?v=1782298537",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_03A.jpg?v=1782298565",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKT-SNA-FAN_04_37f0cfc9-f50e-4941-b483-e9fc914e5a28.jpg?v=1782298563",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LE_MONDE_BERYL_PF26_6.jpg?v=1781255763"
           ],
           "category": "PUMP",
           "productType": "Heels",
@@ -1661,7 +1717,8 @@
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-01.jpg?v=1789720459",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-02.jpg?v=1789720460",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-03.jpg?v=1789720463",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-04.jpg?v=1789720465"
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-04.jpg?v=1789720465",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/DIGITAL_ONLINE_ONLY_sRGB_3438_IMAGINE_MA_LE_MONDE_BERYL_261105_MA_LE_MONDE_BERYL_Shot_01_0083_F1.jpg?v=1797895065"
       ],
       "variants": [
         {
@@ -1674,7 +1731,8 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-01.jpg?v=1789720459",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-02.jpg?v=1789720460",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-03.jpg?v=1789720463",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-04.jpg?v=1789720465"
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/BKS-OST-BLA-04.jpg?v=1789720465",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/DIGITAL_ONLINE_ONLY_sRGB_3438_IMAGINE_MA_LE_MONDE_BERYL_261105_MA_LE_MONDE_BERYL_Shot_01_0083_F1.jpg?v=1797895065"
           ],
           "category": "SLINGBACK",
           "productType": "Heels",
@@ -2994,6 +3052,10 @@
       "canonicalName": "Claude Loafer",
       "category": "LOAFER",
       "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-01.jpg?v=1789719367",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-02.jpg?v=1789719367",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-03.jpg?v=1789719367",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-04.jpg?v=1789719367",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BRO-01.jpg?v=1789719319",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BRO-02.jpg?v=1789719322",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BRO-03.jpg?v=1789719324",
@@ -3001,6 +3063,24 @@
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BRO-05copy.jpg?v=1796034431"
       ],
       "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/claude-loafer-black-leather",
+          "handle": "claude-loafer-black-leather",
+          "title": "Claude Loafer / Black Leather",
+          "color": "Black Leather",
+          "sku": "CLD-CAL-BLA-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-01.jpg?v=1789719367",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-02.jpg?v=1789719367",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-03.jpg?v=1789719367",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/CLD-CAL-BLA-04.jpg?v=1789719367"
+          ],
+          "category": "LOAFER",
+          "productType": "Moccasins",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        },
         {
           "productUrl": "https://lemondeberyl.com/products/claude-loafer-brown-leather",
           "handle": "claude-loafer-brown-leather",
@@ -3022,7 +3102,7 @@
         }
       ],
       "isNew": true,
-      "groupingReason": "single-product"
+      "groupingReason": "handle-family"
     },
     {
       "modelFamilyId": "le-monde-beryl--claudia-slipper-corduroy",
@@ -3378,9 +3458,9 @@
           ],
           "category": "BOOT",
           "productType": "Boots",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         },
         {
           "productUrl": "https://lemondeberyl.com/products/dolomite-boot-black-leather",
@@ -3419,7 +3499,7 @@
           "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "handle-family"
     },
     {
@@ -3722,6 +3802,144 @@
           ],
           "category": "LOAFER",
           "productType": "Moccasins",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--enzo-mule",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Enzo Mule",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-01A.jpg?v=1789719882",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-02A.jpg?v=1789719884",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-03A.jpg?v=1789719885",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-014.jpg?v=1789719888"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/enzo-mule-black-leather",
+          "handle": "enzo-mule-black-leather",
+          "title": "Enzo Mule / Black Leather",
+          "color": "Black Leather",
+          "sku": "ENM-LEA-BLA-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-01A.jpg?v=1789719882",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-02A.jpg?v=1789719884",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-03A.jpg?v=1789719885",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-LEA-BLA-014.jpg?v=1789719888"
+          ],
+          "category": "LOAFER",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--enzo-mule--enzo-mule-burgundy-calf-hair",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Enzo Mule",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-01.jpg?v=1789719727",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-02.jpg?v=1789719727",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-03.jpg?v=1789719727",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-04.jpg?v=1789719727",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_16_0650_v001_01741663-3114-42d2-aab9-86471d0e8639.webp?v=1793876933"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/enzo-mule-burgundy-calf-hair",
+          "handle": "enzo-mule-burgundy-calf-hair",
+          "title": "Enzo Mule / Burgundy Calf Hair",
+          "color": "Burgundy Calf Hair",
+          "sku": "ENM-PON-BUR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-01.jpg?v=1789719727",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-02.jpg?v=1789719727",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-03.jpg?v=1789719727",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENM-PON-BUR-04.jpg?v=1789719727",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_16_0650_v001_01741663-3114-42d2-aab9-86471d0e8639.webp?v=1793876933"
+          ],
+          "category": "LOAFER",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--enzo-slipper",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Enzo Slipper",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-01.jpg?v=1789719781",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-02.jpg?v=1789719781",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-03.jpg?v=1789719781",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-04.jpg?v=1789719781"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/enzo-slipper-dark-brown-leather",
+          "handle": "enzo-slipper-dark-brown-leather",
+          "title": "Enzo Slipper / Dark Brown Leather",
+          "color": "Dark Brown Leather",
+          "sku": "ENZ-LEA-DBR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-01.jpg?v=1789719781",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-02.jpg?v=1789719781",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-03.jpg?v=1789719781",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-LEA-DBR-04.jpg?v=1789719781"
+          ],
+          "category": "LOAFER",
+          "productType": "Flats",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--enzo-slipper-ostrich-effect",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Enzo Slipper Ostrich Effect",
+      "category": "LOAFER",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-01.jpg?v=1789719744",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-02.jpg?v=1789719745",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-03.jpg?v=1789719748",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-04.jpg?v=1789719750"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/enzo-slipper-yellow-ostrich",
+          "handle": "enzo-slipper-yellow-ostrich",
+          "title": "Enzo Slipper / Yellow Leather Ostrich Effect",
+          "color": "Enzo Slipper / Yellow Leather Ostrich Effect",
+          "sku": "ENZ-OST-YEL-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-01.jpg?v=1789719744",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-02.jpg?v=1789719745",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-03.jpg?v=1789719748",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/ENZ-OST-YEL-04.jpg?v=1789719750"
+          ],
+          "category": "LOAFER",
+          "productType": "Flats",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
@@ -4362,6 +4580,11 @@
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-LEA-BLA_2.jpg?v=1779694690",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-LEA-BLA_3.jpg?v=1779694690",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-LEA-BLA_4.jpg?v=1779694690",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-01.jpg?v=1789379113",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-02.jpg?v=1789379112",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-03.jpg?v=1789379112",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-04.jpg?v=1789379112",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/14_41ab1ce9-98d8-4f4b-b1ed-175adb46dcd9.jpg?v=1797584461",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-SUE-TAU_1.jpg?v=1779694628",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-SUE-TAU_2.jpg?v=1779694629",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-SUE-TAU_3.jpg?v=1779694629",
@@ -4380,6 +4603,25 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-LEA-BLA_2.jpg?v=1779694690",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-LEA-BLA_3.jpg?v=1779694690",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LKT-LEA-BLA_4.jpg?v=1779694690"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://lemondeberyl.com/products/luca-kitten-dark-brown-leather",
+          "handle": "luca-kitten-dark-brown-leather",
+          "title": "Luca Kitten / Dark Brown Leather",
+          "color": "Dark Brown Leather",
+          "sku": "LKT-LEA-DBR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-01.jpg?v=1789379113",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-02.jpg?v=1789379112",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-03.jpg?v=1789379112",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUC-LEA-DBR-04.jpg?v=1789379112",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/14_41ab1ce9-98d8-4f4b-b1ed-175adb46dcd9.jpg?v=1797584461"
           ],
           "category": "MULE",
           "productType": "Mules",
@@ -4518,7 +4760,8 @@
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-01.jpg?v=1789719641",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-02.jpg?v=1789719641",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-03.jpg?v=1789719637",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-04.jpg?v=1789719637"
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-04.jpg?v=1789719637",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/13_5315c83a-4372-4df8-baac-2d7e2ca54ae9.jpg?v=1797584462"
       ],
       "variants": [
         {
@@ -4550,7 +4793,8 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-01.jpg?v=1789719641",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-02.jpg?v=1789719641",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-03.jpg?v=1789719637",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-04.jpg?v=1789719637"
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LCM-LEA-RED-04.jpg?v=1789719637",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/13_5315c83a-4372-4df8-baac-2d7e2ca54ae9.jpg?v=1797584462"
           ],
           "category": "LOAFER",
           "productType": "Flats",
@@ -4883,40 +5127,6 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SHE-CHO_03_55f3f39e-5c20-42cb-9bd3-b292443c46c2.jpg?v=1786120856",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SHE-CHO_04_860b07c6-5c4b-4d25-8e83-ab1db63a5c3f.jpg?v=1786120856",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SHE-CHO_05_ac3ed17a-b8df-4d08-af36-855fe281af9b.webp?v=1785936319"
-          ],
-          "category": "PUMP",
-          "productType": "Heels",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "le-monde-beryl--luna-pump-mokka",
-      "brand": "LE MONDE BERYL",
-      "canonicalName": "Luna Pump Mokka",
-      "category": "PUMP",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_1_5c0a88cb-3242-4f52-a109-b4b091a4aae3.jpg?v=1779694234",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_2_e9c797c3-2cd3-49a3-98d4-7ccc55291c32.jpg?v=1779694234",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_3_f1109068-7212-46a5-9c6a-28baff27de65.jpg?v=1779694234",
-        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_4_408e5b16-5796-43a8-8869-1471759de840.jpg?v=1779694234"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://lemondeberyl.com/products/luna-pump-mokka-suede",
-          "handle": "luna-pump-mokka-suede",
-          "title": "Luna Pump / Mokka Suede",
-          "color": "Luna Pump / Mokka Suede",
-          "sku": "LUP-SUE-MOK-35",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_1_5c0a88cb-3242-4f52-a109-b4b091a4aae3.jpg?v=1779694234",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_2_e9c797c3-2cd3-49a3-98d4-7ccc55291c32.jpg?v=1779694234",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_3_f1109068-7212-46a5-9c6a-28baff27de65.jpg?v=1779694234",
-            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LUP-SUE-MOK_4_408e5b16-5796-43a8-8869-1471759de840.jpg?v=1779694234"
           ],
           "category": "PUMP",
           "productType": "Heels",
@@ -6093,6 +6303,42 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "le-monde-beryl--mica-mule--mica-mule-burgundy-calf-hair",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Mica Mule",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-01.jpg?v=1789668070",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-02.jpg?v=1789668071",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-03.jpg?v=1789668071",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-04.jpg?v=1789668070",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_01_0048_v004_9e2c3f1b-d6cd-4dce-aa2f-d843f8624766.webp?v=1795497435"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/mica-mule-burgundy-calf-hair",
+          "handle": "mica-mule-burgundy-calf-hair",
+          "title": "Mica Mule / Burgundy Calf Hair",
+          "color": "Burgundy Calf Hair",
+          "sku": "MUS-PON-BUR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-01.jpg?v=1789668070",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-02.jpg?v=1789668071",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-03.jpg?v=1789668071",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/MUS-PON-BUR-04.jpg?v=1789668070",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_01_0048_v004_9e2c3f1b-d6cd-4dce-aa2f-d843f8624766.webp?v=1795497435"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "le-monde-beryl--mica-tall-boot-stretch",
       "brand": "LE MONDE BERYL",
       "canonicalName": "Mica Tall Boot Stretch",
@@ -6217,6 +6463,10 @@
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-CHA_ALT2.jpg?v=1780942146",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-CHA_ALT3.jpg?v=1780942147",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LE_MONDE_BERYL_PF26_14.jpg?v=1781255767",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-01_6ba4f321-08e9-4280-88f0-7d79cc9a81a8.jpg?v=1789669205",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-02_cfd825d4-6741-4629-b608-a234b41e8ae2.jpg?v=1789669214",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-03_4a2e33c8-a683-44ba-8614-daab2c90112f.jpg?v=1789669214",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-04_3c961bb4-d81f-4073-807b-58b2daaf5118.jpg?v=1789669214",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-SUE-TAU_01_d609f5f5-dc30-4b85-8a7b-8307d80de4f8.jpg?v=1753348280",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-SUE-TAU_02B_e892bbb2-a9c8-4f31-8765-928546acaad3.jpg?v=1753348280",
         "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-SUE-TAU_03_20b74ade-30e2-4845-a542-a44e660a1c93.jpg?v=1753348280",
@@ -6253,6 +6503,24 @@
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-CHA_ALT2.jpg?v=1780942146",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-CHA_ALT3.jpg?v=1780942147",
             "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/LE_MONDE_BERYL_PF26_14.jpg?v=1781255767"
+          ],
+          "category": "THONG",
+          "productType": "Sandals",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://lemondeberyl.com/products/micro-wedge-thong-red-leather",
+          "handle": "micro-wedge-thong-red-leather",
+          "title": "Micro Wedge Thong / Red Leather",
+          "color": "Red Leather",
+          "sku": "WTS-LEA-RED-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-01_6ba4f321-08e9-4280-88f0-7d79cc9a81a8.jpg?v=1789669205",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-02_cfd825d4-6741-4629-b608-a234b41e8ae2.jpg?v=1789669214",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-03_4a2e33c8-a683-44ba-8614-daab2c90112f.jpg?v=1789669214",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/WTS-LEA-RED-04_3c961bb4-d81f-4073-807b-58b2daaf5118.jpg?v=1789669214"
           ],
           "category": "THONG",
           "productType": "Sandals",
@@ -6907,6 +7175,140 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "le-monde-beryl--pino-boot",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Pino Boot",
+      "category": "BOOT",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-01.jpg?v=1789719225",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-02.jpg?v=1789719230",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-03.jpg?v=1789719230",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-04.jpg?v=1789719241",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-05.jpg?v=1789719241",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-06.jpg?v=1789719241",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_28_1145_v001.webp?v=1793711533"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/pino-boot-dark-brown-leather",
+          "handle": "pino-boot-dark-brown-leather",
+          "title": "Pino Boot / Dark Brown Leather",
+          "color": "Dark Brown Leather",
+          "sku": "PIN-LEA-DBR-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-01.jpg?v=1789719225",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-02.jpg?v=1789719230",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-03.jpg?v=1789719230",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-04.jpg?v=1789719241",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-05.jpg?v=1789719241",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PIN-LEA-DBR-06.jpg?v=1789719241",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/261015_MA_LE_MONDE_BERYL_Shot_28_1145_v001.webp?v=1793711533"
+          ],
+          "category": "BOOT",
+          "productType": "Boots",
+          "inNewArrivals": true,
+          "isNew": true,
+          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+        }
+      ],
+      "isNew": true,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--ponti-wedge",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Ponti Wedge",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-01.jpg?v=1789667996",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-02.jpg?v=1789667998",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-03.jpg?v=1789667999",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-04.jpg?v=1789668001",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-01_eaa3db5f-d9e4-4c3a-8682-743b9517b919.jpg?v=1789667935",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-02_e38fdac7-1897-4b15-9ee7-162bfe62f94e.jpg?v=1789667934",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-03_d8478965-c267-4d3c-b195-c33ee5b3412a.jpg?v=1789667934",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-04_7b6fd0c6-4da1-4f5a-8c5e-bf9f7c155530.jpg?v=1789667934",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/17_f5df3359-8b6d-48b9-9cd4-948ca230046a.jpg?v=1797584462"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/ponti-wedge-black-leather",
+          "handle": "ponti-wedge-black-leather",
+          "title": "Ponti Wedge / Black Leather",
+          "color": "Black Leather",
+          "sku": "PNT-LEA-BLA-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-01.jpg?v=1789667996",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-02.jpg?v=1789667998",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-03.jpg?v=1789667999",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-BLA-04.jpg?v=1789668001"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://lemondeberyl.com/products/ponti-wedge-sand-leather",
+          "handle": "ponti-wedge-sand-leather",
+          "title": "Ponti Wedge / Sand Leather",
+          "color": "Sand Leather",
+          "sku": "PNT-LEA-SAN-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-01_eaa3db5f-d9e4-4c3a-8682-743b9517b919.jpg?v=1789667935",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-02_e38fdac7-1897-4b15-9ee7-162bfe62f94e.jpg?v=1789667934",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-03_d8478965-c267-4d3c-b195-c33ee5b3412a.jpg?v=1789667934",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-SAN-04_7b6fd0c6-4da1-4f5a-8c5e-bf9f7c155530.jpg?v=1789667934",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/17_f5df3359-8b6d-48b9-9cd4-948ca230046a.jpg?v=1797584462"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--ponti-wedge-cinnamon",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Ponti Wedge Cinnamon",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-01.jpg?v=1789667868",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-02.jpg?v=1789667868",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-03.jpg?v=1789667868",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-04.jpg?v=1789667868",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/8_f104f078-cfe6-431c-a27c-b3f3550fed25.jpg?v=1797584461"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/ponti-wedge-cinnamon-leather",
+          "handle": "ponti-wedge-cinnamon-leather",
+          "title": "Ponti Wedge / Cinnamon Leather",
+          "color": "Ponti Wedge / Cinnamon Leather",
+          "sku": "PNT-VAC-CIN-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-01.jpg?v=1789667868",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-02.jpg?v=1789667868",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-03.jpg?v=1789667868",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/PNT-LEA-CIN-04.jpg?v=1789667868",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/8_f104f078-cfe6-431c-a27c-b3f3550fed25.jpg?v=1797584461"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "le-monde-beryl--regency-knotted",
       "brand": "LE MONDE BERYL",
       "canonicalName": "Regency Knotted",
@@ -7078,6 +7480,42 @@
           ],
           "category": "LOAFER",
           "productType": "Flats",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "le-monde-beryl--rio-kitten",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Rio Kitten",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-01_8d1f718e-836c-49b7-92fb-7131022ec897.jpg?v=1795636842",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-02_8d80ce60-a9b1-4803-b479-9c6e8b89f6bb.jpg?v=1795636877",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-03.jpg?v=1790106179",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-04_f0fefe20-a609-4fa7-99d5-057ed94fc726.jpg?v=1795636869",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/11_d84d7664-3328-4c28-b0c2-f0e2a8131ea6.jpg?v=1797584461"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/rio-kitten-black-leather",
+          "handle": "rio-kitten-black-leather",
+          "title": "Rio Kitten / Black Leather",
+          "color": "Black Leather",
+          "sku": "RKT-CAL-BLA-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-01_8d1f718e-836c-49b7-92fb-7131022ec897.jpg?v=1795636842",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-02_8d80ce60-a9b1-4803-b479-9c6e8b89f6bb.jpg?v=1795636877",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-03.jpg?v=1790106179",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/RKT-CAL-BLA-04_f0fefe20-a609-4fa7-99d5-057ed94fc726.jpg?v=1795636869",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/11_d84d7664-3328-4c28-b0c2-f0e2a8131ea6.jpg?v=1797584461"
+          ],
+          "category": "PUMP",
+          "productType": "Heels",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
@@ -7919,6 +8357,64 @@
       "groupingReason": "handle-family"
     },
     {
+      "modelFamilyId": "le-monde-beryl--vamp-t-bar",
+      "brand": "LE MONDE BERYL",
+      "canonicalName": "Vamp T Bar",
+      "category": "PUMP",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-01.jpg?v=1789719191",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-02.jpg?v=1789719191",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-03.jpg?v=1789719191",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-04.jpg?v=1789719191",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-01.jpg?v=1789719159",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-02.jpg?v=1789719160",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-03.jpg?v=1789719164",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-04.jpg?v=1789719164",
+        "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/9_584dfeb0-0a94-401c-a75b-fcc2f7ae73e2.jpg?v=1797584461"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://lemondeberyl.com/products/vamp-t-bar-black-leather",
+          "handle": "vamp-t-bar-black-leather",
+          "title": "Vamp T Bar / Black Leather",
+          "color": "Black Leather",
+          "sku": "VAT-LEA-BLA-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-01.jpg?v=1789719191",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-02.jpg?v=1789719191",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-03.jpg?v=1789719191",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-BLA-04.jpg?v=1789719191"
+          ],
+          "category": "PUMP",
+          "productType": "Heels",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://lemondeberyl.com/products/vamp-t-bar-black-sand-leather",
+          "handle": "vamp-t-bar-black-sand-leather",
+          "title": "Vamp T Bar / Black Sand Leather",
+          "color": "Black Sand Leather",
+          "sku": "VAT-LEA-BLS-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-01.jpg?v=1789719159",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-02.jpg?v=1789719160",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-03.jpg?v=1789719164",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/VAT-LEA-SAN-04.jpg?v=1789719164",
+            "https://cdn.shopify.com/s/files/1/0577/7542/3665/files/9_584dfeb0-0a94-401c-a75b-fcc2f7ae73e2.jpg?v=1797584461"
+          ],
+          "category": "PUMP",
+          "productType": "Heels",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "le-monde-beryl--venetian-kitten-mule-mesh",
       "brand": "LE MONDE BERYL",
       "canonicalName": "Venetian Kitten Mule Mesh",
@@ -8675,12 +9171,12 @@
     "https://lemondeberyl.com/products/babouche-kitten-heel-black-leather",
     "https://lemondeberyl.com/products/babouche-kitten-heel-black-mesh",
     "https://lemondeberyl.com/products/babouche-kitten-black-naplack",
+    "https://lemondeberyl.com/products/babouche-kitten-burgundy-calf-hair",
     "https://lemondeberyl.com/products/babouche-kitten-heel-camel-leather",
     "https://lemondeberyl.com/products/babouche-kitten-castagna-leather",
     "https://lemondeberyl.com/products/babouche-kitten-cloud-blue-leather-ostrich-effect",
     "https://lemondeberyl.com/products/babouche-kitten-heel-custard-leather",
     "https://lemondeberyl.com/products/babouche-kitten-heel-ecru-naplack",
-    "https://lemondeberyl.com/products/babouche-kitten-heel-fango-leather",
     "https://lemondeberyl.com/products/babouche-kitten-heel-ivory-satin",
     "https://lemondeberyl.com/products/babouche-kitten-heel-mokka-suede",
     "https://lemondeberyl.com/products/babouche-kitten-roccia-leather-snake-effect",
@@ -8688,6 +9184,7 @@
     "https://lemondeberyl.com/products/babouche-kitten-boot-black-leather",
     "https://lemondeberyl.com/products/babouche-kitten-boot-castagna-leather",
     "https://lemondeberyl.com/products/babouche-kitten-boot-dark-brown-leather",
+    "https://lemondeberyl.com/products/babouche-kitten-boot-rust-suede",
     "https://lemondeberyl.com/products/babouche-kitten-heel-black-satin-crystal",
     "https://lemondeberyl.com/products/babouche-kitten-heel-plum-leather",
     "https://lemondeberyl.com/products/babouche-sling-back-black-leather-ostrich-effect",
@@ -8739,10 +9236,12 @@
     "https://lemondeberyl.com/products/classic-claudia-roccia-leather-snake-effect",
     "https://lemondeberyl.com/products/regency-classic-fango-leather-snake-effect",
     "https://lemondeberyl.com/products/classic-regency-roccia-leather-snake-effect",
+    "https://lemondeberyl.com/products/claude-loafer-black-leather",
     "https://lemondeberyl.com/products/claude-loafer-brown-leather",
     "https://lemondeberyl.com/products/claudia-slipper-chocolate-corduroy",
     "https://lemondeberyl.com/products/clog-black-leather-shearling",
     "https://lemondeberyl.com/products/clog-chocolate-leather-mink-shearling",
+    "https://lemondeberyl.com/products/cowboy-boot-black-leather",
     "https://lemondeberyl.com/products/cowboy-boot-cinnamon-leather",
     "https://lemondeberyl.com/products/dakota-kitten-heel-black-satin",
     "https://lemondeberyl.com/products/dakota-kitten-heel-roccia-snake-effect-leather",
@@ -8761,6 +9260,10 @@
     "https://lemondeberyl.com/products/driver-moccasin-taupe-embroidered-leather",
     "https://lemondeberyl.com/products/driver-moccasin-sigaro-shearling",
     "https://lemondeberyl.com/products/driver-moccasin-woven-leather-chocolate",
+    "https://lemondeberyl.com/products/enzo-mule-black-leather",
+    "https://lemondeberyl.com/products/enzo-mule-burgundy-calf-hair",
+    "https://lemondeberyl.com/products/enzo-slipper-dark-brown-leather",
+    "https://lemondeberyl.com/products/enzo-slipper-yellow-ostrich",
     "https://lemondeberyl.com/products/flat-thong-legno-shearling",
     "https://lemondeberyl.com/products/flat-thong-yellow-leather-ostrich-effect",
     "https://lemondeberyl.com/products/flat-thong-sandal-black-leather-eel-effect",
@@ -8783,6 +9286,7 @@
     "https://lemondeberyl.com/products/langley-thong-wedge-black-leather",
     "https://lemondeberyl.com/products/langley-thong-wedge-new-pearl-leather",
     "https://lemondeberyl.com/products/luca-kitten-black-leather",
+    "https://lemondeberyl.com/products/luca-kitten-dark-brown-leather",
     "https://lemondeberyl.com/products/luca-kitten-taupe-suede",
     "https://lemondeberyl.com/products/luca-mule-black-leather",
     "https://lemondeberyl.com/products/luca-mule-chocolate-leather-snake",
@@ -8800,7 +9304,6 @@
     "https://lemondeberyl.com/products/luna-pump-bordeaux-leather",
     "https://lemondeberyl.com/products/luna-pump-chocolate-suede-shearling",
     "https://lemondeberyl.com/products/luna-pump-ecru-leather",
-    "https://lemondeberyl.com/products/luna-pump-mokka-suede",
     "https://lemondeberyl.com/products/luna-pump-plum-leather",
     "https://lemondeberyl.com/products/luna-slipper-anthracite-suede",
     "https://lemondeberyl.com/products/luna-slipper-black-leather",
@@ -8840,6 +9343,7 @@
     "https://lemondeberyl.com/products/mica-mule-black-leather-new",
     "https://lemondeberyl.com/products/mica-mule-black-leather",
     "https://lemondeberyl.com/products/mica-mule-bordeaux-leather",
+    "https://lemondeberyl.com/products/mica-mule-burgundy-calf-hair",
     "https://lemondeberyl.com/products/mica-mule-chalk-leather",
     "https://lemondeberyl.com/products/mica-tall-boot-black-leather",
     "https://lemondeberyl.com/products/micro-wedge-thong-aubergine-naplack-leather",
@@ -8849,6 +9353,7 @@
     "https://lemondeberyl.com/products/micro-wedge-thong-champagne-leather",
     "https://lemondeberyl.com/products/micro-wedge-thong-coco-black-leather-croc-effect",
     "https://lemondeberyl.com/products/micro-wedge-thong-coco-blue-croc-effect-leather",
+    "https://lemondeberyl.com/products/micro-wedge-thong-red-leather",
     "https://lemondeberyl.com/products/micro-wedge-thong-taupe-suede",
     "https://lemondeberyl.com/products/olympia-slipper-ash-velvet",
     "https://lemondeberyl.com/products/olympia-slipper-black-satin",
@@ -8866,12 +9371,17 @@
     "https://lemondeberyl.com/products/petra-pump-castagna-leather",
     "https://lemondeberyl.com/products/petra-sling-back-black-leather",
     "https://lemondeberyl.com/products/petra-sling-back-rust-leather",
+    "https://lemondeberyl.com/products/pino-boot-dark-brown-leather",
+    "https://lemondeberyl.com/products/ponti-wedge-black-leather",
+    "https://lemondeberyl.com/products/ponti-wedge-cinnamon-leather",
+    "https://lemondeberyl.com/products/ponti-wedge-sand-leather",
     "https://lemondeberyl.com/products/regency-knotted-black-leather",
     "https://lemondeberyl.com/products/classic-regency-taupe-knotted-suede",
     "https://lemondeberyl.com/products/woven-regency-slipper-black-leather",
     "https://lemondeberyl.com/products/regency-slipper-silver-woven-leather",
     "https://lemondeberyl.com/products/woven-regency-slipper-ecru-leather",
     "https://lemondeberyl.com/products/woven-regency-slipper-red-leather",
+    "https://lemondeberyl.com/products/rio-kitten-black-leather",
     "https://lemondeberyl.com/products/rio-kitten-mule-chocolate-leather-snake",
     "https://lemondeberyl.com/products/rio-kitten-mokka-suede",
     "https://lemondeberyl.com/products/rio-wedge-black-satin",
@@ -8899,6 +9409,8 @@
     "https://lemondeberyl.com/products/valetta-flat-lipstick-leather",
     "https://lemondeberyl.com/products/valetta-peep-toe-burgundy-leather",
     "https://lemondeberyl.com/products/valetta-peep-toe-ecru-suede",
+    "https://lemondeberyl.com/products/vamp-t-bar-black-leather",
+    "https://lemondeberyl.com/products/vamp-t-bar-black-sand-leather",
     "https://lemondeberyl.com/products/venetian-kitten-heel-mesh",
     "https://lemondeberyl.com/products/venetian-loafer-black-leather",
     "https://lemondeberyl.com/products/venetian-loafer-black-sand-leather",

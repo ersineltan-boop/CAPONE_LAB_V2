@@ -2,20 +2,20 @@
   "slug": "carel",
   "brand": "CAREL",
   "officialUrl": "https://www.carel.fr",
-  "snapshotId": "carel:2026-12-20T09:00:25.536Z",
-  "collectedAt": "2026-12-20T09:00:25.536Z",
+  "snapshotId": "carel:2026-12-23T15:15:33.522Z",
+  "collectedAt": "2026-12-23T15:15:33.522Z",
   "catalogPaths": [
     "/collections/all"
   ],
   "newArrivalsPaths": [],
   "coverage": {
-    "sourceTotal": 163,
-    "collected": 163,
+    "sourceTotal": 164,
+    "collected": 164,
     "missing": 0,
     "coverage": 100,
     "excluded": 106,
     "paginationExhausted": true,
-    "galleryComplete": 163,
+    "galleryComplete": 164,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
@@ -4763,6 +4763,44 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "carel--prune-slingback-lilas",
+      "brand": "CAREL",
+      "canonicalName": "Prune Slingback Lilas",
+      "category": "SLINGBACK",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_1.jpg?v=1783330434",
+        "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_2.jpg?v=1783330434",
+        "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_4.jpg?v=1783330434",
+        "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_3.jpg?v=1783330434",
+        "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_5.jpg?v=1783330434",
+        "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-VernisLilas_4_90d5b9fd-d260-49b8-9177-6929e3e35cc7.jpg?v=1789636619"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://www.carel.fr/products/prune-slingback-cuir-verni-lilas",
+          "handle": "prune-slingback-cuir-verni-lilas",
+          "title": "Prune - Slingbacks cuir verni lilas",
+          "color": "Prune - Slingbacks cuir verni lilas",
+          "sku": "3606101922523",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_1.jpg?v=1783330434",
+            "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_2.jpg?v=1783330434",
+            "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_4.jpg?v=1783330434",
+            "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_3.jpg?v=1783330434",
+            "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-Vernislilas_5.jpg?v=1783330434",
+            "https://cdn.shopify.com/s/files/1/0865/4153/3488/files/333708-Prune-VernisLilas_4_90d5b9fd-d260-49b8-9177-6929e3e35cc7.jpg?v=1789636619"
+          ],
+          "category": "SLINGBACK",
+          "productType": "Chaussures",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "carel--prune-slingback",
       "brand": "CAREL",
       "canonicalName": "Prune Slingback",
@@ -5818,6 +5856,7 @@
     "https://www.carel.fr/products/pigeon-p-slingback-cuir-verni-beurre",
     "https://www.carel.fr/products/pomme-mules-a-brides-cuir-velour-noir",
     "https://www.carel.fr/products/pomme-mules-a-brides-cuir-verni-aubergine",
+    "https://www.carel.fr/products/prune-slingback-cuir-verni-lilas",
     "https://www.carel.fr/products/prune-slingbacks-cuir-verni-noir",
     "https://www.carel.fr/products/pyramide-t-mules-cuir-tresse-marron",
     "https://www.carel.fr/products/pyramide-t-mules-cuir-tresse-rose",
