@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { BRAND_ONBOARDING_LANE_ID, buildRefreshCyclePlan } from "../src/refresh/refreshCycle";
 import { hydrateRefreshArchive } from "../src/refresh/refreshArchiveHandoff";
 import { transactionalRefreshLane } from "../src/refresh/transactionalLane";
-import { cycleCatalogSnapshot } from "../src/refresh/cycleCatalogSnapshot";
+import { cycleCatalogSnapshot, cycleModelIds } from "../src/refresh/cycleCatalogSnapshot";
+import { retainArchivedModels } from "../src/refresh/retainArchivedModels";
 import { recordMarketplaceAttempts } from "../src/refresh/marketplaceAttempts";
 import { recordOfficialChecks } from "../src/refresh/officialChecks";
 import type { MarketplaceGateReport } from "../src/marketplaces/automation";
@@ -28,7 +29,7 @@ const restored = await hydrateRefreshArchive(root);
 console.log(`Catalog working files: ${JSON.stringify(restored)}`);
 const baseline = await cycleCatalogSnapshot(root);
 await writeFile(join(audit, "baseline.json"), JSON.stringify(baseline));
-// Source publishers isolate failures; lane rollback remains for process/runtime failures.
+// Check for identity loss before releasing each lane's rollback snapshot.
 // Keep the final archive identity gate even when every collection lane completes.
 const protectedPaths = ["data/multibrand", "data/brands/wave50/last-good", "data/onboarding/validated", "data/registry", "src/registry/data/brands.ts", ADAPTERS_PATH];
 // Leave time for the single test/build and guarded Preview/Production publication.
@@ -42,12 +43,14 @@ function run(args: string[], env: Record<string, string> = {}, deadline = collec
   });
   return result.status === 0;
 }
-const outcomes: Array<{ id: string; startedAt: string; finishedAt: string; status: string; reports: string[] }> = [];
+const outcomes: Array<{ id: string; startedAt: string; finishedAt: string; status: string; reports: string[]; retainedModelIds: string[] }> = [];
+let previousModels = baseline.modelIds;
 for (const lane of plan.lanes) {
   console.log(`\nCAPONE refresh lane: ${lane.id}`);
   const startedAt = new Date().toISOString();
   const freshReports: string[] = [];
-  const succeeded = await transactionalRefreshLane(root, protectedPaths, async () => {
+  let retainedModelIds: string[] = [];
+  const succeeded = await transactionalRefreshLane(root, protectedPaths, async (snapshot) => {
     const isOnboarding = lane.id === BRAND_ONBOARDING_LANE_ID;
     const queue = isOnboarding ? await loadQueueFile(root) : null;
     const now = new Date();
@@ -55,7 +58,6 @@ for (const lane of plan.lanes) {
     // The US catalog needs at least 38 minutes at the official ten-second crawl delay.
     const onboardingMinutes = vagabond?.sourceUrl === VAGABOND_ORIGIN && isRetryDue(vagabond.nextRetryAt, now) ? 80 : 25;
     const deadline = isOnboarding ? Date.now() + onboardingMinutes * 60 * 1000 : collectionDeadline;
-    const previousModels = isOnboarding ? (await cycleCatalogSnapshot(root)).modelIds : [];
     let succeeded = true;
     for (const command of lane.scripts) {
       const args = command[0] === "onboard-brands.ts" && restored.source === "archive"
@@ -95,21 +97,21 @@ for (const lane of plan.lanes) {
     if (succeeded && isOnboarding) {
       const report = JSON.parse(await readFile(join(root, REPORT_PATH), "utf8")) as BrandOnboardingReportFile;
       if (freshReports.length !== lane.reports.length) throw new Error("Candidate scan did not produce both current reports.");
-      if (report.summary.activated > 0) {
-        await buildRefreshCyclePlan(root);
-        const deliveredModels = new Set((await cycleCatalogSnapshot(root)).modelIds);
-        if (previousModels.some((id) => !deliveredModels.has(id))) {
-          throw new Error("Candidate activation would remove existing catalog models.");
-        }
-      }
+      if (report.summary.activated > 0) await buildRefreshCyclePlan(root);
     }
-    return succeeded;
+    if (!succeeded) return false;
+    const checked = await retainArchivedModels({
+      root, snapshot, brands: lane.brands, previousModels, readIds: () => cycleModelIds(root),
+    });
+    previousModels = checked.modelIds;
+    retainedModelIds = checked.retainedModelIds;
+    return true;
   });
   if (["marketplaces", "browns"].includes(lane.id) && freshReports.includes(`${lane.id}-0.json`)) {
     const report = JSON.parse(await readFile(join(audit, `${lane.id}-0.json`), "utf8"));
     await recordMarketplaceAttempts(root, report, succeeded);
   }
-  outcomes.push({ id: lane.id, startedAt, finishedAt: new Date().toISOString(), status: succeeded ? "COLLECTED_PENDING_PUBLICATION" : "FAILED_LAST_GOOD_PRESERVED", reports: freshReports });
+  outcomes.push({ id: lane.id, startedAt, finishedAt: new Date().toISOString(), status: succeeded ? "COLLECTED_PENDING_PUBLICATION" : "FAILED_LAST_GOOD_PRESERVED", reports: freshReports, retainedModelIds });
   const report = { ...plan, finishedAt: new Date().toISOString(), publication: "PENDING_VALIDATION", outcomes };
   await writeFile(join(audit, "report.json"), JSON.stringify(report, null, 2));
 }
