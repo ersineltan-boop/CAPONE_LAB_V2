@@ -23,7 +23,7 @@ check(report.started===catalog.collectedAt && Date.parse(report.started)<=Date.p
 check(report.total===catalog.total && report.total===catalog.endTotal && report.total===catalog.products.length &&
   report.uniqueReferences===catalog.total && report.verifiedNew===0 && catalog.paginationExhausted===true &&
   catalog.errors.length===0 && catalog.excluded.length===0 && report.models===new Set(catalog.products.map(p=>p.sourceModelCode)).size &&
-  report.photos===catalog.products.flatMap(p=>p.images).length && report.calls===report.total+2*report.pages, "summary mismatch");
+  report.photos===catalog.products.flatMap(p=>p.images).length && report.calls===report.total+2*(report.pages+1), "summary mismatch");
 evaluatePremiumCatalog(catalog);
 check(premiumDigest(catalog)===expectedDigest,"digest method mismatch");
 console.log("OFFICIAL_RECORD",JSON.stringify(report));
