@@ -346,3 +346,35 @@ describe("buildModelFamilies", () => {
     );
   });
 });
+
+describe("per-brand grouping candidates", () => {
+  it("keeps distant verified colours together among unrelated articles and separate storefronts", () => {
+    const shade = (sku: string, id: string, source = "schutz") => product({
+      brand:"SCHUTZ", productUrl:"https://example.test/item/" + id, productName:"Julie Suede Pump",
+      source, variants:[{ sku, color:"Black" }],
+    });
+    const pairs = [shade("S2217900140013","first"), shade("S2217900140008","last")];
+    const other = shade("S2217900140013","resale","farfetch");
+    const unrelated = Array.from({length:96},(_,i)=>product({
+      brand:"SCHUTZ", source:"schutz", productName:"Distinctive" + i + " Pump",
+      productUrl:"https://example.test/products/distinctive" + i + "-black",
+    }));
+    const expected = buildModelFamilies(pairs).families[0]!;
+    expect(expected.variantCount).toBe(2);
+    const result = buildModelFamilies([pairs[0]!, ...unrelated, other, pairs[1]!]);
+    const family = result.families.find(f=>f.modelFamilyId===expected.modelFamilyId);
+    expect(family?.variants.map(v=>v.url)).toEqual(expected.variants.map(v=>v.url));
+    expect(result.families.flatMap(f=>f.variants.map(v=>v.url)).sort())
+      .toEqual([...pairs, ...unrelated, other].map(p=>p.productUrl).sort());
+  });
+
+  it("does not share cached grouping evidence between successive collections", () => {
+    const first = product({brand:"SCHUTZ", productName:"Julie Pump", productUrl:"https://x/1",
+      variants:[{sku:"S2217900140013",color:"Brown"}]});
+    const second = product({brand:"SCHUTZ", productName:"Julie Pump", productUrl:"https://x/2",
+      variants:[{sku:"S2217900140008",color:"Black"}]});
+    expect(buildModelFamilies([first,second]).families).toHaveLength(1);
+    second.source = "farfetch";
+    expect(buildModelFamilies([first,second]).families).toHaveLength(2);
+  });
+});

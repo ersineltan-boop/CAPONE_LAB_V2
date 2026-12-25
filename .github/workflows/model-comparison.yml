@@ -1,0 +1,21 @@
+name: CAPONE compare archive grouping with existing rules offline
+on:
+  push:
+    branches: ["staging/refresh-identity-benchmark-20261225"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --ignore-scripts
+      - run: node --max-old-space-size=5400 --import tsx scripts/benchmark-families.ts
+      - run: npx --no-install vitest run src/modelFamily/__tests__/
