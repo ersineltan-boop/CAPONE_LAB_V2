@@ -1,0 +1,42 @@
+name: CAPONE Charlotte Stone isolated delivery staging (no publication)
+on:
+  push:
+    branches: [staging/charlotte-stone-delivery-fresh-20261225]
+    paths:
+      - scripts/stage-charlotte-stone-delivery.ts
+      - .github/workflows/charlotte-stone-delivery-staging.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: charlotte-stone-source-diagnostic
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/catalog/__tests__/charlotteStoneGallery.test.ts src/collector/__tests__/charlotteStone.test.ts src/collector/__tests__/charlotteStoneDelivery.test.ts src/collector/__tests__/premiumDelivery.test.ts src/registry/__tests__/charlotteStoneCollection.test.ts src/refresh/__tests__/cloudRefresh.test.ts src/refresh/__tests__/refreshCycle.test.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: charlotte-stone-full-evidence
+          run-id: '51840853045'
+          github-token: ${{ github.token }}
+          path: .source-evidence
+      - run: node --import tsx scripts/stage-charlotte-stone-delivery.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: charlotte-stone-delivery-staged
+          path: |
+            data/multibrand/model-families/manifest.json
+            data/multibrand/model-families/brands/charlotte-stone.json
+            data/registry/charlotte-stone-staging-report.json
+          if-no-files-found: error
+          retention-days: 7
