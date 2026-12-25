@@ -43,7 +43,17 @@ export function mergeMarketplaceAttempts(previous: Attempts, report: Report, suc
       gate.collectorErrors?.some(error => /HTTP\s*(401|403|429)\b|access blocked|requires access|human verification|anti-bot\/challenge|verify (?:that )?you are human/i.test(error)));
     const outcome = accepted.length ? (succeeded ? "updated" : "error")
       : blocked ? "access" : gates.every(gate => gate.coverageStatus === "FAILED") ? "error" : "verification";
-    record(id, times[0]!, outcome);
+    const checkedAt = times[0]!;
+    record(id, checkedAt, outcome);
+    if (outcome === "access" && next[id] !== previous[id]) {
+      const end = attempts
+        .filter(gate => gate.retryWindow?.checkedAt === checkedAt)
+        .map(gate => gate.retryWindow?.retryAt)
+        .filter((value): value is string => typeof value === "string" &&
+          Date.parse(value) > Date.parse(checkedAt) && Date.parse(value) - Date.parse(checkedAt) <= 7 * 86400_000)
+        .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+      if (end) next[id]!.retryAt = end;
+    }
   }
   return next;
 }
