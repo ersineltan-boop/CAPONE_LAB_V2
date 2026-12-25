@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-25T17:18:11.436Z",
-  "totalFamilies": 23773,
-  "shardCount": 79,
+  "generatedAt": "2026-12-25T20:06:52.647Z",
+  "totalFamilies": 23814,
+  "shardCount": 80,
   "shards": [
     {
       "file": "part-000.json",
@@ -99,6 +99,11 @@
       "file": "brands/carel.json",
       "familyCount": 106,
       "bytes": 813761
+    },
+    {
+      "file": "brands/charlotte-stone.json",
+      "familyCount": 41,
+      "bytes": 398618
     },
     {
       "file": "brands/chie-mihara.json",

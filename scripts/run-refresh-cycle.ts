@@ -7,6 +7,7 @@ import { transactionalRefreshLane } from "../src/refresh/transactionalLane";
 import { cycleCatalogSnapshot, cycleModelIds } from "../src/refresh/cycleCatalogSnapshot";
 import { retainArchivedModels } from "../src/refresh/retainArchivedModels";
 import { recordMarketplaceAttempts } from "../src/refresh/marketplaceAttempts";
+import { persistCharlotteStoneRetry } from "../src/collector/charlotteStoneRetry";
 import { recordOfficialChecks } from "../src/refresh/officialChecks";
 import type { MarketplaceGateReport } from "../src/marketplaces/automation";
 import { ADAPTERS_PATH, REPORT_PATH } from "../src/onboarding/policy";
@@ -110,6 +111,12 @@ for (const lane of plan.lanes) {
   if (["marketplaces", "browns"].includes(lane.id) && freshReports.includes(`${lane.id}-0.json`)) {
     const report = JSON.parse(await readFile(join(audit, `${lane.id}-0.json`), "utf8"));
     await recordMarketplaceAttempts(root, report, succeeded);
+  }
+  // A failed Charlotte Stone access attempt still sets its source-only retry window.
+  // The protected catalog was rolled back; persist only authenticated fresh retry evidence copied by the lane.
+  if (lane.id === "charlotte-stone" && freshReports.includes("charlotte-stone-1.json")) {
+    const retry = JSON.parse(await readFile(join(audit, "charlotte-stone-1.json"), "utf8"));
+    await persistCharlotteStoneRetry(root, retry);
   }
   outcomes.push({ id: lane.id, startedAt, finishedAt: new Date().toISOString(), status: succeeded ? "COLLECTED_PENDING_PUBLICATION" : "FAILED_LAST_GOOD_PRESERVED", reports: freshReports, retainedModelIds });
   const report = { ...plan, finishedAt: new Date().toISOString(), publication: "PENDING_VALIDATION", outcomes };

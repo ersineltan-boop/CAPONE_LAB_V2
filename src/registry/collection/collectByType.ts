@@ -355,6 +355,15 @@ export async function collectBrandByCollectorType(
     };
   }
 
+  if (entry.id === "charlotte-stone") {
+    // This source has one filesystem-backed, cooldown-aware delivery lane.
+    // Generic collection cannot bypass its PDP audit, retry state or last-good transaction.
+    return {
+      ...emptyResult(["CHARLOTTE STONE: use the dedicated refresh-charlotte-stone.ts lane"]),
+      method: "custom-adapter", paginationExhausted: false, sourceReportedProductCount: null,
+    };
+  }
+
   if (entry.id === "gianvito-rossi") {
     const { collectGianvitoRossi } = await import("../../collector/gianvitoRossi");
     return collectGianvitoRossi();
