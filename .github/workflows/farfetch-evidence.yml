@@ -1,0 +1,38 @@
+name: CAPONE Farfetch isolation and verified category evidence
+on:
+  push:
+    branches: ["staging/farfetch-evidence-20261225"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /data/multibrand/model-families/marketplace-refresh-status.json
+            /*.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache/restore@v4
+        with:
+          path: logs/marketplace-progress/
+          key: capone-marketplace-progress-v1-main-51298577370-2
+          fail-on-cache-miss: true
+      - run: npm ci --ignore-scripts
+      - run: node --import tsx scripts/farfetch-evidence.ts
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: farfetch-verified-categories
+          path: farfetch-evidence.json
+          retention-days: 2
+          if-no-files-found: ignore
