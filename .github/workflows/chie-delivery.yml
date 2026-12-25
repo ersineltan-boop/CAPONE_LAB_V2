@@ -1,0 +1,47 @@
+name: CAPONE verify Chie Mihara delivery against the current catalog
+on:
+  push:
+    branches: ["staging/chie-verified-delivery-20261225"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      EXPECT_BASE: "9036be1aa5e5023ec9676f68ac96c10537797030"
+      SNAPSHOT_HEAD: "d4364f2a55ea98e05ff62d71f13fa7cf2c743283"
+      SNAPSHOT_HASH: "d7b26c1e15e63f9e0880e8e81016aae1cbcac9f3145014e687ac80a3cd0d6b42"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify the production base and adapter files
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = "$EXPECT_BASE"
+          git diff --exit-code origin/main HEAD -- src/collector/chieMiharaListing.ts src/collector/__tests__/chieMihara.test.ts src/collector/__tests__/chieMiharaListing.test.ts data/multibrand/model-families
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/chieMihara*.test.ts src/refresh/__tests__/refreshCycle.test.ts src/refresh/__tests__/cloudRefresh.test.ts src/registry/__tests__/chieMiharaCollection.test.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: chie-catalog
+          run-id: 51801180497
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/record
+      - name: Check evidence binding, stage and materialize only locally
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/stage-chie-evidence.ts
+          git status --porcelain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chie-verified-delivery
+          path: ${{ runner.temp }}/verified-chie/*.json
+          retention-days: 2
+          if-no-files-found: error

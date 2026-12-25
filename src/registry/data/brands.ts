@@ -5136,5 +5136,33 @@ export const brandEntries: BrandRegistryEntry[] = [
     notes: "Official Shop All collection. Dedicated refresh verifies each footwear article and accounts for non-footwear exclusions separately. Incomplete runs retain previous families and galleries. Initial verified new count is zero.",
     classificationStatus: "UNREVIEWED",
     radarEligible: false,
+  }),
+  brand({
+    id: "chie-mihara",
+    brand: "CHIE MIHARA",
+    country: "İspanya",
+    footwearCollectionHandles: [
+      "/en/footwear-57",
+    ],
+    collectionDiscoveryStatus: "VERIFIED",
+    segment: "UNCLASSIFIED",
+    role: "UNCLASSIFIED",
+    footwearInfluence: 0,
+    directionalInfluence: 0,
+    commercialInfluence: 0,
+    trackingPriority: "P2",
+    officialUrl: "https://www.chiemihara.com",
+    collectionPaths: [
+      "/en/footwear-57",
+    ],
+    collectorType: "CUSTOM_ADAPTER",
+    collectionStatus: "READY_AUTOMATIC",
+    productLimit: 1200,
+    supportsMultipleImages: true,
+    discoverySources: [],
+    isActive: true,
+    notes: "Official women's footwear collection. Only a complete listing with verified article, colours, sizes and galleries can replace the archived snapshot. Initial verified new count is zero.",
+    classificationStatus: "UNREVIEWED",
+    radarEligible: false,
   })
 ];
