@@ -400,6 +400,42 @@ function pinnedProductUrl(href: string, model: string, color: string, variantId:
   return url.toString();
 }
 
+// A lifestyle-only tile can establish the article and colour, never the
+// product gallery. The detail page must independently supply its packshots.
+function listingGallery(urls: string[], model: string, variantId: string) {
+  if (urls.length === 1) {
+    const url = officialUrl(urls[0]!);
+    const match = url?.pathname.match(/\/Sites-ganni-master-catalogue\/default\/[\w-]+\/images\/images\/model\/([A-Z0-9]+)_([A-Z0-9]{3})_\d+\.jpg$/i);
+    if (match && !url?.username && !url?.password && match[1] === model && variantId.startsWith(model + match[2])) {
+      return { files: [] as string[], colorCode: model + "_" + match[2] };
+    }
+  }
+  return packshotFiles(urls, model);
+}
+
+function detailPackshots(html: string, tile: GanniTile, group: Record<string, unknown>): string[] {
+  const rows = Array.isArray(group.hasVariant) ? group.hasVariant.map(asRecord) : [];
+  const linked = rows.filter(row => row?.sku === tile.variantId && row.color === tile.color);
+  if (linked.length !== 1) throw new Error("GANNI_GALLERY_MISSING:" + tile.modelCode);
+  const match = linked[0];
+  const cover = typeof match?.image === "string" ? officialUrl(match.image) : null;
+  const prefix = tile.colorCode + "_";
+  const coverFile = cover?.pathname.split("/").pop();
+  if (!cover || cover.username || cover.password || !coverFile?.startsWith(prefix) || !cover.pathname.includes("/packshots/")) {
+    throw new Error("GANNI_GALLERY_MISSING:" + tile.modelCode);
+  }
+  const shots = new Map<string, string>();
+  for (const m of decode(html).matchAll(/https:\/\/www\.ganni\.com\/(?:dw\/image\/[^"'\s\\?<>]+\/)?on\/demandware\.static\/-\/Sites-ganni-master-catalogue\/default\/[\w-]+\/images\/images\/packshots\/[\w-]+\.jpg(?=[?"'\s\\<>#]|$)/gi)) {
+    const file = m[0].split("/").pop()!;
+    if (file.startsWith(prefix) && /^\d+\.jpg$/i.test(file.slice(prefix.length))) {
+      if (!shots.has(file) || m[0].includes(".com/dw/image/")) shots.set(file, m[0]);
+    }
+  }
+  if (shots.size < 2 || !shots.has(coverFile)) throw new Error("GANNI_GALLERY_MISSING:" + tile.modelCode);
+  const ordered = [shots.get(coverFile)!, ...[...shots].filter(([k]) => k !== coverFile).map(([, url]) => url)];
+  return packshotFiles(ordered, tile.modelCode).files;
+}
+
 function parseTiles(articleHtml: string): GanniTile[] {
   const tiles: GanniTile[] = [];
   for (const match of articleHtml.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)) {
@@ -432,7 +468,7 @@ function parseTiles(articleHtml: string): GanniTile[] {
     let images: string[] = [];
     let colorCode = "";
     try {
-      const gallery = packshotFiles(tileImageUrls(body), modelCode);
+      const gallery = listingGallery(tileImageUrls(body), modelCode, variantId);
       images = gallery.files;
       colorCode = gallery.colorCode;
     } catch (error) {
@@ -608,7 +644,7 @@ function mapTile(tile: GanniTile, html: string, now: string): PilotProduct {
   if (apparelCrumb && !descriptionProvesBootConstruction(description)) {
     throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}:${crumbText}`);
   }
-  const images = confirmedGallery(html, tile);
+  const images = tile.images.length ? confirmedGallery(html, tile) : detailPackshots(html, tile, group);
   const sizes = sizesForColor(group, tile.color, tile.modelCode, tile.colorCode);
   if (apparelCrumb && !provenShoeSizes(html, sizes.map((size) => size.size))) {
     throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}:${crumbText}`);

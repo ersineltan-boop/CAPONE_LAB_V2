@@ -495,3 +495,39 @@ describe("GANNI official Germany English shoes", () => {
     })).rejects.toThrow("Unregistered GANNI source");
   });
 });
+
+describe("GANNI lifestyle-only tile", () => {
+  const moccasin = { id: "D102006500Q38", model: "D1020065", name: "Mary Jenny Moccasins in Black Buffalo",
+    color: "Licorice", colorCode: "00Q", slug: "mary-jenny-moccasins-in-black-buffalo" };
+  const url = productUrl(moccasin.model, moccasin.slug);
+  const photo = image(moccasin.model, moccasin.colorCode, 4)
+    .replace("/packshots/", "/model/").replace("D1020065-00Q-4", "D1020065_00Q_4");
+  const page = productPage({ ...moccasin, sizes: ["38", "39"] })
+    .replaceAll("D1020065-00Q-", "D1020065_00Q_");
+  const run = (cover: string, detail: string) => {
+    const card = tile(moccasin).replace(/data-images-switcher-list-desktop="[^"]+"/,
+      'data-images-switcher-list-desktop="' + JSON.stringify([{url: cover}]).replaceAll('"', "&quot;") + '"');
+    return collectGanni(mockHttp({listing: listing(card, 1), products: { [url]: {text: detail} }}));
+  };
+  it("uses only the matching full product gallery, excluding other colors, recommendations and models", async () => {
+    const extra = image("D1020065", "00Q", 2).replace("D1020065-00Q-2","D1020065_099_3");
+    const result = await run(photo, page + '<img src="' + extra + '.jpg"><img src="' + extra + '">');
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]?.images).toEqual([1,2].map(n => image("D1020065","00Q",n).replace("D1020065-00Q-", "D1020065_00Q_")));
+    expect(result.products[0]?.category).toBe("LOAFER");
+    expect(result.products[0]?.hasNewBadge).toBe(false);
+  });
+  it("requires a linked SKU and two own images and rejects other models, colors and stores", async () => {
+    for (const [lead, detail] of [
+      [photo.replace("_00Q_", "_099_"), page], [photo.replace("D1020065", "D1020064"), page],
+      [photo.replace("www.ganni.com", "example.org"), page],
+      [photo.replace("www.ganni.com", "other@www.ganni.com"), page],
+      [photo, page.replaceAll(moccasin.id, "D102006500Q40")],
+      [photo, page.replaceAll("00Q_2", "00Q_1")], [photo, page.replaceAll("00Q_2", "099_2")],
+    ] as const) {
+      const result = await run(lead, detail);
+      expect(result.products).toEqual([]);
+      expect(result.errors.length).toBeGreaterThan(0);
+    }
+  });
+});
