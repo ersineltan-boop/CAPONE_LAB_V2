@@ -29,6 +29,8 @@ export interface CatalogMarketplaceSummary {
 export const MARKETPLACE_REFRESH_STATUS_PATH = "data/multibrand/model-families/marketplace-refresh-status.json";
 
 export interface MarketplaceRefreshAttempt {
+  /** Earliest permitted retry after an actual access denial, not a scheduled run. */
+  retryAt?: string;
   at: string;
   outcome: "updated" | "access" | "verification" | "error";
 }

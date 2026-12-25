@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { FARFETCH_ID } from "../src/collector/farfetch";
 import {collectFarfetchCategories, type FarfetchVerifiedBatch} from "../src/collector/farfetchCategories";
 import {collectFarfetchMuleCandidate} from "../src/collector/farfetchMuleRefresh";
-import {recordSourceRetry, sourceRetryPause, supportsSourceRetry} from "../src/collector/sourceRetry";
+import {marketplaceRetryPause, recordSourceRetry, sourceRetryPause, supportsSourceRetry} from "../src/collector/sourceRetry";
 import { publishMarketplaceDelivery,loadMarketplaceDeliveries } from "../src/collector/marketplaceDelivery";
 import { collect24SCandidate } from "../src/collector/twentyFourS";
 import { FREE_PEOPLE_ID } from "../src/collector/freePeople";
@@ -177,9 +177,8 @@ async function main(): Promise<void> {
     let verifiedBeforeBlock: MarketplaceRefreshCandidate | undefined;
     const usesCooldown = supportsSourceRetry(sourceId);
     try {
-      const lastPublishedAt = publishedAttempts[sourceId]?.outcome === "updated" ? publishedAttempts[sourceId].at : undefined;
-      const paused = usesCooldown && !process.argv.includes('--retry-blocked')
-        ? await sourceRetryPause(PROGRESS_DIR, sourceId, Date.now(), lastPublishedAt) : null;
+      const paused = usesCooldown
+        ? await marketplaceRetryPause(PROGRESS_DIR, sourceId, publishedAttempts[sourceId]) : null;
       if (paused) {
         candidate = failedCandidate(sourceId, `SOURCE_ACCESS_PAUSED: last check ${paused.checkedAt}; retry allowed from ${paused.retryAt}; ${paused.reason}`);
         candidate.retryWindow = {...paused, probedThisRun:false};

@@ -42,6 +42,11 @@ function UpdateDate({ entry }: { entry: CatalogMarketplaceSummary }) {
           <time dateTime={date.at}>{formatDateTurkish(date.at, "Europe/Istanbul")}</time>
         </>
       ) : "Güncelleme tarihi yok"}
+      {entry.refreshAttempt?.outcome === "access" && (
+        <span className="block text-[11px] leading-snug text-amber-800">
+          {entry.sourceId === "free-people" ? "Ürün verisi için izin gerekiyor" : "Kaynağa erişilemedi"}
+        </span>
+      )}
     </span>
   );
 }
@@ -218,6 +223,15 @@ export default function MarketplacesIndex({ onSelectMarketplace, lastVisit }: Ma
                           <time dateTime={entry.refreshAttempt.at}>{formatDateTurkish(entry.refreshAttempt.at, "Europe/Istanbul")}</time>
                           {" · "}{entry.refreshAttempt.outcome === "updated" && entry.marketplaceCoverage?.status === "PARTIAL"
                             ? "Kısmen güncellendi" : refreshLabels[entry.refreshAttempt.outcome]}
+                          {entry.refreshAttempt.outcome === "access" && entry.refreshAttempt.retryAt &&
+                            Date.parse(entry.refreshAttempt.retryAt) > Date.now() && (
+                            <div className="text-xs text-ink-muted">
+                              En erken yeniden deneme{" "}
+                              <time dateTime={entry.refreshAttempt.retryAt}>
+                                {formatDateTurkish(entry.refreshAttempt.retryAt, "Europe/Istanbul")}
+                              </time>
+                            </div>
+                          )}
                         </>
                       ) : "—"}
                     </td>

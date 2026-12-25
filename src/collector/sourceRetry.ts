@@ -1,3 +1,4 @@
+import type { MarketplaceRefreshAttempt } from "../catalog/types";
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 interface Pause {reason: string; checkedAt: string; retryAt: string;}
@@ -21,6 +22,21 @@ export async function sourceRetryPause(directory: string, sourceId: string, now 
       checked <= now && retry - checked <= 7 * 86400_000 && retry > now ? state : null;
   } catch (error) {if ((error as NodeJS.ErrnoException).code === 'ENOENT' || error instanceof SyntaxError) return null; throw error;}
 }
+/** The runner cache may be missing or older than a separate verified check.
+ * Use the explicit interval only. An access status alone cannot distinguish
+ * temporary throttling, a denial and pending feed authorization. */
+export async function marketplaceRetryPause(
+  directory: string, sourceId: string, previous?: MarketplaceRefreshAttempt, now = Date.now(),
+): Promise<Pause | null> {
+  const cached = await sourceRetryPause(directory, sourceId, now,
+    previous?.outcome === "updated" ? previous.at : undefined);
+  if (previous?.outcome !== "access" || !previous.retryAt) return cached;
+  const checked = Date.parse(previous.at), retry = Date.parse(previous.retryAt);
+  if (!(checked <= now && retry > now && retry - checked <= 7 * 86400_000)) return cached;
+  if (cached && Date.parse(cached.retryAt) >= retry) return cached;
+  return { checkedAt: previous.at, retryAt: previous.retryAt, reason: "Recorded access restriction" };
+}
+
 export async function recordSourceRetry(directory: string, sourceId: string, errors: readonly string[], now = Date.now()) {
   const reason = errors.find(error => /HTTP\s*(?:401|403)\b|access blocked|requires access|human verification|anti-bot\/challenge page|verify (?:that )?you are human/i.test(error)) ?? errors.find(error => /HTTP\s*429\b/.test(error)) ?? null;
   // Denied access and human-verification pages require access work; 429 is temporary throttling. Do not classify
