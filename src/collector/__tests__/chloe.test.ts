@@ -81,6 +81,14 @@ describe("Chloé official women's footwear",()=>{
       expect(()=>chloeSizes(change,x.article)).toThrow();
     }
   });
+  it("keeps an officially displayed size when its Notify me button literally has data-pid null",()=>{
+    const x=row(0),markup=picker(x.article);
+    const result=chloeSizes(markup.replace(x.article+"355W","null"),x.article);
+    expect(result[1]).toEqual({size:"35.5",displaySize:"35.5",sku:null,selectable:null});
+    for(const invalid of ["", "undefined", row(1).article+"355W", x.article+"365W"]){
+      expect(()=>chloeSizes(markup.replace(x.article+"355W",invalid),x.article)).toThrow();
+    }
+  });
   it("rejects changed totals, repeated cumulative articles, missing next link and closing drift",async()=>{
     await blocked(0,r=>{r.text=r.text.replace(/<a href="[^"]+page=2[^"]+">Load more<\/a>/,"")},25);
     await blocked(0,r=>{r.text=r.text.replaceAll(row(1).article,row(0).article)});

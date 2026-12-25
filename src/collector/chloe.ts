@@ -195,7 +195,11 @@ export function chloeSizes(markup:string,article:string) {
     // The product-wide offer is not size stock. Preserve only a size SKU that the source explicitly supplies.
     const hints=[...label.matchAll(/<button\b(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)].map(m=>m[0]).filter(t=>/\bnotify-me-size-link\b/.test(attr(t,"class")));
     check(hints.length<=1,"ambiguous size SKU: "+article);
-    const sku=hints.length?attr(hints[0],"data-pid"):null;
+    const observedSku=hints.length?attr(hints[0],"data-pid"):null;
+    // The Alma Silver PDP explicitly emits data-pid="null" for Notify me on
+    // verified 35.5/38.5/40.5 radios. It is absence, not an article code.
+    // Keep the exact size and never invent a SKU; all other foreign values fail.
+    const sku=observedSku==="null"?null:observedSku;
     check(sku===null||(sku.startsWith(article)&&sku.slice(article.length).match(new RegExp("^"+raw+"[A-Z]?$"))),"foreign size SKU: "+article);
     seen.add(size);rows.push({size,displaySize,sku,selectable:null});
   }
