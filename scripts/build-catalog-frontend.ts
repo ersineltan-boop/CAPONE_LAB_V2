@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { applyMarketplaceDeliveries, loadMarketplaceDeliveries } from "../src/collector/marketplaceDelivery";
 import { MARKETPLACE_REFRESH_STATUS_PATH, type MarketplaceRefreshAttempt } from "../src/catalog/types";
+import { withOfficialDisplayName } from "../src/catalog/officialDisplayName";
 import { buildCatalogDelivery } from "../src/catalog/buildCatalogDelivery";
 import { loadBrandUpdateEvidence } from "./load-brand-update-evidence";
 import { buildVisualDelivery } from "../src/visual/buildVisualDelivery";
@@ -36,7 +37,7 @@ export async function buildCatalogFrontend(options?: { force?: boolean }): Promi
   }
 
   const deliveries = await loadMarketplaceDeliveries(ROOT);
-  const families = applyMarketplaceDeliveries(await loadModelFamilies(), deliveries);
+  const families = applyMarketplaceDeliveries(await loadModelFamilies(), deliveries).map(withOfficialDisplayName);
   const brands = loadBrandRegistry().all();
   const marketplaceCoverage = new Map(deliveries.map((delivery) => [
     delivery.sourceId,
