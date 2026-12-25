@@ -23,7 +23,8 @@ import { setTimeout as delay } from "node:timers/promises";
     const buttons=[...markup.matchAll(/<button\s[^>]*>/gi)].map(m=>m[0].match(/\saria-label="Select size ([^"]+)"/i)?.[1]).filter(Boolean);
     const set=[...new Set(buttons)];
     const sizes=v?.size;
-    log('size proof',sku,sizes?.length,sizes?.at(-1),buttons.length,set.length,set[0],set.at(-1),buttons.includes('NC'),buttons.length===50&&buttons.every((x,i)=>x===sizes[i%25]));
+    const visible=buttons.filter(s=>s!=="(IT):");
+     log('size proof',sku,sizes?.length,visible.length,visible.every((x,i)=>x===sizes[i%sizes.length]),buttons.filter(s=>!/^\d/.test(s)),[...markup.matchAll(/<button\s[^>]*aria-label="Select size (?:NC|\(IT\):)"[^>]*>/gi)].map(m=>m[0].slice(0,300)).slice(0,3));
  }
- for(const path of ["https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-suede-sneakers/5E165E_Z5O_F0401_F_D005","https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-suede-sneakers/5E165E_Z5O_F0379_F_D005","https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-deco-leather-ballerinas/5F846E_3F33_F0009_F_005","https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-delave-suede-ballerinas/5F846E_Z5O_F0401_F_005","https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-technical-fabric-and-suede-sneakers/5E165E_D7R_F0044_F_BD05","https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-technical-fabric-and-suede-sneakers/5E165E_D7R_F0414_F_BD05"])await get(path);
+ for(const path of ["https://www.miumiu.com/us/en/p/new-balance-x-miu-miu-530-sl-suede-sneakers/5E165E_Z5O_F0401_F_D005","https://www.miumiu.com/us/en/p/nappa-leather-ballet-flats/5F851E_EFX_F0002_F_005"])await get(path);
 }
