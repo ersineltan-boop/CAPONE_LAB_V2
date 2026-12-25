@@ -1,0 +1,48 @@
+name: CAPONE verify Miu Miu delivery against the current catalog
+on:
+  push:
+    branches: ["staging/miu-miu-delivery-miustaged"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      EXPECT_BASE: "4473c36d6f98a5cb05cc91bdb09f521625df5f00"
+      APPROVED_ADAPTER: "5e6761c3943c9dce624a872d529094ffcc0a97c9"
+      SNAPSHOT_HEAD: "8b779c286ad3dcc82ea487b7dd9d4e54ef92f5a3"
+      SNAPSHOT_HASH: "bff163a8f07c96dda7849c22283fc69c74f8d1ebdeaba8355a97e6cd5d25f0ad"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify the production base and adapter files
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = "$EXPECT_BASE"
+          git diff --exit-code origin/main HEAD -- src/collector/miuMiu.ts src/collector/__tests__/miuMiu.test.ts
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/miuMiu.test.ts src/collector/__tests__/miuMiuDelivery.test.ts src/refresh/__tests__/refreshCycle.test.ts src/refresh/__tests__/cloudRefresh.test.ts src/registry/__tests__/miuMiuCollection.test.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: miu-article-evidence
+          run-id: 51799720976
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/record
+      - name: Check evidence binding, stage and materialize only locally
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/stage-miu-evidence.ts
+          git status --porcelain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miu-verified-delivery
+          path: ${{ runner.temp }}/verified-miu/*.json
+          retention-days: 2
+          if-no-files-found: error
