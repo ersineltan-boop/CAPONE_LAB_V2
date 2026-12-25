@@ -121,6 +121,9 @@ export async function buildRefreshCyclePlan(root: string) {
     ...(activeBrands.includes("miu-miu") ? [
       { id: "miu-miu", brands: ["miu-miu"], marketplaces: [], scripts: [["refresh-miu-miu.ts"]], reports: ["data/registry/miu-miu-staging-report.json"] },
     ] : []),
+    ...(activeBrands.includes("chie-mihara") ? [
+      { id: "chie-mihara", brands: ["chie-mihara"], marketplaces: [], scripts: [["refresh-chie-mihara.ts"]], reports: ["data/registry/chie-mihara-staging-report.json"] },
+    ] : []),
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
     ...regularCloudLanes(regularBrands),
     ...slowAdapters.map(({ id, brandId, maxMinutes }) => cloudLane(id, [brandId], maxMinutes)),

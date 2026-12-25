@@ -18,6 +18,9 @@ import { labucqIdentity } from "./labucq";
 import {
   LABUCQ_DELIVERY, labucqArticle, validateLabucqArchive, validateLabucqExclusion, validateLabucqProduct,
 } from "./labucqDelivery";
+import {
+  chieFamilyCategory, chieVariant, validateChieArchive, validateChieCatalog,
+} from "./chieMiharaDelivery";
 import { miuName } from "./miuMiu";
 import { miuVariant, validateMiuMiuArchive, validateMiuMiuCatalog } from "./miuMiuDelivery";
 import { pradaName } from "./prada";
@@ -64,6 +67,7 @@ function unique(set: Set<string>, id: string, kind: string): void {
 }
 
 function modelName(p: PilotProduct): string {
+  if (p.source === "chie-mihara") return p.sourceModelCode!;
   if (p.source === "miu-miu") return miuName(p.productName, p.color);
   if (p.source === "prada") return pradaName(p.productName, p.color);
   if (p.source === "labucq") return labucqIdentity(labucqArticle(p)).style;
@@ -78,6 +82,7 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
     Array.isArray(catalog.excluded) && (slug === "labucq" || catalog.excluded.length === 0) &&
     Array.isArray(products) && products.length > 0 && total === catalog.endTotal &&
     total === products.length + catalog.excluded.length, "incomplete collection");
+  if (slug === "chie-mihara") return validateChieCatalog(catalog);
   if (slug === "miu-miu") return validateMiuMiuCatalog(catalog);
   if (slug === "prada") return validatePradaCatalog(catalog);
   const source = shopifySources.get(slug);
@@ -158,13 +163,17 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
   return [...groups].map(([code, rows]) => {
     rows.sort((a, b) => a.productUrl.localeCompare(b.productUrl, "en"));
     const first = rows[0]!;
-    const variants: ModelFamilyVariant[] = rows.map(p => slug === "miu-miu" ? miuVariant(p) : slug === "prada" ? pradaVariant(p) : ({
+    const variants: ModelFamilyVariant[] = rows.map(p =>
+      slug === "chie-mihara" ? chieVariant(p) :
+      slug === "miu-miu" ? miuVariant(p) :
+      slug === "prada" ? pradaVariant(p) : ({
       productId: p.productUrl, url: p.productUrl, title: p.productName, color: p.color,
       material: p.material, modelCode: code, images: p.images!, sourceSizes: p.sourceSizes,
       ...(slug === "agl" ? { styleCode: aglArticle(p) } : {}),
       ...(slug === "labucq" ? { styleCode: labucqArticle(p) } : {}),
     }));
-    const category = slug === "agl" ? aglFamilyCategory(code, modelName(first), variants) : first.category!;
+    const category = slug === "chie-mihara" ? chieFamilyCategory(variants) :
+      slug === "agl" ? aglFamilyCategory(code, modelName(first), variants) : first.category!;
     const images = variants.flatMap(v => v.images);
     const ref = { categoryId: first.sourceCategoryId || "shoes", categoryName: first.sourceCategoryName || "Women's Shoes",
       categoryPath: new URL(root).pathname, categoryUrl: root };
@@ -188,6 +197,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
 function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFamily[] {
   if (catalog.slug === "prada") validatePradaArchive(previous);
   if (catalog.slug === "miu-miu") validateMiuMiuArchive(previous);
+  if (catalog.slug === "chie-mihara") validateChieArchive(previous);
   if (catalog.slug === "agl") validateAglArchive(previous);
   if (catalog.slug === "labucq") validateLabucqArchive(previous);
   const live = new Set(catalog.products.map(p => p.productUrl));
@@ -214,6 +224,10 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
   }
   const families = merged.map(f => {
     const family = withFamilyVariants(f, f.variants.map(v => mergeVariant(f, v)));
+    if (catalog.slug === "chie-mihara") {
+      const category = chieFamilyCategory(family.variants);
+      return { ...family, category, primaryCategory: primary[category] };
+    }
     if (catalog.slug === "agl") {
       const category = aglFamilyCategory(family.variants[0]!.modelCode!, family.canonicalName, family.variants);
       return { ...family, category, primaryCategory: primary[category] };
@@ -222,6 +236,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
   });
   if (catalog.slug === "prada") validatePradaArchive(families);
   if (catalog.slug === "miu-miu") validateMiuMiuArchive(families);
+  if (catalog.slug === "chie-mihara") validateChieArchive(families);
   if (catalog.slug === "labucq") validateLabucqArchive(families);
   return sortModelFamiliesForPersistence(families);
 }

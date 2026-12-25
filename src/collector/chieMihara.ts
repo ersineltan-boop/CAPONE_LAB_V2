@@ -93,7 +93,11 @@ const categoryMap = new Map<string, FootwearCategory>([
   ["chie-mihara-tienda-oficial-colección-primavera-verano-26", "OTHER_FOOTWEAR"],
 ]);
 
-type ChieProduct = PilotProduct & { officialReference: string; colorId: string; images: string[] };
+export function chieCategory(key: string) {
+  return categoryMap.get(decodeURIComponent(key));
+}
+
+export type ChieProduct = PilotProduct & { officialReference: string; colorId: string; images: string[] };
 
 export function parseChieMiharaProduct(item: ChieListing, html: string, now: string): ChieProduct {
   const markup = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
@@ -108,7 +112,7 @@ export function parseChieMiharaProduct(item: ChieListing, html: string, now: str
   requireField(rows.length === 1 && String(rows[0].id_product_attribute) === item.combination, "combination mismatch");
   const p = rows[0];
   const categoryKey = decodeURIComponent(p.category);
-  const category = categoryMap.get(categoryKey);
+  const category = chieCategory(p.category);
   requireField(category && !/\b(bags?|handbags?|accessories|kids?|children|men|wallets?)\b/i.test(p.category_name + " " + p.name), "unverified footwear scope");
   requireField(/^[\w-]+$/.test(p.link_rewrite) &&
     decodeURIComponent(base) === CHIE_ORIGIN + "/en/" + categoryKey + "/" + item.id + "-" + p.link_rewrite + ".html", "product URL mismatch");
@@ -171,10 +175,11 @@ export function assertChieResponse(url: string, result: Awaited<ReturnType<Onboa
   return result.text;
 }
 
-export async function collectChieMihara(http: OnboardingHttp = publicHttp): Promise<CollectionAttemptResult> {
+export async function collectChieMihara(http: OnboardingHttp = publicHttp): Promise<CollectionAttemptResult & { closingTotal: number | null }> {
   const now = new Date().toISOString();
   let calls = 0;
-  const result: CollectionAttemptResult = {
+  const result: CollectionAttemptResult & { closingTotal: number | null } = {
+    closingTotal: null,
     method: "custom-adapter", products: [], errors: [], discoveredLinks: new Set(), pagesTraversed: 0,
     paginationExhausted: false, sourceReportedProductCount: null, collectionsCrawled: [CHIE_ROOT],
   };
@@ -210,6 +215,7 @@ export async function collectChieMihara(http: OnboardingHttp = publicHttp): Prom
     const end = await listChieMihara(load);
     requireField(end.total === total && JSON.stringify(end.items) === JSON.stringify(items),
       "listing changed during detail collection");
+    result.closingTotal = end.total;
     result.paginationExhausted = true;
     result.products = products;
   } catch (e) {

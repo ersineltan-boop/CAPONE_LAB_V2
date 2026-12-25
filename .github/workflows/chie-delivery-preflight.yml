@@ -1,0 +1,21 @@
+name: CAPONE check Chie Mihara integration before staging
+on:
+  push:
+    branches: ["staging/chie-delivery-preflight-20261225"]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/chieMihara*.test.ts src/registry/__tests__/chieMiharaCollection.test.ts src/refresh/__tests__/cloudRefresh.test.ts src/refresh/__tests__/refreshCycle.test.ts
+      - run: npx --no-install tsc -b
