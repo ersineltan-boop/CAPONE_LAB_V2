@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-23T16:24:38.403Z",
-  "totalFamilies": 22909,
-  "shardCount": 76,
+  "generatedAt": "2026-12-25T14:28:37.678Z",
+  "totalFamilies": 23004,
+  "shardCount": 77,
   "shards": [
     {
       "file": "part-000.json",
@@ -254,6 +254,11 @@
       "file": "brands/massimo-dutti.json",
       "familyCount": 119,
       "bytes": 1328338
+    },
+    {
+      "file": "brands/miu-miu.json",
+      "familyCount": 95,
+      "bytes": 541921
     },
     {
       "file": "brands/naguisa.json",

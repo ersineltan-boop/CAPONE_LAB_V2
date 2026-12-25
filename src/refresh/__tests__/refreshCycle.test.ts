@@ -86,6 +86,13 @@ describe("complete automatic refresh", () => {
       scripts: [["refresh-prada.ts"]],
       reports: ["data/registry/prada-staging-report.json"],
     }]);
+    expect(plan.lanes.filter((lane) => lane.brands.includes("miu-miu"))).toEqual([{
+      id: "miu-miu",
+      brands: ["miu-miu"],
+      marketplaces: [],
+      scripts: [["refresh-miu-miu.ts"]],
+      reports: ["data/registry/miu-miu-staging-report.json"],
+    }]);
     expect(() => assertRefreshCoverage([...plan.activeBrands, "future-brand"], plan.activeMarketplaces, plan.lanes)).toThrow("brand:future-brand");
     expect(() => assertRefreshCoverage(plan.activeBrands, [...plan.activeMarketplaces, "future-marketplace"], plan.lanes)).toThrow("marketplace:future-marketplace");
   });
@@ -117,6 +124,7 @@ describe("complete automatic refresh", () => {
     ["agl", "refresh-agl.ts"],
     ["labucq", "refresh-labucq.ts"],
     ["prada", "refresh-prada.ts"],
+    ["miu-miu", "refresh-miu-miu.ts"],
   ])("keeps %s in its dedicated lane even with a stale approved Shopify queue entry", async (slug, refreshScript) => {
     const root = await mkdtemp(join(tmpdir(), "capone-dedicated-lane-"));
     try {
