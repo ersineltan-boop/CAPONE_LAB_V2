@@ -574,7 +574,6 @@ export async function collectManoloBlahnik(http: ManoloHttp = manoloLiveHttp): P
     if (new Set(tiles.map((tile) => tile.productUrl)).size !== tiles.length) throw new Error("MANOLO_DUPLICATE_PRODUCT");
 
     const products: PilotProduct[] = [];
-    let losses=0;
     for (const tile of tiles) {
       const reason = exclusionReason(tile.colorway);
       if (reason === "uncertain") throw new Error(`MANOLO_UNPROVEN_TYPE:${tile.productId}:${tile.colorway}`);
@@ -585,9 +584,7 @@ export async function collectManoloBlahnik(http: ManoloHttp = manoloLiveHttp): P
       const response = await fetchOfficial(tile.productUrl);
       if (!response.url.startsWith(MANOLO_ORIGIN)) throw new Error(`MANOLO_PRODUCT_SCOPE_REDIRECT:${tile.productUrl}`);
       try {
-        const p=mapProduct(tile, response.text, now, listing.categoryId);
-        if(p.images.length < 2)console.log("SINGLE_MANOLO",tile.productUrl);
-        products.push(p);
+        products.push(mapProduct(tile, response.text, now, listing.categoryId));
       } catch (error) {
         if (error instanceof Error && error.message.startsWith("MANOLO_PRODUCT_OFF_SCOPE:")) {
           const offScope = error.message.split(":").at(-1);
@@ -596,11 +593,9 @@ export async function collectManoloBlahnik(http: ManoloHttp = manoloLiveHttp): P
             continue;
           }
         }
-        console.log("MANOLO_LOSS",JSON.stringify({url:tile.productUrl,slug:tile.slug,model:tile.model,desc:tile.colorway,err:error.message,og:response.text.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i)?.[1]?.split("/").pop()?.slice(0,170)}));
-        if(++losses>=15) throw error;
+        throw error;
       }
     }
-    console.log("MANOLO_ACCEPTED",products.length,"gallery",products.filter(p=>p.images?.length>=2).length);
     if (products.length + exclusions.length !== listing.total) {
       throw new Error(`MANOLO_SOURCE_TOTAL_MISMATCH:${products.length}+${exclusions.length}/${listing.total}`);
     }

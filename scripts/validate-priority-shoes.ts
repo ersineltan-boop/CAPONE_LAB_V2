@@ -1,6 +1,6 @@
-import { collectGanni, ganniLiveHttp } from "../src/collector/ganni";
+import { collectGanni, ganniLiveHttp } from "../src/collector/checkGanni";
 
-import { collectManoloBlahnik, manoloLiveHttp } from "../src/collector/manoloBlahnik";
+import { collectManoloBlahnik, manoloLiveHttp } from "../src/collector/checkManolo";
 
 
 import { setTimeout as pause } from "node:timers/promises";

@@ -815,7 +815,6 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
 
     const products: PilotProduct[] = [];
     for (const tile of tiles) {
-      if(tile.images.length>=2&&!["D1010009","D1010007","D1010008"].includes(tile.modelCode))continue;
       const reason = exclusionReason(tile.name);
       if (reason === "uncertain") throw new Error(`GANNI_UNPROVEN_TYPE:${tile.variantId}`);
       if (reason) {
@@ -831,13 +830,6 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
         throw new Error(`GANNI_PRODUCT_SCOPE_REDIRECT:${tile.productUrl}:${response.url}`);
       }
       try {
-        const txt=decode(response.text);
-        const radios=[...txt.matchAll(/<input[^>]+name="size"[^>]+>/g)].map(m=>m[0].match(/value="([^"]+)/)?.[1]);
-        const part=txt.slice(0,txt.indexOf('id="variation-size-45"')).slice(-1450).replace(/\s+/g,' ');
-        const ids=[...txt.matchAll(new RegExp(tile.modelCode+'[A-Za-z0-9]{3}(45|46)','g'))].map(m=>txt.slice(Math.max(m.index-72,0),m.index+75).replace(/\s+/g,' '));
-        const variants=productGroup(jsonLdBlocks(response.text))?.hasVariant?.filter(v=>v.color===tile.color&&v.size==="45").map(v=>[v.sku,v.offers?.[0]?.availability,v.url,v.offers?.[0]?.url]);
-        const packs=[...new Set([...txt.matchAll(/\/packshots\/([^"'\\\s?&#]+)/gi)].map(m=>m[1]).filter(p=>p.startsWith(tile.modelCode)))];
-        console.log("GANNI_CHECK", JSON.stringify({url:tile.productUrl,radios,part:radios.includes("45")?part:undefined,ids:[...new Set(ids)].slice(0,10),variants,packs:packs.slice(0,8)}));
         products.push(mapTile(tile, response.text, now));
       } catch (error) {
         if (error instanceof Error && error.message.startsWith("GANNI_PRODUCT_OFF_SCOPE:")) {
@@ -847,7 +839,7 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
             continue;
           }
         }
-        console.log("GANNI_SOURCE",error.message);
+        throw error;
       }
     }
     if (products.length + exclusions.length !== listing.total) {
