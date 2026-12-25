@@ -22,4 +22,5 @@ jobs:
         with:
           node-version: 20
       - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/chieMihara.test.ts src/collector/__tests__/chieMiharaListing.test.ts
       - run: node --import tsx scripts/review-chie-articles.ts

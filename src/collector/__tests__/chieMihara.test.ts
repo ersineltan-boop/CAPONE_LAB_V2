@@ -202,3 +202,21 @@ describe("Chie Mihara model reference forms", () => {
     expect(() => parseChieMiharaProduct(row,page("OTHER GREY","OTHER"),date)).toThrow(/reference/);
   });
 });
+
+describe("colour-only default combination with an independent shoe size list", () => {
+  const page = (reference = "BRI-DEDUA_22794-36") =>
+    detail({attributes:{3:{...base.attributes[3],reference}}})
+      .replaceAll('name="group[2]"','data-product-attribute="2" name="group[2]"');
+  it("only takes availability from real controls and does not select the suffix size", () => {
+    const p = parse(page());
+    expect(p.sourceSizes?.map(r=>[r.size,r.selectable,r.sku])).toEqual([
+      ["35",true,null],["35.5",false,null],["36",false,null],
+    ]);
+  });
+  it("rejects missing, foreign or inconsistent size evidence", () => {
+    for (const html of [page("OTHER_22794-36"),page("BRI-DEDUA_22794-42"),
+      page().replaceAll('data-product-attribute="2"','data-product-attribute="3"'),
+      page().replaceAll('group_2','group_4'),page().replaceAll('type="radio"','type="radio" disabled')])
+      expect(() => parse(html)).toThrow();
+  });
+});
