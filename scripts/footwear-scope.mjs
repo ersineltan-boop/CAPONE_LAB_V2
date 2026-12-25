@@ -17,12 +17,19 @@ for(const [name, url] of [["chlo","https://www.chloe.com/en-us/c/shoes"],["miu-m
     const products=hrefs.filter(h=>/\/us\/en\/p\/|\/en-us\/(?:p\/|[^/]*?[-_][A-Z\d]{6,}\.html)|\/[A-Z0-9]{6,}\.html/.test(h));
     const more=hrefs.filter(h=>/\/page\/\d+|\bstart=\d+|newPageSize/.test(h));
     const primary=ld.find(x=>x["@type"]==="Product"||x["@type"]==="ProductGroup");
-    log('check',u,markup.match(/<title[^>]*>([^<]+)/)?.[1]?.trim()?.slice(0,105),ld.map(x=>[x["@type"],x.numberOfItems,x.itemListElement?.length]).slice(0,10),[...plain.matchAll(/\b(?:[\d,]+ (?:items?|products?|results?|styles?)|viewed [^ ]+ products of [\d,]+)/gi)].map(m=>m[0]).slice(-5),products.length,products.slice(0,2),more.slice(0,3),primary&&{url:primary.url,sku:primary.sku,category:primary.category,name:primary.name,color:primary.color,brand:primary.brand?.name,audience:primary.audience,size:primary.size?.slice?.(0,5),photos:primary.image?.length,cover:primary.image?.[0]});
-    if (!primary&&!products.length)log('sample',[...hrefs].filter(h=>h.length>60&&h.includes('en-us/')).slice(-6),[...markup.matchAll(/data-(?:p(?:id|roduct-id)|url)="([^"]{1,190})"/gi)].map(m=>m[0]).slice(-6));
+    if(!primary){
+      log('list',u,plain.match(/.{0,35}\b(?:135|271)\b.{0,55}/g)?.slice(0,5),JSON.stringify(ld.find(x=>x["@type"]==="ItemList"))?.slice(0,550),products.length,more.slice(0,3));
+    } else {
+      const cut=JSON.stringify(primary,(key,value)=>Array.isArray(value)?value.slice(0,2):typeof value==="string"&&value.length>230?value.slice(0,230):value);
+      log("article",u,Object.keys(primary),cut.slice(0,2600));
+      const selectors=[...markup.matchAll(/<(?:button|input|li|option|a|span|label|select|div)\s[^>]{0,1250}>/gi)].map(m=>m[0].replace(/\s+/g," ")).filter(t=>/(?:size[- =]|size[=: ]+|aria-label=")(?:[^>]{0,200})(?:3[4-9]|4[0-4])\b/i.test(t)).filter(t=>!/data-csrf|token|nonce/i.test(t));
+      log("sizes",selectors.length,selectors.slice(0,5).map(s=>s.slice(0,360)),markup.match(/(?:aria-label|data-size|data-attr-value|data-size-value|data-sku|title|value)="(?:[^"]{0,20})?\b(?:3[45]|36\.5|37\.5)\b[^"]{0,30}"/ig)?.slice(0,16));
+      log("views",[...new Set([...markup.matchAll(/https:\/\/www\.miumiu\.com\/content\/dam\/[^\s?"'&\\]+?\.jpg/gi)].map(m=>m[0]).filter(v=>v.includes(u.split('/').at(-1))))].slice(0,10));
+    }
     return {products:[...new Set(products.map(u=>u.split("?")[0]))],more};
  }
  try { const info=await get(url);
-   if(info.more.includes(url+'/page/2'))await get(url+'/page/2');
-   for(const p of info.products.slice(0,2)){if(!p.startsWith(origin+'/'))throw Error('foreign');await get(p)}
+   if(name==='chlo'&&info.more[0]?.startsWith(url+'?'))await get(info.more[0]);
+   for(const p of info.products.slice(0,1)){if(!p.startsWith(origin+'/'))throw Error('foreign');await get(p)}
  }catch(e){log("stop",e.message)}
 }
