@@ -499,18 +499,52 @@ function mergeGroups(groups: PendingGroup[]): PendingGroup {
   };
 }
 
+// These keys are necessary conditions only. Keep the existing identity,
+// construction, category and source checks on every candidate. A product
+// may join via a verified style, a handle or a safe name, in that order.
+function groupingKeys(meta: ProductGroupingMeta) {
+  const official = !meta.isMarketplace && meta.source !== "zara";
+  const handle = official ? shopifyHandleFamilyKey(meta.product.productUrl) : null;
+  const name = official && !meta.verifiedStyle && meta.normalizedName &&
+    isSafeDistinctiveModelName(meta.normalizedName) ? meta.normalizedName : null;
+  return {
+    style: meta.verifiedStyle && meta.styleCode ? "s:" + meta.styleCode : null,
+    handle: handle ? "h:" + handle : null,
+    name: name ? "n:" + name : null,
+  };
+}
+
+type GroupingKeys = ReturnType<typeof groupingKeys>;
+
+function indexCandidate<T>(index: Map<string, T[]>, key: string, item: T) {
+  const bucket = index.get(key);
+  if (bucket) bucket.push(item);
+  else index.set(key, [item]);
+}
+
 function groupProductsWithinBrand(
   brand: string,
   products: RawAnalyzedProduct[],
 ): PendingGroup[] {
   const metas = products.map(buildGroupingMeta);
+  const keys = new Map<RawAnalyzedProduct, GroupingKeys>();
+  const candidates = new Map<string, ProductGroupingMeta[]>();
+  for (const meta of metas) {
+    const identity = groupingKeys(meta);
+    keys.set(meta.product, identity);
+    for (const key of Object.values(identity)) {
+      if (key) indexCandidate(candidates, key, meta);
+    }
+  }
+  const bucket = (key: string | null) => key ? candidates.get(key) ?? [] : [];
   const assigned = new Set<string>();
   const groups: PendingGroup[] = [];
 
   for (const seed of metas) {
     if (assigned.has(seed.product.productUrl)) continue;
 
-    const styleMatches = metas.filter(
+    const identity = keys.get(seed.product)!;
+    const styleMatches = bucket(identity.style).filter(
       (candidate) =>
         !assigned.has(candidate.product.productUrl) &&
         canMergeByStyleCode(seed, candidate),
@@ -533,7 +567,7 @@ function groupProductsWithinBrand(
       continue;
     }
 
-    const handleMatches = metas.filter(
+    const handleMatches = bucket(identity.handle).filter(
       (candidate) =>
         !assigned.has(candidate.product.productUrl) &&
         canMergeByHandle(seed, candidate),
@@ -557,7 +591,7 @@ function groupProductsWithinBrand(
       continue;
     }
 
-    const nameMatches = metas.filter(
+    const nameMatches = bucket(identity.name).filter(
       (candidate) =>
         !assigned.has(candidate.product.productUrl) &&
         canMergeByName(seed, candidate),
@@ -603,7 +637,7 @@ function groupProductsWithinBrand(
     mergedByKey.set(mergeKey, mergeGroups([existing, group]));
   }
 
-  return reconcileCompatibleHighGroups([...mergedByKey.values()]);
+  return reconcileCompatibleHighGroups([...mergedByKey.values()], keys);
 }
 
 function groupMetas(group: PendingGroup): ProductGroupingMeta[] {
@@ -674,13 +708,32 @@ function groupsHighConfidenceCompatible(a: PendingGroup, b: PendingGroup): boole
 }
 
 /** Join handle/name/style colorway fragments that already passed high-confidence gates separately. */
-function reconcileCompatibleHighGroups(groups: PendingGroup[]): PendingGroup[] {
+function reconcileCompatibleHighGroups(
+  groups: PendingGroup[],
+  keys: ReadonlyMap<RawAnalyzedProduct, GroupingKeys>,
+): PendingGroup[] {
   const result = [...groups];
   let changed = true;
   while (changed) {
     changed = false;
+    // A group may carry a verified style on a non-leading variant. Use
+    // every member, rebuild after each merge, and retain the original
+    // left-to-right order even when the same pair shares multiple keys.
+    const positions = new Map<string, number[]>();
+    const groupKeys = result.map((group, i) => {
+      const all = new Set<string>();
+      for (const product of group.products) {
+        for (const key of Object.values(keys.get(product)!)) if (key) all.add(key);
+      }
+      for (const key of all) indexCandidate(positions, key, i);
+      return all;
+    });
     outer: for (let i = 0; i < result.length; i += 1) {
-      for (let j = i + 1; j < result.length; j += 1) {
+      const possible = new Set<number>();
+      for (const key of groupKeys[i]!) {
+        for (const j of positions.get(key)!) if (j > i) possible.add(j);
+      }
+      for (const j of [...possible].sort((a, b) => a - b)) {
         const left = result[i]!;
         const right = result[j]!;
         if (!groupsHighConfidenceCompatible(left, right)) continue;
