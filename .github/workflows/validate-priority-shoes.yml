@@ -1,0 +1,33 @@
+name: CAPONE verify fixes against official shoe details
+on:
+  push:
+    branches: ["staging/product-reconciliation-20261225"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /*.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/ganni.test.ts src/collector/__tests__/manoloBlahnik.test.ts
+      - run: node --import tsx scripts/validate-priority-shoes.ts
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: priority-footwear-evidence
+          path: evidence-*.json
+          retention-days: 2
+          if-no-files-found: ignore

@@ -227,3 +227,28 @@ describe("Manolo Blahnik official US women's style", () => {
     expect(result.products).toEqual([]);
   });
 });
+
+describe("Manolo product metadata", () => {
+  const run = (html: string) => collectManoloBlahnik(mockHttp({
+    [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 1) },
+    [productUrl(SHOE.slug, SHOE.id)]: { text: html },
+  }));
+  it("accepts a multiline CMS description only with independently matching product identity", async () => {
+    const html = productPage(SHOE).replace('"sku":',
+      '"description":"/*&quot;*/.hcms-product-110444-block {\r\n\tdisplay: block\n}\nCream satin \\"pump\\"","sku":');
+    const result = await run(html);
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]?.sourceModelCode).toBe(SHOE.sku);
+    expect(result.endListingTotal).toBe(1);
+    expect((await run(html.replace('"AMALFA"', '"OTHER"'))).products).toEqual([]);
+    expect((await run(html.replace('426-', '426-\n'))).products).toEqual([]);
+    expect((await run(html.replace('display:', '"display":'))).products).toEqual([]);
+  });
+  it("does not ignore a second product hidden by multiline descriptions", async () => {
+    const second = '<script type="application/ld+json">{"@type":"Product","name":"AMALFA","description":"a\nb","sku":"2"}</script>';
+    const result = await run(productPage(SHOE, second));
+    expect(result.products).toEqual([]);
+    expect(result.errors).toEqual(["MANOLO_PRODUCT_IDENTITY"]);
+    expect(result.endListingTotal).toBeNull();
+  });
+});

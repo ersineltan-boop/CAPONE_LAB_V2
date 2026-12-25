@@ -49,6 +49,7 @@ export interface ManoloExclusion {
 
 export interface ManoloCollectResult extends CollectionAttemptResult {
   listingSourceTotal: number | null;
+  endListingTotal: number | null;
   exclusions: ManoloExclusion[];
 }
 
@@ -281,11 +282,25 @@ function exclusionReason(colorway: string): ManoloExclusion["reason"] | "uncerta
   return "uncertain";
 }
 
+// Some official product descriptions embed raw line breaks in their CSS.
+// Escape only the control characters inside the description string. Keep the
+// JSON grammar and all identity fields subject to the normal strict parser.
+function productMetadata(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    const repaired = text.replace(/("description"\s*:\s*")((?:[^"\\]|\\.)*)"/g,
+      (_, prefix: string, value: string) => prefix + value.replace(/[\r\n\t]/g,
+        char => char === "\r" ? "\\r" : char === "\n" ? "\\n" : "\\t") + '"');
+    return JSON.parse(repaired);
+  }
+}
+
 function jsonLdProduct(html: string): { name: string; sku: string } {
   const products: Array<{ name?: unknown; sku?: unknown }> = [];
   for (const match of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
-      const parsed = JSON.parse(match[1] ?? "") as { "@type"?: unknown; name?: unknown; sku?: unknown };
+      const parsed = productMetadata(match[1] ?? "") as { "@type"?: unknown; name?: unknown; sku?: unknown };
       if (parsed["@type"] === "Product") products.push(parsed);
     } catch {
       continue;
@@ -463,6 +478,7 @@ function failure(
     collectionsCrawled: [MANOLO_STYLE_PATH],
     excludedOutOfScopeCount: exclusions.length,
     listingSourceTotal,
+    endListingTotal: null,
     exclusions,
   };
 }
@@ -590,6 +606,7 @@ export async function collectManoloBlahnik(http: ManoloHttp = manoloLiveHttp): P
       collectionsCrawled: [MANOLO_STYLE_PATH],
       excludedOutOfScopeCount: exclusions.length,
       listingSourceTotal,
+      endListingTotal: repeatedListing.total,
       exclusions,
     };
   } catch (error) {
