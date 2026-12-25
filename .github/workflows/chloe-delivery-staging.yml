@@ -1,0 +1,43 @@
+name: CAPONE Chloé isolated delivery staging (no deployment)
+on:
+  push:
+    branches: [staging/chloe-delivery-20261225]
+    paths:
+      - scripts/stage-chloe-delivery.ts
+      - .github/workflows/chloe-delivery-staging.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: chloe-source-diagnostic
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/chloe.test.ts src/collector/__tests__/chloeDelivery.test.ts src/collector/__tests__/premiumDelivery.test.ts src/registry/__tests__/chloeCollection.test.ts src/refresh/__tests__/cloudRefresh.test.ts src/refresh/__tests__/refreshCycle.test.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: chloe-adapter-full-evidence
+          run-id: '51820546853'
+          github-token: ${{ github.token }}
+          path: .chloe-source-evidence
+      - run: git fetch --no-tags origin main:refs/remotes/origin/main
+      - run: node --import tsx scripts/stage-chloe-delivery.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chloe-delivery-staged
+          path: |
+            data/multibrand/model-families/manifest.json
+            data/multibrand/model-families/brands/chlo.json
+            data/registry/chlo-staging-report.json
+          if-no-files-found: error
+          retention-days: 7

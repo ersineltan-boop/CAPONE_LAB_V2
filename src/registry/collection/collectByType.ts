@@ -335,6 +335,26 @@ export async function collectBrandByCollectorType(
     };
   }
 
+  if (entry.id === "chlo") {
+    const { collectChloe, CHLOE_ROOT } = await import("../../collector/chloe");
+    const c = await collectChloe();
+    const discoveredLinks = new Set(c.products.map(product => product.productUrl));
+    const complete = c.root === CHLOE_ROOT && c.paginationExhausted && c.errors.length === 0 &&
+      c.excluded.length === 0 && c.total > 0 && c.total === c.endTotal &&
+      c.total === c.products.length && c.total === discoveredLinks.size;
+    if (!complete) {
+      return {
+        ...emptyResult(c.errors.length ? c.errors : ["CHLOÉ: incomplete women's footwear collection"]),
+        method: "custom-adapter", paginationExhausted: false, sourceReportedProductCount: null,
+      };
+    }
+    return {
+      method: "custom-adapter", products: c.products, errors: [], collectionsCrawled: [c.root],
+      discoveredLinks, sourceReportedProductCount: c.total, rawProductUrlsDiscovered: c.total,
+      paginationExhausted: true,
+    };
+  }
+
   if (entry.id === "gianvito-rossi") {
     const { collectGianvitoRossi } = await import("../../collector/gianvitoRossi");
     return collectGianvitoRossi();
