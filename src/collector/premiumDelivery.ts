@@ -22,6 +22,7 @@ import {
   chieFamilyCategory, chieVariant, validateChieArchive, validateChieCatalog,
 } from "./chieMiharaDelivery";
 import { chloeVariant, validateChloeArchive, validateChloeCatalog } from "./chloeDelivery";
+import { charlotteStoneVariant, mergeCharlotteStoneSize, validateCharlotteStoneArchive, validateCharlotteStoneCatalog } from "./charlotteStoneDelivery";
 import { miuName } from "./miuMiu";
 import { miuVariant, validateMiuMiuArchive, validateMiuMiuCatalog } from "./miuMiuDelivery";
 import { pradaName } from "./prada";
@@ -69,7 +70,7 @@ function unique(set: Set<string>, id: string, kind: string): void {
 
 function modelName(p: PilotProduct): string {
   if (p.source === "chie-mihara") return p.sourceModelCode!;
-  if (p.source === "chlo") return p.productName;
+  if (p.source === "chlo" || p.source === "charlotte-stone") return p.productName;
   if (p.source === "miu-miu") return miuName(p.productName, p.color);
   if (p.source === "prada") return pradaName(p.productName, p.color);
   if (p.source === "labucq") return labucqIdentity(labucqArticle(p)).style;
@@ -86,6 +87,7 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
     total === products.length + catalog.excluded.length, "incomplete collection");
   if (slug === "chie-mihara") return validateChieCatalog(catalog);
   if (slug === "chlo") return validateChloeCatalog(catalog);
+  if (slug === "charlotte-stone") return validateCharlotteStoneCatalog(catalog);
   if (slug === "miu-miu") return validateMiuMiuCatalog(catalog);
   if (slug === "prada") return validatePradaCatalog(catalog);
   const source = shopifySources.get(slug);
@@ -169,6 +171,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
     const variants: ModelFamilyVariant[] = rows.map(p =>
       slug === "chie-mihara" ? chieVariant(p) :
       slug === "chlo" ? chloeVariant(p) :
+      slug === "charlotte-stone" ? charlotteStoneVariant(p) :
       slug === "miu-miu" ? miuVariant(p) :
       slug === "prada" ? pradaVariant(p) : ({
       productId: p.productUrl, url: p.productUrl, title: p.productName, color: p.color,
@@ -201,6 +204,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
 function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFamily[] {
   if (catalog.slug === "prada") validatePradaArchive(previous);
   if (catalog.slug === "chlo") validateChloeArchive(previous);
+  if (catalog.slug === "charlotte-stone") validateCharlotteStoneArchive(previous);
   if (catalog.slug === "miu-miu") validateMiuMiuArchive(previous);
   if (catalog.slug === "chie-mihara") validateChieArchive(previous);
   if (catalog.slug === "agl") validateAglArchive(previous);
@@ -213,10 +217,15 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
     check(f.modelFamilyId === catalog.slug + "--" + v.modelCode && v.productId === v.url, "archive identity changed");
     unique(seen, v.url, "archived product");
     unique(colors, catalog.slug === "essen-the-label" ? v.modelCode + "|" + v.color : v.styleCode!, "archived colorway");
+    if (catalog.slug === "charlotte-stone") {
+      const old = prior.get(v.url);
+      check(!old || (old.styleCode === v.styleCode && old.modelCode === v.modelCode && old.color === v.color), "Charlotte Stone article identity changed");
+    }
     const sourceSizes = (v.sourceSizes ?? []).map(row => live.has(v.url) ? row : { ...row, selectable: null });
     for (const old of prior.get(v.url)?.sourceSizes ?? []) {
       const index = sourceSizes.findIndex(row => row.size === old.size);
       if (index < 0) sourceSizes.push({ ...old, selectable: null });
+      else if (catalog.slug === "charlotte-stone") sourceSizes[index] = mergeCharlotteStoneSize(sourceSizes[index]!, old);
       else if (catalog.slug === "chlo" && old.sku) {
         const current = sourceSizes[index]!;
         check(current.sku === null || current.sku === old.sku, "conflicting previously verified Chloé size SKU");
@@ -247,6 +256,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
   });
   if (catalog.slug === "prada") validatePradaArchive(families);
   if (catalog.slug === "chlo") validateChloeArchive(families);
+  if (catalog.slug === "charlotte-stone") validateCharlotteStoneArchive(families);
   if (catalog.slug === "miu-miu") validateMiuMiuArchive(families);
   if (catalog.slug === "chie-mihara") validateChieArchive(families);
   if (catalog.slug === "labucq") validateLabucqArchive(families);
@@ -269,6 +279,8 @@ export async function applyPremiumDelivery(input: {
   evidence: { gitHead: string; mainSha: string; collectedAt: string; catalogDigest: string };
   gitHead: string;
   mainSha: string;
+  beforeWrite?: () => void;
+  finalize?: (result: { familyCount: number; colorwayCount: number; verifiedNew: number }) => Promise<void>;
 }): Promise<{ familyCount: number; colorwayCount: number; verifiedNew: number }> {
   const { root, evidence, gitHead, mainSha } = input;
   const catalog = structuredClone(input.catalog);
@@ -316,6 +328,8 @@ export async function applyPremiumDelivery(input: {
     totalFamilies: next.reduce((sum, s) => sum + s.familyCount, 0) };
   const text = JSON.stringify(updated, null, 2) + (original.endsWith("\n") ? "\n" : "");
   check(await readShard() === old && await readFile(manifestPath, "utf8") === original, "concurrent delivery");
+  input.beforeWrite?.();
+  const result = { familyCount: families.length, colorwayCount: families.reduce((sum, f) => sum + f.variantCount, 0), verifiedNew };
   await mkdir(dirname(shardPath), { recursive: true });
   await replace(shardPath, body);
   let published = false;
@@ -326,6 +340,7 @@ export async function applyPremiumDelivery(input: {
     for (const [name, digest] of hashes) {
       check(hash(await readFile(join(dir, name))) === digest, "other shard changed " + name);
     }
+    await input.finalize?.(result);
   } catch (error) {
     if (await readShard() === body) {
       if (old === null) await rm(shardPath, { force: true });
@@ -334,5 +349,5 @@ export async function applyPremiumDelivery(input: {
     if (published && await readFile(manifestPath, "utf8") === text) await replace(manifestPath, original);
     throw error;
   }
-  return { familyCount: families.length, colorwayCount: families.reduce((sum, f) => sum + f.variantCount, 0), verifiedNew };
+  return result;
 }

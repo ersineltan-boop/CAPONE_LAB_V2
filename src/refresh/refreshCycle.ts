@@ -60,6 +60,8 @@ export const CYCLE_DELIVERY_PATHS = [
   "data/onboarding/validated",
   "data/registry/priority-brand-coverage.json",
   "data/registry/marketplace-pilot.json",
+  "data/registry/charlotte-stone-staging-report.json",
+  "data/registry/charlotte-stone-retry.json",
 ] as const;
 
 export const BRAND_ONBOARDING_LANE_ID = "brand-onboarding";
@@ -126,6 +128,9 @@ export async function buildRefreshCyclePlan(root: string) {
     ] : []),
     ...(activeBrands.includes("chlo") ? [
       { id: "chlo", brands: ["chlo"], marketplaces: [], scripts: [["refresh-chloe.ts"]], reports: ["data/registry/chlo-staging-report.json"] },
+    ] : []),
+    ...(activeBrands.includes("charlotte-stone") ? [
+      { id: "charlotte-stone", brands: ["charlotte-stone"], marketplaces: [], maxMinutes: 35, scripts: [["refresh-charlotte-stone.ts"]], reports: ["data/registry/charlotte-stone-staging-report.json", "data/registry/charlotte-stone-retry.json"] },
     ] : []),
     { id: "marketplaces", brands: [], marketplaces: [...AUTOMATED_MARKETPLACE_IDS], scripts: [["refresh-marketplaces-automated.ts", "--the-webster-subset"]], reports: ["data/onboarding/staging/marketplace-refresh/report.json"] },
     ...regularCloudLanes(regularBrands),

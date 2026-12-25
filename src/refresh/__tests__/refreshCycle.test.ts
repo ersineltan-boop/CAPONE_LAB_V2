@@ -107,6 +107,10 @@ describe("complete automatic refresh", () => {
       scripts: [["refresh-chloe.ts"]],
       reports: ["data/registry/chlo-staging-report.json"],
     }]);
+    expect(plan.lanes.filter((lane) => lane.brands.includes("charlotte-stone"))).toEqual([{
+      id: "charlotte-stone", brands: ["charlotte-stone"], marketplaces: [], maxMinutes: 35,
+      scripts: [["refresh-charlotte-stone.ts"]], reports: ["data/registry/charlotte-stone-staging-report.json", "data/registry/charlotte-stone-retry.json"],
+    }]);
     expect(() => assertRefreshCoverage([...plan.activeBrands, "future-brand"], plan.activeMarketplaces, plan.lanes)).toThrow("brand:future-brand");
     expect(() => assertRefreshCoverage(plan.activeBrands, [...plan.activeMarketplaces, "future-marketplace"], plan.lanes)).toThrow("marketplace:future-marketplace");
   });
@@ -141,6 +145,7 @@ describe("complete automatic refresh", () => {
     ["miu-miu", "refresh-miu-miu.ts"],
     ["chie-mihara", "refresh-chie-mihara.ts"],
     ["chlo", "refresh-chloe.ts"],
+    ["charlotte-stone", "refresh-charlotte-stone.ts"],
   ])("keeps %s in its dedicated lane even with a stale approved Shopify queue entry", async (slug, refreshScript) => {
     const root = await mkdtemp(join(tmpdir(), "capone-dedicated-lane-"));
     try {

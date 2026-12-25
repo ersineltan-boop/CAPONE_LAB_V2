@@ -18,7 +18,9 @@ export function slimFamilyForDelivery(family: ModelFamily): ModelFamily {
     : ranked.slice(0, MAX_DELIVERY_IMAGES);
 
   // These official galleries are checked for cross-colour leakage before publishing.
-  const galleryLimit = family.groupingReason === "official-model-title" &&
+  const charlotteStone = family.brand === "CHARLOTTE STONE" &&
+    family.sourceSightings?.some(s => s.sourceKind === "BRAND_OFFICIAL" && s.sourceId === "charlotte-stone");
+  const galleryLimit = charlotteStone ? Number.POSITIVE_INFINITY : family.groupingReason === "official-model-title" &&
     family.sourceSightings?.some(s => s.sourceKind === "BRAND_OFFICIAL" && s.sourceId === "essen-the-label")
     ? MAX_DELIVERY_IMAGES
     : MAX_VARIANT_IMAGES;
