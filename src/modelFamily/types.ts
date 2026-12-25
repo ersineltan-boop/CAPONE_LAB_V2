@@ -16,6 +16,8 @@ export interface ModelFamilySourceSize {
   displaySize: string | null;
   sku: string | null;
   selectable: boolean | null;
+  /** Platform-provided variant identifier when independently verified (not a SKU). */
+  sourceVariantId?: string;
 }
 
 export interface ModelFamilyVariant {
