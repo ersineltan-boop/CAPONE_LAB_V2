@@ -878,3 +878,19 @@ export async function probeGanni(http: GanniHttp = ganniLiveHttp): Promise<Probe
     blocker: null,
   };
 }
+
+export function inspectTiles(html:string) {
+  const results=[];
+  for(const m of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)) {
+    const id=m[1].match(/\bid="product-tile-([^"]+)"/i)?.[1];
+    if(!id)continue;
+    const raw=m[2].match(/\bdata-analytics=(?:"([^"]*)"|'([^']*)')/i);
+    const a=JSON.parse(decode(raw?.[1]??raw?.[2]??""));
+    const urls=tileImageUrls(m[2]);
+    try{packshotFiles(urls,a.item_id)}catch(e){
+      const url=pinnedProductUrl(tileProductHrefs(m[2])[0],a.item_id,a.item_variant,id);
+      results.push({id,name:a.item_name,model:a.item_id,color:a.item_variant,url,urls:urls.map(u=>u.split('?')[0])});
+    }
+  }
+  return results;
+}
