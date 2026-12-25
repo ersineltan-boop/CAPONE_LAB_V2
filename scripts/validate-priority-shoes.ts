@@ -47,14 +47,6 @@ async function check(slug,collect,api,origin,max) {
   }
 }
 const trace={};
-const example="https://www.manoloblahnik.com/us/sulaltrosa-fmc-110000.html";
-const resp=await pace(manoloLiveHttp,"https://www.manoloblahnik.com",1).fetchText(example,{});
-if(resp.ok) {
-  const h=resp.text;
-  const imgs=[...h.matchAll(/<[^<>]+(?:sulaltrosa_5[0-9]|sulaltra_55)\.(?:webp|jpg)[^<>]*>/ig)].map(x=>x[0].slice(0,300));
-  const pics=[...h.matchAll(/(?:sulaltrosa_5[0-9]|sulaltra_55)\.(?:webp|jpg)/ig)].map(x=>h.slice(x.index-207,x.index+120));
-  console.log("MANOLO_EVIDENCE",JSON.stringify({start:h.slice(h.indexOf('sulaltrosa_50')-300,h.indexOf('sulaltrosa_50')+120),imgs:imgs.slice(0,4),urls:[...new Set(pics)].slice(-4),gallery:h.match(/.{0,20}(?:gallery-images|galleryImages|gallery-wrapper|gallery-container|product-media|product-gallery).{0,75}/gi)?.slice(0,8)}));
-}
 const checks={
   'ganni':()=>check("ganni",collectGanni,ganniLiveHttp,"https://www.ganni.com",165),
 

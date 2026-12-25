@@ -830,7 +830,16 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
         throw new Error(`GANNI_PRODUCT_SCOPE_REDIRECT:${tile.productUrl}:${response.url}`);
       }
       try {
-        products.push(mapTile(tile, response.text, now));
+        try {
+          products.push(mapTile(tile, response.text, now));
+        } catch (error) {
+          const group=productGroup(jsonLdBlocks(response.text));
+          const variants=(group?.hasVariant??[]).map(v=>[v?.sku,v?.size,v?.color,v?.offers?.availability?.split('/').pop()]);
+          const selected=Array.from(response.text.matchAll(/<(?:li|button|input|a)[^>]*?(?:D1010009(?:859|_859)|data-size="4[56]"|data-attr-value="4[56]"|pid="[^"]*?4[56]")[^>]*>/ig)).map(x=>x[0].slice(0,350)).slice(0,4);
+          const f=String(error.message);
+          console.log("SIZE_CASE",JSON.stringify({m:tile.modelCode,variant:tile.variantId,err:f,color:tile.color,url:tile.productUrl,photos:tile.images.map(x=>x.split('/').at(-1)),data:/SIZE_IDENTITY/.test(f)?variants:undefined,selected:tile.modelCode==="D1010009"?selected:undefined,available:tile.modelCode==="D1010009"?response.text.split(/>\s*45\s*</).slice(0,-1).map(t=>t.slice(-370)).slice(0,4):undefined}));
+          continue;
+        }
       } catch (error) {
         if (error instanceof Error && error.message.startsWith("GANNI_PRODUCT_OFF_SCOPE:")) {
           const offScope = error.message.split(":").at(-1);
@@ -842,6 +851,7 @@ export async function collectGanni(http: GanniHttp = ganniLiveHttp): Promise<Gan
         throw error;
       }
     }
+    console.log("SIZE_ACCEPTED",products.length,"of",listing.total,"gallery", products.filter(p=>p.images.length>=2).length);
     if (products.length + exclusions.length !== listing.total) {
       throw new Error(`GANNI_SOURCE_TOTAL_MISMATCH:${products.length}+${exclusions.length}/${listing.total}`);
     }
