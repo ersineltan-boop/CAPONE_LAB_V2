@@ -1,0 +1,29 @@
+name: CAPONE Chloé exceptional product gallery evidence (read only)
+on:
+  push:
+    branches: [staging/chloe-listing-size-proof-20261225]
+    paths:
+      - scripts/check-chloe-exception-gallery.mjs
+      - .github/workflows/chloe-exception-evidence.yml
+permissions:
+  contents: read
+concurrency:
+  group: chloe-source-diagnostic
+  cancel-in-progress: false
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/check-chloe-exception-gallery.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chloe-exception-evidence
+          path: chloe-exception-evidence.json
+          if-no-files-found: error
+          retention-days: 7
