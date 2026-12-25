@@ -1,0 +1,22 @@
+name: CAPONE Chloé size SKU conflict targeted evidence
+on:
+  push:
+    branches: [staging/chloe-adapter-full-20261225]
+    paths:
+      - scripts/check-chloe-conflicting-size-sku.mjs
+      - .github/workflows/chloe-conflicting-size-evidence.yml
+permissions:
+  contents: read
+concurrency:
+  group: chloe-source-diagnostic
+  cancel-in-progress: false
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/check-chloe-conflicting-size-sku.mjs
