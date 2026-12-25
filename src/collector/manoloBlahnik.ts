@@ -49,6 +49,7 @@ export interface ManoloExclusion {
 
 export interface ManoloCollectResult extends CollectionAttemptResult {
   listingSourceTotal: number | null;
+  endListingTotal: number | null;
   exclusions: ManoloExclusion[];
 }
 
@@ -281,11 +282,25 @@ function exclusionReason(colorway: string): ManoloExclusion["reason"] | "uncerta
   return "uncertain";
 }
 
+// Some official product descriptions embed raw line breaks in their CSS.
+// Escape only the control characters inside the description string. Keep the
+// JSON grammar and all identity fields subject to the normal strict parser.
+function productMetadata(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    const repaired = text.replace(/("description"\s*:\s*")((?:[^"\\]|\\.)*)"/g,
+      (_, prefix: string, value: string) => prefix + value.replace(/[\r\n\t]/g,
+        char => char === "\r" ? "\\r" : char === "\n" ? "\\n" : "\\t") + '"');
+    return JSON.parse(repaired);
+  }
+}
+
 function jsonLdProduct(html: string): { name: string; sku: string } {
   const products: Array<{ name?: unknown; sku?: unknown }> = [];
   for (const match of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
-      const parsed = JSON.parse(match[1] ?? "") as { "@type"?: unknown; name?: unknown; sku?: unknown };
+      const parsed = productMetadata(match[1] ?? "") as { "@type"?: unknown; name?: unknown; sku?: unknown };
       if (parsed["@type"] === "Product") products.push(parsed);
     } catch {
       continue;
@@ -371,13 +386,37 @@ function sizesFor(html: string, productId: string): PilotProduct["sourceSizes"] 
   return sizes;
 }
 
-function officialGallery(html: string, slug: string): string[] {
+function officialGallery(html: string, tile: ManoloTile): string[] {
+  const { slug } = tile;
+  // The product path can have a merchandising suffix. The selected finish
+  // is identified by the page's own Open Graph photo, not other cards that
+  // happen to show the same shoe. Ignore cache IDs and file formats.
+  const covers = [...html.matchAll(/<meta\b[^>]*>/gi)]
+    .filter(m => /\sproperty=["']og:image["']/i.test(m[0]))
+    .map(m => decode(m[0].match(/\scontent=["']([^"']+)["']/i)?.[1] ?? "").split("?")[0]!);
+  const stems = new Set<string>();
+  for (const cover of covers) {
+    const stem = cover.match(/^https:\/\/www\.manoloblahnik\.com\/media\/catalog\/product\/cache\/[\w/-]+\/[a-f\d]+_(designer-women-[\w-]+)_(?:dnu)?\d+\.(?:jpe?g|webp)$/i)?.[1]?.toLowerCase();
+    const model = tile.model.toLowerCase().replace(/\s+/g, "-");
+    // A descriptive path (Callasli) or a custom sales suffix (Hangisi)
+    // can differ from the model. Require the complete, independently
+    // verified model or the full product slug on the official cover.
+    if (!stem || !(stem.endsWith("-" + slug) || stem.replace(/-$/, "").endsWith("-" + model))) {
+      throw new Error("MANOLO_GALLERY_MISSING:" + slug);
+    }
+    stems.add(stem);
+  }
+  if (stems.size > 1) throw new Error("MANOLO_GALLERY_AMBIGUOUS:" + slug);
+  const expected = [...stems][0];
   const token = new RegExp(`-${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}_\\d+\\.(jpe?g|webp)$`, "i");
   const groups = new Map<string, { jpg?: string; webp?: string }>();
   for (const match of html.matchAll(/https:\/\/www\.manoloblahnik\.com\/media\/catalog\/product\/cache\/[^"'\\\s]+/gi)) {
     const clean = (match[0] ?? "").split("?")[0] ?? "";
     const file = clean.split("/").pop() ?? "";
-    const kind = file.match(token)?.[1]?.toLowerCase();
+    const shot = file.match(/^[a-f\d]+_(designer-women-[\w-]+)_(?:dnu)?(\d+)\.(jpe?g|webp)$/i);
+    const kind = expected
+      ? (shot?.[1]?.toLowerCase() === expected ? shot[3]?.toLowerCase() : undefined)
+      : file.match(token)?.[1]?.toLowerCase();
     if (!kind) continue;
     const key = file.replace(/\.(jpe?g|webp)$/i, "").toLowerCase();
     const slot = groups.get(key) ?? {};
@@ -402,7 +441,7 @@ function mapProduct(tile: ManoloTile, html: string, now: string, categoryId: str
   if (reason === "uncertain") throw new Error(`MANOLO_UNPROVEN_TYPE:${tile.productId}:${tile.colorway}`);
   if (reason) throw new Error(`MANOLO_PRODUCT_OFF_SCOPE:${tile.productId}:${reason}`);
   const category = manoloFootwearCategory(tile.colorway);
-  const images = officialGallery(html, tile.slug);
+  const images = officialGallery(html, tile);
   const sizes = sizesFor(html, tile.productId);
   return {
     source: MANOLO_SLUG,
@@ -463,6 +502,7 @@ function failure(
     collectionsCrawled: [MANOLO_STYLE_PATH],
     excludedOutOfScopeCount: exclusions.length,
     listingSourceTotal,
+    endListingTotal: null,
     exclusions,
   };
 }
@@ -590,6 +630,7 @@ export async function collectManoloBlahnik(http: ManoloHttp = manoloLiveHttp): P
       collectionsCrawled: [MANOLO_STYLE_PATH],
       excludedOutOfScopeCount: exclusions.length,
       listingSourceTotal,
+      endListingTotal: repeatedListing.total,
       exclusions,
     };
   } catch (error) {
