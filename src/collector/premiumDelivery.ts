@@ -21,6 +21,7 @@ import {
 import {
   chieFamilyCategory, chieVariant, validateChieArchive, validateChieCatalog,
 } from "./chieMiharaDelivery";
+import { chloeVariant, validateChloeArchive, validateChloeCatalog } from "./chloeDelivery";
 import { miuName } from "./miuMiu";
 import { miuVariant, validateMiuMiuArchive, validateMiuMiuCatalog } from "./miuMiuDelivery";
 import { pradaName } from "./prada";
@@ -68,6 +69,7 @@ function unique(set: Set<string>, id: string, kind: string): void {
 
 function modelName(p: PilotProduct): string {
   if (p.source === "chie-mihara") return p.sourceModelCode!;
+  if (p.source === "chlo") return p.productName;
   if (p.source === "miu-miu") return miuName(p.productName, p.color);
   if (p.source === "prada") return pradaName(p.productName, p.color);
   if (p.source === "labucq") return labucqIdentity(labucqArticle(p)).style;
@@ -83,6 +85,7 @@ export function evaluatePremiumCatalog(catalog: PremiumCatalog): void {
     Array.isArray(products) && products.length > 0 && total === catalog.endTotal &&
     total === products.length + catalog.excluded.length, "incomplete collection");
   if (slug === "chie-mihara") return validateChieCatalog(catalog);
+  if (slug === "chlo") return validateChloeCatalog(catalog);
   if (slug === "miu-miu") return validateMiuMiuCatalog(catalog);
   if (slug === "prada") return validatePradaCatalog(catalog);
   const source = shopifySources.get(slug);
@@ -165,6 +168,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
     const first = rows[0]!;
     const variants: ModelFamilyVariant[] = rows.map(p =>
       slug === "chie-mihara" ? chieVariant(p) :
+      slug === "chlo" ? chloeVariant(p) :
       slug === "miu-miu" ? miuVariant(p) :
       slug === "prada" ? pradaVariant(p) : ({
       productId: p.productUrl, url: p.productUrl, title: p.productName, color: p.color,
@@ -196,6 +200,7 @@ function modelFamilies({ slug, brand, root, collectedAt, products }: PremiumCata
 // Retain their identity without attributing current stock to a size no longer listed.
 function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFamily[] {
   if (catalog.slug === "prada") validatePradaArchive(previous);
+  if (catalog.slug === "chlo") validateChloeArchive(previous);
   if (catalog.slug === "miu-miu") validateMiuMiuArchive(previous);
   if (catalog.slug === "chie-mihara") validateChieArchive(previous);
   if (catalog.slug === "agl") validateAglArchive(previous);
@@ -210,7 +215,13 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
     unique(colors, catalog.slug === "essen-the-label" ? v.modelCode + "|" + v.color : v.styleCode!, "archived colorway");
     const sourceSizes = (v.sourceSizes ?? []).map(row => live.has(v.url) ? row : { ...row, selectable: null });
     for (const old of prior.get(v.url)?.sourceSizes ?? []) {
-      if (!sourceSizes.some(row => row.size === old.size)) sourceSizes.push({ ...old, selectable: null });
+      const index = sourceSizes.findIndex(row => row.size === old.size);
+      if (index < 0) sourceSizes.push({ ...old, selectable: null });
+      else if (catalog.slug === "chlo" && old.sku) {
+        const current = sourceSizes[index]!;
+        check(current.sku === null || current.sku === old.sku, "conflicting previously verified Chloé size SKU");
+        sourceSizes[index] = { ...current, sku: old.sku, selectable: null };
+      }
     }
     for (const row of sourceSizes) if (row.sku) unique(skus, row.sku, "archived SKU");
     // Current images precede older CDN versions of the same asset.
@@ -235,6 +246,7 @@ function mergeArchive(catalog: PremiumCatalog, previous: ModelFamily[]): ModelFa
     return family;
   });
   if (catalog.slug === "prada") validatePradaArchive(families);
+  if (catalog.slug === "chlo") validateChloeArchive(families);
   if (catalog.slug === "miu-miu") validateMiuMiuArchive(families);
   if (catalog.slug === "chie-mihara") validateChieArchive(families);
   if (catalog.slug === "labucq") validateLabucqArchive(families);
