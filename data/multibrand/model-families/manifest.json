@@ -1,9 +1,9 @@
 {
   "schema": "capone.model-families.shards.v1",
   "version": 1,
-  "generatedAt": "2026-12-25T14:28:37.678Z",
-  "totalFamilies": 23004,
-  "shardCount": 77,
+  "generatedAt": "2026-12-25T14:40:31.158Z",
+  "totalFamilies": 23597,
+  "shardCount": 78,
   "shards": [
     {
       "file": "part-000.json",
@@ -99,6 +99,11 @@
       "file": "brands/carel.json",
       "familyCount": 106,
       "bytes": 813761
+    },
+    {
+      "file": "brands/chie-mihara.json",
+      "familyCount": 593,
+      "bytes": 2284892
     },
     {
       "file": "brands/cult-gaia.json",
