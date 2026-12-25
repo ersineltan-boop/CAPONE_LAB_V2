@@ -23,11 +23,11 @@ function shoeSize(label: string) {
 }
 
 // The shop renders a commented radio for unavailable sizes. Only real inputs are selectable.
-function sizeOptions(markup: string, group: string, variant: ShopProduct["attributes"][string]) {
+function sizeOptions(markup: string, group: string, variant?: ShopProduct["attributes"][string]) {
   // A default combination can describe a size (e.g. 34) absent from the visible list.
   // Never synthesize that size or transfer its availability to a different radio.
-  const defaultSize = shoeSize(variant.name);
-  requireField(/^\d+$/.test(variant.id_attribute), "invalid default size identity");
+  const defaultSize = variant ? shoeSize(variant.name) : null;
+  if (variant) requireField(/^\d+$/.test(variant.id_attribute), "invalid default size identity");
   requireField(/^\d+$/.test(group), "invalid size group");
   const lists = [...markup.matchAll(/(<ul\b[^>]*>)([\s\S]*?)<\/ul>/gi)]
     .filter(m => attr(m[1], "id") === "group_" + group);
@@ -45,7 +45,8 @@ function sizeOptions(markup: string, group: string, variant: ShopProduct["attrib
       const value = attr(input, "value");
       requireField(attr(input, "name") === "group[" + group + "]" && attr(input, "type") === "radio" &&
         /^\d+$/.test(value) && !ids.has(value), "ambiguous size control");
-      requireField((size === defaultSize) === (value === variant.id_attribute), "contradictory size identity");
+      if (variant) requireField((size === defaultSize) === (value === variant.id_attribute), "contradictory size identity");
+      else requireField(attr(input, "data-product-attribute") === group, "ambiguous size attribute");
       ids.add(value);
     }
     sizes.push({ size, displaySize, sku: null, selectable: !!input && !/\sdisabled(?:\s|=|\/?>)/i.test(input) });
@@ -62,7 +63,7 @@ interface ShopProduct {
   link_rewrite: string;
   category: string;
   category_name: string;
-  attributes: Record<string, { name: string; group: string; id_attribute: string }>;
+  attributes: Record<string, { name: string; group: string; id_attribute: string; reference?: string }>;
   images: Array<{ id_image: string; large: { url: string } }>;
   cover: { id_image: string };
 }
@@ -111,21 +112,43 @@ export function parseChieMiharaProduct(item: ChieListing, html: string, now: str
   requireField(category && !/\b(bags?|handbags?|accessories|kids?|children|men|wallets?)\b/i.test(p.category_name + " " + p.name), "unverified footwear scope");
   requireField(/^[\w-]+$/.test(p.link_rewrite) &&
     decodeURIComponent(base) === CHIE_ORIGIN + "/en/" + categoryKey + "/" + item.id + "-" + p.link_rewrite + ".html", "product URL mismatch");
-  const ref = p.reference?.trim().match(/^([A-Za-z0-9][A-Za-z0-9.-]*#?)_(\d+)$/);
-  requireField(ref && p.name?.trim(), "unverified model reference");
+  const reference = p.reference?.trim();
+  requireField(reference && p.name?.trim(), "unverified model reference");
   const attributes = Object.entries(p.attributes ?? {});
   const sizes = attributes.filter(([, a]) => a.group === "Shoe size");
   const colors = attributes.filter(([, a]) => a.group === "Colour");
-  requireField(sizes.length === 1 && colors.length === 1 && colors[0][1].name?.trim() &&
+  requireField(sizes.length <= 1 && colors.length === 1 && colors[0][1].name?.trim() &&
     /^\d+$/.test(colors[0][1].id_attribute), "missing shoe size or colour identity");
-  const sourceSizes = sizeOptions(markup, sizes[0][0], sizes[0][1]);
+  let sourceSizes: NonNullable<PilotProduct["sourceSizes"]>;
+  if (sizes.length) {
+    sourceSizes = sizeOptions(markup, sizes[0][0], sizes[0][1]);
+  } else {
+    // The legacy BESSY combination carries a colour and an article-size
+    // reference but no default size attribute. Check the group-2 picker
+    // independently. Never turn the reference suffix into a selected size.
+    const [group, shade] = colors[0];
+    const prefix = reference + "-";
+    requireField(attributes.length === 1 && group === "3" && !!shade.reference?.startsWith(prefix) &&
+      /^[A-Za-z0-9.-]+_\d+$/.test(reference), "missing shoe size identity");
+    const suffix = shoeSize(shade.reference!.slice(prefix.length));
+    sourceSizes = sizeOptions(markup, "2");
+    requireField(sourceSizes.length > 1 && sourceSizes.some(s => s.selectable) &&
+      sourceSizes.some(s => s.size === suffix), "unverified picker size identity");
+  }
   const images = ownImages(p);
   // Keep the exact official colour and the complete commercial name, even if the labels differ.
   const color = colors[0][1].name.trim();
+  // Some articles have a numeric suffix after #. Retain it as part of
+  // the model code. Older entries can use an exact MODEL COLOUR reference.
+  const code = reference.match(/^([A-Za-z0-9][A-Za-z0-9.-]*(?:#(?:\d{2})?)?)_(\d+)$/)?.[1];
+  const name = p.name.trim();
+  const namedArticle = /^[A-Z0-9][A-Z0-9-]*$/.test(name) &&
+    p.link_rewrite === name.toLowerCase() && reference === name + " " + color.toUpperCase();
+  requireField(code || namedArticle, "unverified model reference");
   return {
     source: "chie-mihara", brand: "CHIE MIHARA", sourceVerifiedAt: now, discoveredAt: now,
-    sourceModelCode: ref[1], productName: p.name.trim(), productUrl: item.url, color, sourceSizes,
-    officialReference: ref[0], colorId: colors[0][1].id_attribute,
+    sourceModelCode: code ?? name, productName: p.name.trim(), productUrl: item.url, color, sourceSizes,
+    officialReference: reference, colorId: colors[0][1].id_attribute,
     imageUrl: images[0], images, category, material: null, toeShape: null, heelHeight: null, heelType: null,
     details: null, collectionPath: "/en/footwear-57", collectionLabel: "Footwear",
     sourceCategoryId: p.category, sourceCategoryName: p.category_name, sourceCategoryUrl: CHIE_ROOT,
