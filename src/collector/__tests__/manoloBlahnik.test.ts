@@ -227,3 +227,55 @@ describe("Manolo Blahnik official US women's style", () => {
     expect(result.products).toEqual([]);
   });
 });
+
+describe("Manolo product metadata", () => {
+  const run = (html: string) => collectManoloBlahnik(mockHttp({
+    [MANOLO_STYLE_URL]: { text: listing(tile(SHOE), 1) },
+    [productUrl(SHOE.slug, SHOE.id)]: { text: html },
+  }));
+  it("accepts a multiline CMS description only with independently matching product identity", async () => {
+    const html = productPage(SHOE).replace('"sku":',
+      '"description":"/*&quot;*/.hcms-product-110444-block {\r\n\tdisplay: block\n}\nCream satin \\"pump\\"","sku":');
+    const result = await run(html);
+    expect(result.errors).toEqual([]);
+    expect(result.products[0]?.sourceModelCode).toBe(SHOE.sku);
+    expect(result.endListingTotal).toBe(1);
+    expect((await run(html.replace('"AMALFA"', '"OTHER"'))).products).toEqual([]);
+    expect((await run(html.replace('426-', '426-\n'))).products).toEqual([]);
+    expect((await run(html.replace('display:', '"display":'))).products).toEqual([]);
+  });
+  it("does not ignore a second product hidden by multiline descriptions", async () => {
+    const second = '<script type="application/ld+json">{"@type":"Product","name":"AMALFA","description":"a\nb","sku":"2"}</script>';
+    const result = await run(productPage(SHOE, second));
+    expect(result.products).toEqual([]);
+    expect(result.errors).toEqual(["MANOLO_PRODUCT_IDENTITY"]);
+    expect(result.endListingTotal).toBeNull();
+  });
+});
+
+describe("Manolo image ownership", () => {
+  const shoe = { ...SHOE, model: "SULALTROSA", slug: "sulaltrosa-fmc", colorway: "Black Calf Leather Ankle Boots" };
+  const shot = (finish: string, n: string) => image(finish + "-sulaltrosa", n);
+  const first = shot("black-boots","50"), second = shot("black-boots","52");
+  const other = shot("grey-boots","55");
+  const run = (cover: string, extra = "") => {
+    const html = productPage(shoe).replaceAll("women-sulaltrosa-fmc_", "women-black-boots-sulaltrosa_")
+      .replace("</head>", '<meta property="og:image" content="' + cover + '">' + extra + '</head>')
+      + '<img src="' + second + '"><img src="' + other + '">';
+    return collectManoloBlahnik(mockHttp({
+      [MANOLO_STYLE_URL]: { text: listing(tile(shoe), 1) },
+      [productUrl(shoe.slug, shoe.id)]: { text: html },
+    }));
+  };
+  it("uses the primary finish even when a related colorway shares the model", async () => {
+    const r = await run(first);
+    expect(r.errors).toEqual([]);
+    expect(r.products[0]?.images).toEqual([first, second]);
+    expect(r.endListingTotal).toBe(1);
+  });
+  it("rejects a mismatched cover, ambiguous colors and a foreign image host", async () => {
+    expect((await run(first.replace("sulaltrosa", "other"))).products).toEqual([]);
+    expect((await run(first, '<meta property="og:image" content="' + other + '">')).products).toEqual([]);
+    expect((await run(first.replace("www.manoloblahnik.com","example.com"))).products).toEqual([]);
+  });
+});
