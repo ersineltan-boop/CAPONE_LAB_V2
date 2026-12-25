@@ -1,0 +1,25 @@
+name: CAPONE Chie Mihara review three catalog identities
+on:
+  push:
+    branches: ["staging/chie-three-articles-20261225"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /*.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --ignore-scripts
+      - run: node --import tsx scripts/review-chie-articles.ts
