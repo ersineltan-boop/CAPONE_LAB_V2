@@ -2,7 +2,7 @@ import type { ModelFamily } from "../modelFamily/types";
 import type { SourceSighting } from "../taxonomy/types";
 import type { BrandRegistryEntry } from "../registry/types/brand";
 import type { MarketplaceRegistryEntry } from "../registry/data/marketplaces";
-import { selectBrandCardImages } from "../brands/brandCardImages";
+import { selectBrandSummaryMedia, selectMarketplaceSummaryMedia } from "../brands/brandCardImages";
 import {
   countVerifiedNewForSource,
   extractMarketplaceBrands,
@@ -22,13 +22,12 @@ import type {
   FamilyLocator,
   MarketplaceRefreshAttempt,
 } from "./types";
-import { MAX_BRAND_CARD_IMAGES } from "./types";
 import { countFamiliesByBasicCategory } from "../visual/basicCategories";
 
 export interface CatalogDeliveryInput {
   families: ModelFamily[];
   brands: Array<Pick<BrandRegistryEntry, "id" | "brand" | "country" | "isActive">>;
-  marketplaces: Array<Pick<MarketplaceRegistryEntry, "id" | "name" | "isActive">>;
+  marketplaces: Array<Pick<MarketplaceRegistryEntry, "id" | "name" | "isActive"> & { country?: string }>;
   brandUpdates?: ReadonlyMap<string, BrandUpdateEvidence>;
   marketplaceCoverage?: ReadonlyMap<string, NonNullable<CatalogShard["coverage"]>>;
   marketplaceAttempts?: Readonly<Record<string, MarketplaceRefreshAttempt>>;
@@ -69,12 +68,20 @@ function resolveBrandFreshness(
   const archiveDate = evidence?.verifiedAt;
   // A last-good collector export must be backed by evidence in the shipped catalog.
   const archiveTime = Date.parse(archiveDate ?? "");
-  const coverageTime = Date.parse(coverageDate ?? "");
-  const verifiedAt = archiveDate && archiveTime <= Date.parse(latestCheckAt ?? "") &&
-    (!Number.isFinite(coverageTime) || archiveTime > coverageTime)
-    ? archiveDate
-    : coverageDate;
 
+  // Only an independently confirmed cloud delivery may advance the date when
+  // the archive intentionally preserves the original product discovery times.
+  const verifiedAt = [
+    coverageDate, evidence?.cloudVerifiedAt,
+    archiveTime <= Date.parse(latestCheckAt ?? "") ? archiveDate : undefined,
+  ].filter((value): value is string => !!value && Number.isFinite(Date.parse(value)))
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const checkedAt = evidence?.officialCheckedAt;
+  if (checkedAt && Number.isFinite(Date.parse(checkedAt)) &&
+      (!verifiedAt || Date.parse(checkedAt) > Date.parse(verifiedAt)) &&
+      (!latestCheckAt || Date.parse(checkedAt) >= Date.parse(latestCheckAt))) {
+    return { kind: "official-product-check", at: checkedAt };
+  }
   if (verifiedAt && Number.isFinite(Date.parse(verifiedAt))) {
     return { kind: "verified-update", at: verifiedAt };
   }
@@ -143,7 +150,8 @@ export function buildCatalogDelivery(input: CatalogDeliveryInput): CatalogDelive
         country: entry.country,
         productCount: shard.families.length,
         verifiedNewCount: countVerifiedNewForSource(shard.families, slugifyBrandId(entry.brand)),
-        images: selectBrandCardImages(shard.families, MAX_BRAND_CARD_IMAGES),
+        brandFreshness: shard.brandFreshness,
+        ...selectBrandSummaryMedia(shard.families),
       };
     }),
     marketplaces: marketplaceShards.map((shard) => {
@@ -151,13 +159,14 @@ export function buildCatalogDelivery(input: CatalogDeliveryInput): CatalogDelive
       return {
         sourceId: shard.id,
         name: entry.name,
+        country: entry.country,
         productCount: shard.families.length,
         brandCount: extractMarketplaceBrands(shard.families, shard.id).length,
         categoryCount: countFamiliesByBasicCategory(shard.families).filter(
           (item) => item.id !== "tumu" && item.count > 0,
         ).length,
         verifiedNewCount: countVerifiedNewForSource(shard.families, shard.id),
-        images: selectBrandCardImages(shard.families, MAX_BRAND_CARD_IMAGES),
+        ...selectMarketplaceSummaryMedia(shard.families),
         marketplaceFreshness: shard.marketplaceFreshness,
         marketplaceCoverage: shard.coverage,
         refreshAttempt: input.marketplaceAttempts?.[shard.id],

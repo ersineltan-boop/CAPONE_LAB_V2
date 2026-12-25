@@ -243,6 +243,73 @@ export async function collectBrandByCollectorType(
     return collectReikeNen();
   }
 
+  if (entry.id === "essen-the-label") {
+    const { collectEssen } = await import("../../collector/essen");
+    const c = await collectEssen();
+    return {
+      method: "custom-adapter", products: c.products, errors: c.errors, collectionsCrawled: [c.root],
+      discoveredLinks: new Set(c.products.map(p => p.productUrl)), sourceReportedProductCount: c.total,
+      rawProductUrlsDiscovered: c.total, paginationExhausted: c.paginationExhausted,
+    };
+  }
+
+  if (entry.id === "agl") {
+    const { collectAglWithDetails } = await import("../../collector/agl");
+    const c = await collectAglWithDetails();
+    const discoveredLinks = new Set(c.products.map(product => product.productUrl));
+    const complete = c.detailLabelsVerified && c.paginationExhausted && c.total > 0 &&
+      c.total === c.endTotal && c.total === c.products.length && discoveredLinks.size === c.total &&
+      c.errors.length === 0 && c.excluded.length === 0;
+    return {
+      method: "custom-adapter", products: complete ? c.products : [],
+      errors: complete || c.errors.length ? c.errors : ["AGL: incomplete footwear or colour verification"],
+      collectionsCrawled: [c.root], discoveredLinks, sourceReportedProductCount: c.total,
+      rawProductUrlsDiscovered: c.total, paginationExhausted: c.paginationExhausted,
+    };
+  }
+
+  if (entry.id === "labucq") {
+    const { collectLabucq, LABUCQ_ROOT } = await import("../../collector/labucq");
+    const c = await collectLabucq();
+    const discoveredLinks = new Set(c.products.map(product => product.productUrl));
+    const allUrls = new Set([...discoveredLinks, ...c.excluded.map(item => item.url)]);
+    const complete = c.root === LABUCQ_ROOT && c.paginationExhausted && c.errors.length === 0 &&
+      c.products.length > 0 && c.total === c.endTotal && c.total === allUrls.size &&
+      c.total === c.products.length + c.excluded.length && c.excluded.every(item => item.reason.trim());
+    if (!complete) {
+      return {
+        ...emptyResult(c.errors.length ? c.errors : ["LABUCQ: incomplete Shop All reconciliation"]),
+        method: "custom-adapter", paginationExhausted: false, sourceReportedProductCount: null,
+      };
+    }
+    // The mixed storefront total includes accessories. Only shoes count toward footwear coverage.
+    return {
+      method: "custom-adapter", products: c.products, errors: [], collectionsCrawled: [c.root],
+      discoveredLinks, sourceReportedProductCount: c.products.length, rawProductUrlsDiscovered: c.total,
+      excludedOutOfScopeCount: c.excluded.length, paginationExhausted: true,
+    };
+  }
+
+  if (entry.id === "prada") {
+    const { collectPrada, PRADA_ROOT } = await import("../../collector/prada");
+    const c = await collectPrada();
+    const discoveredLinks = new Set(c.products.map(product => product.productUrl));
+    const complete = c.root === PRADA_ROOT && c.paginationExhausted && c.errors.length === 0 &&
+      c.excluded.length === 0 && c.total > 0 && c.total === c.endTotal &&
+      c.total === c.products.length && c.total === discoveredLinks.size;
+    if (!complete) {
+      return {
+        ...emptyResult(c.errors.length ? c.errors : ["PRADA: incomplete women's footwear collection"]),
+        method: "custom-adapter", paginationExhausted: false, sourceReportedProductCount: null,
+      };
+    }
+    return {
+      method: "custom-adapter", products: c.products, errors: [], collectionsCrawled: [c.root],
+      discoveredLinks, sourceReportedProductCount: c.total, rawProductUrlsDiscovered: c.total,
+      paginationExhausted: true,
+    };
+  }
+
   if (entry.id === "gianvito-rossi") {
     const { collectGianvitoRossi } = await import("../../collector/gianvitoRossi");
     return collectGianvitoRossi();

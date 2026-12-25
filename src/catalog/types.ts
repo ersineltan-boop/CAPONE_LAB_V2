@@ -7,16 +7,20 @@ export interface CatalogBrandSummary {
   productCount: number;
   verifiedNewCount: number;
   images: string[];
+  previewModels?: Array<{ name: string; image: string }>;
+  brandFreshness?: CatalogSourceFreshness;
 }
 
 export interface CatalogMarketplaceSummary {
   sourceId: string;
   name: string;
+  country?: string;
   productCount: number;
   brandCount: number;
   categoryCount: number;
   verifiedNewCount: number;
   images: string[];
+  previewModels?: Array<{ name: string; brand: string; image: string }>;
   marketplaceFreshness?: CatalogSourceFreshness;
   marketplaceCoverage?: CatalogShard["coverage"];
   refreshAttempt?: MarketplaceRefreshAttempt;
@@ -25,6 +29,8 @@ export interface CatalogMarketplaceSummary {
 export const MARKETPLACE_REFRESH_STATUS_PATH = "data/multibrand/model-families/marketplace-refresh-status.json";
 
 export interface MarketplaceRefreshAttempt {
+  /** Earliest permitted retry after an actual access denial, not a scheduled run. */
+  retryAt?: string;
   at: string;
   outcome: "updated" | "access" | "verification" | "error";
 }
@@ -59,6 +65,8 @@ export interface CatalogShard {
 }
 
 export interface BrandUpdateEvidence {
+  cloudVerifiedAt?: string;
+  officialCheckedAt?: string;
   verifiedAt?: string;
   coverage?: CatalogShard["coverage"];
 }

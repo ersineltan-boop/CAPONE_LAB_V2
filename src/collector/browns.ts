@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 import { analyzeProducts } from "../analysis/analyzeProduct";
+import type { MarketplaceRefreshAttempt } from "../catalog/types";
 import type { ModelFamily } from "../modelFamily/types";
 import { buildModelFamilies } from "../modelFamily/buildFamilies";
 import { retainModelFamilyArchive } from "../modelFamily/refreshIdentity";
@@ -21,7 +22,7 @@ export const BROWNS_ORIGIN = "https://www.brownsfashion.com";
 export const BROWNS_COLLECTION_PATH = "/collections/woman-shoes";
 export const BROWNS_COLLECTION_URL = `${BROWNS_ORIGIN}${BROWNS_COLLECTION_PATH}`;
 export const BROWNS_REFRESH_COMMAND = "npm run collect:browns";
-export const BROWNS_PERIODIC_REFRESH = false;
+export const BROWNS_PERIODIC_REFRESH = true;
 
 const PAGE_SIZE = 50;
 const MAX_PAGES = 80;
@@ -244,6 +245,25 @@ function bump(record: Record<string, number>, key: string): void {
   record[key] = (record[key] ?? 0) + 1;
 }
 
+const ACCESS_ERROR = /HTTP\s*(?:401|403|429)\b|access denied|human verification|verify (?:that )?you are human/i;
+
+function requestError(response: { status: number; error?: string }, url: string): string {
+  if (response.status >= 400) return `HTTP ${response.status} for ${url}`;
+  return response.error ?? `Unable to read ${url}`;
+}
+
+/** A reconciled scope with individually quarantined rows can still be published as PARTIAL. */
+export function brownsRefreshOutcome(
+  coverage: BrownsCoverage,
+  publication: { published: boolean; reason: string | null },
+): MarketplaceRefreshAttempt["outcome"] {
+  if (publication.published) return "updated";
+  const reason = publication.reason ?? coverage.blocker ?? "";
+  if (ACCESS_ERROR.test(reason)) return "access";
+  if (coverage.status === "FAILED" || /HTTP\s*(?:0|5\d\d)\b|fetch failed|timed? out/i.test(reason)) return "error";
+  return "verification";
+}
+
 const defaultHttp = (): BrownsHttp => ({
   text: async (url) => fetchText(url, { delayMs: 250 }),
   json: async <T>(url: string) => {
@@ -254,7 +274,8 @@ const defaultHttp = (): BrownsHttp => ({
     try {
       return { ok: true, status: response.status, data: JSON.parse(response.text) as T };
     } catch {
-      return { ok: false, status: response.status, data: null, error: `Invalid JSON from ${url}` };
+      const error = ACCESS_ERROR.test(response.text) ? "Human verification" : `Invalid JSON from ${url}`;
+      return { ok: false, status: response.status, data: null, error };
     }
   },
 });
@@ -268,26 +289,27 @@ export async function collectBrowns(options?: {
   const collectedAt = options?.now ?? new Date().toISOString();
   const http = options?.http ?? defaultHttp();
   const errors: string[] = [];
+  const accessError = () => errors.find(error => ACCESS_ERROR.test(error));
   const listing = await http.text(BROWNS_COLLECTION_URL);
   const storefrontProductCount = listing.ok
     ? parseBrownsStorefrontProductCount(listing.text, "woman-shoes")
     : null;
-  if (!listing.ok) errors.push(listing.error ?? `Unable to read ${BROWNS_COLLECTION_URL}`);
+  if (!listing.ok) errors.push(requestError(listing, BROWNS_COLLECTION_URL));
+  else if (storefrontProductCount === null && ACCESS_ERROR.test(listing.text)) errors.push("Human verification");
 
-  const resource = await http.json<ShopifyCollectionResponse>(`${BROWNS_COLLECTION_URL}.json`);
-  const collectionResourceCount = resource.ok
-    ? resource.data?.collection?.products_count ?? null
-    : null;
-  if (!resource.ok) errors.push(resource.error ?? `Unable to read ${BROWNS_COLLECTION_URL}.json`);
+  const resourceUrl = `${BROWNS_COLLECTION_URL}.json`;
+  const resource = errors.length ? null : await http.json<ShopifyCollectionResponse>(resourceUrl);
+  const collectionResourceCount = resource?.ok ? resource.data?.collection?.products_count ?? null : null;
+  if (resource && !resource.ok) errors.push(requestError(resource, resourceUrl));
 
   const rawById = new Map<number, BrownsRawProduct>();
   let pagesVisited = 0;
   let paginationExhausted = false;
-  for (let page = 1; page <= MAX_PAGES; page += 1) {
+  for (let page = 1; resource && !accessError() && page <= MAX_PAGES; page += 1) {
     const url = `${BROWNS_COLLECTION_URL}/products.json?limit=${PAGE_SIZE}&page=${page}`;
     const response = await http.json<ShopifyProductsResponse>(url);
     if (!response.ok || !response.data) {
-      errors.push(response.error ?? `Unable to read ${url}`);
+      errors.push(requestError(response, url));
       break;
     }
     const batch = response.data.products ?? [];
@@ -353,7 +375,7 @@ export async function collectBrowns(options?: {
 
   const scopeExcluded = Object.values(scopeExclusionReasons).reduce((sum, count) => sum + count, 0);
   const newMembershipErrors: string[] = [];
-  if (options?.refresh && products.length > 0) {
+  if (options?.refresh && products.length > 0 && !accessError()) {
     try {
       const membership = await (options.membership ?? collectShopifyCollectionMembership)({
         id: BROWNS_ID, brand: "Browns", baseUrl: BROWNS_ORIGIN,
@@ -391,9 +413,9 @@ export async function collectBrowns(options?: {
     products.length + scopeExcluded + quarantined.length === fetchedProducts;
   let status: BrownsCoverage["status"] = "PARTIAL";
   let blocker: string | null = null;
-  if (!listing.ok && fetchedProducts === 0) {
+  if (!listing.ok || accessError()) {
     status = "FAILED";
-    blocker = errors[0] ?? "Browns collection page was unavailable";
+    blocker = accessError() ?? errors[0] ?? "Browns collection page was unavailable";
   } else if (!reconciled) {
     status = "PARTIAL";
     blocker = storefrontProductCount === null
@@ -439,7 +461,7 @@ export async function collectBrowns(options?: {
       verifiedNewProducts: products.filter((product) => product.isNewArrivalsCollection || product.hasNewBadge).length,
       newMembershipErrors,
       refreshCommand: BROWNS_REFRESH_COMMAND,
-      periodicRefresh: true,
+      periodicRefresh: BROWNS_PERIODIC_REFRESH,
       blocker,
       note: "woman-shoes is the customer-facing Women's Designer Shoes collection. The duplicate women-shoes handle is not collected again. products_count is recorded and is not the storefront total. First import is not New Arrivals. Prices are omitted. This collector is on the guarded Sunday/Wednesday new-source refresh.",
     },
@@ -448,6 +470,7 @@ export async function collectBrowns(options?: {
 
 export function brownsPublicationBlocker(result: BrownsCollectResult): string | null {
   const coverage = result.coverage;
+  if (coverage.status === "FAILED") return coverage.blocker ?? "Browns collection failed";
   if (coverage.storefrontProductCount === null || !coverage.paginationExhausted) {
     return coverage.blocker ?? "Browns pagination is not reconciled";
   }

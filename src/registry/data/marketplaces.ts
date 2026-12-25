@@ -124,7 +124,7 @@ const FALLBACK_PILOTS: Record<string, MarketplaceRegistryEntry> = {
     isActive: true,
     discoveryStatus: "PARTIAL",
     newArrivalDiscoveryStatus: "NOT_SUPPORTED",
-    notes: "Public Shopify women's designer shoes. Storefront count reconciled; products without a public image stay out. Not on the periodic marketplace refresh line (npm run collect:browns).",
+    notes: "Public Shopify women's designer shoes. Dedicated Sunday/Wednesday refresh (npm run collect:browns). Products without a public image stay out.",
   },
   "level-shoes": {
     id: "level-shoes",

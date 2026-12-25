@@ -2,6 +2,7 @@ import {
   FREE_PEOPLE_ID,
   FREE_PEOPLE_SHOES_URL,
   freePeopleNavigationBlocked,
+  isFreePeopleAntiBot,
   parseFreePeoplePage,
   parseFreePeopleJsonLd,
   extractFreePeopleStyleNumber,
@@ -43,6 +44,15 @@ export function freePeopleBrowserProductKey(product: PilotProduct): string {
 
 function shoesPageUrl(page: number): string {
   return page <= 1 ? FREE_PEOPLE_SHOES_URL : `${FREE_PEOPLE_SHOES_URL}?page=${page}`;
+}
+
+function navigationError(url: string, status: number, html: string): string | null {
+  if (!freePeopleNavigationBlocked(status, html)) return null;
+  if (!status) return `Free People navigation returned no response at ${url}`;
+  const reason = status === 429 ? "rate limited"
+    : isFreePeopleAntiBot(status, html) ? "access blocked"
+    : "request failed";
+  return `Free People ${reason} at ${url} (HTTP ${status})`;
 }
 
 export async function collectFreePeopleWithBrowser(options?: {
@@ -130,9 +140,10 @@ export async function collectFreePeopleWithBrowser(options?: {
       const url = shoesPageUrl(pageNum);
       const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
       const navigationStatus = response?.status() ?? 0;
-      if (navigationStatus === 403 || navigationStatus === 429 || navigationStatus === 503) {
+      const initialError = navigationError(url, navigationStatus, await page.content().catch(() => ""));
+      if (initialError) {
         blocked = true;
-        errors.push(`Free People anti-bot/challenge page at ${url} (HTTP ${navigationStatus})`);
+        errors.push(initialError);
         break;
       }
       await page.waitForTimeout(3500);
@@ -161,18 +172,14 @@ export async function collectFreePeopleWithBrowser(options?: {
           { timeout: 20000 },
         );
       } catch {
-        const html = await page.content();
-        if (freePeopleNavigationBlocked(navigationStatus, html)) {
-          blocked = true;
-          errors.push(`Free People anti-bot/challenge page at ${url} (HTTP ${navigationStatus})`);
-          break;
-        }
+        // A missing Pinia state can still leave valid product JSON-LD in the rendered page.
       }
 
       const html = await page.content();
-      if (freePeopleNavigationBlocked(navigationStatus, html)) {
+      const renderedError = navigationError(url, navigationStatus, html);
+      if (renderedError) {
         blocked = true;
-        errors.push(`Free People anti-bot/challenge page at ${url} (HTTP ${navigationStatus})`);
+        errors.push(renderedError);
         break;
       }
 

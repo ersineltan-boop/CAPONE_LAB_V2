@@ -64,6 +64,7 @@ describe("primary navigation", () => {
     ]);
     expect(SECONDARY_NAV_ITEMS.map((item) => item.label)).toEqual([
       "KAYDETTİKLERİM",
+      "TREND TAKİBİ",
       "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);

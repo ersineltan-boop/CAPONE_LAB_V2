@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { mergeProductCatalog } from "../../collector/mergeProducts";
-import type { PilotProduct } from "../../collector/types";
+import type { CollectionReport, PilotProduct, SourceCollectionReport } from "../../collector/types";
 import type { ModelFamily } from "../../modelFamily/types";
 import type { BrandRegistryEntry } from "../../registry/types/brand";
 import {
@@ -22,7 +22,9 @@ import {
   getCloudRefreshMarketplaces,
   getMembershipRefreshBrands,
   isCloudRefreshCoreDataPath,
+  mergeCloudCollectionReports,
   mergeIncomingSourceIntoCatalog,
+  retainScopedCloudProducts,
   preserveUnrefreshedModelFamilies,
   renderCloudRefreshMarkdown,
   shouldStageCloudRefreshPath,
@@ -64,7 +66,6 @@ function product(
     source: "brand-a",
     brand: "BRAND A",
     productName: "Shoe",
-    productUrl: overrides.productUrl,
     imageUrl: null,
     category: "PUMP",
     color: null,
@@ -156,6 +157,10 @@ describe("cloud refresh sequence", () => {
       brand({ id: "aquazzura", brand: "AQUAZZURA", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "reike-nen", brand: "REIKE NEN", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "gianvito-rossi", brand: "GIANVITO ROSSI", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
+      brand({ id: "essen-the-label", brand: "ESSĒN", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
+      brand({ id: "agl", brand: "AGL", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
+      brand({ id: "labucq", brand: "LABUCQ", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
+      brand({ id: "prada", brand: "PRADA", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
     ]).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(getMembershipRefreshBrands(brands).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(buildCloudRefreshPlan({ brands, marketplaces: [] }).brands.map((entry) => entry.id)).toEqual([
@@ -191,6 +196,19 @@ describe("cloud refresh sequence", () => {
       marketplaces: entries,
       includeMarketplaces: false,
     }).marketplaces).toEqual([]);
+  });
+
+  it("limits the collector and Shopify memberships to exactly the requested cloud IDs", () => {
+    const brands = [brand(), brand({ id: "other", brand: "OTHER" }),
+      brand({ id: "bata", brand: "BATA", collectorType: "CUSTOM_ADAPTER" }),
+      brand({ id: "agl", brand: "AGL" })];
+    const plan = buildCloudRefreshPlan({ brands, onlyBrandIds: ["other", "bata"] });
+    expect(plan.brands.map(b => b.id)).toEqual(["other", "bata"]);
+    expect(plan.membershipBrands.map(b => b.id)).toEqual(["other"]);
+    expect(plan.marketplaces).toEqual([]);
+    for (const onlyBrandIds of [[], [""], ["other", "other"], ["unknown"], ["agl"]]) {
+      expect(() => buildCloudRefreshPlan({ brands, onlyBrandIds })).toThrow(/active cloud brand IDs/);
+    }
   });
 
   it("does not schedule membership refresh for non-Shopify collectable brands", () => {
@@ -237,6 +255,43 @@ describe("cloud refresh git staging", () => {
 });
 
 describe("cloud refresh source failure isolation", () => {
+  it("keeps earlier products and URLs even when a later lane returns stale sibling records", () => {
+    const known = product({ productUrl: "https://brand.com/one", images: ["actual"] });
+    const old = product({ source: "bata", brand: "BATA", productUrl: "https://bata.com/old" });
+    const fresh = { ...old, productUrl: "https://bata.com/fresh" };
+    const candidate = [{ ...known, images: [] }, { ...fresh, productUrl: known.productUrl }, fresh];
+    expect(retainScopedCloudProducts([known, old], candidate, new Set(["bata"]))).toEqual([known, old, fresh]);
+    expect(retainScopedCloudProducts([known, old], candidate, new Set())).toEqual([known, old]);
+  });
+
+  it("records only the current lane in the audit and keeps each source's last successful verification", () => {
+    const brands = [brand(), brand({ id: "bata", brand: "BATA" })];
+    const report = (at: string, source: string, overrides: Partial<SourceCollectionReport> = {}): CollectionReport => ({
+      runStartedAt: at, runFinishedAt: at, totalProducts: 5,
+      sources: [{ source, status: "success", parsedProducts: 2, discoveredProductLinks: 2,
+        productsWithImages: 2, productsWithMaterial: 1, errors: [], ...overrides }],
+    });
+    const first = "2026-12-12T06:00:00Z", later = "2026-12-16T08:00:00Z";
+    const prior = mergeCloudCollectionReports(null, report(first, "BRAND A"), brands).merged;
+    const { latest, merged } = mergeCloudCollectionReports(prior, report(later, "BATA"), brands);
+    expect(latest.sources.map(s => s.brandId)).toEqual(["bata"]);
+    expect(merged.sources.map(s => [s.brandId, s.checkedAt, s.verifiedAt])).toEqual([
+      ["brand-a", first, first], ["bata", later, later],
+    ]);
+    expect(() => mergeCloudCollectionReports(merged, report(first, "BATA"), brands)).toThrow(/Stale/);
+    const failures: Partial<SourceCollectionReport>[] = [
+      { status: "failed", errors: ["Membership check incomplete"] }, { status: "partial" },
+      { parsedProducts: 0 }, { errors: ["timeout"] }, { hitLegacyCap: true },
+      { hitCollectionCrawlCap: true }, { paginationExhausted: false },
+    ];
+    for (const outcome of failures) {
+      const bad = report(later, "BRAND A", outcome);
+      const next = mergeCloudCollectionReports(merged, bad, brands);
+      expect(next.latest.sources[0]).toMatchObject({ checkedAt: later, verifiedAt: first });
+      expect(next.merged.sources[1]).toEqual(merged.sources[1]);
+      expect(mergeCloudCollectionReports(null, bad, brands).latest.sources[0]?.verifiedAt).toBeUndefined();
+    }
+  });
   it("preserves previous products when a source fails", () => {
     const existing = [
       product({ productUrl: "https://brand.com/a", source: "brand-a" }),

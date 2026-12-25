@@ -28,6 +28,7 @@ interface SourceProductBrowseProps {
   brandFilter?: string | null;
   showCategorySidebar?: boolean;
   emptyNewArrivalsMessage?: string;
+  emptyBaseMessage?: string;
   hideBrandName?: boolean;
   hideSourceCategoryLabel?: boolean;
   showPrice?: boolean;
@@ -54,6 +55,7 @@ export default function SourceProductBrowse({
   brandFilter = null,
   showCategorySidebar = true,
   emptyNewArrivalsMessage = UI_COPY.noVerifiedNewAtSource,
+  emptyBaseMessage,
   hideBrandName = false,
   hideSourceCategoryLabel = false,
   showPrice = true,
@@ -101,7 +103,11 @@ export default function SourceProductBrowse({
   const selectedFamily = selectedFamilyId ? familyById.get(selectedFamilyId) ?? null : null;
 
   const emptyMessage =
-    mode === "verified-new" ? emptyNewArrivalsMessage : UI_COPY.emptyFilters;
+    mode === "verified-new"
+      ? emptyNewArrivalsMessage
+      : baseFamilies.length === 0 && !searchQuery
+        ? emptyBaseMessage ?? UI_COPY.emptyFilters
+        : UI_COPY.emptyFilters;
 
   return (
     <>

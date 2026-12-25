@@ -110,13 +110,14 @@ describe("catalog delivery", () => {
       { ...official, lastSeenAt: "not a date" },
       { ...official, sourceId: "farfetch", sourceKind: "LUXURY_MARKETPLACE", lastSeenAt: "2026-11-28T09:00:00Z" },
     ];
-    const { brandShards } = buildCatalogDelivery({
+    const { brandShards, summary } = buildCatalogDelivery({
       families: [model],
       brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
       marketplaces: [],
       generatedAt: "2026-11-30T09:00:00Z",
       brandUpdates: new Map([["jeffrey-campbell", { verifiedAt: "2026-11-29T09:00:00Z" }]]),
     });
+    expect(summary.brands[0]?.brandFreshness).toEqual(brandShards[0]?.brandFreshness);
     expect(brandShards[0]?.brandFreshness).toEqual({
       kind: "official-product-check",
       at: official.lastSeenAt,
@@ -131,13 +132,14 @@ describe("catalog delivery", () => {
       pending: 5,
       lastVerifiedAt: "2026-10-11T10:05:00Z",
     };
-    const { brandShards } = buildCatalogDelivery({
+    const { brandShards, summary } = buildCatalogDelivery({
       families: [model],
       brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
       marketplaces: [],
       brandUpdates: new Map([["jeffrey-campbell", { coverage }]]),
     });
     expect(brandShards[0]?.coverage).toEqual(coverage);
+    expect(summary.brands[0]?.brandFreshness).toEqual(brandShards[0]?.brandFreshness);
     expect(brandShards[0]?.brandFreshness).toEqual({
       kind: "verified-update",
       at: coverage.lastVerifiedAt,
@@ -147,13 +149,48 @@ describe("catalog delivery", () => {
   it("shows a verified archive date when it is backed by the shipped official source", () => {
     const model = family();
     const verifiedAt = model.sourceSightings![0]!.lastSeenAt;
-    const { brandShards } = buildCatalogDelivery({
+    const { brandShards, summary } = buildCatalogDelivery({
       families: [model],
       brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
       marketplaces: [],
       brandUpdates: new Map([["jeffrey-campbell", { verifiedAt }]]),
     });
+    expect(summary.brands[0]?.brandFreshness).toEqual(brandShards[0]?.brandFreshness);
     expect(brandShards[0]?.brandFreshness).toEqual({ kind: "verified-update", at: verifiedAt });
+  });
+
+  it("uses a confirmed cloud delivery even when products retain the original discovery date", () => {
+    const model = family();
+    const cloudVerifiedAt = "2026-12-12T18:00:00Z";
+    const { summary } = buildCatalogDelivery({
+      families: [model],
+      brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
+      marketplaces: [],
+      brandUpdates: new Map([["jeffrey-campbell", { cloudVerifiedAt, verifiedAt: "2031-01-01T00:00:00Z" }]]),
+    });
+    expect(summary.brands[0]?.brandFreshness).toEqual({ kind: "verified-update", at: cloudVerifiedAt });
+  });
+
+  it("distinguishes a later complete check with no changes from an update", () => {
+    const model = family();
+    const officialCheckedAt = "2026-12-15T00:00:00Z";
+    const { summary } = buildCatalogDelivery({
+      families: [model],
+      brands: [{ id: "jeffrey-campbell", brand: model.brand, country: "USA", isActive: true }],
+      marketplaces: [],
+      brandUpdates: new Map([["jeffrey-campbell", { officialCheckedAt, verifiedAt: model.sourceSightings![0]!.lastSeenAt }]]),
+    });
+    expect(summary.brands[0]?.brandFreshness).toEqual({ kind: "official-product-check", at: officialCheckedAt });
+  });
+
+  it("omits the brand date when only a build timestamp exists", () => {
+    const { summary } = buildCatalogDelivery({
+      families: [],
+      brands: [{ id: "test", brand: "TEST", country: "France", isActive: true }],
+      marketplaces: [],
+      generatedAt: "2026-12-15T20:00:00Z",
+    });
+    expect(summary.brands[0]?.brandFreshness).toBeUndefined();
   });
 
   it("shows the last product check on both marketplace surfaces from that source only", () => {
@@ -178,6 +215,73 @@ describe("catalog delivery", () => {
     const freshness = { kind: "official-product-check", at: fallBack.lastSeenAt };
     expect(marketplaceShards[0]?.marketplaceFreshness).toEqual(freshness);
     expect(summary.marketplaces[0]?.marketplaceFreshness).toEqual(freshness);
+    expect(summary.marketplaces[0]?.previewModels).toEqual([
+      { name: model.canonicalName, brand: model.brand, image: model.representativeImage },
+    ]);
+  });
+
+  it("previews up to four different brands from each marketplace's own eligible models", () => {
+    const sighting = family().sourceSightings![0]!;
+    const listing = (
+      name: string,
+      brand: string,
+      primaryCategory: ModelFamily["primaryCategory"] = "PUMP",
+      sourceId = "farfetch",
+    ) => family({
+      modelFamilyId: name,
+      canonicalName: name,
+      brand,
+      primaryCategory,
+      representativeImage: `https://example.org/${name}.jpg`,
+      representativeImages: [],
+      sourceSightings: [{ ...sighting, sourceId, sourceKind: "LUXURY_MARKETPLACE" }],
+    });
+    const { summary } = buildCatalogDelivery({
+      families: [
+        family(),
+        listing("Other", "Elsewhere", "BOOT", "24s"),
+        listing("Excluded", "NIKE", "SNEAKER"),
+        listing("placeholder", "No Photo"),
+        {
+          ...listing("Ava", "Atelier A"),
+          variants: [{
+            productId: "ava",
+            title: "Ava Suede Pump",
+            url: "https://example.org/ava",
+            material: "suede",
+            color: "black",
+            images: ["https://example.org/Ava.jpg?width=500"],
+          }],
+        },
+        listing("Ada", "ATELIER-A", "SANDAL"),
+        { ...listing("Repeat", "Clone", "SANDAL"), representativeImage: "https://example.org/Ava.jpg?v=2" },
+        listing("Pia", "Maison P"),
+        listing("Mia", "Maison M"),
+        listing("Fay", "Studio F", "BOOT"),
+        listing("Lea", "Studio L", "LOAFER"),
+      ],
+      brands: [],
+      marketplaces: [
+        { id: "farfetch", name: "Farfetch", country: "UK", isActive: true },
+        { id: "24s", name: "24S", country: "FR", isActive: true },
+      ],
+    });
+    expect(summary.marketplaces[0]).toMatchObject({
+      country: "UK",
+      productCount: 8,
+      images: ["https://example.org/Ava.jpg"],
+      previewModels: [
+        { name: "Ava Suede Pump", brand: "Atelier A", image: "https://example.org/Ava.jpg" },
+        { name: "Fay", brand: "Studio F", image: "https://example.org/Fay.jpg" },
+        { name: "Lea", brand: "Studio L", image: "https://example.org/Lea.jpg" },
+        { name: "Pia", brand: "Maison P", image: "https://example.org/Pia.jpg" },
+      ],
+    });
+    expect(summary.marketplaces[1]).toMatchObject({
+      country: "FR",
+      productCount: 1,
+      previewModels: [{ name: "Other", brand: "Elsewhere", image: "https://example.org/Other.jpg" }],
+    });
   });
 
   it("keeps the marketplace delivery date and partial coverage on the published catalog", () => {
@@ -231,6 +335,10 @@ describe("catalog delivery", () => {
     const card = artifacts.summary.brands[0]!;
     expect(card.images.length).toBeGreaterThan(0);
     expect(card.images.length).toBeLessThanOrEqual(MAX_BRAND_CARD_IMAGES);
+    expect(card.previewModels).toEqual([
+      { name: "Pump", image: card.images[0] },
+      { name: "Boot", image: "https://cdn.shopify.com/s/files/1/1/products/boot.jpg" },
+    ]);
     expect(card.productCount).toBe(2);
     expect(artifacts.brandShards).toHaveLength(1);
     expect(artifacts.brandShards[0]?.families.every((item) => item.taxonomy === undefined)).toBe(
@@ -239,6 +347,40 @@ describe("catalog delivery", () => {
     expect(artifacts.brandShards[0]?.families[0]?.basicCategory).toBe("topuklu");
     expect(artifacts.brandShards[0]?.families[0]?.sourceCategoryRefs?.length).toBeGreaterThan(0);
     expect(JSON.stringify(artifacts.summary)).not.toContain('"variants"');
+  });
+
+  it("previews four distinct official models, preferring variety and filling from the same category", () => {
+    const model = (id: string, name: string, primaryCategory: ModelFamily["primaryCategory"] = "PUMP") =>
+      family({
+        modelFamilyId: id,
+        canonicalName: name,
+        primaryCategory,
+        representativeImage: `https://example.org/${id}.jpg`,
+        representativeImages: [`https://example.org/${id}-side.jpg`],
+      });
+    const { summary } = buildCatalogDelivery({
+      families: [
+        model("ava", "Ava Black"),
+        model("ava-red", "Ava Red"),
+        { ...model("alternate", "Alternate"), modelFamilyId: "ava" },
+        { ...model("same", "Same"), representativeImage: "https://example.org/ava.jpg?v=2" },
+        { ...model("foreign", "Other"), brand: "OTHER" },
+        model("placeholder", "Placeholder"),
+        model("pia", "Pia"),
+        model("mia", "Mia"),
+        model("fay", "Fay", "BOOT"),
+        model("ada", "Ada", "LOAFER"),
+      ],
+      brands: [{ id: "jeffrey-campbell", brand: "JEFFREY CAMPBELL", country: "USA", isActive: true }],
+      marketplaces: [],
+    });
+    expect(summary.brands[0]?.images).toEqual(["https://example.org/ava.jpg"]);
+    expect(summary.brands[0]?.previewModels).toEqual([
+      { name: "Ava Black", image: "https://example.org/ava.jpg" },
+      { name: "Fay", image: "https://example.org/fay.jpg" },
+      { name: "Ada", image: "https://example.org/ada.jpg" },
+      { name: "Pia", image: "https://example.org/pia.jpg" },
+    ]);
   });
 
   it("selects a higher-scoring cover instead of gallery image 0", () => {
@@ -410,6 +552,7 @@ describe("startup architecture", () => {
       "PAZARYERLERİ",
       "All Styles",
       "KAYDETTİKLERİM",
+      "TREND TAKİBİ",
       "NUMUNE SEÇKİSİ",
       "MARKA ADAYLARI",
     ]);
@@ -426,4 +569,18 @@ describe("startup architecture", () => {
     const mod = await import("../../components/visualWall/VisualWall");
     expect(typeof mod.default).toBe("function");
   });
+});
+
+it("retains every checked ESSĒN colour photo without lifting the general gallery limit", () => {
+  const images = Array.from({length: 9}, (_, i) => "https://cdn.shopify.com/s/files/1/0881/8988/files/shoe-" + i + ".jpg");
+  const url = "https://essenthelabel.com/products/the-riding-boot-black";
+  const f = family({
+    modelFamilyId: "essen-the-label--the-riding-boot",
+    brand: "ESSĒN",
+    groupingReason: "official-model-title",
+    sourceSightings: [{ ...family().sourceSightings![0]!, sourceId: "essen-the-label", sourceLabel: "ESSĒN" }],
+    variants: [{productId: url, title: "The Riding Boot - Black", url, color: "Black", material: "Leather", images}],
+  });
+  expect(slimFamilyForDelivery(f).variants[0]?.images).toEqual(images);
+  expect(slimFamilyForDelivery({...f, sourceSightings: family().sourceSightings}).variants[0]?.images).toHaveLength(8);
 });

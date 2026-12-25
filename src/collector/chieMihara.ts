@@ -86,7 +86,9 @@ function ownImages(p: ShopProduct) {
 const categoryMap = new Map<string, FootwearCategory>([
   ["chie-mihara-sandals", "SANDAL"], ["chie-mihara-boots", "BOOT"],
   ["chie-mihara-ankle-boots", "ANKLE_BOOT"], ["chie-mihara-shoes", "OTHER_FOOTWEAR"],
-  ["see-full-collection", "OTHER_FOOTWEAR"],
+  ["see-full-collection", "OTHER_FOOTWEAR"], ["full-collection", "OTHER_FOOTWEAR"],
+  ["boots", "BOOT"], ["footwear", "OTHER_FOOTWEAR"],
+  ["chie-mihara--tienda-oficial-fall-winter-26-27", "OTHER_FOOTWEAR"],
   ["chie-mihara-tienda-oficial-colección-primavera-verano-26", "OTHER_FOOTWEAR"],
 ]);
 
@@ -109,7 +111,7 @@ export function parseChieMiharaProduct(item: ChieListing, html: string, now: str
   requireField(category && !/\b(bags?|handbags?|accessories|kids?|children|men|wallets?)\b/i.test(p.category_name + " " + p.name), "unverified footwear scope");
   requireField(/^[\w-]+$/.test(p.link_rewrite) &&
     decodeURIComponent(base) === CHIE_ORIGIN + "/en/" + categoryKey + "/" + item.id + "-" + p.link_rewrite + ".html", "product URL mismatch");
-  const ref = p.reference?.trim().match(/^([A-Za-z0-9.-]+)_(\d+)$/);
+  const ref = p.reference?.trim().match(/^([A-Za-z0-9][A-Za-z0-9.-]*#?)_(\d+)$/);
   requireField(ref && p.name?.trim(), "unverified model reference");
   const attributes = Object.entries(p.attributes ?? {});
   const sizes = attributes.filter(([, a]) => a.group === "Shoe size");
@@ -164,7 +166,6 @@ export async function collectChieMihara(http: OnboardingHttp = publicHttp): Prom
     result.sourceReportedProductCount = total;
     result.rawProductUrlsDiscovered = items.length;
     result.discoveredLinks = new Set(items.map(i => i.url));
-    result.paginationExhausted = true;
     const products: PilotProduct[] = [];
     const references = new Set<string>();
     const imageIds = new Set<string>();
@@ -181,6 +182,12 @@ export async function collectChieMihara(http: OnboardingHttp = publicHttp): Prom
       }
       products.push(p);
     }
+    // The 19-page store can change while details are being read. Recheck the
+    // full ordered listing including colour combinations, not just the count.
+    const end = await listChieMihara(load);
+    requireField(end.total === total && JSON.stringify(end.items) === JSON.stringify(items),
+      "listing changed during detail collection");
+    result.paginationExhausted = true;
     result.products = products;
   } catch (e) {
     result.errors.push(e instanceof Error ? e.message : String(e));

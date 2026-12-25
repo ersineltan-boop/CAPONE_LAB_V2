@@ -1,7 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import Header from "./components/Header";
-import BrandsIndex from "./components/brands/BrandsIndex";
+import type { MarketplaceVisit } from "./components/marketplaces/MarketplacesIndex";
+import BrandsIndex, { type DirectoryVisit } from "./components/brands/BrandsIndex";
 import { CatalogLoadingState } from "./catalog/CatalogStatus";
 import { loadBrandRegistry } from "./registry/data/index";
 import {
@@ -22,11 +23,14 @@ const BrandOnboardingDashboard = lazy(
 const MarketplaceDetail = lazy(() => import("./components/marketplaces/MarketplaceDetail"));
 const VisualWall = lazy(() => import("./components/visualWall/VisualWall"));
 const WeeklySamples = lazy(() => import("./components/weeklySamples/WeeklySamples"));
+const TrendResearch = lazy(() => import("./trendResearch/TrendResearch"));
 const MarketResearchPage = lazy(() => import("./marketResearch/ui/MarketResearchPage"));
 const RomaniaBrandDetail = lazy(() => import("./marketResearch/ui/RomaniaBrandDetail"));
 
 function App() {
   const initialNav = readNavigationFromLocation();
+  const marketplaceVisit = useRef<MarketplaceVisit | null>(null);
+  const directoryVisit = useRef<DirectoryVisit | null>(null);
   const [view, setView] = useState<AppView>(initialNav.view);
   const [selectedBrandId, setSelectedBrandId] = useState<string | null>(initialNav.brandId);
   const [selectedBrandName, setSelectedBrandName] = useState<string | null>(initialNav.brandName);
@@ -135,6 +139,8 @@ function App() {
             <VisualWall />
           ) : view === "weekly-samples" ? (
             <WeeklySamples />
+          ) : view === "trend-research" ? (
+            <TrendResearch />
           ) : view === "brand-automation" ? (
             <BrandOnboardingDashboard />
           ) : view === "saved" ? (
@@ -160,7 +166,7 @@ function App() {
                 }
               />
             ) : (
-              <MarketplacesIndex onSelectMarketplace={openMarketplace} />
+              <MarketplacesIndex onSelectMarketplace={openMarketplace} lastVisit={marketplaceVisit} />
             )
           ) : selectedBrandId && resolvedBrandName ? (
             <BrandDetail
@@ -178,7 +184,7 @@ function App() {
               }
             />
           ) : (
-            <BrandsIndex onSelectBrand={openBrand} />
+            <BrandsIndex onSelectBrand={openBrand} lastVisit={directoryVisit} />
           )}
         </Suspense>
       </main>

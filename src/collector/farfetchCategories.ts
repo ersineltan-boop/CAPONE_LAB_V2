@@ -5,15 +5,30 @@ import {collectFarfetchProgress} from './farfetchProgress';
 import {discoverFarfetchFootwearListings, FARFETCH_SHOES_URL, farfetchCategoryKey, parseFarfetchCatalogPagination, parseFarfetchItemList} from './farfetch';
 import {mergeProductCatalog} from './mergeProducts';
 import type {PilotProduct} from './types';
-import type {VerifiedCategoryScope} from '../marketplaces/verifiedCategoryScopes';
+import {validateVerifiedCategoryScopes, type VerifiedCategoryScope} from '../marketplaces/verifiedCategoryScopes';
 
 const rootIdentity = (html: string) => JSON.stringify(parseFarfetchItemList(html).map(item => item.offers?.url));
+type CategoryProgress = {url: string; status: string; raw: number; progress: unknown; errors: string[]};
+
+export interface FarfetchVerifiedBatch {
+  products: PilotProduct[];
+  verifiedScopes: VerifiedCategoryScope[];
+  coverageStatus: 'PARTIAL';
+  errors: string[];
+  blocked: false;
+  paginationExhausted: false;
+  pagesTraversed: number;
+  sourceReportedProductCount: number;
+  rawSourceProducts: number;
+  progress: {strategy: 'categories'; startedAt: string; categories: CategoryProgress[]};
+}
 
 /** Independent category checkpoints do not certify whole-marketplace coverage. */
 export async function collectFarfetchCategories(options: {
   directory: string; budgetMs?: number; maxPages?: number;
   listingUrls?: string[];
   http?: typeof fetchText; now?: () => number;
+  onVerifiedBatch?: (batch: FarfetchVerifiedBatch) => Promise<void> | void;
 }) {
   const http = options.http ?? fetchText, now = options.now ?? Date.now;
   const started = now(), budget = Math.min(options.budgetMs ?? 20 * 60_000, 20 * 60_000);
@@ -22,7 +37,7 @@ export async function collectFarfetchCategories(options: {
   const maxPages = Math.min(options.maxPages ?? 800, 800);
   if (!Number.isInteger(maxPages) || maxPages < 1) throw new Error('Invalid Farfetch category page limit');
   const errors: string[] = [], observed: PilotProduct[] = [];
-  const categories: Array<{url: string; status: string; raw: number; progress: unknown; errors: string[]}> = [];
+  const categories: CategoryProgress[] = [];
   const verifiedScopes: VerifiedCategoryScope[] = [];
   const completedEpochStarts: number[] = [];
   let pagesTraversed = 0, blocked = false, rawSourceProducts = 0;
@@ -67,19 +82,34 @@ export async function collectFarfetchCategories(options: {
     errors.push(...collection.errors.map(error => `${key}: ${error}`));
     if (collection.blocked) {blocked = true; break;}
     if (collection.coverageStatus === 'FULL') {
+      if (!collection.paginationExhausted) {errors.push(`${key}: Farfetch category pagination incomplete`); continue;}
       completedEpochStarts.push(Date.parse(collection.progress.startedAt ?? ''));
       observed.push(...collection.products);
       verifiedScopes.push({url:listing, sourceTotal:collection.sourceReportedProductCount!, rawCollected:collection.rawSourceProducts,
         productUrls:collection.products.map(product => product.productUrl), checkedAt:collection.progress.checkedAt,
         epochStartedAt:collection.progress.startedAt ?? '',
         coverageStatus:'FULL', paginationExhausted:true});
+      // Commit only a clean, independently verified prefix before making any
+      // further requests. Later denials still fail the source-wide result.
+      if (options.onVerifiedBatch && !errors.length && categories.every(category => category.status === 'FULL')) {
+        const products = mergeProductCatalog([], observed);
+        const issues = validateVerifiedCategoryScopes({sourceId:'farfetch', products, scopes:verifiedScopes,
+          preserveMissing:true, rawCollected:products.length, now:now()});
+        if (issues.length) {errors.push(...issues); continue;}
+        await options.onVerifiedBatch({
+          products, verifiedScopes:[...verifiedScopes], coverageStatus:'PARTIAL',
+          errors:[...errors], blocked:false, paginationExhausted:false, pagesTraversed,
+          sourceReportedProductCount:total, rawSourceProducts:products.length,
+          progress:{strategy:'categories', startedAt:new Date(started).toISOString(), categories:[...categories]},
+        });
+      }
     }
   }
   const unique = mergeProductCatalog([], observed);
   rawSourceProducts = unique.length;
   if (categories.length !== advertised.length || categories.some(category => category.status !== 'FULL') || errors.length) return result();
   // Menu categories may overlap or omit products. Exact URL union and final
-  // root validation are mandatory before any publication can be accepted.
+  // root validation are mandatory before whole-marketplace coverage is accepted.
   if (now() + 16_000 > deadline) {errors.push('FARFETCH_CATEGORY_FINAL_CHECK_PENDING'); return result();}
   const final = await http(FARFETCH_SHOES_URL, {delayMs:500,headers:{'Cache-Control':'no-cache'}}); pagesTraversed++;
   if(farfetchAccessBlocked(final)){blocked=true;errors.push(`Farfetch access blocked (HTTP ${final.status})`);return result();}

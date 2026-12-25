@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T13:50:20.420Z",
+  "generatedAt": "2026-12-23T15:17:34.055Z",
   "brands": [
     {
       "id": "schutz",
@@ -825,7 +825,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=58. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=59. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 56,
       "directionalInfluence": 68,
       "commercialInfluence": 42,
@@ -1527,23 +1527,29 @@
       "segment": "UNCLASSIFIED",
       "influenceRole": "UNCLASSIFIED",
       "trackingPriority": "P2",
-      "isActive": false,
-      "collectorType": "UNKNOWN",
-      "collectionStatus": "NEEDS_PROBE",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Wave 2 — classification pending review",
+      "notes": "Official US women's shoes collection. Only a complete refresh replaces the previous families and galleries. Initial verified new count is zero.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
       "collectionUrl": null,
-      "collectionPaths": [],
-      "productLimit": 20,
-      "supportsMultipleImages": false,
+      "collectionPaths": [
+        "/us/en/womens/shoes/c/10070US"
+      ],
+      "productLimit": 320,
+      "supportsMultipleImages": true,
       "discoverySources": [],
       "classificationStatus": "UNREVIEWED",
-      "radarEligible": false
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "/us/en/womens/shoes/c/10070US"
+      ]
     },
     {
       "id": "miu-miu",
@@ -2218,7 +2224,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=187. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=189. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -2226,7 +2232,7 @@
       "collectionPaths": [
         "/en/collections/shoes-all"
       ],
-      "productLimit": 187,
+      "productLimit": 189,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -2240,7 +2246,7 @@
         "shoes-all"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 187
+      "backfillLimit": 189
     },
     {
       "id": "ganni",
@@ -2735,7 +2741,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=738. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=761. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -2743,7 +2749,7 @@
       "collectionPaths": [
         "/collections/shoes"
       ],
-      "productLimit": 755,
+      "productLimit": 761,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -2757,7 +2763,7 @@
         "shoes"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 755
+      "backfillLimit": 761
     },
     {
       "id": "paris-texas",
@@ -3293,7 +3299,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Verified PARTIAL official catalog: 518 products. Dedicated priority-source collector; full coverage not confirmed.",
+      "notes": "Verified PARTIAL official catalog: 531 products. Dedicated priority-source collector; full coverage not confirmed.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3545,7 +3551,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=277. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=293. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3553,7 +3559,7 @@
       "collectionPaths": [
         "/collections/catalogue-femme-chaussures"
       ],
-      "productLimit": 277,
+      "productLimit": 293,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -3567,7 +3573,7 @@
         "catalogue-femme-chaussures"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 277
+      "backfillLimit": 293
     },
     {
       "id": "nomasei",
@@ -3737,7 +3743,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=312. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=327. Refresh: npm run collect:official-shopify-next. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -3745,7 +3751,7 @@
       "collectionPaths": [
         "/collections/collection"
       ],
-      "productLimit": 317,
+      "productLimit": 327,
       "supportsMultipleImages": true,
       "discoverySources": [
         "issue-91"
@@ -3759,7 +3765,7 @@
         "collection"
       ],
       "collectionDiscoveryStatus": "VERIFIED",
-      "backfillLimit": 317
+      "backfillLimit": 327
     },
     {
       "id": "hispanitas",
@@ -4605,7 +4611,7 @@
       "footwearFocus": "WOMENS_FOOTWEAR",
       "womenFootwearRelevant": true,
       "sourceType": "BRAND",
-      "notes": "Issue 91 official storefront women's footwear. source_total=982. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
+      "notes": "Issue 91 official storefront women's footwear. source_total=985. Refresh: npm run collect:official-shopify. Sunday/Wednesday guarded automatic refresh.",
       "footwearInfluence": 0,
       "directionalInfluence": 0,
       "commercialInfluence": 0,
@@ -5620,6 +5626,102 @@
       "radarEligible": false,
       "footwearCollectionHandles": [
         "/en-GB/women-shoes/"
+      ]
+    },
+    {
+      "id": "essen-the-label",
+      "brand": "ESSĒN",
+      "officialUrl": "https://essenthelabel.com",
+      "country": "Avustralya",
+      "segment": "UNCLASSIFIED",
+      "influenceRole": "UNCLASSIFIED",
+      "trackingPriority": "P2",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
+      "footwearFocus": "WOMENS_FOOTWEAR",
+      "womenFootwearRelevant": true,
+      "sourceType": "BRAND",
+      "notes": "Official women's shoes collection. Dedicated refresh retains previous families and galleries on incomplete collection. Initial verified new count is zero.",
+      "footwearInfluence": 0,
+      "directionalInfluence": 0,
+      "commercialInfluence": 0,
+      "collectionUrl": null,
+      "collectionPaths": [
+        "/collections/shoes"
+      ],
+      "productLimit": 500,
+      "supportsMultipleImages": true,
+      "discoverySources": [],
+      "classificationStatus": "UNREVIEWED",
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "shoes"
+      ]
+    },
+    {
+      "id": "agl",
+      "brand": "AGL",
+      "officialUrl": "https://www.agl.com",
+      "country": "İtalya",
+      "segment": "UNCLASSIFIED",
+      "influenceRole": "UNCLASSIFIED",
+      "trackingPriority": "P2",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
+      "footwearFocus": "WOMENS_FOOTWEAR",
+      "womenFootwearRelevant": true,
+      "sourceType": "BRAND",
+      "notes": "Official women's shoes collection. Each colour label must match its product page. A failed refresh retains the previous families and galleries. Initial verified new count is zero.",
+      "footwearInfluence": 0,
+      "directionalInfluence": 0,
+      "commercialInfluence": 0,
+      "collectionUrl": null,
+      "collectionPaths": [
+        "/collections/shoes"
+      ],
+      "productLimit": 320,
+      "supportsMultipleImages": true,
+      "discoverySources": [],
+      "classificationStatus": "UNREVIEWED",
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "shoes"
+      ]
+    },
+    {
+      "id": "labucq",
+      "brand": "LABUCQ",
+      "officialUrl": "https://labucq.com",
+      "country": "ABD",
+      "segment": "UNCLASSIFIED",
+      "influenceRole": "UNCLASSIFIED",
+      "trackingPriority": "P2",
+      "isActive": true,
+      "collectorType": "CUSTOM_ADAPTER",
+      "collectionStatus": "READY_AUTOMATIC",
+      "footwearFocus": "WOMENS_FOOTWEAR",
+      "womenFootwearRelevant": true,
+      "sourceType": "BRAND",
+      "notes": "Official Shop All collection. Dedicated refresh verifies each footwear article and accounts for non-footwear exclusions separately. Incomplete runs retain previous families and galleries. Initial verified new count is zero.",
+      "footwearInfluence": 0,
+      "directionalInfluence": 0,
+      "commercialInfluence": 0,
+      "collectionUrl": null,
+      "collectionPaths": [
+        "/collections/shop-all-1"
+      ],
+      "productLimit": 600,
+      "supportsMultipleImages": true,
+      "discoverySources": [],
+      "classificationStatus": "UNREVIEWED",
+      "radarEligible": false,
+      "collectionDiscoveryStatus": "VERIFIED",
+      "footwearCollectionHandles": [
+        "shop-all-1"
       ]
     }
   ]

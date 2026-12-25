@@ -1,3 +1,5 @@
+import { recordUnchangedShopifyCheck } from "../../refresh/officialChecks";
+import { unresolvedOfficialProducts } from "../automation/unresolvedProducts";
 import { join } from "node:path";
 
 import {
@@ -62,7 +64,7 @@ export async function publishOfficialBrandCatalog(input: {
   catalog: WaveCatalog | null;
   evidence: OfficialBrandEvidence;
   http: OfficialHttp;
-}): Promise<{ published: boolean; blocker: string | null; families: number }> {
+}): Promise<{ published: boolean; blocker: string | null; families: number; unresolvedProductUrls?: string[] }> {
   const catalog = input.catalog;
   const blocker = officialCatalogPublishBlocker(catalog, input.evidence);
   if (blocker || !catalog) return { published: false, blocker: blocker ?? "NOT_FULL", families: 0 };
@@ -74,7 +76,8 @@ export async function publishOfficialBrandCatalog(input: {
     http: asWaveHttp(input.http),
   });
   if (prepared.unresolved.length > 0) {
-    return { published: false, blocker: `TAXONOMY_BLOCKED:${prepared.unresolved.length}`, families: 0 };
+    return { published: false, blocker: `TAXONOMY_BLOCKED:${prepared.unresolved.length}`, families: 0,
+      unresolvedProductUrls: unresolvedOfficialProducts(catalog, prepared.unresolved) };
   }
   if (prepared.families.length === 0) return { published: false, blocker: "EMPTY_DELIVERY", families: 0 };
 
@@ -122,6 +125,7 @@ export async function publishOfficialBrandCatalog(input: {
   await atomicWriteJson(universePath, nextUniverse);
   await atomicWriteJson(join(input.root, "data/registry/brand-universe-report.json"), built.report);
   await atomicWriteText(join(input.root, "src/registry/data/brands.ts"), built.brandsTsContent);
+  if (!lastGood.changed && lastGood.retained) await recordUnchangedShopifyCheck(input.root, input.evidence);
   return { published: true, blocker: null, families: families.length };
 }
 

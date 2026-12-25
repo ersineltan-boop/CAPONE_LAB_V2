@@ -100,6 +100,10 @@ function overlayMembershipProduct(
   };
 }
 
+function checkMembershipTime(deadline?: number) {
+  if (deadline !== undefined && Date.now() >= deadline) throw new Error("Collection membership deadline reached");
+}
+
 export async function paginateShopifyCollectionProducts(
   config: PilotSourceConfig,
   collection: ShopifyCollectionMeta,
@@ -107,6 +111,7 @@ export async function paginateShopifyCollectionProducts(
     discoveredAt: string;
     knownUrls: Set<string>;
     maxPages?: number;
+    deadline?: number;
   },
 ): Promise<{ products: PilotProduct[]; pagesTraversed: number; errors: string[] }> {
   const products: PilotProduct[] = [];
@@ -116,9 +121,11 @@ export async function paginateShopifyCollectionProducts(
   const seenHandles = new Set<string>();
 
   for (let page = 1; page <= maxPages; page += 1) {
+    checkMembershipTime(options.deadline);
     const url = `${config.baseUrl.replace(/\/$/, "")}${collection.path}/products.json?limit=${FULL_PRODUCTS_PER_PAGE}&page=${page}`;
     const result = await fetchJson<{ products?: ShopifyListingProduct[] }>(url, 900);
     pagesTraversed = page;
+    checkMembershipTime(options.deadline);
     if (!result.ok || !result.data) {
       errors.push(result.error ?? `Failed ${url}`);
       break;
@@ -173,9 +180,10 @@ export interface ShopifyMembershipResult {
 
 export async function collectShopifyCollectionMembership(
   config: PilotSourceConfig,
-  options?: { knownProductUrls?: Iterable<string>; maxCollections?: number; onlyNewCollections?: boolean },
+  options?: { knownProductUrls?: Iterable<string>; maxCollections?: number; onlyNewCollections?: boolean; deadline?: number },
 ): Promise<ShopifyMembershipResult> {
   const discoveredAt = new Date().toISOString();
+  checkMembershipTime(options?.deadline);
   const pinnedNewPaths = config.verifiedNewArrivalPaths ?? [];
   // A pinned refresh needs only the approved roots, not thousands of unrelated
   // brand/campaign collections. Validate each pinned resource independently.
@@ -184,6 +192,7 @@ export async function collectShopifyCollectionMembership(
       const collections: Array<{handle: string; title: string; productsCount: number}> = [];
       const errors: string[] = [];
       for (const path of pinnedNewPaths) {
+        checkMembershipTime(options?.deadline);
         const response = await fetchJson<{collection?: {handle?: string; title?: string; products_count?: number}}>(`${config.baseUrl.replace(/\/$/, "")}${path}.json`, 300);
         const collection = response.data?.collection;
         if (!response.ok || !collection?.handle || `/collections/${collection.handle}` !== path) {
@@ -194,7 +203,11 @@ export async function collectShopifyCollectionMembership(
       }
       return {collections, errors};
     })()
-    : await listShopifyCollections(config.baseUrl);
+    : await listShopifyCollections(config.baseUrl, options?.deadline);
+  checkMembershipTime(options?.deadline);
+  // In the scheduled scan even a partial membership cannot be applied. Stop
+  // at the first failed request, preserving the other stores' time and data.
+  if (options?.deadline !== undefined && listed.errors.length) throw new Error(listed.errors[0]);
   const discovered: ShopifyCollectionMeta[] = listed.collections.map((collection) => ({
     handle: collection.handle,
     title: collection.title,
@@ -229,6 +242,9 @@ export async function collectShopifyCollectionMembership(
   const maxCollections = options?.maxCollections ?? FULL_COLLECTION_CRAWL_CAP;
   const crawled = footwear.slice(0, maxCollections);
   const skipped = footwear.slice(maxCollections);
+  if (options?.deadline !== undefined && skipped.length) {
+    throw new Error(`Membership collection cap reached; ${skipped.length} would be skipped`);
+  }
   const knownUrls = new Set(
     [...(options?.knownProductUrls ?? [])].map((url) => url.toLowerCase().replace(/\/$/, "")),
   );
@@ -242,11 +258,14 @@ export async function collectShopifyCollectionMembership(
     }
   }
 
+  if (options?.deadline !== undefined && errors.length) throw new Error(errors[0]);
   for (const collection of crawled) {
     const page = await paginateShopifyCollectionProducts(config, collection, {
       discoveredAt,
       knownUrls,
+      deadline: options?.deadline,
     });
+    if (options?.deadline !== undefined && page.errors.length) throw new Error(page.errors[0]);
     if (verifiedNewPaths.has(collection.path)) {
       for (const product of page.products) product.isNewArrivalsCollection = true;
     }
@@ -256,6 +275,7 @@ export async function collectShopifyCollectionMembership(
     await sleep(400);
   }
 
+  checkMembershipTime(options?.deadline);
   return {
     products,
     discoveredCollections: discovered,

@@ -127,7 +127,7 @@ describe("Chie Mihara detail identity", () => {
     expect(result.products).toHaveLength(2);
     expect(result.paginationExhausted).toBe(true);
     expect(result.sourceReportedProductCount).toBe(2);
-    expect(fetchText.mock.calls.map(([u]) => u)).toEqual([CHIE_ROOT, CHIE_ROOT, item().url, second.url]);
+    expect(fetchText.mock.calls.map(([u]) => u)).toEqual([CHIE_ROOT, CHIE_ROOT, item().url, second.url, CHIE_ROOT, CHIE_ROOT]);
     const broken = await collectChieMihara({ fetchText: transport(detail({}, second)) });
     expect(broken.products).toHaveLength(0);
     expect(broken.errors[0]).toMatch(/repeated product reference/);
@@ -146,5 +146,37 @@ describe("Chie Mihara detail identity", () => {
     const result = await collectChieMihara({ fetchText: transport("<h1>Verify you are human</h1>") });
     expect(result.products).toEqual([]);
     expect(result.errors[0]).toMatch(/access restricted/);
+  });
+});
+
+describe("official Chie Mihara references and categories", () => {
+  it.each([
+    ["boots", "BOOT"], ["full-collection", "OTHER_FOOTWEAR"], ["footwear", "OTHER_FOOTWEAR"],
+    ["chie-mihara--tienda-oficial-fall-winter-26-27", "OTHER_FOOTWEAR"],
+  ])("accepts %s only when the item URL and its own detail page agree", (key, expected) => {
+    const row = { ...item(), url: item().url.replace(category, key) };
+    const html = detail({category: key, category_name: key, reference: "BRI-OPITA#_22798"}, row);
+    const p = parseChieMiharaProduct(row, html, date);
+    expect(p.category).toBe(expected);
+    expect(p.sourceModelCode).toBe("BRI-OPITA#");
+    expect(p.officialReference).toBe("BRI-OPITA#_22798");
+    expect(() => parseChieMiharaProduct(row, detail({category: key, category_name: "Bags"}, row), date))
+      .toThrow(/scope/);
+    expect(() => parseChieMiharaProduct(row, detail({}, row), date)).toThrow(/product URL mismatch/);
+  });
+  it.each(["#_42", "AAA##_42", "A#B_123", "AAA#_BAD", "X/Y_18"])("rejects ambiguous reference %s", reference => {
+    expect(() => parse(detail({reference}))).toThrow(/model reference/);
+  });
+  it("discards every detail when a combination changes at the same total", async () => {
+    const source = transport();
+    let index = 0;
+    const result = await collectChieMihara({ async fetchText(url) {
+      const response = await source(url);
+      if (url === CHIE_ROOT && ++index > 2) return { ...response, text: listing.replace("214564", "212211") };
+      return response;
+    }});
+    expect(result.products).toEqual([]);
+    expect(result.paginationExhausted).toBe(false);
+    expect(result.errors[0]).toMatch(/listing changed/);
   });
 });
