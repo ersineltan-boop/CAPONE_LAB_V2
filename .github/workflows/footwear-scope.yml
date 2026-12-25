@@ -1,0 +1,21 @@
+name: CAPONE verify official women's shoe listings
+on:
+  push:
+    branches: ["staging/official-chlo-miu-20261225"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/footwear-scope.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/footwear-scope.mjs
