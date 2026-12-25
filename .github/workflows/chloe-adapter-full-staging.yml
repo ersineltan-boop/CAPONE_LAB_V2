@@ -1,0 +1,33 @@
+name: CAPONE Chloé merged adapter full staging (no publication)
+on:
+  push:
+    branches: [staging/chloe-adapter-full-20261225]
+    paths:
+      - scripts/stage-chloe-adapter-evidence.ts
+      - .github/workflows/chloe-adapter-full-staging.yml
+permissions:
+  contents: read
+concurrency:
+  group: chloe-source-diagnostic
+  cancel-in-progress: false
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install vitest run src/collector/__tests__/chloe.test.ts
+      - run: node --import tsx scripts/stage-chloe-adapter-evidence.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chloe-adapter-full-evidence
+          path: chloe-adapter-full-evidence.json
+          if-no-files-found: error
+          retention-days: 7
