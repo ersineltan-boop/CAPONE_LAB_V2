@@ -310,6 +310,11 @@ export async function collectBrandByCollectorType(
     };
   }
 
+  if (entry.id === "chie-mihara") {
+    const { collectChieMihara } = await import("../../collector/chieMihara");
+    return collectChieMihara();
+  }
+
   if (entry.id === "miu-miu") {
     const { collectMiuMiu, MIU_ROOT } = await import("../../collector/miuMiu");
     const c = await collectMiuMiu();

@@ -162,6 +162,7 @@ describe("cloud refresh sequence", () => {
       brand({ id: "labucq", brand: "LABUCQ", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "prada", brand: "PRADA", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
       brand({ id: "miu-miu", brand: "MIU MIU", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
+      brand({ id: "chie-mihara", brand: "CHIE MIHARA", collectorType: "CUSTOM_ADAPTER", collectionStatus: "READY_AUTOMATIC" }),
     ]).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(getMembershipRefreshBrands(brands).map((entry) => entry.id)).toEqual(["legacy"]);
     expect(buildCloudRefreshPlan({ brands, marketplaces: [] }).brands.map((entry) => entry.id)).toEqual([
