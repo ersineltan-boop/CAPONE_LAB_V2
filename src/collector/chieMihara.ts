@@ -111,8 +111,8 @@ export function parseChieMiharaProduct(item: ChieListing, html: string, now: str
   requireField(category && !/\b(bags?|handbags?|accessories|kids?|children|men|wallets?)\b/i.test(p.category_name + " " + p.name), "unverified footwear scope");
   requireField(/^[\w-]+$/.test(p.link_rewrite) &&
     decodeURIComponent(base) === CHIE_ORIGIN + "/en/" + categoryKey + "/" + item.id + "-" + p.link_rewrite + ".html", "product URL mismatch");
-  const ref = p.reference?.trim().match(/^([A-Za-z0-9][A-Za-z0-9.-]*#?)_(\d+)$/);
-  requireField(ref && p.name?.trim(), "unverified model reference");
+  const reference = p.reference?.trim();
+  requireField(reference && p.name?.trim(), "unverified model reference");
   const attributes = Object.entries(p.attributes ?? {});
   const sizes = attributes.filter(([, a]) => a.group === "Shoe size");
   const colors = attributes.filter(([, a]) => a.group === "Colour");
@@ -122,10 +122,17 @@ export function parseChieMiharaProduct(item: ChieListing, html: string, now: str
   const images = ownImages(p);
   // Keep the exact official colour and the complete commercial name, even if the labels differ.
   const color = colors[0][1].name.trim();
+  // Some articles have a numeric suffix after #. Retain it as part of
+  // the model code. Older entries can use an exact MODEL COLOUR reference.
+  const code = reference.match(/^([A-Za-z0-9][A-Za-z0-9.-]*(?:#(?:\d{2})?)?)_(\d+)$/)?.[1];
+  const name = p.name.trim();
+  const namedArticle = /^[A-Z0-9][A-Z0-9-]*$/.test(name) &&
+    p.link_rewrite === name.toLowerCase() && reference === name + " " + color.toUpperCase();
+  requireField(code || namedArticle, "unverified model reference");
   return {
     source: "chie-mihara", brand: "CHIE MIHARA", sourceVerifiedAt: now, discoveredAt: now,
-    sourceModelCode: ref[1], productName: p.name.trim(), productUrl: item.url, color, sourceSizes,
-    officialReference: ref[0], colorId: colors[0][1].id_attribute,
+    sourceModelCode: code ?? name, productName: p.name.trim(), productUrl: item.url, color, sourceSizes,
+    officialReference: reference, colorId: colors[0][1].id_attribute,
     imageUrl: images[0], images, category, material: null, toeShape: null, heelHeight: null, heelType: null,
     details: null, collectionPath: "/en/footwear-57", collectionLabel: "Footwear",
     sourceCategoryId: p.category, sourceCategoryName: p.category_name, sourceCategoryUrl: CHIE_ROOT,

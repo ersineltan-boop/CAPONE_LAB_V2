@@ -180,3 +180,25 @@ describe("official Chie Mihara references and categories", () => {
     expect(result.errors[0]).toMatch(/listing changed/);
   });
 });
+
+describe("Chie Mihara model reference forms", () => {
+  it("preserves the full style suffix and the exact article", () => {
+    expect(parse(detail({reference:"KELIS#48_18983"}))).toMatchObject({
+      sourceModelCode:"KELIS#48", officialReference:"KELIS#48_18983",
+    });
+    for (const reference of ["KELIS#A_13","KELIS#4X_13","KELIS#48#_13","KELIS 48_13"])
+      expect(() => parse(detail({reference}))).toThrow(/reference/);
+  });
+  it("requires the same model token in the commercial name and URL and the exact structured color", () => {
+    const row = { ...item(), url:item().url.replace(slug,"xizel") };
+    const page = (reference:string, name = "XIZEL") => detail({ reference,name,
+      link_rewrite:"xizel", attributes:{2:base.attributes[2],3:{...base.attributes[3],name:"Grey"}},
+      images:base.images.map(img=>({...img,large:{url:img.large.url.replace(slug,"xizel")}})),
+    },row);
+    expect(parseChieMiharaProduct(row,page("XIZEL GREY"),date)).toMatchObject({
+      sourceModelCode:"XIZEL", officialReference:"XIZEL GREY", color:"Grey",
+    });
+    expect(() => parseChieMiharaProduct(row,page("XIZEL RED"),date)).toThrow(/reference/);
+    expect(() => parseChieMiharaProduct(row,page("OTHER GREY","OTHER"),date)).toThrow(/reference/);
+  });
+});
