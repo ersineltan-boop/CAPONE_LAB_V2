@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-23T18:29:01.296Z",
+  "generatedAt": "2026-12-27T12:13:46.177Z",
   "brands": [
     {
       "brandId": "schutz",
       "brandName": "SCHUTZ",
-      "products": 856,
+      "products": 857,
       "productsWith1Image": 2,
-      "productsWith2PlusImages": 854,
-      "productsWith3PlusImages": 853,
+      "productsWith2PlusImages": 855,
+      "productsWith3PlusImages": 854,
       "averageUniqueImages": 12.4,
-      "collectorAverage": 11,
+      "collectorAverage": 10.9,
       "familyAverage": 12.4,
       "shardAverage": null,
       "knownFailures": [
@@ -160,13 +160,13 @@
     {
       "brandId": "larroude",
       "brandName": "LARROUDE",
-      "products": 443,
+      "products": 513,
       "productsWith1Image": 1,
-      "productsWith2PlusImages": 442,
-      "productsWith3PlusImages": 442,
-      "averageUniqueImages": 12.3,
-      "collectorAverage": 9.9,
-      "familyAverage": 12.3,
+      "productsWith2PlusImages": 512,
+      "productsWith3PlusImages": 512,
+      "averageUniqueImages": 11.6,
+      "collectorAverage": 8.5,
+      "familyAverage": 11.6,
       "shardAverage": null,
       "knownFailures": [
         {
@@ -196,12 +196,12 @@
     {
       "brandId": "jeffrey-campbell",
       "brandName": "JEFFREY CAMPBELL",
-      "products": 993,
+      "products": 1014,
       "productsWith1Image": 1,
-      "productsWith2PlusImages": 992,
-      "productsWith3PlusImages": 992,
+      "productsWith2PlusImages": 1013,
+      "productsWith3PlusImages": 1013,
       "averageUniqueImages": 11.5,
-      "collectorAverage": 7.8,
+      "collectorAverage": 7.7,
       "familyAverage": 11.5,
       "shardAverage": null,
       "knownFailures": [
@@ -218,12 +218,12 @@
     {
       "brandId": "steve-madden",
       "brandName": "STEVE MADDEN",
-      "products": 975,
+      "products": 988,
       "productsWith1Image": 0,
-      "productsWith2PlusImages": 975,
-      "productsWith3PlusImages": 975,
+      "productsWith2PlusImages": 988,
+      "productsWith3PlusImages": 988,
       "averageUniqueImages": 11.1,
-      "collectorAverage": 9.2,
+      "collectorAverage": 9.1,
       "familyAverage": 11.1,
       "shardAverage": null,
       "knownFailures": [],
@@ -246,13 +246,13 @@
     {
       "brandId": "jude",
       "brandName": "JUDE",
-      "products": 135,
+      "products": 137,
       "productsWith1Image": 0,
-      "productsWith2PlusImages": 135,
-      "productsWith3PlusImages": 135,
-      "averageUniqueImages": 15.5,
-      "collectorAverage": 11.5,
-      "familyAverage": 15.5,
+      "productsWith2PlusImages": 137,
+      "productsWith3PlusImages": 137,
+      "averageUniqueImages": 15.4,
+      "collectorAverage": 11.3,
+      "familyAverage": 15.4,
       "shardAverage": null,
       "knownFailures": [],
       "needsRecrawl": false
@@ -526,6 +526,20 @@
       "needsRecrawl": false
     },
     {
+      "brandId": "miu-miu",
+      "brandName": "MIU MIU",
+      "products": 95,
+      "productsWith1Image": 0,
+      "productsWith2PlusImages": 95,
+      "productsWith3PlusImages": 95,
+      "averageUniqueImages": 6.4,
+      "collectorAverage": 0,
+      "familyAverage": 6.4,
+      "shardAverage": null,
+      "knownFailures": [],
+      "needsRecrawl": false
+    },
+    {
       "brandId": "ala-a",
       "brandName": "ALAÏA",
       "products": 157,
@@ -646,6 +660,34 @@
       "needsRecrawl": false
     },
     {
+      "brandId": "chlo",
+      "brandName": "CHLOÉ",
+      "products": 176,
+      "productsWith1Image": 0,
+      "productsWith2PlusImages": 176,
+      "productsWith3PlusImages": 176,
+      "averageUniqueImages": 9.8,
+      "collectorAverage": 0,
+      "familyAverage": 9.8,
+      "shardAverage": null,
+      "knownFailures": [],
+      "needsRecrawl": false
+    },
+    {
+      "brandId": "charlotte-stone",
+      "brandName": "CHARLOTTE STONE",
+      "products": 41,
+      "productsWith1Image": 0,
+      "productsWith2PlusImages": 41,
+      "productsWith3PlusImages": 41,
+      "averageUniqueImages": 16.7,
+      "collectorAverage": 0,
+      "familyAverage": 16.7,
+      "shardAverage": null,
+      "knownFailures": [],
+      "needsRecrawl": false
+    },
+    {
       "brandId": "proenza-schouler",
       "brandName": "PROENZA SCHOULER",
       "products": 116,
@@ -666,9 +708,9 @@
       "productsWith1Image": 0,
       "productsWith2PlusImages": 83,
       "productsWith3PlusImages": 83,
-      "averageUniqueImages": 20.4,
+      "averageUniqueImages": 20.6,
       "collectorAverage": 0,
-      "familyAverage": 20.4,
+      "familyAverage": 20.6,
       "shardAverage": null,
       "knownFailures": [],
       "needsRecrawl": false
@@ -884,12 +926,12 @@
     {
       "brandId": "malone-souliers",
       "brandName": "MALONE SOULIERS",
-      "products": 227,
+      "products": 236,
       "productsWith1Image": 2,
-      "productsWith2PlusImages": 225,
-      "productsWith3PlusImages": 225,
+      "productsWith2PlusImages": 234,
+      "productsWith3PlusImages": 234,
       "averageUniqueImages": 7.3,
-      "collectorAverage": 5.6,
+      "collectorAverage": 5.4,
       "familyAverage": 7.3,
       "shardAverage": null,
       "knownFailures": [
@@ -997,13 +1039,13 @@
     {
       "brandId": "manu-atelier",
       "brandName": "MANU ATELIER",
-      "products": 46,
-      "productsWith1Image": 4,
-      "productsWith2PlusImages": 42,
-      "productsWith3PlusImages": 25,
-      "averageUniqueImages": 3.7,
-      "collectorAverage": 3.7,
-      "familyAverage": 3.7,
+      "products": 48,
+      "productsWith1Image": 5,
+      "productsWith2PlusImages": 43,
+      "productsWith3PlusImages": 26,
+      "averageUniqueImages": 3.6,
+      "collectorAverage": 3.5,
+      "familyAverage": 3.6,
       "shardAverage": null,
       "knownFailures": [
         {
@@ -1031,6 +1073,13 @@
           "modelFamilyId": "manu-atelier--id-shopify-manu-atelier-sandals-du-jour-vanilla-39131-sandal-sandal",
           "origin": "COLLECTOR",
           "collectorCount": 1,
+          "familyCount": 1,
+          "shardCount": null
+        },
+        {
+          "modelFamilyId": "manu-atelier--mule-burgundy-yellow",
+          "origin": "COLLECTOR",
+          "collectorCount": 0,
           "familyCount": 1,
           "shardCount": null
         }
@@ -1124,22 +1173,15 @@
     {
       "brandId": "pedro-miralles",
       "brandName": "PEDRO MIRALLES",
-      "products": 406,
-      "productsWith1Image": 28,
-      "productsWith2PlusImages": 378,
-      "productsWith3PlusImages": 318,
-      "averageUniqueImages": 9.4,
-      "collectorAverage": 9.4,
-      "familyAverage": 9.4,
+      "products": 407,
+      "productsWith1Image": 21,
+      "productsWith2PlusImages": 386,
+      "productsWith3PlusImages": 329,
+      "averageUniqueImages": 11.3,
+      "collectorAverage": 11.3,
+      "familyAverage": 11.3,
       "shardAverage": null,
       "knownFailures": [
-        {
-          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-12175-01-coles-sandal-base",
-          "origin": "COLLECTOR",
-          "collectorCount": 1,
-          "familyCount": 1,
-          "shardCount": null
-        },
         {
           "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-13001-01-salinas-sandal-base",
           "origin": "COLLECTOR",
@@ -1163,13 +1205,6 @@
         },
         {
           "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-14409-02-lasne-sandal-base",
-          "origin": "COLLECTOR",
-          "collectorCount": 1,
-          "familyCount": 1,
-          "shardCount": null
-        },
-        {
-          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-14413-10-alayor-sandal-base",
           "origin": "COLLECTOR",
           "collectorCount": 1,
           "familyCount": 1,
@@ -1225,13 +1260,6 @@
           "shardCount": null
         },
         {
-          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-16447-02-torrelara-sandal-base",
-          "origin": "COLLECTOR",
-          "collectorCount": 1,
-          "familyCount": 1,
-          "shardCount": null
-        },
-        {
           "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-17011-09-mazuela-sandal-base",
           "origin": "COLLECTOR",
           "collectorCount": 1,
@@ -1274,27 +1302,6 @@
           "shardCount": null
         },
         {
-          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-17325-01-herencia-sandal-base",
-          "origin": "COLLECTOR",
-          "collectorCount": 1,
-          "familyCount": 1,
-          "shardCount": null
-        },
-        {
-          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-18086-01-lugo-sandal-base",
-          "origin": "COLLECTOR",
-          "collectorCount": 1,
-          "familyCount": 1,
-          "shardCount": null
-        },
-        {
-          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-18114-01-bielsa-sandal-base",
-          "origin": "COLLECTOR",
-          "collectorCount": 1,
-          "familyCount": 1,
-          "shardCount": null
-        },
-        {
           "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-24229-03-socobio-boot-base",
           "origin": "COLLECTOR",
           "collectorCount": 1,
@@ -1303,6 +1310,20 @@
         },
         {
           "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-24801-02-vicenza-sandal-base",
+          "origin": "COLLECTOR",
+          "collectorCount": 1,
+          "familyCount": 1,
+          "shardCount": null
+        },
+        {
+          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-n13677-01-altea-sandal-base",
+          "origin": "COLLECTOR",
+          "collectorCount": 1,
+          "familyCount": 1,
+          "shardCount": null
+        },
+        {
+          "modelFamilyId": "pedro-miralles--id-shopify-pedro-miralles-n13880-01-estell-sandal-base",
           "origin": "COLLECTOR",
           "collectorCount": 1,
           "familyCount": 1,
@@ -1427,13 +1448,13 @@
     {
       "brandId": "vagabond-shoemakers",
       "brandName": "VAGABOND SHOEMAKERS",
-      "products": 73,
+      "products": 74,
       "productsWith1Image": 0,
-      "productsWith2PlusImages": 73,
-      "productsWith3PlusImages": 73,
-      "averageUniqueImages": 14.3,
-      "collectorAverage": 14.3,
-      "familyAverage": 14.3,
+      "productsWith2PlusImages": 74,
+      "productsWith3PlusImages": 74,
+      "averageUniqueImages": 14.6,
+      "collectorAverage": 14.6,
+      "familyAverage": 14.6,
       "shardAverage": null,
       "knownFailures": [],
       "needsRecrawl": false
@@ -1577,10 +1598,10 @@
     {
       "brandId": "pazzion",
       "brandName": "PAZZION",
-      "products": 371,
+      "products": 377,
       "productsWith1Image": 0,
-      "productsWith2PlusImages": 371,
-      "productsWith3PlusImages": 371,
+      "productsWith2PlusImages": 377,
+      "productsWith3PlusImages": 377,
       "averageUniqueImages": 14.5,
       "collectorAverage": 14.5,
       "familyAverage": 14.5,
@@ -1591,10 +1612,10 @@
     {
       "brandId": "zara",
       "brandName": "ZARA",
-      "products": 849,
+      "products": 852,
       "productsWith1Image": 0,
-      "productsWith2PlusImages": 849,
-      "productsWith3PlusImages": 833,
+      "productsWith2PlusImages": 852,
+      "productsWith3PlusImages": 836,
       "averageUniqueImages": 5.5,
       "collectorAverage": 5.2,
       "familyAverage": 5.5,
@@ -1760,10 +1781,10 @@
     {
       "brandId": "4ccccees",
       "brandName": "4CCCCEES",
-      "products": 168,
+      "products": 169,
       "productsWith1Image": 0,
-      "productsWith2PlusImages": 168,
-      "productsWith3PlusImages": 168,
+      "productsWith2PlusImages": 169,
+      "productsWith3PlusImages": 169,
       "averageUniqueImages": 8.1,
       "collectorAverage": 8.1,
       "familyAverage": 8.1,
@@ -1774,13 +1795,13 @@
     {
       "brandId": "alexandre-birman",
       "brandName": "ALEXANDRE BIRMAN",
-      "products": 500,
+      "products": 503,
       "productsWith1Image": 1,
-      "productsWith2PlusImages": 499,
-      "productsWith3PlusImages": 498,
-      "averageUniqueImages": 8.4,
-      "collectorAverage": 8.4,
-      "familyAverage": 8.4,
+      "productsWith2PlusImages": 502,
+      "productsWith3PlusImages": 501,
+      "averageUniqueImages": 8.5,
+      "collectorAverage": 8.5,
+      "familyAverage": 8.5,
       "shardAverage": null,
       "knownFailures": [
         {
@@ -1873,6 +1894,20 @@
       "averageUniqueImages": 11.8,
       "collectorAverage": 0,
       "familyAverage": 11.8,
+      "shardAverage": null,
+      "knownFailures": [],
+      "needsRecrawl": false
+    },
+    {
+      "brandId": "chie-mihara",
+      "brandName": "CHIE MIHARA",
+      "products": 593,
+      "productsWith1Image": 0,
+      "productsWith2PlusImages": 593,
+      "productsWith3PlusImages": 593,
+      "averageUniqueImages": 5.5,
+      "collectorAverage": 0,
+      "familyAverage": 5.5,
       "shardAverage": null,
       "knownFailures": [],
       "needsRecrawl": false
