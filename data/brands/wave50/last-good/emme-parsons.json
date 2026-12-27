@@ -2,8 +2,8 @@
   "slug": "emme-parsons",
   "brand": "EMME PARSONS",
   "officialUrl": "https://emmeparsons.com",
-  "snapshotId": "emme-parsons:2026-12-23T15:15:33.522Z",
-  "collectedAt": "2026-12-23T15:15:33.522Z",
+  "snapshotId": "emme-parsons:2026-12-27T09:49:41.473Z",
+  "collectedAt": "2026-12-27T09:49:41.473Z",
   "catalogPaths": [
     "/collections/all"
   ],
@@ -11,18 +11,18 @@
     "/collections/new-arrivals-carousel"
   ],
   "coverage": {
-    "sourceTotal": 90,
-    "collected": 90,
+    "sourceTotal": 97,
+    "collected": 97,
     "missing": 0,
     "coverage": 100,
-    "excluded": 12,
+    "excluded": 14,
     "paginationExhausted": true,
-    "galleryComplete": 90,
+    "galleryComplete": 97,
     "taxonomyPassed": true,
     "womenFootwearOnly": true,
     "sampleOnly": false
   },
-  "newArrivalsFootwear": 20,
+  "newArrivalsFootwear": 18,
   "referenceFootwearTotal": null,
   "referenceNewArrivals": null,
   "referenceFootwearMatch": null,
@@ -347,6 +347,36 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "emme-parsons--bari-pool-slide-rubber",
+      "brand": "EMME PARSONS",
+      "canonicalName": "Bari Pool Slide Rubber",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/BARI_POOL_SLIDE_ESPRESSO_BLACK_SIDE.jpg?v=1785852844",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/BARI_POOL_SLIDE_ESPRESSO_BLACK_TOP.jpg?v=1785852844"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://emmeparsons.com/products/bari-pool-slide-sandal-exclusive-espresso-w-black-string",
+          "handle": "bari-pool-slide-sandal-exclusive-espresso-w-black-string",
+          "title": "Bari Pool Slide in Black Nappa and Espresso Rubber",
+          "color": "Bari Pool Slide in Black Nappa and Espresso Rubber",
+          "sku": "00066-217NP-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/BARI_POOL_SLIDE_ESPRESSO_BLACK_SIDE.jpg?v=1785852844",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/BARI_POOL_SLIDE_ESPRESSO_BLACK_TOP.jpg?v=1785852844"
+          ],
+          "category": "SANDAL",
+          "productType": "Sandals",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
       "modelFamilyId": "emme-parsons--cecilia",
       "brand": "EMME PARSONS",
       "canonicalName": "Cecilia",
@@ -501,9 +531,9 @@
       "groupingReason": "handle-family"
     },
     {
-      "modelFamilyId": "emme-parsons--delicat",
+      "modelFamilyId": "emme-parsons--delicat-in-black-embossed-snake",
       "brand": "EMME PARSONS",
-      "canonicalName": "Delicat",
+      "canonicalName": "Delicat in Black Embossed Snake",
       "category": "PUMP",
       "images": [
         "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_BLACK_SNAKE_SIDE.jpg?v=1773568336",
@@ -517,14 +547,18 @@
         "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_A.jpg?v=1774402070",
         "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_B.jpg?v=1774402070",
         "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_C.jpg?v=1774402070",
-        "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_SITOP.jpg?v=1774401700"
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_SITOP.jpg?v=1774401700",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICATE_OPTIC_WHITE_SIDE.jpg?v=1773568496",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_OPTIC_WHITE_A.jpg?v=1774199825",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_OPTIC_WHITE_TOP.jpg?v=1774199825",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_OPTIC_WHITE_B.jpg?v=1774199780"
       ],
       "variants": [
         {
           "productUrl": "https://emmeparsons.com/products/delicat-black-embossed-snake",
           "handle": "delicat-black-embossed-snake",
           "title": "Delicat in Black Embossed Snake",
-          "color": "in Black Embossed Snake",
+          "color": null,
           "sku": "00094-101SP-35",
           "images": [
             "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_BLACK_SNAKE_SIDE.jpg?v=1773568336",
@@ -542,7 +576,7 @@
           "productUrl": "https://emmeparsons.com/products/delicat-cream-nappa",
           "handle": "delicat-cream-nappa",
           "title": "Delicat in Cream Nappa",
-          "color": "in Cream Nappa",
+          "color": "Delicat in Cream Nappa",
           "sku": "00094-112NP-35",
           "images": [
             "https://cdn.shopify.com/s/files/1/2246/7919/files/DelicatinCreamNappaSide.jpg?v=1781815259",
@@ -559,7 +593,7 @@
           "productUrl": "https://emmeparsons.com/products/delicat-gold-nappa",
           "handle": "delicat-gold-nappa",
           "title": "Delicat in Gold Nappa",
-          "color": "in Gold Nappa",
+          "color": "Delicat in Gold Nappa",
           "sku": "00094-710NP-35",
           "images": [
             "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_SISIDE.jpg?v=1774402070",
@@ -567,6 +601,24 @@
             "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_B.jpg?v=1774402070",
             "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_C.jpg?v=1774402070",
             "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_GOLD_SITOP.jpg?v=1774401700"
+          ],
+          "category": "PUMP",
+          "productType": "Heels",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://emmeparsons.com/products/delicat-white-nappa",
+          "handle": "delicat-white-nappa",
+          "title": "Delicat in Optic White Nappa",
+          "color": "Delicat in Optic White Nappa",
+          "sku": "00094-100NP-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICATE_OPTIC_WHITE_SIDE.jpg?v=1773568496",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_OPTIC_WHITE_A.jpg?v=1774199825",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_OPTIC_WHITE_TOP.jpg?v=1774199825",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/DELICAT_OPTIC_WHITE_B.jpg?v=1774199780"
           ],
           "category": "PUMP",
           "productType": "Heels",
@@ -1015,6 +1067,58 @@
       "groupingReason": "single-product"
     },
     {
+      "modelFamilyId": "emme-parsons--folded-slide-plonge",
+      "brand": "EMME PARSONS",
+      "canonicalName": "Folded Slide Plonge",
+      "category": "SANDAL",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_BLACK_SIDE_efe81a48-d998-459f-b912-383ff7f3c163.jpg?v=1741382204",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_BLACK_A.jpg?v=1741382204",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_BLACK_TOP_abb54b71-d107-4e46-8074-4f472535a2f3.jpg?v=1741382204",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_IVORY_SIDE-2.jpg?v=1741382545",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_IVORY_A.jpg?v=1741382545",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_IVORY_TOP_9c595de1-abbc-4ba9-8664-21a49eed9b97.jpg?v=1741382545"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://emmeparsons.com/products/folded-slide-in-black-nappa",
+          "handle": "folded-slide-in-black-nappa",
+          "title": "Folded Slide in Black Plongé Nappa",
+          "color": "Folded Slide in Black Plongé Nappa",
+          "sku": "00051-001-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_BLACK_SIDE_efe81a48-d998-459f-b912-383ff7f3c163.jpg?v=1741382204",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_BLACK_A.jpg?v=1741382204",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_BLACK_TOP_abb54b71-d107-4e46-8074-4f472535a2f3.jpg?v=1741382204"
+          ],
+          "category": "SANDAL",
+          "productType": "Sandals",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        },
+        {
+          "productUrl": "https://emmeparsons.com/products/folded-slide-in-ivory-nappa",
+          "handle": "folded-slide-in-ivory-nappa",
+          "title": "Folded Slide in Ivory Plongé Nappa",
+          "color": "Folded Slide in Ivory Plongé Nappa",
+          "sku": "00051-101-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_IVORY_SIDE-2.jpg?v=1741382545",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_IVORY_A.jpg?v=1741382545",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/FOLDED_SLIDE_IVORY_TOP_9c595de1-abbc-4ba9-8664-21a49eed9b97.jpg?v=1741382545"
+          ],
+          "category": "SANDAL",
+          "productType": "Sandals",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "handle-family"
+    },
+    {
       "modelFamilyId": "emme-parsons--girona-penny-loafer-kidskin",
       "brand": "EMME PARSONS",
       "canonicalName": "Girona Penny Loafer Kidskin",
@@ -1135,6 +1239,70 @@
       ],
       "isNew": true,
       "groupingReason": "handle-family"
+    },
+    {
+      "modelFamilyId": "emme-parsons--high-throat-ballerina-woven",
+      "brand": "EMME PARSONS",
+      "canonicalName": "High Throat Ballerina Woven",
+      "category": "BALLERINA",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_BLACK_WOVEN_NAPPA_SIDE.jpg?v=1771855578",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_BLACK_A.jpg?v=1771876557",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_BLACK_WOVEN_NAPPA_TOP.jpg?v=1771876557"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://emmeparsons.com/products/high-throat-ballerina-black-woven",
+          "handle": "high-throat-ballerina-black-woven",
+          "title": "High Throat Ballerina in Black Woven Nappa",
+          "color": "High Throat Ballerina in Black Woven Nappa",
+          "sku": "00028-402WV-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_BLACK_WOVEN_NAPPA_SIDE.jpg?v=1771855578",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_BLACK_A.jpg?v=1771876557",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_BLACK_WOVEN_NAPPA_TOP.jpg?v=1771876557"
+          ],
+          "category": "BALLERINA",
+          "productType": "Flats",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "emme-parsons--high-throat-ballerina-optic-woven",
+      "brand": "EMME PARSONS",
+      "canonicalName": "High Throat Ballerina Optic Woven",
+      "category": "BALLERINA",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_OPTIC_WHITE_WOVEN_NAPPA_SIDE-edit.jpg?v=1771978705",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_OPTIC_WHITE.jpg?v=1771978705",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_OPTIC_WHITE_WOVEN_NAPPA_TOP-edit.jpg?v=1771978701"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://emmeparsons.com/products/high-throat-ballerina-optic-white-woven",
+          "handle": "high-throat-ballerina-optic-white-woven",
+          "title": "High Throat Ballerina in Optic White Woven Nappa",
+          "color": "High Throat Ballerina in Optic White Woven Nappa",
+          "sku": "00028-401WV-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_OPTIC_WHITE_WOVEN_NAPPA_SIDE-edit.jpg?v=1771978705",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_OPTIC_WHITE.jpg?v=1771978705",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/HIGH_THROAT_BALLERINA_OPTIC_WHITE_WOVEN_NAPPA_TOP-edit.jpg?v=1771978701"
+          ],
+          "category": "BALLERINA",
+          "productType": "Flats",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
     },
     {
       "modelFamilyId": "emme-parsons--isabel-calfskin",
@@ -1588,12 +1756,12 @@
           ],
           "category": "MULE",
           "productType": "Flats",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -1622,12 +1790,12 @@
           ],
           "category": "MULE",
           "productType": "Flats",
-          "inNewArrivals": true,
-          "isNew": true,
-          "newnessEvidence": "NEW_ARRIVALS_COLLECTION"
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
         }
       ],
-      "isNew": true,
+      "isNew": false,
       "groupingReason": "single-product"
     },
     {
@@ -1927,6 +2095,38 @@
             "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLACK_A.jpg?v=1774200676",
             "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLACK_SUEDE_A.jpg?v=1774200676",
             "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLACK_SUEDE_TOP.jpg?v=1774200676"
+          ],
+          "category": "BALLERINA",
+          "productType": "Flats",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "emme-parsons--salome-cerulean",
+      "brand": "EMME PARSONS",
+      "canonicalName": "Salome Cerulean",
+      "category": "BALLERINA",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLUE_SUEDE_SIDE.jpg?v=1771842414",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_CERULEAN_BLUE_A.jpg?v=1771875804",
+        "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLUE_SUEDE_TOP.jpg?v=1771875804"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://emmeparsons.com/products/salome-mary-jane-cerulean-blue-suede",
+          "handle": "salome-mary-jane-cerulean-blue-suede",
+          "title": "Salomé in Cerulean Blue Suede",
+          "color": "Salomé in Cerulean Blue Suede",
+          "sku": "00092-450SU-35",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLUE_SUEDE_SIDE.jpg?v=1771842414",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_CERULEAN_BLUE_A.jpg?v=1771875804",
+            "https://cdn.shopify.com/s/files/1/2246/7919/files/SALOME_BLUE_SUEDE_TOP.jpg?v=1771875804"
           ],
           "category": "BALLERINA",
           "productType": "Flats",
@@ -2660,6 +2860,7 @@
     "https://emmeparsons.com/products/bari-sandal-tan-nappa",
     "https://emmeparsons.com/products/bari-in-tobacco-online-exclusive",
     "https://emmeparsons.com/products/bari-in-tobacco-nappa",
+    "https://emmeparsons.com/products/bari-pool-slide-sandal-exclusive-espresso-w-black-string",
     "https://emmeparsons.com/products/cecilia-t-strap-sandal-beige-patent",
     "https://emmeparsons.com/products/cecilia-in-black",
     "https://emmeparsons.com/products/chelsea-in-black",
@@ -2670,6 +2871,7 @@
     "https://emmeparsons.com/products/delicat-bordeaux-kidskin",
     "https://emmeparsons.com/products/delicat-cream-nappa",
     "https://emmeparsons.com/products/delicat-gold-nappa",
+    "https://emmeparsons.com/products/delicat-white-nappa",
     "https://emmeparsons.com/products/delicat-burnt-red-satin",
     "https://emmeparsons.com/products/delice-bordeaux-kidskin",
     "https://emmeparsons.com/products/delice-gold-nappa",
@@ -2685,10 +2887,14 @@
     "https://emmeparsons.com/products/flat-mule-in-black-suede",
     "https://emmeparsons.com/products/flat-mule-espresso-suede",
     "https://emmeparsons.com/products/flat-mule-leopard-print",
+    "https://emmeparsons.com/products/folded-slide-in-black-nappa",
+    "https://emmeparsons.com/products/folded-slide-in-ivory-nappa",
     "https://emmeparsons.com/products/girona-penny-loafer-black-kidskin",
     "https://emmeparsons.com/products/girona-penny-loafer-camel-suede",
     "https://emmeparsons.com/products/high-stretch-boot-black-calf",
     "https://emmeparsons.com/products/high-stretch-boot-espresso-calf",
+    "https://emmeparsons.com/products/high-throat-ballerina-black-woven",
+    "https://emmeparsons.com/products/high-throat-ballerina-optic-white-woven",
     "https://emmeparsons.com/products/isabel-black-calf",
     "https://emmeparsons.com/products/isabel-espresso-emb-lizard",
     "https://emmeparsons.com/products/isabel-ivory-calf",
@@ -2718,6 +2924,7 @@
     "https://emmeparsons.com/products/parker-moccasin-tan-suede",
     "https://emmeparsons.com/products/parker-moccasin-taupe-suede",
     "https://emmeparsons.com/products/salome-mary-jane-black-suede",
+    "https://emmeparsons.com/products/salome-mary-jane-cerulean-blue-suede",
     "https://emmeparsons.com/products/salome-mary-jane-champagne-velvet",
     "https://emmeparsons.com/products/salome-mary-jane-washed-gold-nappa",
     "https://emmeparsons.com/products/stasera-bordeaux-kidskin",

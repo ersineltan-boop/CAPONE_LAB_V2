@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-23T16:25:32.720Z",
-  "totalFamilies": 22909,
+  "generatedAt": "2026-12-27T11:18:25.467Z",
+  "totalFamilies": 23932,
   "completeness": {
-    "totalFamilies": 22909,
-    "categoryKnownCount": 22282,
-    "categoryKnownPercent": 97.3,
-    "unclassifiedCount": 627,
+    "totalFamilies": 23932,
+    "categoryKnownCount": 22902,
+    "categoryKnownPercent": 95.7,
+    "unclassifiedCount": 1030,
     "toeShapeKnown": 1339,
     "toeShapeUnknown": 15140,
     "backConstructionKnown": 2355,
     "backConstructionUnknown": 14124,
     "heelTypeKnown": 4593,
     "heelTypeUnknown": 11886,
-    "criticalCompletenessPercent": 33.4,
-    "averageFeatureCompletenessPercent": 8
+    "criticalCompletenessPercent": 32.6,
+    "averageFeatureCompletenessPercent": 7.6
   },
   "categoryProvenance": {
     "PRODUCT_EVIDENCE": 13497,
@@ -21,7 +21,7 @@
     "LEGACY_CATEGORY": 2236,
     "INSUFFICIENT": 630
   },
-  "unclassifiedCount": 627,
+  "unclassifiedCount": 1030,
   "fields": [
     {
       "field": "global.backConstruction",
@@ -368,15 +368,15 @@
   ],
   "valueDistributions": {
     "primaryCategory": {
-      "BOOT": 4941,
-      "SNEAKER": 1746,
-      "PUMP": 3484,
-      "SANDAL": 6129,
-      "CLOG": 116,
-      "BALLET_FLAT": 2210,
-      "LOAFER": 1689,
-      "UNCLASSIFIED": 627,
-      "MULE": 1728,
+      "BOOT": 5100,
+      "SNEAKER": 1815,
+      "PUMP": 3535,
+      "SANDAL": 6365,
+      "CLOG": 119,
+      "BALLET_FLAT": 2240,
+      "LOAFER": 1729,
+      "UNCLASSIFIED": 1030,
+      "MULE": 1760,
       "ESPADRILLE": 194,
       "OXFORD_DERBY": 45
     },
@@ -429,7 +429,7 @@
   "invalidKnownFeatures": 0,
   "newArrivalsDates": {
     "earliestModelFamilyFirstSeenAt": "2026-08-18T10:03:26.763Z",
-    "latestModelFamilyFirstSeenAt": "2026-12-23T15:26:43.752Z",
+    "latestModelFamilyFirstSeenAt": "2026-12-27T09:59:57.947Z",
     "countByDate": {
       "2026-09-28": 1662,
       "2026-08-24": 1138,
@@ -474,67 +474,69 @@
       "2026-12-06": 70,
       "2026-12-15": 52,
       "2026-11-02": 365,
+      "2026-12-25": 905,
       "2026-11-29": 4,
       "2026-12-03": 54,
-      "2026-12-23": 325,
+      "2026-12-27": 360,
+      "2026-12-23": 83,
       "2026-10-13": 7,
       "2026-10-04": 2,
       "2026-08-18": 56
     },
-    "countLast24H": 325,
-    "countLast7D": 886,
-    "countLast30D": 4777,
-    "countLast90D": 11006,
+    "countLast24H": 360,
+    "countLast7D": 1348,
+    "countLast30D": 5800,
+    "countLast90D": 9264,
     "bulkBackfillDates": [
       {
         "date": "2026-08-22",
         "count": 4947,
-        "sharePercent": 21.6
+        "sharePercent": 20.7
       },
       {
         "date": "2026-08-21",
         "count": 3517,
-        "sharePercent": 15.4
+        "sharePercent": 14.7
       },
       {
         "date": "2026-11-28",
         "count": 2389,
-        "sharePercent": 10.4
+        "sharePercent": 10
       },
       {
         "date": "2026-09-30",
         "count": 1856,
-        "sharePercent": 8.1
+        "sharePercent": 7.8
       },
       {
         "date": "2026-09-28",
         "count": 1662,
-        "sharePercent": 7.3
+        "sharePercent": 6.9
       },
       {
         "date": "2026-08-19",
         "count": 1174,
-        "sharePercent": 5.1
+        "sharePercent": 4.9
       },
       {
         "date": "2026-08-24",
         "count": 1138,
-        "sharePercent": 5
+        "sharePercent": 4.8
       },
       {
         "date": "2026-09-26",
         "count": 1006,
-        "sharePercent": 4.4
+        "sharePercent": 4.2
+      },
+      {
+        "date": "2026-12-25",
+        "count": 905,
+        "sharePercent": 3.8
       },
       {
         "date": "2026-12-02",
         "count": 718,
-        "sharePercent": 3.1
-      },
-      {
-        "date": "2026-12-16",
-        "count": 473,
-        "sharePercent": 2.1
+        "sharePercent": 3
       }
     ],
     "familiesWithoutFirstSeen": 0

@@ -2,8 +2,8 @@
   "slug": "manu-atelier",
   "brand": "MANU ATELIER",
   "officialUrl": "https://manuatelier.com",
-  "snapshotId": "manu-atelier:2026-12-23T15:15:33.522Z",
-  "collectedAt": "2026-12-23T15:15:33.522Z",
+  "snapshotId": "manu-atelier:2026-12-27T09:49:41.473Z",
+  "collectedAt": "2026-12-27T09:49:41.473Z",
   "catalogPaths": [
     "/collections/shoes"
   ],
@@ -52,6 +52,34 @@
           ],
           "category": "BOOT",
           "productType": "Boots",
+          "inNewArrivals": false,
+          "isNew": false,
+          "newnessEvidence": null
+        }
+      ],
+      "isNew": false,
+      "groupingReason": "single-product"
+    },
+    {
+      "modelFamilyId": "manu-atelier--mule-burgundy-yellow",
+      "brand": "MANU ATELIER",
+      "canonicalName": "Mule Burgundy & Yellow",
+      "category": "MULE",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0861/2288/9534/files/Untitled_2000x2680px_720x1280px_2000x2680px_12.jpg?v=1797491857"
+      ],
+      "variants": [
+        {
+          "productUrl": "https://manuatelier.com/products/mule-burgundy-yellow",
+          "handle": "mule-burgundy-yellow",
+          "title": "Mule Burgundy & Yellow",
+          "color": null,
+          "sku": "2140000048973",
+          "images": [
+            "https://cdn.shopify.com/s/files/1/0861/2288/9534/files/Untitled_2000x2680px_720x1280px_2000x2680px_12.jpg?v=1797491857"
+          ],
+          "category": "MULE",
+          "productType": "Mules",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
@@ -1083,9 +1111,9 @@
       "groupingReason": "single-product"
     },
     {
-      "modelFamilyId": "manu-atelier--duck-cabarnet",
+      "modelFamilyId": "manu-atelier--duck-cabernet",
       "brand": "MANU ATELIER",
-      "canonicalName": "Duck Cabarnet",
+      "canonicalName": "Duck Cabernet",
       "category": "PUMP",
       "images": [
         "https://cdn.shopify.com/s/files/1/0861/2288/9534/files/53.jpg?v=1797491065",
@@ -1094,10 +1122,10 @@
       ],
       "variants": [
         {
-          "productUrl": "https://manuatelier.com/products/duck-pumps-orange-camel-cabarnet",
-          "handle": "duck-pumps-orange-camel-cabarnet",
-          "title": "Duck Pumps Orange Camel & Cabarnet",
-          "color": "Duck Pumps Orange Camel & Cabarnet",
+          "productUrl": "https://manuatelier.com/products/duck-pumps-orange-camel-cabernet",
+          "handle": "duck-pumps-orange-camel-cabernet",
+          "title": "Duck Pumps Orange Camel & Cabernet",
+          "color": "Duck Pumps Orange Camel & Cabernet",
           "sku": "2140000012356",
           "images": [
             "https://cdn.shopify.com/s/files/1/0861/2288/9534/files/53.jpg?v=1797491065",
@@ -1106,34 +1134,6 @@
           ],
           "category": "PUMP",
           "productType": "High Heels",
-          "inNewArrivals": false,
-          "isNew": false,
-          "newnessEvidence": null
-        }
-      ],
-      "isNew": false,
-      "groupingReason": "single-product"
-    },
-    {
-      "modelFamilyId": "manu-atelier--mule-burgundy-yellow",
-      "brand": "MANU ATELIER",
-      "canonicalName": "Mule Burgundy & Yellow",
-      "category": "MULE",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0861/2288/9534/files/Untitled_2000x2680px_720x1280px_2000x2680px_12.jpg?v=1797491857"
-      ],
-      "variants": [
-        {
-          "productUrl": "https://manuatelier.com/products/mule-burgundy-vanilla",
-          "handle": "mule-burgundy-vanilla",
-          "title": "Mule Burgundy & Yellow",
-          "color": null,
-          "sku": "2140000048973",
-          "images": [
-            "https://cdn.shopify.com/s/files/1/0861/2288/9534/files/Untitled_2000x2680px_720x1280px_2000x2680px_12.jpg?v=1797491857"
-          ],
-          "category": "MULE",
-          "productType": "Mules",
           "inNewArrivals": false,
           "isNew": false,
           "newnessEvidence": null
@@ -2041,8 +2041,8 @@
     "https://manuatelier.com/products/xx-mules-vanilla-dusty-green-black",
     "https://manuatelier.com/products/city-mules-orange-camel-black",
     "https://manuatelier.com/products/duck-pumps-orange-camel-marsala",
-    "https://manuatelier.com/products/duck-pumps-orange-camel-cabarnet",
-    "https://manuatelier.com/products/mule-burgundy-vanilla",
+    "https://manuatelier.com/products/duck-pumps-orange-camel-cabernet",
+    "https://manuatelier.com/products/mule-burgundy-yellow",
     "https://manuatelier.com/products/mule-white",
     "https://manuatelier.com/products/the-tap-loafers-black-high-gloss",
     "https://manuatelier.com/products/manu-ballet-flats-vanilla",
