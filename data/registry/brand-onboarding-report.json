@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T12:14:02.090Z",
+  "generatedAt": "2026-12-30T12:52:56.751Z",
   "dryRun": false,
   "summary": {
     "activeBrandsBefore": 99,
@@ -8,16 +8,16 @@
     "attempted": 5,
     "activated": 0,
     "partial": 0,
-    "blocked": 4,
-    "customAdapterRequired": 1,
+    "blocked": 5,
+    "customAdapterRequired": 0,
     "failed": 0,
     "storageStatus": "ok"
   },
   "attempts": [
     {
-      "brand": "COS",
-      "slug": "cos",
-      "attemptedAt": "2026-12-27T12:14:02.090Z",
+      "brand": "SAINT LAURENT",
+      "slug": "saint-laurent",
+      "attemptedAt": "2026-12-30T12:52:56.751Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -29,16 +29,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 1,
-        "levelShoes": 0
+        "farfetch": 7,
+        "levelShoes": 27
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "STUART WEITZMAN",
-      "slug": "stuart-weitzman",
-      "attemptedAt": "2026-12-27T12:14:02.090Z",
+      "brand": "GUCCI",
+      "slug": "gucci",
+      "attemptedAt": "2026-12-30T12:52:56.751Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -50,16 +50,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 15,
-        "levelShoes": 3
+        "farfetch": 2,
+        "levelShoes": 29
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "SAM EDELMAN",
-      "slug": "sam-edelman",
-      "attemptedAt": "2026-12-27T12:14:02.090Z",
+      "brand": "ROGER VIVIER",
+      "slug": "roger-vivier",
+      "attemptedAt": "2026-12-30T12:52:56.751Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -71,16 +71,16 @@
       "categoriesFound": [],
       "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 3,
-        "levelShoes": 39
+        "farfetch": 5,
+        "levelShoes": 21
       },
       "activationDecision": "blocked",
       "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "LUIZA BARCELOS",
-      "slug": "luiza-barcelos",
-      "attemptedAt": "2026-12-27T12:14:02.090Z",
+      "brand": "& OTHER STORIES",
+      "slug": "other-stories",
+      "attemptedAt": "2026-12-30T12:52:56.751Z",
       "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
       "status": "PRIORITY_BLOCKED",
@@ -90,34 +90,34 @@
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "Official-source probe exceeded its time budget; retry later",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
         "farfetch": 0,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "Probe threw; recorded as blocked and continuing"
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     },
     {
-      "brand": "SANTA LOLLA",
-      "slug": "santa-lolla",
-      "attemptedAt": "2026-12-27T12:14:02.090Z",
-      "detectedPlatform": "STRUCTURED-DATA CATALOG",
+      "brand": "AUTRY",
+      "slug": "autry",
+      "attemptedAt": "2026-12-30T12:52:56.751Z",
+      "detectedPlatform": "UNKNOWN",
       "sourceStrategy": "none",
-      "status": "CUSTOM_ADAPTER_REQUIRED",
+      "status": "PRIORITY_BLOCKED",
       "productsFound": 0,
       "families": null,
       "realMultiColorFamilies": null,
       "verifiedNewArrivals": null,
       "galleryImageCoverage": null,
       "categoriesFound": [],
-      "blocker": "Shopify products.json did not yield women's footwear",
+      "blocker": "homepage HTTP 403; Shopify /collections/footwear HTTP 403",
       "marketplaceCoverage": {
-        "farfetch": 0,
+        "farfetch": 9,
         "levelShoes": 0
       },
       "activationDecision": "blocked",
-      "notes": "jsonld"
+      "notes": "Homepage/catalog routes were blocked. Sitemap and public JSON were tried first."
     }
   ]
 }
